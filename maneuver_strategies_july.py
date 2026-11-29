@@ -205,12 +205,20 @@ def apply_strategies(tr: pd.DataFrame, orbit_class: str,
                      p2: ParabolaParams = DEFAULT_P2,
                      p5: ParabolaParams = DEFAULT_P5,
                      p6: dict | None = None,
-                     lang: str = "zh") -> dict:
+                     lang: str = "zh",
+                     p5_max: float | None = None,
+                     hi_alt_km: float | None = None,
+                     hi_alt_thr: float | None = None,
+                     thr_di: float | None = None,
+                     thr_de: float | None = None) -> dict:
     """回傳每個策略的逐轉換布林旗標與合併結果。
 
     Parameters
     ----------
     lang : "zh" | "ja" | "en"，決定 notes 說明文字語言；預設 "zh"（沿用既有呼叫端行為）。
+    p5_max, hi_alt_km, hi_alt_thr, thr_di, thr_de :
+           互動調整用（2026-12，App December 版）；None 時採模組預設（P5_MULT_MAX、HIGH_ALT_KM、
+           HIGH_ALT_THR_KM、THR_DI、THR_DE），報表與既有呼叫端結果不變。
            未知語言或該 key 缺少對應翻譯時，一律退回 "zh"。
 
     Returns
@@ -222,6 +230,11 @@ def apply_strategies(tr: pd.DataFrame, orbit_class: str,
       notes        : dict                        每策略一句說明（依 lang 三語）
     """
     p6 = p6 or DEFAULT_P6
+    p5_max = P5_MULT_MAX if p5_max is None else float(p5_max)
+    hi_alt_km = HIGH_ALT_KM if hi_alt_km is None else float(hi_alt_km)
+    hi_alt_thr = HIGH_ALT_THR_KM if hi_alt_thr is None else float(hi_alt_thr)
+    thr_di = THR_DI if thr_di is None else float(thr_di)
+    thr_de = THR_DE if thr_de is None else float(thr_de)
     n = len(tr)
     if n == 0:
         return {"per_strategy": {}, "combined": np.array([], bool),
@@ -241,7 +254,7 @@ def apply_strategies(tr: pd.DataFrame, orbit_class: str,
 
     # ── P5：F10.7 倍率（拋物線，夾在 1.0–P5_MULT_MAX）調整 P2 閾值 ────────────
     mult = np.where(np.isnan(f107), 1.0, p5(np.nan_to_num(f107, nan=p5.vertex)))
-    mult = np.clip(mult, 1.0, P5_MULT_MAX)
+    mult = np.clip(mult, 1.0, p5_max)
     thr_p5 = thr_p2 * mult
     flag_p5 = np.abs(da) > thr_p5
 
@@ -264,15 +277,15 @@ def apply_strategies(tr: pd.DataFrame, orbit_class: str,
     else:
         thr_eff = thr_p2 * mult * p6_mult
     # 修約對應（2026-11-29）：800 km 以上門檻上限 100 m，|Δa| ≥ 門檻即標記
-    hi = (alt >= HIGH_ALT_KM) & (orbit_class == "LEO")
-    thr_eff = np.where(hi, np.minimum(thr_eff, HIGH_ALT_THR_KM), thr_eff)
+    hi = (alt >= hi_alt_km) & (orbit_class == "LEO")
+    thr_eff = np.where(hi, np.minimum(thr_eff, hi_alt_thr), thr_eff)
     flag_main = (np.abs(da) > thr_eff) | (hi & (np.abs(da) >= thr_eff))
 
     # 其他指標（Δi／Δe）於任何策略皆可觸發。
     # 2026-11-15 移除 ΔΩ（J2 修正後 RAAN 殘差）：大樣本消融（docs/eval_rule_ablation.py）顯示移除後
     # Starlink（MEME 283 顆）與 IDS 召回不變、LEO 火箭箭體誤報 −40%，福衛七號精密真值驗證
     # （docs/validate_fs7_rules.py）召回不變、無對應真值之事件 −5 件。THR_DRAAN 保留供診斷。
-    flag_other = (np.abs(di) > THR_DI) | (np.abs(de) > THR_DE)
+    flag_other = (np.abs(di) > thr_di) | (np.abs(de) > thr_de)
 
     # ── P1：單調衰減抑制（純大氣阻力，非機動）──────────────────────────────
     # 連續多筆小幅負 da、無大跳變、正 B* → 阻力衰減，抑制誤報。
