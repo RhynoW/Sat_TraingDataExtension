@@ -1,0 +1,11 @@
+# Epic 信令伺服器（以 git clone 取得，見 README）
+PixelStreamingInfrastructure/
+# Unreal 產生檔
+SatViz/Binaries/
+SatViz/Intermediate/
+SatViz/Saved/
+SatViz/DerivedDataCache/
+SatViz/.vs/
+SatViz/*.sln
+SatViz/Plugins/*/Binaries/
+SatViz/Plugins/*/Intermediate/

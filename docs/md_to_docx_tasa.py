@@ -14,7 +14,10 @@ Markdown 解析沿用 md_to_docx.py（同一套語法子集），本檔只覆寫
 用法：
   python docs/md_to_docx_tasa.py template <期中報告.docx> <輸出範本.docx>      # 由期中報告建立空白範本（一次即可）
   python docs/md_to_docx_tasa.py convert <in.md> <out.docx> <文件編號> <報告名稱> [修訂紀錄說明] [影響章節]
+  python docs/md_to_docx_tasa.py relabel <既有.docx> [字樣]                     # 只補封面／頁首之交付項目字樣
 （convert 後請以 docs/export_docx_pdf.py 用 Word 更新目錄／頁碼並匯出 PDF）
+交付項目字樣依文件編號（DOC_LABELS）：FIN-RPT-01 期末報告電子檔、02 技術說明文件、03／04 教育訓練文件；
+可用環境變數 TASA_DOC_LABEL 覆寫。
 """
 from __future__ import annotations
 
@@ -212,6 +215,86 @@ def fill_front_matter(doc) -> None:
                 r.text = ""
 
 
+    apply_doc_label(doc, META.get("label") or "", META["title"])
+
+
+# ── 交付項目字樣（招標規範「交付項目及內容說明」期末報告 1、3、4 項）──────────────
+PROJECT_NAME = "智慧化低軌通訊衛星軌道異常及太空事件偵測演算法研究"
+DOC_LABELS = {"FIN-RPT-01": "期末報告電子檔", "FIN-RPT-02": "技術說明文件",
+              "FIN-RPT-03": "教育訓練文件", "FIN-RPT-04": "教育訓練文件"}
+_HEADER_SHORTS = ("期中報告", "期末報告", *sorted(set(DOC_LABELS.values())))
+
+
+def _set_par_text(p, txt: str) -> None:
+    runs = p.runs
+    if runs:
+        runs[0].text = txt
+        for r in runs[1:]:
+            r.text = ""
+    else:
+        p.add_run(txt)
+
+
+def apply_doc_label(doc, label: str, title: str) -> None:
+    """封面、簽核頁加上交付項目字樣，頁首第二行改為該字樣（可重複執行）。
+    報告名稱即計畫名稱者（FIN-RPT-01、02），以字樣取代該行；否則在報告名稱上方另加一行。"""
+    if not label:
+        return
+    for s in doc.sections:
+        for t in s.header.tables:
+            for row in t.rows:
+                for c in row.cells:
+                    for p in c.paragraphs:
+                        if p.text.strip() in _HEADER_SHORTS and "w:fldChar" not in p._p.xml:
+                            _set_par_text(p, label)
+    pars = doc.paragraphs[:80]
+    for i, p in enumerate(pars):
+        if p.text.strip() != title.strip():
+            continue
+        if title.strip() == PROJECT_NAME:
+            _set_par_text(p, label)
+        elif i == 0 or pars[i - 1].text.strip() != label:
+            new_p = copy.deepcopy(p._p)
+            p._p.addprevious(new_p)
+            from docx.text.paragraph import Paragraph
+            _set_par_text(Paragraph(new_p, p._parent), label)
+            drop_following_blank(p._p)        # 多一行即刪一個空段落，避免封面／簽核頁溢出到下一頁
+
+
+def drop_following_blank(p_el) -> bool:
+    """刪除 p_el 之後最近的空白段落（不含分頁符號與節屬性者）。"""
+    nxt = p_el.getnext()
+    while nxt is not None and nxt.tag == qn("w:p"):
+        xml = nxt.xml if hasattr(nxt, "xml") else ""
+        txt = "".join(t.text or "" for t in nxt.iter(qn("w:t")))
+        if not txt.strip() and "w:br" not in xml and "w:sectPr" not in xml and "w:drawing" not in xml:
+            nxt.getparent().remove(nxt)
+            return True
+        if txt.strip():
+            return False
+        nxt = nxt.getnext()
+    return False
+
+
+def relabel(docx_path: str, label: str | None = None) -> str:
+    """就地為既有 docx 套用交付項目字樣（不重新轉檔）；字樣預設依封面文件編號。"""
+    doc = Document(docx_path)
+    docno = next((p.text.strip() for p in doc.paragraphs[:5] if p.text.strip().startswith("FIN-RPT")), "")
+    label = label or DOC_LABELS.get(docno, "")
+    if not label:
+        raise SystemExit(f"無法判定交付項目字樣：{docx_path}（文件編號 {docno!r}）")
+    # 報告名稱：封面專案編號（TASA-S-…）之後第一個非空段落
+    pars = doc.paragraphs[:80]
+    k = next(i for i, p in enumerate(pars) if p.text.strip().startswith("TASA-S-"))
+    if any(p.text.strip() == label for p in pars[k + 1:]):
+        title = "\0"                      # 已套用過：只更新頁首
+    else:
+        title = next(p.text.strip() for p in pars[k + 1:] if p.text.strip())
+    apply_doc_label(doc, label, title)
+    doc.save(docx_path)
+    return f"{docno} → {label}（報告名稱：{title}）"
+
+
 ORG_NAME = "社團法人中華民國國防科技學術研究學會"
 SCHOOL_TEXT = (("CHUNG CHENG INSTITUTE OF TECHNOLOGY, NDU", ""), ("國防大學理工學院", ORG_NAME))
 
@@ -406,6 +489,7 @@ def convert(md_path, out_path, docno, title, rev_note="增修", rev_pages="—",
     date = date or datetime.date.today().strftime("%Y/%m/%d")     # 封面、頁首、變更紀錄之日期，預設為轉檔當日
     import json, os
     META.update(docno=docno, title=title, short="期末報告", date=date,
+                label=os.environ.get("TASA_DOC_LABEL") or DOC_LABELS.get(docno, ""),
                 rev_note=rev_note, rev_pages=rev_pages, template=template,
                 prev_revs=json.loads(os.environ.get("TASA_PREV_REVS", "[]")),
                 new_issue=os.environ.get("TASA_NEW_ISSUE") == "1")
@@ -525,5 +609,7 @@ if __name__ == "__main__":
     elif sys.argv[1] == "convert":
         a = sys.argv[2:]
         convert(a[0], a[1], a[2], a[3], *(a[4:6]))
+    elif sys.argv[1] == "relabel":       # 既有 docx 就地加上交付項目字樣：relabel <docx> [字樣]
+        print(relabel(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None))
     else:
         print(__doc__)

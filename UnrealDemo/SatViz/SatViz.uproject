@@ -1,0 +1,20 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.7",
+	"Category": "",
+	"Description": "SatDashboard 軌道資料 × Cesium for Unreal × Pixel Streaming 展示",
+	"Modules": [
+		{
+			"Name": "SatViz",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [ "Engine", "CesiumRuntime" ]
+		}
+	],
+	"Plugins": [
+		{ "Name": "CesiumForUnreal", "Enabled": true },
+		{ "Name": "PixelStreaming2", "Enabled": true },
+		{ "Name": "PythonScriptPlugin", "Enabled": true },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true }
+	]
+}

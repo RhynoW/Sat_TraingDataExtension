@@ -82,6 +82,19 @@ DEFAULT_P6 = {"53deg": 1.0, "SSO": 1.2, "mid-inc": 1.1, "other": 1.0}
 # P5 倍率上限（2026-11-15）：拋物線在 F10.7 > 200 sfu 時無上限（250 sfu → ×2.15），
 # 極端太陽活動會使門檻過高、漏掉真實機動，故夾在 1.0–P5_MULT_MAX。
 P5_MULT_MAX = 1.8
+# 高軌段門檻（2026-11-29，對應 2026-11-27 完成之修約：800 公里軌道高度以下半長軸變化偵測下限 2 公里、
+# 800 公里以上 100 公尺）。平均高度 ≥ HIGH_ALT_KM 之轉換，有效門檻取 min(P2×P5×P6, HIGH_ALT_THR_KM)，
+# 且 |Δa| ≥ 門檻即標記。評估（docs/eval_high_alt_threshold.py）：IDS ≥800 km 12 顆，0.1–0.4 km 點火召回
+# 5/34 → 24/34，安靜期誤報每千星日 1.02 → 1.76；≥800 km 火箭箭體 89 顆誤報 0 → 0。
+HIGH_ALT_KM = 800.0
+HIGH_ALT_THR_KM = 0.10
+
+
+def l1_base_threshold(alt_km):
+    """L1 單步基準門檻（km）：P2 高度門檻，800 km 以上另以 HIGH_ALT_THR_KM 為上限。"""
+    alt = np.asarray(alt_km, float)
+    thr = DEFAULT_P2(alt)
+    return np.where(alt >= HIGH_ALT_KM, np.minimum(thr, HIGH_ALT_THR_KM), thr)
 
 # ── P1–P6 說明文字三語樣板（zh/ja/en）─────────────────────────────────────────
 # {n}/{total} 為旗標數量、{vertex}/{mult}/{p6mult} 為策略參數、{fam} 為 inc_family()
@@ -250,7 +263,10 @@ def apply_strategies(tr: pd.DataFrame, orbit_class: str,
         thr_eff = np.full(n, 0.05)
     else:
         thr_eff = thr_p2 * mult * p6_mult
-    flag_main = np.abs(da) > thr_eff
+    # 修約對應（2026-11-29）：800 km 以上門檻上限 100 m，|Δa| ≥ 門檻即標記
+    hi = (alt >= HIGH_ALT_KM) & (orbit_class == "LEO")
+    thr_eff = np.where(hi, np.minimum(thr_eff, HIGH_ALT_THR_KM), thr_eff)
+    flag_main = (np.abs(da) > thr_eff) | (hi & (np.abs(da) >= thr_eff))
 
     # 其他指標（Δi／Δe）於任何策略皆可觸發。
     # 2026-11-15 移除 ΔΩ（J2 修正後 RAAN 殘差）：大樣本消融（docs/eval_rule_ablation.py）顯示移除後

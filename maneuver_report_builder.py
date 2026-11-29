@@ -1259,7 +1259,7 @@ def _l2_only_items(df: pd.DataFrame | None, l2_raw: dict | None, events: list[di
                 slopes.append(float(np.polyfit(tday[sel], sma[sel], 1)[0]))
         bg_rate = float(np.mean(slopes)) if slopes else 0.0
         da = float(sma[hi] - sma[lo])
-        floor = max(min_net_km, float(ms.DEFAULT_P2(np.array([sma[lo] - R_E]))[0]))
+        floor = max(min_net_km, float(ms.l1_base_threshold(np.array([sma[lo] - R_E]))[0]))
         net = da - bg_rate * (t_hi - t_lo)       # 扣除背景變化（阻力衰減）後之淨變化
         if abs(net) < floor:
             continue
@@ -1981,7 +1981,7 @@ def _wrap_display(text: str, width_pt: float, size: float) -> str:
 # PDF 一律以 72 DPI（＝PDF 點數單位）建圖，並以鎖序列化產製：pyplot 全域狀態非執行緒安全，
 # Streamlit 多工作階段同時繪圖時，曾在 HF Space 觀察到整頁座標被放大 100/72 倍、正文跑到
 # 頁面外（2026-10-29，同一請求重跑即正常＝偶發競態）。fig.dpi 與 PDF 單位一致即無換算可錯。
-REPORT_VERSION = "R7（2026-11-15）"
+REPORT_VERSION = "R7.1（2026-11-29）"
 _PDF_DPI = 72
 _RENDER_LOCK = threading.Lock()
 _A4_PORTRAIT = (8.27, 11.69)
@@ -2462,6 +2462,8 @@ def report_csv(r: dict) -> bytes:
 
 
 VERSION_NOTES = [
+    "R7.1（2026-11-29）：對應 2026-11-27 完成之修約（800 公里軌道高度以下半長軸變化偵測下限 2 公里、800 公里以上 100 公尺），"
+    "平均高度 ≥ 800 km 之轉換，L1 有效門檻上限改為 100 m（|Δa| ≥ 100 m 即標記），L2 補漏之單步門檻下限同步；800 km 以下規則不變。",
     "R7（2026-11-15）：L1 改以 P2×P5×P6 有效門檻判定（舊版取聯集使 P5、P6 無作用），P5 倍率上限 1.8；"
     "依大樣本消融與福衛七號精密真值驗證，移除 ΔΩ 標記（只增誤報）與 P3 抑制（無作用）；非 Starlink 衛星之 ML 輔助 E3 改列 E2（ML 輔助）；非 Starlink 衛星之 L3 融合評分器不列入低置信複核項；"
     "低置信複核項合併為複核案件並加診斷標記；E3 建議處置改為確認後再評估碰撞風險；低置信複核項新增「L2 統計變點」來源——L1 規則未標記的時段，若 ≥2 種 L2 方法"
