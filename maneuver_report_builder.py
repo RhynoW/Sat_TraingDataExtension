@@ -30,6 +30,11 @@ import statistical_detectors as sd
 
 logger = logging.getLogger(__name__)
 
+# Windows 上 joblib／loky 首次偵測實體核心數會啟動子程序（實測約 3 秒，sklearn HistGBM 預測時觸發）；
+# 預先給定上限即跳過偵測。使用者已自行設定時不覆寫；Linux（HF Space）原本即無此成本。
+if os.name == "nt":
+    os.environ.setdefault("LOKY_MAX_CPU_COUNT", str(os.cpu_count() or 1))
+
 R_E = 6378.137
 DATA = Path("data")
 
@@ -108,7 +113,9 @@ def load_tle(norad_id: int, start=None, end=None) -> pd.DataFrame:
     con = duckdb.connect(DB_PATH, read_only=True)
     q = ("SELECT epoch_utc AS epoch, sma_km, inclination_deg, eccentricity, "
          "raan_deg, argp_deg, mean_anomaly_deg, mean_motion, bstar, line1, line2 FROM raw_tle_archive "
-         "WHERE norad_id=? ORDER BY epoch_utc")
+         # 同一 epoch 多筆（不同來源重複入庫）時 DuckDB 回傳順序不固定，後續去重保留之列因此每次不同、
+         # 報表數值會有微小差異（2026-11-30：42920 連讀 4 次有 4～916 筆 sma 不同）；以 TLE 原文為次要鍵固定順序
+         "WHERE norad_id=? ORDER BY epoch_utc, line1 NULLS LAST, line2 NULLS LAST, sma_km")
     df = con.execute(q, [int(norad_id)]).fetchdf()
     con.close()
     if df.empty:
@@ -317,6 +324,34 @@ def _memo_by_window(fn):
     return wrap
 
 
+_DRAG_CACHE: dict = {}
+_DRAG_ORDER: list = []
+_DRAG_LOCK = threading.Lock()
+
+
+def _drag_residual_cached(d: pd.DataFrame) -> pd.DataFrame:
+    """atmospheric_drag.drag_residual 之內容快取（2026-11-30）：一次報表內 ML、融合評分器與阻力殘差序列
+    各算一次 NRLMSIS＋SGP4（每次數秒至數十秒），且阻力殘差序列不受 _memo_by_window 保護。
+    鍵＝輸入欄位逐列內容雜湊＋太空天氣表識別，輸入完全相同才共用，結果與直接呼叫逐位元一致；
+    回傳副本（含 attrs，如 B_eff）。最多保留 16 組。"""
+    from atmospheric_drag import drag_residual, load_space_weather, DENSITY_METHOD
+    sw = load_space_weather()
+    h = pd.util.hash_pandas_object(d, index=False).to_numpy()
+    key = (tuple(d.columns), len(d), hash(h.tobytes()), id(sw), len(sw), DENSITY_METHOD)
+    with _DRAG_LOCK:
+        val = _DRAG_CACHE.get(key)
+    if val is None:
+        val = drag_residual(d, sw)
+        with _DRAG_LOCK:
+            _DRAG_CACHE[key] = val
+            _DRAG_ORDER.append(key)
+            while len(_DRAG_ORDER) > 16:
+                _DRAG_CACHE.pop(_DRAG_ORDER.pop(0), None)
+    out = val.copy()
+    out.attrs = dict(val.attrs)
+    return out
+
+
 @_memo_by_window
 def compute_ml_detection(norad: int, d0, d1):
     """逐窗口 ML 機動偵測（models_meme，window ≥5km）。回傳 (df[epoch,prob,...], thr) 或 None。"""
@@ -340,9 +375,8 @@ def compute_ml_detection(norad: int, d0, d1):
 
     dr = dr_am = None
     try:
-        from atmospheric_drag import drag_residual, load_space_weather
         _cols = ["epoch", "sma_km"] + [c for c in ("eccentricity", "line1", "line2") if c in dd.columns]
-        _dr = drag_residual(dd[_cols], load_space_weather()).set_index("epoch")
+        _dr = _drag_residual_cached(dd[_cols]).set_index("epoch")
         dr = _dr["drag_resid_da"]
         dr_am = dr.abs().rolling("7D").max()
     except Exception:
@@ -407,9 +441,8 @@ def compute_fusion_detection(norad: int, d0, d1):
     r = sd.run_all(dd["sma_km"].to_numpy(float))
     drag = np.zeros(len(dd))
     try:
-        from atmospheric_drag import drag_residual, load_space_weather
         cols = ["epoch", "sma_km"] + [c for c in ("eccentricity", "line1", "line2") if c in dd.columns]
-        dr = drag_residual(dd[cols], load_space_weather())
+        dr = _drag_residual_cached(dd[cols])
         if not dr.empty:
             dmap = dict(zip(pd.to_datetime(dr["epoch"], utc=True), dr["drag_resid_da"].abs()))
             drag = np.array([dmap.get(e, 0.0) for e in dd["epoch"]], float)
@@ -441,9 +474,9 @@ def compute_drag_series(df: pd.DataFrame) -> pd.DataFrame | None:
     if len(df) < 5:
         return None
     try:
-        from atmospheric_drag import drag_residual, load_space_weather, is_reentry_decay
+        from atmospheric_drag import is_reentry_decay
         cols = ["epoch", "sma_km"] + [c for c in ("eccentricity", "line1", "line2") if c in df.columns]
-        dr = drag_residual(df[cols], load_space_weather())
+        dr = _drag_residual_cached(df[cols])
         if dr.empty:
             return None
         out = dr[["epoch", "da_km", "drag_resid_da"]].copy()

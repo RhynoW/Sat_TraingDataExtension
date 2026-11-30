@@ -1125,7 +1125,8 @@ def load_tle(norad_id: int, start=None, end=None) -> pd.DataFrame:
     con = duckdb.connect(DB_PATH, read_only=True)
     q = ("SELECT epoch_utc AS epoch, sma_km, inclination_deg, eccentricity, "
          "raan_deg, argp_deg, mean_anomaly_deg, bstar, line1, line2 FROM raw_tle_archive "
-         "WHERE norad_id=? ORDER BY epoch_utc")
+         # 同一 epoch 多筆時固定順序（與 maneuver_report_builder.load_tle 相同，2026-11-30）
+         "WHERE norad_id=? ORDER BY epoch_utc, line1 NULLS LAST, line2 NULLS LAST, sma_km")
     df = con.execute(q, [int(norad_id)]).fetchdf()
     con.close()
     if df.empty:
