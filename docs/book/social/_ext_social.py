@@ -7,12 +7,24 @@ import base64
 import re
 from pathlib import Path
 
+import io
+
 import pymupdf
+import qrcode
+import qrcode.image.svg
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[3]
 IMG = ROOT / "docs/book/sim_chapters/img"
 BOOK = "從衛星軌道論國家安全"
+SPACE = "https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n"
+TOTAL = 6
+
+
+def link(cid):
+    return f"{SPACE}?mode=book&ch={cid}"
+
+
 FULL_TITLE = "《從衛星軌道論國家安全——太空態勢感知的基礎：智慧化低軌通訊衛星軌道異常與太空事件偵測》"
 
 
@@ -46,6 +58,9 @@ h2{font-size:56px;font-weight:900;line-height:1.3;margin:56px 0 44px}
 .big div{flex:1;padding:34px 30px;border-radius:14px;background:#0F2747}
 .big b{display:block;font:700 108px "IBM Plex Mono",monospace;line-height:1.1}
 .big span{font-size:28px;color:#C9D3DE;line-height:1.45;display:block;margin-top:8px}
+.qr{width:440px;height:440px;background:#fff;padding:22px;margin:30px 0 36px;border-radius:12px}
+.qr svg{width:100%;height:100%}
+.url{font:500 24px "IBM Plex Mono",monospace;color:#7FD8FF;word-break:break-all;line-height:1.5}
 .x{text-align:center;font-size:42px;font-weight:700;color:#FFB020;margin:26px 0 0}
 """
 HEAD = ('<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?'
@@ -54,7 +69,7 @@ HEAD = ('<!doctype html><html><head><meta charset="utf-8"><link href="https://fo
 
 
 def _top(ch, n):
-    return f'<div class="top"><span>{ch}</span><span>{n} / 5</span></div>'
+    return f'<div class="top"><span>{ch}</span><span>{n} / {TOTAL}</span></div>'
 
 
 FOOT = f'<div class="foot"><span>{BOOK}</span><span>©Sat_Dashboard</span></div>'
@@ -82,6 +97,20 @@ def card_big(ch, n, h, a, b, x, f, note=""):
     box = lambda v: f'<div><b style="color:{v[2]}">{v[0]}</b><span>{v[1]}</span></div>'
     return (f'<div class="card">{_top(ch, n)}<h2>{h}</h2><div class="big">{box(a)}{box(b)}</div>'
             f'<div class="x">{x}</div><div class="f">{f}</div>{f"<div class=note>{note}</div>" if note else ""}{FOOT}</div>')
+
+
+def _qr(url):
+    img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=1)
+    b = io.BytesIO()
+    img.save(b)
+    return b.getvalue().decode().split("?>", 1)[-1]
+
+
+def card_link(ch, n, cid, h="線上免費閱讀全文"):
+    url = link(cid)
+    return (f'<div class="card">{_top(ch, n)}<h2 style="margin-bottom:12px">{h}</h2>'
+            f'<div style="font-size:30px;color:#C9D3DE">完整章節、圖表與資料來源｜繁體中文</div><div class="qr">{_qr(url)}</div>'
+            f'<div class="url">{url}</div><div class="note" style="font-size:26px">掃描 QR 碼，或點貼文中的連結</div>{FOOT}</div>')
 
 
 def render_cards(out_dir: Path, prefix: str, cards):
@@ -122,10 +151,12 @@ def _cells(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
-def article(md_path: Path, out_path: Path, header: str):
+def article(md_path: Path, out_path: Path, header: str, url: str = ""):
     lines = md_path.read_text(encoding="utf-8").split("\n")
     title = re.sub(r"^#\s*延伸篇 S\d　", "", lines[0]).strip()
     out = [f"標題：{title}", "", f"副標：{FULL_TITLE}{lines[0][2:].split('　')[0]}", ""]
+    if url:
+        out += [f"線上閱讀（含完整圖表）：{url}", ""]
     i = 1
     while i < len(lines):
         l = lines[i]
@@ -157,6 +188,8 @@ def article(md_path: Path, out_path: Path, header: str):
         else:
             out.append(_inline(l))
         i += 1
+    if url:
+        out += ["", f"🔗 線上免費閱讀本篇：{url}"]
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip() + "\n"
     out_path.write_text(header + "\n---\n\n" + text, encoding="utf-8")
     return len(text)

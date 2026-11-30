@@ -8,7 +8,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 OUT = Path(__file__).resolve().parent
 sys.path.insert(0, str(OUT.parent))
-from _ext_social import ROOT, article, card_big, card_cover, card_fig, card_rows, render_cards  # noqa: E402
+from _ext_social import ROOT, article, card_big, card_cover, card_link, link, card_fig, card_rows, render_cards  # noqa: E402
 
 CH = "延伸篇 S2"
 cards = [
@@ -33,17 +33,19 @@ cards = [
                ("光學觀測", "昏影結束時的一張曝光：0 條 → 2 條約 3.7 等的光跡")],
               "巨型星座的成本，有一大部分落在星座以外的人身上。",
               "本篇沒有量化對特定國家、衛星或觀測站的實際影響；數值皆為教學模型示意"),
+    card_link(CH, 6, "S2"),
 ]
 render_cards(OUT, "S2", cards)
 
-HEADER = """# 延伸篇 S2 LinkedIn 文章版（全文）
+HEADER = f"""# 延伸篇 S2 LinkedIn 文章版（全文）
 
 使用方式：
 - LinkedIn 一般貼文上限 3,000 字，放不下全文；本檔供 LinkedIn「撰寫文章」（Write article）使用。短貼文見 `LinkedIn_貼文_延伸篇S2.md`。
 - 從「標題」以下複製。「▍」開頭的行請在編輯器中設為標題；表格已改寫為條列（每列一行，「欄名：值」）。
 - 【插圖】標記處請上傳對應圖檔，路徑相對於 docs/book/sim_chapters/（即 C:\\Github\\Sat_TrainDataExtension\\docs\\book\\sim_chapters\\img\\…）。封面建議用 img/op_s2.jpg 或 social/S2/cards_zh/S2_zh_1.png。
 - 註腳以 [n] 標示，對應文末「資料來源」。
+- 線上閱讀：{link("S2")}
 - 由 _build_S2_social.py 從 S2 正文自動轉換，內容與單篇 PDF 同源，未新增事實。
 """
-n = article(next((ROOT / "docs/book/sim_chapters").glob("S2_*_初稿.md")), OUT / "LinkedIn_文章_延伸篇S2_全文.md", HEADER)
-print("S2：5 張貼圖＋輪播 PDF；文章版", n, "字")
+n = article(next((ROOT / "docs/book/sim_chapters").glob("S2_*_初稿.md")), OUT / "LinkedIn_文章_延伸篇S2_全文.md", HEADER, link("S2"))
+print("S2：6 張貼圖＋輪播 PDF；文章版", n, "字")

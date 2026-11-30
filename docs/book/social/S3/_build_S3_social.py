@@ -8,7 +8,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 OUT = Path(__file__).resolve().parent
 sys.path.insert(0, str(OUT.parent))
-from _ext_social import ROOT, article, card_big, card_cover, card_rows, render_cards  # noqa: E402
+from _ext_social import ROOT, article, card_big, card_cover, card_link, link, card_rows, render_cards  # noqa: E402
 
 CH = "延伸篇 S3"
 cards = [
@@ -40,17 +40,19 @@ cards = [
                ("D｜低", "「商業影像讓反衛星落空」主要來自紅方 AI 換目標的假設")],
               "兵棋推演的產出是「在什麼假設下，哪個選擇比較好」，不是「哪個選擇最好」。",
               "模型內穩健度只表示結論對掃描過參數的敏感程度，不代表真實情況下的可信度"),
+    card_link(CH, 6, "S3"),
 ]
 render_cards(OUT, "S3", cards)
 
-HEADER = """# 延伸篇 S3 LinkedIn 文章版（全文）
+HEADER = f"""# 延伸篇 S3 LinkedIn 文章版（全文）
 
 使用方式：
 - LinkedIn 一般貼文上限 3,000 字，放不下全文；本檔供 LinkedIn「撰寫文章」（Write article）使用。短貼文見 `LinkedIn_貼文_延伸篇S3.md`。
 - 從「標題」以下複製。「▍」開頭的行請在編輯器中設為標題；表格已改寫為條列（每列一行，「欄名：值」）。
 - 【插圖】標記處請上傳對應圖檔，路徑相對於 docs/book/sim_chapters/（即 C:\\Github\\Sat_TrainDataExtension\\docs\\book\\sim_chapters\\img\\…）。封面建議用 img/op_s3.jpg 或 social/S3/cards_zh/S3_zh_1.png。
 - 註腳以 [n] 標示，對應文末「資料來源」。
+- 線上閱讀：{link("S3")}
 - 由 _build_S3_social.py 從 S3 正文自動轉換，內容與單篇 PDF 同源，未新增事實。
 """
-n = article(next((ROOT / "docs/book/sim_chapters").glob("S3_*_初稿.md")), OUT / "LinkedIn_文章_延伸篇S3_全文.md", HEADER)
-print("S3：5 張貼圖＋輪播 PDF；文章版", n, "字")
+n = article(next((ROOT / "docs/book/sim_chapters").glob("S3_*_初稿.md")), OUT / "LinkedIn_文章_延伸篇S3_全文.md", HEADER, link("S3"))
+print("S3：6 張貼圖＋輪播 PDF；文章版", n, "字")
