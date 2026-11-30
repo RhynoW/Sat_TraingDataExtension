@@ -52,6 +52,8 @@ _ROLL_COLS = [
     "d_sma_km", "d_ecc", "d_inc_deg",
     "tle_gap_hours", "d_raan_res_deg", "d_sma_per_day", "d_bstar",
     "sma_slope_km_day", "sma_std_km", "bstar_mean", "max_gap_h", "tle_count_7d",
+    "da_monotonic_decay",     # 0/1: 1 = pure atmospheric drag decay, not a maneuver
+    "bstar_f107_normalized",  # bstar / (F10.7/100); NaN when F10.7 data unavailable
 ]
 
 
@@ -292,21 +294,22 @@ def compute_rolling_features(
     df = delta_df.copy().sort_values("epoch_utc").reset_index(drop=True)
     window_td = pd.Timedelta(days=window_days)
 
-    sma_slopes: list[float] = []
-    sma_stds:   list[float] = []
-    bstar_means: list[float] = []
-    max_gaps:    list[float] = []
-    counts:      list[int]   = []
+    sma_slopes:      list[float] = []
+    sma_stds:        list[float] = []
+    bstar_means:     list[float] = []
+    max_gaps:        list[float] = []
+    counts:          list[int]   = []
+    monotonic_flags: list[int]   = []
 
-    epochs = df["epoch_utc"].values  # numpy datetime64[ns, UTC] array
-    sma    = df["sma_km"].values
-    bstar  = df["bstar"].values
-    gaps   = df["tle_gap_hours"].values
+    sma       = df["sma_km"].values
+    bstar     = df["bstar"].values
+    gaps      = df["tle_gap_hours"].values
+    d_sma_arr = df["d_sma_km"].values if "d_sma_km" in df.columns else np.full(len(df), np.nan)
 
     for idx in range(len(df)):
-        t_cur  = df["epoch_utc"].iloc[idx]
-        t_lo   = t_cur - window_td
-        mask   = (df["epoch_utc"] >= t_lo) & (df["epoch_utc"] <= t_cur)
+        t_cur   = df["epoch_utc"].iloc[idx]
+        t_lo    = t_cur - window_td
+        mask    = (df["epoch_utc"] >= t_lo) & (df["epoch_utc"] <= t_cur)
         sub_idx = np.where(mask)[0]
 
         n = len(sub_idx)
@@ -315,35 +318,101 @@ def compute_rolling_features(
         sub_sma   = sma[sub_idx]
         sub_bstar = bstar[sub_idx]
         sub_gap   = gaps[sub_idx]
+        sub_d_sma = d_sma_arr[sub_idx]
 
         # bstar_mean — ignore NaN
         bstar_valid = sub_bstar[~np.isnan(sub_bstar.astype(float))]
-        bstar_means.append(float(np.mean(bstar_valid)) if len(bstar_valid) > 0 else np.nan)
+        bm = float(np.mean(bstar_valid)) if len(bstar_valid) > 0 else np.nan
+        bstar_means.append(bm)
 
         # max_gap_h — ignore NaN (first row gap is NaN)
         gap_valid = sub_gap[~np.isnan(sub_gap.astype(float))]
         max_gaps.append(float(np.max(gap_valid)) if len(gap_valid) > 0 else np.nan)
 
+        # sma_slope and sma_std
         if n < 2:
-            sma_slopes.append(np.nan)
+            slope = np.nan
+            sma_slopes.append(slope)
             sma_stds.append(float(np.std(sub_sma)) if n == 1 else np.nan)
-            continue
+        else:
+            sub_times = df["epoch_utc"].iloc[sub_idx]
+            t0_days   = (sub_times - sub_times.iloc[0]).dt.total_seconds() / 86_400.0
+            slope_val, _ = np.polyfit(t0_days.values, sub_sma, 1)
+            slope = float(slope_val)
+            sma_slopes.append(slope)
+            sma_stds.append(float(np.std(sub_sma)))
 
-        # Time axis in days relative to first point in window
-        sub_times = df["epoch_utc"].iloc[sub_idx]
-        t0_days   = (sub_times - sub_times.iloc[0]).dt.total_seconds() / 86_400.0
-        slope, _  = np.polyfit(t0_days.values, sub_sma, 1)
-        sma_slopes.append(float(slope))
-        sma_stds.append(float(np.std(sub_sma)))
+        # ── da_monotonic_decay ─────────────────────────────────────────────
+        # Flag = 1 when the rolling window shows pure atmospheric drag decay,
+        # not a maneuver: ≥85% of d_sma values are below +0.1 km (TLE noise
+        # threshold), no single jump > 1 km, positive B*, and net negative slope.
+        d_sma_valid = sub_d_sma[~np.isnan(sub_d_sma.astype(float))]
+        if len(d_sma_valid) >= 4:
+            frac_neg = float((d_sma_valid < 0.1).sum()) / len(d_sma_valid)
+            has_jump = bool((d_sma_valid > 1.0).any())
+            bstar_ok = not np.isnan(bm) and bm > 0
+            slope_ok = not np.isnan(slope) and slope < -0.01
+            monotonic_flags.append(
+                int(frac_neg >= 0.85 and not has_jump and bstar_ok and slope_ok)
+            )
+        else:
+            monotonic_flags.append(0)
 
-    df["sma_slope_km_day"] = sma_slopes
-    df["sma_std_km"]       = sma_stds
-    df["bstar_mean"]       = bstar_means
-    df["max_gap_h"]        = max_gaps
-    df["tle_count_7d"]     = counts
+    df["sma_slope_km_day"]   = sma_slopes
+    df["sma_std_km"]         = sma_stds
+    df["bstar_mean"]         = bstar_means
+    df["max_gap_h"]          = max_gaps
+    df["tle_count_7d"]       = counts
+    df["da_monotonic_decay"] = monotonic_flags
 
     keep = [c for c in _ROLL_COLS if c in df.columns]
     return df[keep].reset_index(drop=True)
+
+
+def load_f107_lookup(cache_path: str = "../f107_cache.csv") -> dict[str, float]:
+    """Load F10.7 solar flux index into a {YYYY-MM-DD: f107} daily lookup dict.
+
+    The cache CSV must have columns ``epoch`` and ``f107``.  When multiple
+    rows share the same date (observed + adjusted values), the median is used.
+
+    Returns an empty dict when the file is missing or unreadable.
+    """
+    try:
+        f107_df = pd.read_csv(cache_path)
+        f107_df["epoch"] = pd.to_datetime(f107_df["epoch"]).dt.normalize()
+        daily = (f107_df
+                 .groupby(f107_df["epoch"].dt.strftime("%Y-%m-%d"))["f107"]
+                 .median())
+        result = daily.to_dict()
+        log.info("load_f107_lookup: %d daily entries from %s", len(result), cache_path)
+        return result
+    except Exception:
+        log.warning("load_f107_lookup: could not load %s — returning empty dict", cache_path)
+        return {}
+
+
+def _add_bstar_f107_normalized(
+    df: pd.DataFrame,
+    f107_lookup: dict[str, float],
+) -> pd.DataFrame:
+    """Add ``bstar_f107_normalized = bstar / (F10.7 / 100)`` column in place.
+
+    The column is added only when *f107_lookup* is non-empty; omitting it
+    entirely (rather than filling NaN) prevents ``build_dataset()`` from
+    dropping all rows when F10.7 data is unavailable.
+    """
+    if not f107_lookup:
+        return df  # column intentionally absent when no F10.7 data
+
+    df = df.copy()
+    date_keys  = pd.to_datetime(df["epoch_utc"]).dt.strftime("%Y-%m-%d")
+    f107_series = date_keys.map(f107_lookup).astype(float)
+    df["bstar_f107_normalized"] = np.where(
+        (f107_series > 0) & df["bstar"].notna(),
+        df["bstar"] / (f107_series / 100.0),
+        np.nan,
+    )
+    return df
 
 
 def list_norad_ids(db_path: str = DB_PATH) -> list[int]:
@@ -365,9 +434,21 @@ def build_feature_matrix(
     db_path: str = DB_PATH,
     start_utc: Optional[pd.Timestamp] = None,
     end_utc: Optional[pd.Timestamp] = None,
+    f107_lookup: Optional[dict] = None,
 ) -> pd.DataFrame:
     """
     Full pipeline: load → extract elements → delta features → rolling features.
+
+    Parameters
+    ----------
+    norad_id    : NORAD catalog ID
+    db_path     : path to space_db.duckdb
+    start_utc   : optional lower bound on epoch_utc
+    end_utc     : optional upper bound on epoch_utc
+    f107_lookup : optional {YYYY-MM-DD: f107} dict from ``load_f107_lookup()``.
+                  When provided, adds ``bstar_f107_normalized`` column.
+                  When None/empty, column is omitted (not NaN-filled) to avoid
+                  silent row-dropping in downstream build_dataset().
 
     Returns one row per TLE epoch with all features plus [norad_id, epoch_utc].
     Returns an empty DataFrame (with _ROLL_COLS columns) if no data is available.
@@ -387,9 +468,13 @@ def build_feature_matrix(
     if delta_df.empty:
         return _empty(_ROLL_COLS)
 
-    feat_df  = compute_rolling_features(delta_df)
+    feat_df = compute_rolling_features(delta_df)
+    feat_df = _add_bstar_f107_normalized(feat_df, f107_lookup or {})
+
     log.info(
-        "build_feature_matrix: norad_id=%s  final_rows=%d", norad_id, len(feat_df)
+        "build_feature_matrix: norad_id=%s  final_rows=%d  f107=%s",
+        norad_id, len(feat_df),
+        "loaded" if f107_lookup else "unavailable",
     )
     return feat_df
 
