@@ -210,7 +210,8 @@ def main():
           f"（真值 {tv['dv_ms']}）｜分型 {card['kind']}｜殘差RMS {card['resid_rms_km']}km")
     print(f"  迭代收斂（揭露愈多觀測）：{card['refine_trace']}")
 
-    out = Path("data/benchmark/mpt_reconstruction_20260723.csv")
+    from datetime import datetime, timezone
+    out = Path(f"data/benchmark/mpt_reconstruction_{datetime.now(timezone.utc).strftime('%Y%m%d')}.csv")
     R.to_csv(out, index=False, encoding="utf-8-sig")
     print(f"\n輸出 → {out}")
     print("閉環驗證：SEG 生成已知 ΔV → MPT 重建 → 對照真值；脈衝類時刻/ΔV 誤差小、"

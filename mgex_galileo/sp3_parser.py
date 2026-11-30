@@ -255,11 +255,15 @@ def _ecef_to_eci_astropy(df: pd.DataFrame) -> pd.DataFrame:
         from astropy.coordinates import CartesianDifferential
         from astropy import units as u
         from astropy.time import Time
-    except ImportError:
+    except (ImportError, AttributeError) as e:
+        # astropy 7.1.1 + numpy 2.5 的第一個斷點拋 AttributeError（np.in1d），
+        # 只攔 ImportError 會漏接；而原本「請 pip install astropy」的訊息在
+        # astropy 明明已裝的情況下會把排查方向帶偏。
         raise ImportError(
-            "astropy is required for high-precision ECEF→ECI. "
-            "Run: pip install astropy"
-        )
+            f"""astropy 載入失敗：{type(e).__name__}: {e}
+若 astropy 已安裝，通常是版本與 numpy 不相容，而非缺套件。
+已知 astropy 7.1.1 + numpy 2.5.0 不相容，請執行：pip install -U astropy （>= 8.0）"""
+        ) from e
 
     # GPS time → true UTC (subtract leap seconds)
     utc_times = df["t_gps"] - pd.Timedelta(seconds=_GPS_LEAP)
