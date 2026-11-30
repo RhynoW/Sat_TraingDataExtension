@@ -86,10 +86,12 @@ txt(s,Inches(0.85),Inches(3.27),Inches(11.6),Inches(1.5),
      [("LEO 相對速 7–14 km/s，兩物體停留 10 km 內僅約 1–2 秒；單快照大量納入共軌群/編隊/恰好經過者。",14,INK,False)],
      [("本文採「瞬時鄰近篩選 + TCA 精化」：以單一時刻查詢圈熱點(避免瀏覽器端維持全目錄時間視窗傳播)，",14,INK,False)],
      [("再對少量候選精化——輕量、可互動，且不以快照冒充碰撞篩選。",14,INK,False)]],gap=1.12)
-txt(s,Inches(0.6),Inches(4.9),Inches(12.4),Inches(0.5),[("四項貢獻：",16,GOLD,True)])
-txt(s,Inches(0.6),Inches(5.4),Inches(12.4),Inches(1.5),
-    [[("① 全目錄近即時鄰近篩選(首次0.35s/穩態52ms)　② TCA 精化分類辨真接近(8→4)",15,INK,False)],
-     [("③ 受控對照量化資料時效(同星系 過期31 vs 新鮮8)　④ 單體→模組化(128測試/Docker)+SOCRATES驗證",15,INK,False)]],gap=1.3)
+txt(s,Inches(0.6),Inches(4.85),Inches(12.4),Inches(0.5),[("三項核心能力 + 一項方法論貢獻：",16,GOLD,True)])
+txt(s,Inches(0.6),Inches(5.32),Inches(12.4),Inches(1.7),
+    [[("① 大規模 TLE 批次傳播：全 31,481 顆 首次 0.35s / 穩態 52ms、近線性擴展",14.5,INK,False)],
+     [("② 全目錄快速近接篩選 + TCA 精化：8→4 真接近，排除 50% 非接近誤判",14.5,INK,False)],
+     [("③ 在地覆蓋預報 + 3D 可視化整合(台北 ±30 天、Space-Track 選配)",14.5,INK,False)],
+     [("④(方法論) 資料時效量化(過期31 vs 新鮮8, ~4×) + SOCRATES 驗證 + 誠實範圍界定",14.5,GOLD,False)]],gap=1.12)
 foot(s,2)
 
 # ── 2b 背景教育:SSA/SDA + TLE 誤差前提 ──
@@ -181,12 +183,13 @@ txt(s,Inches(1.4),Inches(2.4),Inches(10.6),Inches(0.8),
 box(s,Inches(1.2),Inches(3.4),Inches(11),Inches(1.0),PANEL)
 txt(s,Inches(1.4),Inches(3.5),Inches(10.6),Inches(0.8),
     [("Pc = P_base · exp( −m² / 2σ² )",17,INK,True)],anchor=MSO_ANCHOR.MIDDLE)
-box(s,Inches(0.6),Inches(4.7),Inches(12.1),Inches(1.7),RGBColor(0x2a,0x22,0x12))
-txt(s,Inches(0.85),Inches(4.82),Inches(11.6),Inches(1.5),
-    [[("明確界定(避免審稿誤解)：",15.5,GOLD,True)],
-     [("• 取 Chan 級數首項、假設圓對稱協方差，非其各向異性等效面積解。",14.5,INK,False)],
-     [("• σ_r=0.1／σ_t=0.5 km 為代表性量級假設，非個別物體真實協方差(TLE 誤差隨高度/資料齡/太陽活動變化)。",14.5,INK,False)],
-     [("• 僅施於快速穿越類;共軌/低相對速類不輸出 Pc(N/A)，須改用 3D 非線性法(Coppola 2012)。",14.5,INK,False)]],gap=1.15)
+box(s,Inches(0.6),Inches(4.6),Inches(12.1),Inches(2.15),RGBColor(0x2a,0x22,0x12))
+txt(s,Inches(0.85),Inches(4.7),Inches(11.6),Inches(2.0),
+    [[("明確界定(避免審稿誤解)：",15,GOLD,True)],
+     [("• 取 Chan 級數首項、圓對稱協方差近似;忽略各向異性與交叉相關項。",14,INK,False)],
+     [("• σ_r=0.1／σ_t=0.5 km 為代表性量級(取自 TASA 委託 TLE 誤差研究包絡)，非個別物體真實協方差。",14,INK,False)],
+     [("• 僅施於快速穿越類;共軌/低相對速類不輸出 Pc(N/A)，須改用 3D 非線性法(Coppola 2012)。",14,INK,False)],
+     [("• 偏差可高/低估個案 → 僅供相對排序;未取得逐對協方差，未做 vs 全協方差 CDM 定量比較(未來工作)。",14,WARN,False)]],gap=1.12)
 foot(s,7)
 
 # ── 8 覆蓋 + 資料層 ──
@@ -203,6 +206,23 @@ for i,(t,d) in enumerate([("DuckDB + 快取","索引 TTL 快取、可選 Redis")
     box(s,x,y,Inches(6.0),Inches(1.15),PANEL)
     txt(s,x+Inches(0.2),y+0.1,Inches(5.6),Inches(0.95),[[(t,15,ACCENT,True)],[(d,13,INK,False)]],gap=1.12)
 foot(s,8)
+
+# ── 8b 實驗設置與可複現 ──
+s=new(); head(s,"五、實驗設置與可複現性","單機、確定性演算法、5 次執行之中位數")
+txt(s,Inches(0.6),Inches(1.3),Inches(12.4),Inches(1.0),
+    [[("環境：",15.5,GOLD,True),("Intel Raptor Lake 24C/32T、64GB、Win11;Python 3.13、sgp4 2.25、SciPy 1.16、NumPy 2.5、DuckDB。",14.5,INK,False)],
+     [("k-d tree 與 TCA 掃描為確定性演算法(無隨機種子);時間量測為 5 次執行之中位數。",14,MUTE,False)]],gap=1.15)
+table(s,Inches(0.6),Inches(2.75),[3.6,4.0,2.4,2.1],
+      [["實驗","資料來源","TLE 中位齡","樣本"],
+       ["效能/擴展(§5.2)","Space-Track 全目錄","與齡無關","31,481 顆"],
+       ["資料時效(§5.3)","CelesTrak Starlink(同星系)","1.2 / 18.2 天","~10.8k/組"],
+       ["行為+TCA(§5.4)","CelesTrak Starlink(新鮮)","1.23 天","10,767→8"],
+       ["SOCRATES(§5.5)","CelesTrak SOCRATES 前500對","最新","500對/736物"]],rh=0.6,fs=12.5)
+box(s,Inches(0.6),Inches(5.95),Inches(12.1),Inches(0.9),PANEL)
+txt(s,Inches(0.85),Inches(6.05),Inches(11.6),Inches(0.7),
+    [[("Code & Data Availability：",14.5,ACCENT,True),
+      ("Docker 一鍵重建 + 合成測試集(固定 snapshot/預期輸出);來源資料依 Space-Track/CelesTrak 協議自備憑證拉取。",13.5,INK,False)]],gap=1.1)
+foot(s,9)
 
 # ── 9 效能實測 ──
 s=new(); head(s,"五、效能實測","單工作站 Intel Raptor Lake 24C/32T；中位數 of 5")
@@ -263,24 +283,28 @@ foot(s,12)
 # ── 13 討論與限制 ──
 s=new(); head(s,"八、討論與限制（適用邊界）")
 txt(s,Inches(0.6),Inches(1.5),Inches(12.4),Inches(5.0),
-    [[("① 近似 Pc：",16,GOLD,True),("各向同性首階、代表性 σ，供排序；不取代作業級 CDM。",16,INK,False)],
+    [[("① 近似 Pc：",16,GOLD,True),("各向同性首階、代表性 σ，僅供排序;未做 vs 全協方差 CDM 定量比較(未來工作)。",16,INK,False)],
      [("② TCA 已解快照高估，惟為兩體幾何：",16,GOLD,True),("未含機動與攝動之協方差傳播。",16,INK,False)],
-     [("③ TLE 資料時效：",16,GOLD,True),("靜態展示庫資料齡中位 18 天 → 凸顯資料齡旗標與每日更新之必要。",16,INK,False)],
-     [("④ 正確性外部驗證待補：",16,GOLD,True),("SOCRATES 交叉比對已定位為即將步驟。",16,INK,False)],
+     [("③ TLE 資料時效：",16,GOLD,True),("行為結果須採新鮮資料;部署應每日更新並以資料齡旗標降權。",16,INK,False)],
+     [("④ 正確性外部驗證已完成：",16,GOLD,True),("SOCRATES 500 對交叉比對——運動學一致、次公里 miss 受 TLE 精度限。",16,INK,False)],
      [("→ 清楚界定與作業級碰撞評估之分工，不減損初篩/展示價值。",15.5,ACCENT,True)]],gap=1.5)
 foot(s,13)
 
 # ── 14 結論 ──
 s=new(); head(s,"九、結論與展望")
-txt(s,Inches(0.6),Inches(1.5),Inches(12.4),Inches(3.4),
-    [[("● 模組化、可全目錄近即時運行之互動式 SSA 平台：",16,INK,False)],
-     [("　31,481 顆單快照首次 0.35s / 穩態 52ms；傳播近線性擴展。",16,GOOD,True)],
-     [("● TCA 精化(14ms/對)把 76 個 10km 瞬時鄰近收斂為 8 快速穿越、4 真接近，",16,INK,False)],
-     [("　量化證明快照計數 ≠ conjunction 計數(66 共軌鄰居)。",16,GOOD,True)],
-     [("● 單體 → 含 128 項測試之分層架構，邁向可維運內部服務。",16,INK,False)]],gap=1.35)
-txt(s,Inches(0.6),Inches(5.2),Inches(12.4),Inches(1.3),
-    [[("展望：",16,GOLD,True),("SOCRATES 正確性比對 → 獨立 ingestion+Redis Streams → WebSocket 推送/告警規則",15,INK,False)],
-     [("→ 實測感測器接入、track fusion、STK 匯出。",15,INK,False)]],gap=1.3)
+txt(s,Inches(0.6),Inches(1.35),Inches(12.4),Inches(2.7),
+    [[("● 以公開 TLE 為唯一輸入、可全目錄近即時運行且可內部部署之互動式 SSA 平台：",15.5,INK,False)],
+     [("　31,481 顆單快照首次 0.35s / 穩態 52ms;傳播近線性擴展。",15.5,GOOD,True)],
+     [("● TCA 精化(約10ms/對)把 8 個 10km 瞬時鄰近收斂為 4 真接近(排除 50% 非接近誤判)，",15.5,INK,False)],
+     [("　量化證明快照計數 ≠ conjunction 計數;並經 SOCRATES 500 對交叉比對驗證引擎正確。",15.5,GOOD,True)],
+     [("● 單體 → 含 128 項測試之分層架構，邁向可維運內部服務。",15.5,INK,False)]],gap=1.28)
+box(s,Inches(0.6),Inches(4.15),Inches(12.1),Inches(1.15),PANEL)
+txt(s,Inches(0.85),Inches(4.25),Inches(11.6),Inches(0.95),
+    [[("何時用 / 何時需 CDM：",14.5,GOLD,True),("本系統作近即時初篩與態勢展示(候選排序);",14,INK,False)],
+     [("凡絕對 Pc / 次公里 miss / 協方差傳播 → 仍須回歸精密星曆 CDM。SatDashboard 餵給 CDM，非取代。",14,INK,False)]],gap=1.12)
+txt(s,Inches(0.6),Inches(5.5),Inches(12.4),Inches(1.4),
+    [[("展望：",15.5,GOLD,True),("① 時間視窗式全域篩選(與 SOCRATES 同尺度) + proxy vs 全協方差定量驗證",14.5,INK,False)],
+     [("② 接入真實協方差/CDM + 精密星曆(Pc 升級為絕對值)　③ ingestion 排程/Redis/WebSocket 告警、ML 分類",14.5,INK,False)]],gap=1.2)
 foot(s,14)
 
 # ── 15 結尾 ──

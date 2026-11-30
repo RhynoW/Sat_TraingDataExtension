@@ -199,22 +199,22 @@ _chip(s, Inches(0.6), Inches(0.45), "發現②　連續數日 MEME 剖面：電�
 bullets(s, Inches(0.7), Inches(1.6), Inches(7.2), [
     (ACCENT, [("方法：檔內逐分鐘 a(t) 剖面（burn-arc profiler）", 16, INK, True)]),
     (MUTE, [("由每檔逐分鐘 r,v 以活力積分算瞬時半長軸，", 14, INK, False),
-            ("一個軌道週期滾動中位消 J2 短週期", 14, INK, False)]),
+            ("一個軌道週期滾動平均消 J2 短週期（含 2/rev）", 14, INK, False)]),
     (ACCENT, [("實測：STARLINK-37471 之 +50 km 升軌", 16, INK, True)]),
-    (MUTE, [("解析為橫跨數日、含 ", 14, INK, False), ("422 段每軌微點火", 14, ACCENT2, True),
+    (MUTE, [("解析為橫跨 151.7 小時、含 ", 14, INK, False), ("35 段微點火", 14, ACCENT2, True),
             ("的連續機動作業", 14, INK, False)]),
     (ACCENT, [("時刻定位精度", 16, INK, True)]),
-    (MUTE, [("機動作業起點與最陡爬升可定位至", 14, INK, False), ("分鐘級", 14, ACCENT2, True),
-            ("（vs MEME 8 小時網格）", 14, INK, False)]),
+    (MUTE, [("機動作業起點與最陡爬升可定位至", 14, INK, False), ("約 1.5 小時", 14, ACCENT2, True),
+            ("（一個軌道圈；vs MEME 8 小時網格）", 14, INK, False)]),
     (GOOD, [("物理意涵", 16, INK, True)]),
-    (MUTE, [("Starlink 電推推力弧長達數小時、逐圈分段——", 14, INK, False),
+    (MUTE, [("全庫 262 場大型變軌：時長中位 26.9 h、11 段——", 14, INK, False),
             ("「單一點火時刻」本身是理想化", 14, GOOD, True)]),
 ])
 # 右側數據卡
 card = s.shapes.add_shape(1, Inches(8.4), Inches(1.6), Inches(4.4), Inches(4.5)); _fill(card, PANEL)
 _txt(s, Inches(8.7), Inches(1.85), Inches(3.9), Inches(0.5), [("STARLINK-37471 剖面摘要", 15, ACCENT, True)])
-stats = [("升軌總量", "+50 km"), ("微點火段數", "422 段"), ("推力弧型態", "連續電推"),
-         ("時刻定位", "分鐘級"), ("計畫上傳偵測", "機動日 1,892 m")]
+stats = [("升軌總量", "+50 km"), ("微點火段數", "35 段"), ("推力弧型態", "連續電推"),
+         ("時刻定位", "約 1.5 小時"), ("計畫上傳偵測", "誤報率 0.056")]
 yy = Inches(2.5)
 for k, v in stats:
     _txt(s, Inches(8.7), yy, Inches(2.2), Inches(0.5), [(k, 13, MUTE, False)], anchor=MSO_ANCHOR.MIDDLE)

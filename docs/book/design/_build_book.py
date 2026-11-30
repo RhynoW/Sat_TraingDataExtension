@@ -234,7 +234,7 @@ for n, raw in enumerate(parts, 1):
 EXT_META = {
     "S1": dict(file="S1_碎片連鎖一次解體會引發什麼_初稿.md", title="碎片連鎖：一次解體會引發什麼",
                q="一次解體之後，碎片多快消失？在消失之前，會不會撞出下一代碎片？",
-               route=["解體模型", "傳播與大氣", "碰撞率", "Cosmos 1408 驗證", "緩解決策"],
+               route=["解體模型", "碰撞率收斂", "觀測選擇", "第一代與後代", "決策配對比較"],
                img="../sim_chapters/img/op_s1.jpg", credit="碎片連鎖模擬畫面：Cosmos 1408 情境，解體後約 46 天｜本專案 Rust 單機版，2026-11-22"),
     "S2": dict(file="S2_巨型星座的外部成本壅擠與光害_初稿.md", title="巨型星座的外部成本：壅擠與光害",
                q="星座變大之後，接近與光跡的成本落在誰身上？",
@@ -595,7 +595,11 @@ with sync_playwright() as pw:
         print("警告：缺封面中段照片 design/img/cover_mid.jpg，本次暫用 cover_A_v2（作者名已另行更正）")
         cover_src = D / "cover_A_v2.html"
     render_single(pw, cover_src, TMP / "cover.pdf")
-    render_single(pw, D / "back_v3.html", TMP / "back.pdf")
+    # 封底的版本與日期跟著本次建置（back_v3.html 內寫死的是 v1.2／2026.11.15）；暫存檔放同目錄，相對路徑的圖才找得到
+    back_src = D / "_back_build.html"
+    back_src.write_text((D / "back_v3.html").read_text(encoding="utf-8").replace("v1.2｜2026.11.15", f"{VERSION}｜{DATE}"), encoding="utf-8")
+    render_single(pw, back_src, TMP / "back.pdf")
+    back_src.unlink()
 
 out = fitz.open()
 for f in ["cover.pdf", "inner.pdf", "back.pdf"]:
