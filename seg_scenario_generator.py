@@ -11,7 +11,8 @@ seg_scenario_generator.py — SEG-lite：行為級太空事件場景生成器
 
 行為模板（參數皆取自本專案實測分布，非臆造）：
   impulsive_keep  脈衝式維持/變軌   ← IDS 1,651 次真實點火（dv_mag 依 severity）
-  electric_phasing 連續電推 phasing ← thrust_arc_catalog（dur_h/n_arcs/seg_per_h）
+  electric_phasing 連續電推 phasing ← thrust_arc_catalog 大型作業 IQR
+                                      （dur_h/n_arcs/seg_per_h/total_dv_ms，2026-08 更正）
   batch_deploy    批量部署爬升      ← 千帆單日多顆階梯爬升活教材
   plane_reconfig  面級協同重組      ← Starlink 異常軌道面（協同 Δi）
   decay_reentry   衰減/再入         ← FORMOSAT-3 艦隊（單調負 Δa、正 B*）
@@ -71,8 +72,17 @@ def severity_of(da_km: float) -> str:
 # IDS 依 severity 之 dv_mag（m/s）對數常態近似（med, p90 取自 ids_truth.csv 實測）
 IDS_DV = {"small":  (1.78, 2.31), "medium": (2.34, 4.03), "large": (4.97, 5.13)}
 # thrust_arc phasing（逐分鐘 MEME 實測 IQR）
-PHASING = {"dur_h": (181.8, 1110.1), "n_arcs": (587, 3996),
-           "seg_per_h": (3.23, 3.60), "total_dv_ms": (0.88, 0.92)}
+#
+# 2026-08 更正：先前的值 dur_h (181.8, 1110.1)、n_arcs (587, 3996)、
+# seg_per_h (3.23, 3.60)、total_dv_ms (0.88, 0.92) 取自**被 J2 2/rev 假訊號汙染**
+# 的推力弧型錄（burn_arc_profiler 的平滑與差分尺度皆有缺陷，見該模組 docstring）。
+# 汙染使 n_arcs 灌水兩至三個數量級、dur_h 把整段觀測期併成單一「作業」。
+#
+# 現行值取自修正後全庫（284 顆、35,450 個機動作業）中**大型作業**
+# （peak_da >= 1 km，n=262）的 IQR —— 那才是「連續電推 phasing」對應的母體；
+# 全庫中位數（dur_h 1.67 h、n_arcs 3）反映的是站位保持微調，非 phasing。
+PHASING = {"dur_h": (17.4, 38.5), "n_arcs": (6, 15),
+           "seg_per_h": (0.20, 0.60), "total_dv_ms": (1.39, 5.54)}
 
 
 def _lognorm(med, p90, rng):
@@ -144,7 +154,9 @@ def gen_electric_phasing(sid, rng, n_pts=90, cadence_h=6.0):
     a0 = rng.uniform(6870, 6930); inc0 = rng.choice([53.0, 53.2])
     ep, th, sma, ecc, inc, bs, sig = _background(a0, inc0, n_pts, cadence_h, rng)
     dur_h = rng.uniform(*PHASING["dur_h"])
-    total_da = da_from_dv(rng.uniform(*PHASING["total_dv_ms"]) * rng.uniform(3, 12), a0)
+    # total_dv_ms 現為實測 IQR，直接抽樣；改版前的 × uniform(3,12) 是為了補償
+    # 被汙染的過小 dv 值而加的係數，已無必要且會重複放大。
+    total_da = da_from_dv(rng.uniform(*PHASING["total_dv_ms"]), a0)
     # 連續爬升：在 [i0,i1] 之間線性累加（逐 TLE 呈現為緩坡，非單一階躍）
     i0 = rng.integers(n_pts // 5, n_pts // 2)
     i1 = min(n_pts - 2, i0 + max(3, int(dur_h / cadence_h)))
@@ -288,7 +300,8 @@ def main():
     series = pd.concat(all_series, ignore_index=True)
     events = pd.DataFrame(all_events)
     out = Path("data/benchmark"); out.mkdir(parents=True, exist_ok=True)
-    date = "20260723"
+    from datetime import datetime, timezone
+    date = datetime.now(timezone.utc).strftime("%Y%m%d")
     sp = out / f"seg_scenarios_{date}.csv"
     evp = out / f"seg_events_{date}.csv"
     series.to_csv(sp, index=False, encoding="utf-8-sig")

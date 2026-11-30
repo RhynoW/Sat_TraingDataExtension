@@ -43,7 +43,7 @@ def main() -> None:
     rows = []
     for k, (name, nid) in enumerate(sats):
         df = con.execute(
-            "SELECT epoch_utc AS epoch, sma_km, eccentricity FROM raw_tle_archive "
+            "SELECT epoch_utc AS epoch, sma_km, eccentricity, line1, line2 FROM raw_tle_archive "
             "WHERE norad_id=? AND sma_km IS NOT NULL ORDER BY epoch_utc", [int(nid)]).fetchdf()
         if len(df) < 5:
             continue

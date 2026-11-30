@@ -170,9 +170,11 @@ def main():
     print("判讀：多數 LEO↔LEO 轉移之變平面 ΔV 極高（跨傾角族群數 km/s）＝天然防護；"
           "威脅集中於『同傾角族群、僅需高度轉移＋RAAN 等待』之目標。")
 
-    out = Path("data/benchmark/sota_threat_20260723.csv")
+    from datetime import datetime, timezone
+    _date = datetime.now(timezone.utc).strftime("%Y%m%d")
+    out = Path(f"data/benchmark/sota_threat_{_date}.csv")
     T.to_csv(out, index=False, encoding="utf-8-sig")
-    led = Path("data/benchmark/sota_dv_ledger_20260723.csv")
+    led = Path(f"data/benchmark/sota_dv_ledger_{_date}.csv")
     ledger.sort_values("dv_spent_ms", ascending=False).to_csv(led, index=False, encoding="utf-8-sig")
     print(f"\n輸出 → {out}\n       {led}")
     print("三模組閉環：ΔV 帳本（機動史）→ 可達性（物理轉移成本）→ 威脅卡（可達×意圖×活躍）。")

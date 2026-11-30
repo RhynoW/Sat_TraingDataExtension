@@ -60,7 +60,7 @@ def physical_residuals(df: pd.DataFrame, sw=None) -> pd.DataFrame:
     d = df.sort_values("epoch").reset_index(drop=True)
     if len(d) < 5:
         return pd.DataFrame()
-    _c = ["epoch", "sma_km"] + (["eccentricity"] if "eccentricity" in d.columns else [])
+    _c = ["epoch", "sma_km"] + [c for c in ("eccentricity", "line1", "line2") if c in d.columns]
     dr = drag_residual(d[_c], sw)                        # NRLMSIS 阻力殘差（偏心軌道感知）
     if dr.empty:
         return pd.DataFrame()
