@@ -37,6 +37,8 @@ FEATURE_COLS: list[str] = [
     "bstar_mean",
     "max_gap_h",
     "tle_count_7d",
+    "da_monotonic_decay",     # 1 = pure drag decay (not a maneuver); reduces solar-max FP
+    "bstar_f107_normalized",  # bstar / (F10.7/100); absent (not NaN) when F10.7 unavailable
 ]
 
 # Plan B: 26-day window aggregate features (per-satellite, bstar_mean/std excluded — 100% NaN in local DB)
@@ -55,14 +57,44 @@ PLAN_B_FEATURE_COLS: list[str] = [
     "total_drop_km",
     "monotone_decay",
     "n_transitions",
-    "n_flagged",
-    "flag_rate",
-    "burn_freq_per_day",
-    "n_windows_flagged",
+    # n_flagged / flag_rate / burn_freq_per_day / n_windows_flagged intentionally
+    # excluded: same detection algorithm as label_binary (maneuver_detected) →
+    # tautological predictor, causes AUC=1.0 leakage.
     "n_tle",
     "mean_tle_gap_h",
     "max_tle_gap_h",
     "dv_net_ms",
+    "da_monotonic_decay",     # enhanced version: frac_neg + no-jump + B*>0 + slope<0
+    "bstar_f107_normalized",  # bstar_mean / (F10.7_obs_mean/100); NaN when F10.7 unavailable
+]
+
+# Plan A (MEME-truth, epoch-level sliding window) feature set.
+# 標籤來源為 MEME 精密星曆（label_source=meme_ephemeris），與 TLE 規則脫鉤，
+# 因此「無同義洩漏」問題——全部 32 個特徵皆為 TLE-only、推論時可得。
+# 注意：Plan B 的 4 個「洩漏特徵」(n_flagged/flag_rate/burn_freq_per_day/
+# n_windows_flagged) 是 26 天『整段』聚合量，與本設計的「逐 epoch 滑動視窗」不相容，
+# 故此處不使用；其資訊由 da_std_7d / da_abs_max_7d 等滾動統計以 epoch 對齊的方式承擔。
+PLAN_A_FEATURE_COLS: list[str] = [
+    # current state
+    "alt_km", "inc_deg", "ecc", "inc_family_enc", "f107",
+    # delta @ 1/3/7-day look-back
+    "da_1d_km", "di_1d_deg", "de_1d", "draan_res_1d_deg",
+    "da_rate_1d_km_h", "di_rate_1d_deg_h", "draan_res_rate_1d_deg_h",
+    "da_3d_km", "di_3d_deg", "de_3d", "draan_res_3d_deg",
+    "da_rate_3d_km_h", "di_rate_3d_deg_h", "draan_res_rate_3d_deg_h",
+    "da_7d_km", "di_7d_deg", "de_7d", "draan_res_7d_deg",
+    "da_rate_7d_km_h", "di_rate_7d_deg_h", "draan_res_rate_7d_deg_h",
+    # rolling 7-day stats
+    "da_std_7d", "da_abs_max_7d", "da_abs_mean_7d", "n_tle_7d",
+    # dv estimates
+    "dv_intrack_1d_ms", "dv_crosstrack_1d_ms",
+    # 契約具名統計層變點統計量（as-of 對齊；add_stat_features.py 併入）
+    # SSA/BOCPD 之 gain 重要度居前段；小幅提升 forecast AUC（Phase 2）。
+    "cusum_stat", "bocpd_cp_prob", "ssa_resid_z",
+    # 阻力衰減辨識（根治對衰減軌 OOD 誤報；da_frac_neg 為主、bstar 輔助）
+    "da_frac_neg_7d", "da_monotonic_decay", "bstar_mean",
+    # NRLMSIS 物理阻力殘差（扣大氣阻力後的 Δa；regime-agnostic 機動訊號，最強根治特徵）
+    "drag_resid_da", "drag_resid_absmax_7d",
 ]
 
 
@@ -174,6 +206,83 @@ def time_split(
             dist,
         )
 
+    return train, val, test
+
+
+SEVERITY_RANK = {"none": 0, "small": 1, "medium": 2, "large": 3}
+
+
+def forward_maneuver_label(
+    df: pd.DataFrame,
+    epoch_col: str = "epoch_utc",
+    severity_col: str = "label_severity",
+    min_severity: str = "medium",
+    horizon_days: float = 3.0,
+) -> pd.Series:
+    """Forward-looking maneuver label: 1 if a significant maneuver occurs in
+    the window (t, t+horizon] for the same satellite — an early-warning target.
+
+    Reframes the task from "is THIS 8h window a maneuver" (hard to pin down at
+    8h cadence) to "will this satellite maneuver within the next N days", which
+    matches the persistence signal TLE features actually carry.
+
+    Requires columns: ``sat_name``, ``epoch_col``, ``severity_col``.
+    Returns an int Series aligned to df.index (0/1).
+    """
+    thr = SEVERITY_RANK[min_severity]
+    horizon_ns = int(horizon_days * 86_400 * 1e9)
+
+    d = df.copy()
+    d[epoch_col] = pd.to_datetime(d[epoch_col], utc=True)
+    d["_sig"] = (d[severity_col].map(SEVERITY_RANK).fillna(0) >= thr).astype(int)
+
+    out = pd.Series(0, index=d.index, dtype=int)
+    for _, g in d.groupby("sat_name"):
+        g = g.sort_values(epoch_col)
+        t = g[epoch_col].astype("int64").to_numpy()
+        sig = g["_sig"].to_numpy()
+        csum = np.concatenate([[0], np.cumsum(sig)])
+        # for each i, count significant maneuvers strictly after t[i] up to t[i]+H
+        lo = np.searchsorted(t, t, side="right")
+        hi = np.searchsorted(t, t + horizon_ns, side="right")
+        labels = (csum[hi] - csum[lo]) > 0
+        out.loc[g.index] = labels.astype(int)
+    return out
+
+
+def time_split_quantile(
+    df: pd.DataFrame,
+    epoch_col: str = "epoch_utc",
+    train_frac: float = 0.70,
+    val_frac:   float = 0.15,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Chronological split by epoch quantile — adapts to any date range.
+
+    Unlike ``time_split`` (fixed May-2026 boundaries), this derives the
+    train/val cut-points from the data's own epoch distribution, so it works
+    for the full-range MEME dataset (May–Jul 2026). Still leak-free in time:
+    every val/test epoch is strictly later than every train epoch.
+
+    Returns (train, val, test).
+    """
+    df = df.copy()
+    df[epoch_col] = pd.to_datetime(df[epoch_col], utc=True)
+    df = df.sort_values(epoch_col)
+
+    q_tr  = df[epoch_col].quantile(train_frac)
+    q_val = df[epoch_col].quantile(train_frac + val_frac)
+
+    train = df[df[epoch_col] <= q_tr].copy()
+    val   = df[(df[epoch_col] > q_tr) & (df[epoch_col] <= q_val)].copy()
+    test  = df[df[epoch_col] > q_val].copy()
+
+    label_col = "label" if "label" in df.columns else "label_binary"
+    for name, split in [("train", train), ("val", val), ("test", test)]:
+        dist = split[label_col].value_counts().to_dict() if len(split) else {}
+        logger.info("time_split_quantile [%s]: %d rows  |  cut≤%s  |  %s",
+                    name, len(split),
+                    q_tr if name == "train" else (q_val if name == "val" else "end"),
+                    dist)
     return train, val, test
 
 
