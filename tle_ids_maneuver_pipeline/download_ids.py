@@ -246,6 +246,17 @@ def download_ftp_file(host: str, remote_path: str, dest_path: Path,
     return sp3_path
 
 
+#: 兩位數年份的世紀樞紐。IDS/DORIS 產品最早為 1990 年代（TOPEX/Poseidon 1992 起），
+#: 故 >= 70 視為 19xx、否則 20xx。改版前寫死 2000 + yy，會把 TOPEX 的 b92xxx
+#: 算成 2092 年，使其 1992-1999 全部檔案永遠選不進任何查詢視窗。
+_YY_PIVOT = 70
+
+
+def _expand_yy(yy: int) -> int:
+    """兩位數年份 -> 四位數。"""
+    return 1900 + yy if yy >= _YY_PIVOT else 2000 + yy
+
+
 def parse_sp3_filename(fname: str) -> dict | None:
     """
     Parse CDDIS IDS SP3 filename:
@@ -271,9 +282,9 @@ def parse_sp3_filename(fname: str) -> dict | None:
         'ac': g['ac'],
         'sat': g['sat'],
         'version': int(g['ver']),
-        'begin_year': 2000 + int(g['by']),
+        'begin_year': _expand_yy(int(g['by'])),
         'begin_doy':  int(g['bd']),
-        'end_year':   2000 + int(g['ey']),
+        'end_year':   _expand_yy(int(g['ey'])),
         'end_doy':    int(g['ed']),
         'data_type':  g['dtype'],
         'rep':        int(g['rep']) if g['rep'] else 1,
@@ -395,66 +406,14 @@ def download_sp3_file(
 # SP3 parser
 # ──────────────────────────────────────────────
 
-_TAI_MINUS_UTC_S = 37  # leap seconds: TAI − UTC as of 2017-01-01 (current as of 2026)
-_TAI_CORRECTION  = pd.Timedelta(seconds=_TAI_MINUS_UTC_S)
-
-
-def parse_sp3_positions(path: str | Path) -> pd.DataFrame:
-    """
-    Parse SP3c/d file into a DataFrame with columns:
-      epoch, sp3_sat, x_km, y_km, z_km, vx_dm_s, vy_dm_s, vz_dm_s, clk_us
-    Position unit in SP3: km.  Velocity unit: dm/s.
-    IDS ssa products use TAI time system (header %c record); epochs are
-    converted to UTC by subtracting the TAI−UTC offset (37 s since 2017).
-    """
-    records = []
-    opener = gzip.open if str(path).endswith('.gz') else open
-    current_epoch = None
-    time_system = 'UTC'  # default; overridden by %c header line
-    with opener(path, 'rt', encoding='utf-8', errors='ignore') as fh:
-        for line in fh:
-            # Detect time system from %c header record (field at columns 9-11)
-            if line.startswith('%c') and time_system == 'UTC':
-                parts = line.split()
-                if len(parts) >= 4:
-                    time_system = parts[3].upper()
-            if line.startswith('*'):
-                parts = line.split()
-                y, mo, d, H, M = map(int, parts[1:6])
-                sec = float(parts[6])
-                s_int = int(sec)
-                us = int(round((sec - s_int) * 1e6))
-                current_epoch = pd.Timestamp(
-                    year=y, month=mo, day=d, hour=H, minute=M,
-                    second=s_int, microsecond=us, tz='UTC'
-                )
-                # Convert TAI epoch tags to UTC
-                if time_system == 'TAI':
-                    current_epoch -= _TAI_CORRECTION
-            elif line.startswith('P') and current_epoch is not None:
-                sat_id  = line[1:4].strip()
-                # Extended precision: f14.7 columns at 4,18,32,46
-                x   = float(line[4:18])
-                y_  = float(line[18:32])
-                z   = float(line[32:46])
-                clk_str = line[46:60].strip()
-                clk = float(clk_str) if clk_str and clk_str not in ('999999.999999', '999999.9999999') else None
-                records.append({
-                    'epoch': current_epoch,
-                    'sp3_sat': sat_id,
-                    'x_km': x, 'y_km': y_, 'z_km': z,
-                    'clk_us': clk,
-                })
-            elif line.startswith('V') and records and current_epoch is not None:
-                # Velocity record (optional in SP3)
-                records[-1]['vx_dm_s'] = float(line[4:18])
-                records[-1]['vy_dm_s'] = float(line[18:32])
-                records[-1]['vz_dm_s'] = float(line[32:46])
-    df = pd.DataFrame(records)
-    for col in ('vx_dm_s', 'vy_dm_s', 'vz_dm_s', 'clk_us'):
-        if col not in df.columns:
-            df[col] = float('nan')
-    return df
+# SP3 解析核心已移至 repo 根目錄的 sp3_core.py（全 repo 單一份，福衛七號 leoOrb
+# 與 IDS ssa 共用）。此處重新匯出，維持既有 `from download_ids import ...` 介面。
+try:
+    from sp3_core import parse_sp3_lines, parse_sp3_positions  # noqa: F401
+except ImportError:  # 允許在 tle_ids_maneuver_pipeline/ 目錄下直接執行本檔
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from sp3_core import parse_sp3_lines, parse_sp3_positions  # noqa: F401
 
 
 # ──────────────────────────────────────────────
@@ -499,8 +458,19 @@ def download_ids_products(
     end_dt    = datetime.fromisoformat(end_str.replace('Z', '+00:00')).astimezone(timezone.utc)
 
     out_dir = ensure_dir(Path(cfg['project']['output_dir']) / 'ids' / satellite)
-    username, password = get_credentials(cfg)
-    session = build_auth_session(username, password)
+
+    # Earthdata 憑證**只有 CDDIS HTTPS 路徑才需要**。config 裡的 FTP 鏡像
+    # （doris.ign.fr 等）是匿名的，且下方流程本來就優先走 FTP。
+    # 改版前在此無條件呼叫 get_credentials()，沒有帳號就直接拋例外，
+    # 使整段 FTP 鏡像邏輯成為永遠走不到的死碼。改為延後失敗：
+    # 沒有憑證仍可走 FTP，只有真的必須退回 HTTPS 時才報錯。
+    session = None
+    try:
+        username, password = get_credentials(cfg)
+        session = build_auth_session(username, password)
+    except RuntimeError as e:
+        log.warning('無 Earthdata 憑證（%s）；改僅嘗試匿名 FTP 鏡像',
+                    str(e).splitlines()[0])
 
     ftp_mirrors = ids_cfg.get('ftp_mirrors', [])
 
@@ -527,6 +497,11 @@ def download_ids_products(
             log.warning('FTP mirror %s failed: %s', host, e)
 
     if not all_files:
+        if session is None:
+            raise RuntimeError(
+                'FTP 鏡像全部失敗，且無 Earthdata 憑證可退回 CDDIS HTTPS。'
+                '請設定 ~/.netrc 或 EARTHDATA_USERNAME/PASSWORD，'
+                '或確認 config.yaml 的 ftp_mirrors 可連線。')
         dir_url = f'{CDDIS_BASE}/{ac}/{sat_code}/'
         log.info('FTP unavailable; listing CDDIS HTTPS: %s', dir_url)
         try:
@@ -565,6 +540,9 @@ def download_ids_products(
                 log.warning('FTP download failed for %s: %s — falling back to HTTPS', fname, e)
 
         if sp3_path is None:
+            if session is None:
+                log.error('%s：FTP 下載失敗且無憑證可退回 HTTPS，略過此檔', fname)
+                continue
             https_url = f'{CDDIS_BASE}/{ac}/{sat_code}/{fname}'
             sp3_path = download_sp3_file(session, https_url, dest, force=force)
 

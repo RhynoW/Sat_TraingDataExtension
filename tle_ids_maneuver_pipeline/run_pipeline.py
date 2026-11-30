@@ -38,6 +38,20 @@ def _load_dotenv(dotenv_path: Path) -> None:
                 os.environ[key] = val
 
 
+def _inject_config_credentials(cfg: dict) -> None:
+    """將 config.yaml ids.auth.username/password 注入環境變數（不覆蓋已存在的值）。"""
+    auth  = cfg.get('ids', {}).get('auth', {})
+    uname = auth.get('username', '').strip()
+    pw    = auth.get('password', '').strip()
+    uenv  = auth.get('username_env', 'EOSDIS_IDENTITY')
+    penv  = auth.get('password_env',  'EOSDIS_PASSWORD')
+    if uname and not os.environ.get(uenv):
+        os.environ[uenv] = uname
+        log.info('Credentials loaded from config.yaml.')
+    if pw and not os.environ.get(penv):
+        os.environ[penv] = pw
+
+
 # Load .env from the project root (parent of this pipeline directory)
 _load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 from ingest_ilrs import fetch_ilrs_satellites
@@ -123,6 +137,7 @@ def main():
     args = ap.parse_args()
 
     cfg = load_config(args.config)
+    _inject_config_credentials(cfg)
     ensure_dir(cfg['project']['output_dir'])
 
     # Resolve satellite list

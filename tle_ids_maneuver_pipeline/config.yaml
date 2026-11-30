@@ -12,6 +12,8 @@ ids:
   auth:
     username_env: EOSDIS_IDENTITY
     password_env: EOSDIS_PASSWORD
+    username: ""   # 直接填入 NASA Earthdata 帳號（留空則改用環境變數）
+    password: ""   # 直接填入密碼
   ftp_mirrors:
     - ftp://doris.ign.fr/pub/doris/products/orbits/ssa
     - ftp://ftpsedr.cls.fr/pub/doris/products/orbits/ssa
