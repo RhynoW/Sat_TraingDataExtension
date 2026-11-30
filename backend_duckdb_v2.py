@@ -339,11 +339,17 @@ def covariance_ellipsoid_packet(entity_id: str, name: str, r_eci: np.ndarray,
     橢球半徑 = k_sigma × σ(RTN)，姿態對齊 RTN 座標系（沿跡軸最長 —— TLE 誤差
     沿跡主導，此為本專案報告確立之特性）。
 
-    ⚠ 不確定度來源：σ 取自 conjunction_pipeline.pseudo_cov_tle_leo()（R/T/N =
-    1/5/3 km）——TLE **不攜帶協方差**，該值為專案既有的粗略假設，與資料庫中
-    已算出的 Pc 同源。故此橢球是「Pc 所依據之假設」的視覺化，**不是實測定軌
-    協方差**；不可解讀為真實不確定度。若日後 tle_sp_ric_residuals 有實測殘差，
-    應改以其統計量取代。
+    ⚠ 不確定度來源：σ 取自 conjunction_pipeline.pseudo_cov_tle_leo()（預設
+    source="conservative"，R/T/N = 1/5/3 km）——TLE **不攜帶協方差**，該值為
+    專案既有的粗略假設，與資料庫中已算出的 Pc 同源。故此橢球是「Pc 所依據之
+    假設」的視覺化，**不是實測定軌協方差**；不可解讀為真實不確定度。
+
+    實測殘差現況：福衛七號（COSMIC-2）leoOrb 精密定軌真值已提供第一份實測值
+    （R/T/N = 0.142/0.731/0.170 km，見 tle_ric_sigma.FS7_RIC_SIGMA_KM），可經
+    pseudo_cov_tle_leo(source="fs7_measured") 取用。**但預設刻意不切換**：該值
+    取自配合良好的操作中衛星、地磁平靜期、無機動樣本，是下界而非母體代表值，
+    直接用來縮小橢球與 Pc 會系統性低估碰撞風險。詳見 tle_ric_sigma.FS7_CAVEATS。
+    本專案自產的 tle_sp_ric_residuals 仍為 0 列，補齊後應與上述交叉比對。
     """
     rgba = rgba or [0, 255, 0, 200]
     M_rtn = rtn_basis_eci(r_eci, v_eci)            # 列 = R,T,N（ECI）
@@ -360,7 +366,7 @@ def covariance_ellipsoid_packet(entity_id: str, name: str, r_eci: np.ndarray,
             f"<tr><td>σ 沿跡 T</td><td><b>{st:g} km</b></td></tr>"
             f"<tr><td>σ 法向 N</td><td><b>{sn:g} km</b></td></tr>"
             "<tr><td colspan=2 style='color:#ffb703;padding-top:6px'>"
-            "來源：pseudo_cov_tle_leo（與 Pc 同源之粗略假設）。<br>"
+            "來源：pseudo_cov_tle_leo（保守假設，與 Pc 同源）。<br>"
             "TLE 不帶協方差，此非實測定軌不確定度。</td></tr></table>"),
         "orientation": {"unitQuaternion": quat},
         "ellipsoid": {
@@ -1178,7 +1184,7 @@ def build_rpo_czml(data: dict, verdict: dict | None = None, **kwargs) -> list:
                     f"<tr><td>σ 沿跡 T</td><td><b>{st:g} km</b>（最長軸）</td></tr>"
                     f"<tr><td>σ 法向 N</td><td><b>{sn:g} km</b></td></tr>"
                     "<tr><td colspan=2 style='color:#ffb703;padding-top:6px'>"
-                    "來源：pseudo_cov_tle_leo（與 Pc 同源之粗略假設）。<br>"
+                    "來源：pseudo_cov_tle_leo（保守假設，與 Pc 同源）。<br>"
                     "TLE 不帶協方差，此非實測定軌不確定度。</td></tr></table>"),
                 "position": {"reference": f"sat-{nid}#position"},
                 "orientation": {"epoch": t0_iso, "unitQuaternion": quats[key],
@@ -1315,7 +1321,8 @@ def register_rpo_routes(app: Flask) -> None:
                 data = compute_pair_series(str(settings.raw_db_path), primary, secondary,
                                            start=start, end=end, step_min=step_min)
                 v = None
-            # 誤差橢球：預設關閉；ellipsoid=1 開啟。σ 沿用 pseudo_cov_tle_leo（與 Pc 同源）
+            # 誤差橢球：預設關閉；ellipsoid=1 開啟。σ 沿用 pseudo_cov_tle_leo 的保守
+            # 假設（1/5/3 km，與 Pc 同源）。福衛七號實測值見 tle_ric_sigma，預設不採用。
             ell = None
             if request.args.get("ellipsoid", "0") not in ("0", "false", "False"):
                 ell = (parse_float_arg("sigma_r_km", default=1.0, minimum=0.0),

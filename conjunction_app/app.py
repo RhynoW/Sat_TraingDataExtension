@@ -901,6 +901,172 @@ def tab_realtime_conjunction(norad: int | None) -> None:
             st.text("\n".join(result["debug"]))
 
 
+# ── Tab 6: dSGP4 + kessler CDM 分析 ─────────────────────────────────────────
+
+def tab_cdm_analysis(df_conj: pd.DataFrame, df_tle: pd.DataFrame) -> None:
+    """dSGP4 協方差傳播 + kessler CDM 序列 PC 預測。"""
+    try:
+        import sys
+        sys.path.insert(0, str(REPO))
+        from dsgp4_utils import pc_dsgp4, _DSGP4_AVAILABLE
+        from cdm_predictor import generate_cdm_sequence, predict_risk_sequence, _KESSLER_OK
+    except ImportError as e:
+        st.error(f"缺少依賴套件：{e}  請執行 `pip install dsgp4 kessler`")
+        return
+
+    col_banner = st.columns([3, 1, 1])
+    col_banner[0].markdown("**dSGP4 微分 SGP4 傳播 + kessler 貝葉斯 CDM 序列 PC 預測**")
+    col_banner[1].metric("dSGP4",   "✓" if _DSGP4_AVAILABLE else "✗")
+    col_banner[2].metric("kessler", "✓" if _KESSLER_OK else "✗")
+
+    st.divider()
+
+    # ── 事件選擇 ──────────────────────────────────────────────────────────────
+    if df_conj.empty:
+        st.warning("尚無 Conjunction 資料。請先執行合相管線或 `build_slim_db.py`。")
+        return
+
+    # 建立事件標籤供下拉選單使用
+    events_list = []
+    for _, row in df_conj.iterrows():
+        tca_str = str(row.get("tca_utc", ""))[:16]
+        miss    = row.get("miss_distance_km", 0.0)
+        p_id    = int(row.get("primary_norad", 0))
+        s_id    = int(row.get("secondary_norad", 0))
+        risk    = row.get("risk_label", "")
+        events_list.append(f"{tca_str}  |  {p_id} ↔ {s_id}  |  {miss:.1f} km  |  {risk}")
+
+    chosen_idx = st.selectbox("選擇 Conjunction 事件", range(len(events_list)),
+                               format_func=lambda i: events_list[i])
+    ev_row = df_conj.iloc[chosen_idx]
+
+    p_norad = int(ev_row["primary_norad"])
+    s_norad = int(ev_row["secondary_norad"])
+    tca_raw = ev_row["tca_utc"]
+    if isinstance(tca_raw, str):
+        tca_utc = datetime.fromisoformat(tca_raw).replace(tzinfo=timezone.utc)
+    elif hasattr(tca_raw, "to_pydatetime"):
+        tca_utc = tca_raw.to_pydatetime().replace(tzinfo=timezone.utc)
+    else:
+        tca_utc = tca_raw
+    if tca_utc.tzinfo is None:
+        tca_utc = tca_utc.replace(tzinfo=timezone.utc)
+
+    # ── 取得 TLE ─────────────────────────────────────────────────────────────
+    if df_tle.empty or "norad_id" not in df_tle.columns:
+        st.warning("TLE 資料未載入（latest30day_tle.parquet）。"); return
+
+    def _get_tle(norad: int):
+        rows = df_tle[df_tle["norad_id"] == norad]
+        if rows.empty:
+            return None, None
+        epoch_col = "epoch_utc" if "epoch_utc" in rows.columns else "epoch"
+        latest = rows.sort_values(epoch_col, ascending=False).iloc[0]
+        return str(latest.get("line1", "")), str(latest.get("line2", ""))
+
+    l1p, l2p = _get_tle(p_norad)
+    l1s, l2s = _get_tle(s_norad)
+
+    c1, c2 = st.columns(2)
+    c1.markdown(f"**主衛星** NORAD {p_norad}  {'✓ TLE 已載入' if l1p else '✗ 找不到 TLE'}")
+    c2.markdown(f"**次衛星** NORAD {s_norad}  {'✓ TLE 已載入' if l1s else '✗ 找不到 TLE'}")
+
+    if not l1p or not l1s:
+        st.error("缺少 TLE 資料，無法進行 dSGP4 分析。")
+        return
+
+    # ── 參數設定 ─────────────────────────────────────────────────────────────
+    st.subheader("分析參數")
+    pa, pb, pc_col = st.columns(3)
+    with pa:
+        Rc_km    = st.number_input("Hard-body radius Rc (km)", 0.001, 1.0, 0.025, 0.001, format="%.3f")
+        n_cdms   = st.slider("CDM 數量（序列長度）", 2, 10, 5)
+    with pb:
+        sigma_r  = st.number_input("σ_R 位置不確定度 (km)", 0.1, 10.0, 0.5, 0.1)
+        sigma_t  = st.number_input("σ_T (km)", 0.1, 20.0, 3.0, 0.5)
+    with pc_col:
+        sigma_n  = st.number_input("σ_N (km)", 0.1, 10.0, 1.5, 0.1)
+        interval_h = st.slider("CDM 時間間隔（小時）", 1.0, 48.0, 12.0, 1.0)
+
+    if not st.button("▶ 執行 dSGP4 + kessler 分析", type="primary"):
+        return
+
+    # ── 執行分析 ─────────────────────────────────────────────────────────────
+    with st.spinner("dSGP4 傳播中…"):
+        try:
+            result_dsgp4 = pc_dsgp4(
+                l1p, l2p, l1s, l2s, tca_utc=tca_utc,
+                Rc_km=Rc_km, sigma_r=sigma_r, sigma_t=sigma_t, sigma_n=sigma_n,
+                method="chan",
+            )
+        except Exception as e:
+            st.error(f"dSGP4 計算失敗：{e}"); return
+
+    with st.spinner("kessler CDM 序列生成中…"):
+        try:
+            cdm_seq = generate_cdm_sequence(
+                l1p, l2p, l1s, l2s,
+                tca_utc=tca_utc, n_cdms=n_cdms, interval_h=interval_h,
+                Rc_km=Rc_km, norad_pri=p_norad, norad_sec=s_norad,
+                sigma_r=sigma_r, sigma_t=sigma_t, sigma_n=sigma_n,
+            )
+            cdm_records = predict_risk_sequence(cdm_seq)
+        except Exception as e:
+            st.error(f"kessler CDM 生成失敗：{e}"); return
+
+    # ── 結果展示 ─────────────────────────────────────────────────────────────
+    st.divider()
+    m1, m2, m3 = st.columns(3)
+    pc_val = result_dsgp4.get("pc", 0.0)
+    pc_str = f"{pc_val:.2e}" if pc_val > 0 else "< 1×10⁻¹²"
+    risk_color = {"HIGH": "🔴", "MEDIUM": "🟠", "LOW": "🟡", "VERY_LOW": "🟢"}
+    risk_lbl   = ("HIGH" if pc_val >= 1e-3 else "MEDIUM" if pc_val >= 1e-5
+                  else "LOW" if pc_val >= 1e-7 else "VERY_LOW")
+    m1.metric("miss distance (dSGP4)", f"{result_dsgp4.get('miss_km', 0):.2f} km")
+    m2.metric("PC (Chan 2D)",          pc_str)
+    m3.metric("Risk",                  f"{risk_color.get(risk_lbl,'⚪')} {risk_lbl}")
+
+    # CDM 序列表格
+    if cdm_records:
+        st.subheader("CDM 序列（kessler）")
+        import pandas as pd
+        df_cdm = pd.DataFrame(cdm_records)
+        df_cdm.columns = ["觀測時刻", "TCA", "Miss (km)", "PC (Chan)"]
+        df_cdm["Miss (km)"] = df_cdm["Miss (km)"].apply(lambda x: f"{x:.1f}")
+        df_cdm["PC (Chan)"] = df_cdm["PC (Chan)"].apply(lambda x: f"{x:.3e}")
+        st.dataframe(df_cdm, use_container_width=True)
+
+        # Miss distance 演化圖
+        raw_df = pd.DataFrame(cdm_records)
+        if len(raw_df) > 1:
+            raw_df["hours_to_tca"] = [
+                -(n_cdms - i) * interval_h for i in range(len(cdm_records))
+            ]
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(
+                x=raw_df["hours_to_tca"], y=raw_df["miss_km"],
+                mode="lines+markers", name="Miss distance (km)",
+                line=dict(color="#00e5ff", width=2),
+                marker=dict(size=8),
+            ))
+            fig.add_hline(y=result_dsgp4.get("miss_km", 0), line_dash="dot",
+                          line_color="#ff9800", annotation_text="TCA miss (dSGP4)")
+            fig.update_layout(
+                title="CDM 序列：Miss Distance 演化",
+                xaxis_title="TCA 前小時數 (h)",
+                yaxis_title="Miss Distance (km)",
+                height=320, margin=dict(t=40, b=30, l=0, r=0),
+                paper_bgcolor="rgb(15,18,28)", plot_bgcolor="rgb(20,24,36)",
+                font_color="white",
+            )
+            st.plotly_chart(fig, use_container_width=True)
+
+    st.caption(
+        "CDM 序列由 dSGP4 傳播產生，PC 採用 Chan 2D 解析公式。"
+        "完整貝葉斯 PC 預測需整合真實 CDM 觀測鏈（kessler.model.Conjunction）。"
+    )
+
+
 # ── 主程式 ────────────────────────────────────────────────────────────────────
 
 def main() -> None:
@@ -917,6 +1083,7 @@ def main() -> None:
         "⚠️ Conjunction",
         "🔭 過頂時間",
         "⚡ 即時合相",
+        "🧮 CDM 分析",
     ])
 
     with tabs[0]:
@@ -939,6 +1106,9 @@ def main() -> None:
 
     with tabs[4]:
         tab_realtime_conjunction(chosen)
+
+    with tabs[5]:
+        tab_cdm_analysis(df_conj, df_tle)
 
 
 if __name__ == "__main__":

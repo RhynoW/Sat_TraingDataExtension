@@ -27,6 +27,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 from scipy.optimize import minimize_scalar
 from sgp4.api import Satrec, jday
+from tle_ric_sigma import ric_sigma_km   # RTN sigma 單一來源（保守假設 / 福衛七號實測）
 
 
 # ==========================
@@ -88,14 +89,23 @@ def eci_to_rtn_basis(r_eci: np.ndarray, v_eci: np.ndarray) -> np.ndarray:
     return np.stack([R, T, N], axis=0)
 
 
-def pseudo_cov_tle_leo() -> np.ndarray:
+def pseudo_cov_tle_leo(source: str = "conservative",
+                       tle_age_h: Optional[float] = None) -> np.ndarray:
+    """LEO + TLE/SGP4 的 RTN pseudo-covariance (km^2)。
+
+    TLE **不攜帶協方差**，所以這裡只能給一組外部指定的 sigma。
+
+    Parameters
+    ----------
+    source : "conservative"（**預設，行為與改版前完全相同**，R/T/N = 1/5/3 km）
+             或 "fs7_measured"（福衛七號 leoOrb 實測，0.142/0.731/0.170 km）。
+    tle_age_h : 僅 fs7_measured 有效，依 TLE 齡期取分箱值。
+
+    !! 預設刻意維持保守假設。福衛七號實測值是**配合良好的操作中衛星、
+    地磁平靜期、無機動**的下界，不是母體代表值；直接拿來縮小 Pc 的協方差
+    會系統性低估碰撞機率。切換前請先讀 tle_ric_sigma.FS7_CAVEATS 五條。
     """
-    為 LEO + TLE/SGP4 提供一個粗略的 RTN pseudo-covariance (km^2)。
-    可依你實際統計調整。
-    """
-    sigma_R = 1.0   # km
-    sigma_T = 5.0   # km
-    sigma_N = 3.0   # km
+    sigma_R, sigma_T, sigma_N = ric_sigma_km(source, tle_age_h)
     return np.diag([sigma_R**2, sigma_T**2, sigma_N**2])
 
 

@@ -16,6 +16,7 @@ import pandas as pd
 from scipy.optimize import minimize_scalar
 from scipy.spatial import cKDTree
 from sgp4.api import Satrec, jday
+from tle_ric_sigma import ric_sigma_km   # RTN sigma 單一來源（保守假設 / 福衛七號實測）
 
 EARTH_MU_KM3_S2 = 398600.4418
 EARTH_RADIUS_KM = 6378.137
@@ -147,7 +148,19 @@ def eci_to_rtn_basis(r_eci: np.ndarray, v_eci: np.ndarray) -> np.ndarray:
     return np.stack([R, T, N], axis=0)
 
 
-def pseudo_cov_tle_leo(sigma_r_km: float = 1.0, sigma_t_km: float = 5.0, sigma_n_km: float = 3.0) -> np.ndarray:
+def pseudo_cov_tle_leo(sigma_r_km: float = 1.0, sigma_t_km: float = 5.0, sigma_n_km: float = 3.0,
+                       source: Optional[str] = None, tle_age_h: Optional[float] = None) -> np.ndarray:
+    """RTN pseudo-covariance (km^2)。
+
+    預設沿用呼叫端傳入的 sigma（預設 1/5/3 km，行為與改版前相同）。
+    給定 ``source`` 時改由 tle_ric_sigma 查表，覆寫三個 sigma 參數。
+
+    !! source="fs7_measured" 是福衛七號實測**下界**，不是母體代表值。
+    切換前請先讀 tle_ric_sigma.FS7_CAVEATS 五條 —— 直接拿去縮小 Pc 的
+    協方差會系統性低估碰撞機率。
+    """
+    if source is not None:
+        sigma_r_km, sigma_t_km, sigma_n_km = ric_sigma_km(source, tle_age_h)
     return np.diag([sigma_r_km ** 2, sigma_t_km ** 2, sigma_n_km ** 2])
 
 
