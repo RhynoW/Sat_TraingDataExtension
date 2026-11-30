@@ -9,9 +9,9 @@
 | 任務類型 | PNT 增強服務（LEO 輔助 GNSS 定位） |
 | 發射日期 | 2025-01-13 |
 | 發射場 | 黃海海上發射平台（YSLA） |
-| 運載火箭 | N/A（待確認） |
-| 軌道 | LEO，~1,000 km，傾角 N/A |
-| 質量 | N/A |
+| 運載火箭 | 捷龍三號（Jielong-3 / Smart Dragon-3）Y7 |
+| 軌道 | LEO，~1,000 km，傾角 ~55° |
+| 質量 | ~30 kg（小型 PNT 增強衛星）|
 
 ## 任務背景
 CentiSpace-1 S16 是 S15 的同批次衛星（COSPAR 2025-007L，同批次第 12 號），兩者同日發射，共同擴充百廷星座的在軌驗證網絡。CentiSpace 衛星作為空間 GNSS 接收機，不僅為地面提供增強定位服務，也可對 GPS、BDS、Galileo 等 GNSS 衛星進行星基完好性監測（Integrity Monitoring），提升 GNSS 服務安全性和可靠性。

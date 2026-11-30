@@ -45,6 +45,8 @@ load_dotenv()
 
 # ── 路徑設定 ─────────────────────────────────────────────────────────────────
 REPO_ROOT      = Path(__file__).resolve().parent.parent   # prc_maneuver/../
+sys.path.insert(0, str(REPO_ROOT))                         # 供 tle_catnr 匯入
+from tle_catnr import decode_catnr  # Alpha-5 相容編目欄解析（6 位數 NORAD 止血）
 DB_PATH        = str(REPO_ROOT / "space_db.duckdb")
 ANNO_XLSX      = REPO_ROOT / "leo_annotator" / "output" / "annotations_leo_full_with_source中國衛星.xlsx"
 OUT_DIR        = Path(__file__).resolve().parent / "output"  # prc_maneuver/output/
@@ -146,8 +148,8 @@ def _parse_3le_text(txt: str, norad_ids_set: set[int]) -> pd.DataFrame:
             continue
 
         try:
-            norad1 = int(line1[2:7])
-            norad2 = int(line2[2:7])
+            norad1 = decode_catnr(line1[2:7])
+            norad2 = decode_catnr(line2[2:7])
         except Exception:
             continue
         if norad1 != norad2 or norad1 not in norad_ids_set:
