@@ -16,13 +16,13 @@ import pandas as pd
 
 # ── 設定 ─────────────────────────────────────────────────────────────────────
 _HERE       = Path(__file__).parent
-DB_PATH     = r"C:\STK_Python\CCIT_Orbit_Maneuvers\GCP_Version\space_db.duckdb"
+DB_PATH     = str(_HERE.parent / "space_db.duckdb")
 ANN_PATH    = str(_HERE / "output" / "annotations_leo_full.csv")
 OUT_CSV     = str(_HERE / "output" / "validation_full.csv")
 OUT_REPORT  = str(_HERE / "output" / "validation_report_full.txt")
 
 DATE_START  = "2026-05-01"
-DATE_END    = "2026-05-30"
+DATE_END    = "2026-06-23"
 SEED        = 42
 
 # 機動偵測閾值（與 detect_maneuvers.py 一致）
@@ -43,15 +43,51 @@ _DROP_BSTAR   = 3.0   # km
 _NET_NORM     = -3.0  # km
 _NET_BSTAR    = -2.0  # km
 
+# P6: 星座專屬 Δa 閾值覆蓋表（優先於高度基準；key 大小寫不敏感前綴比對）
+CONSTELLATION_THR_DA: dict[str, float] = {
+    "KUIPER-":      0.3,   # Amazon Kuiper: 600 km 站位保持微推力（低閾值→高靈敏）
+    "ISS (":        5.0,   # ISS 各模組 (UNITY/DESTINY/ZVEZDA/NAUKA)：定期大幅重增壓
+    "ISS ":         5.0,   # "ISS (UNITY)" 等合稱（空格前綴確保不誤比中文）
+    "PROGRESS":     5.0,   # ISS 補給船：協助增壓，Δa 大但非「異常」
+    "SOYUZ MS":     5.0,   # 聯盟號：出入對接時有大幅 Δa
+    "CREW DRAGON":  5.0,   # SpaceX Crew Dragon
+    "DRAGON ":      5.0,   # SpaceX Dragon（後接數字或 FREEDOM）
+}
 
-def adaptive_thr_da(sma_km: float) -> float:
-    """P2：高度自適應 Δa 閾值（低軌噪聲大 → 2 km；高軌噪聲小 → 0.5 km）"""
+
+def adaptive_thr_da(sma_km: float, f107: float | None = None, sat_name: str = "") -> float:
+    """星座（P6）＋高度（P2）＋F10.7（P5）三層自適應 Δa 閾值。
+    優先順序：P6 星座前綴 → P2 高度基準 → P5 F10.7 乘數。
+    """
     alt_km = sma_km - RE
+
+    # P6：星座專屬閾值（覆蓋高度基準）
+    if sat_name:
+        sn_up = sat_name.upper()
+        for prefix, cthr in CONSTELLATION_THR_DA.items():
+            if sn_up.startswith(prefix.upper()):
+                base = cthr
+                if f107 is not None and alt_km < 600:
+                    if f107 > 200:   base *= 2.0
+                    elif f107 > 150: base *= 1.5
+                    elif f107 > 100: base *= 1.2
+                return base
+
+    # P2：高度基準
     if alt_km < 400:
-        return 2.0
+        base = 2.0
     elif alt_km > 600:
-        return 0.5
-    return THR_DA_SM
+        base = 0.5
+    else:
+        base = THR_DA_SM
+
+    # P5：F10.7 乘數（僅低軌）
+    if f107 is not None and alt_km < 600:
+        if f107 > 200:   base *= 2.0
+        elif f107 > 150: base *= 1.5
+        elif f107 > 100: base *= 1.2
+
+    return base
 
 
 # ── 輔助函式 ─────────────────────────────────────────────────────────────────
@@ -71,9 +107,12 @@ def angle_diff(a: float, b: float) -> float:
 
 def detect_maneuvers_for_sat(
     df: pd.DataFrame,
+    sat_name: str = "",    # P6: 星座感知閾值（傳入衛星名稱）
     use_p1: bool = True,   # da_monotonic_decay suppression
     use_p2: bool = True,   # adaptive threshold
     use_p3: bool = True,   # B* auxiliary condition
+    use_p5: bool = False,  # F10.7 adaptive threshold multiplier
+    f107:   float | None = None,  # daily F10.7 for P5
 ) -> pd.DataFrame:
     """
     輸入：單顆衛星的 TLE DataFrame（須含 epoch_dt, sma_km, eccentricity,
@@ -84,11 +123,16 @@ def detect_maneuvers_for_sat(
       P1 — da_monotonic_decay 排除器：連續單調下降視為大氣阻力，抑制 da 旗標
       P2 — adaptive_thr_da()：依軌道高度調整 Δa 閾值
       P3 — B* 輔助條件：高阻力係數衛星放寬 monotone_decay 判定門檻
+      P5 — F10.7 自適應乘數：太陽活躍期提高 da 閾值，降低大氣阻力誤報
+      P6 — 星座專屬閾值（KUIPER/ISS/SOYUZ 等，見 CONSTELLATION_THR_DA）
 
     參數：
-      use_p1 — 啟用 P1 單調衰減抑制（預設 True）
-      use_p2 — 啟用 P2 高度自適應閾值（預設 True；False 則用固定 THR_DA_SM）
-      use_p3 — 啟用 P3 B* 輔助放寬門檻（預設 True）
+      sat_name — 衛星名稱，P6 星座前綴比對用
+      use_p1   — 啟用 P1 單調衰減抑制（預設 True）
+      use_p2   — 啟用 P2 高度自適應閾值（預設 True；False 則用固定 THR_DA_SM）
+      use_p3   — 啟用 P3 B* 輔助放寬門檻（預設 True）
+      use_p5   — 啟用 P5 F10.7 自適應乘數（預設 False；需同時傳入 f107）
+      f107     — 觀測期間日均 F10.7 值（sfu），None 時 P5 不生效
     """
     df = df.sort_values("epoch_dt").reset_index(drop=True)
     rows = []
@@ -106,7 +150,8 @@ def detect_maneuvers_for_sat(
             float(prev["sma_km"]), float(prev["eccentricity"]), float(prev["inclination_deg"])
         ) * dt_s
         draan_res = draan_raw - raan_j2
-        thr_da = adaptive_thr_da(float(prev["sma_km"])) if use_p2 else THR_DA_SM  # P2
+        _f107  = f107 if use_p5 else None
+        thr_da = adaptive_thr_da(float(prev["sma_km"]), _f107, sat_name) if use_p2 else THR_DA_SM  # P2+P5+P6
 
         flagged = (
             abs(da)        > thr_da    or
@@ -159,7 +204,8 @@ def detect_maneuvers_for_sat(
 
     # monotone_with_spike：P1 本來要抑制，但同時有 ≥2 次正向 da 跳動
     # 代表「主動降軌 + 偶發軌道維持」，不應被 P1 抑制
-    thr_da_mean = adaptive_thr_da(float(df["sma_km"].mean())) if use_p2 else THR_DA_SM
+    _f107_mean  = f107 if use_p5 else None
+    thr_da_mean = adaptive_thr_da(float(df["sma_km"].mean()), _f107_mean, sat_name) if use_p2 else THR_DA_SM
     pos_da_spikes = int((result["da_km"] > thr_da_mean).sum())
     monotone_with_spike = monotone_decay and (pos_da_spikes >= 2)
 
@@ -182,21 +228,41 @@ def main() -> None:
     import io
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="LEO 標註驗證 (P1–P4 可控)")
+    parser = argparse.ArgumentParser(description="LEO 標註驗證 (P1–P5 可控)")
     parser.add_argument("--disable-p2", action="store_true", help="停用 P2 自適應閾值（固定用 THR_DA_SM）")
     parser.add_argument("--disable-p3", action="store_true", help="停用 P3 B* 輔助條件")
+    parser.add_argument("--enable-p5",  action="store_true", help="啟用 P5 F10.7 自適應閾值乘數")
+    parser.add_argument("--f107-csv",   default="", metavar="PATH",
+                        help="空間天氣 CSV（含 date, f107 欄位），啟用 P5 時使用")
     parser.add_argument("--out-suffix", default="", metavar="STR",
                         help="輸出檔名後綴，例如 _p1only → validation_full_p1only.csv")
     args = parser.parse_args()
 
     use_p2 = not args.disable_p2
     use_p3 = not args.disable_p3
+    use_p5 = args.enable_p5
+
+    # P5：載入 F10.7 日資料（若有指定）
+    sw_daily: pd.DataFrame | None = None
+    if use_p5 and args.f107_csv:
+        sw_path = Path(args.f107_csv)
+        if sw_path.exists():
+            sw_daily = pd.read_csv(sw_path, parse_dates=["date"])
+            sw_daily = sw_daily.set_index("date")
+            print(f"[P5] 載入空間天氣: {sw_path.name}  "
+                  f"({len(sw_daily)} 天，F10.7 mean={sw_daily['f107'].mean():.1f})")
+        else:
+            print(f"[P5] 警告：找不到 {sw_path}，P5 停用")
+            use_p5 = False
+    elif use_p5:
+        print("[P5] 啟用 P5 但未指定 --f107-csv，使用固定值 F10.7=130 (Moderate)")
 
     out_csv    = OUT_CSV.replace(".csv", f"{args.out_suffix}.csv")       if args.out_suffix else OUT_CSV
     out_report = OUT_REPORT.replace(".txt", f"{args.out_suffix}.txt")    if args.out_suffix else OUT_REPORT
 
     cfg_label = (
         f"P1=ON  P2={'ON' if use_p2 else 'OFF'}  P3={'ON' if use_p3 else 'OFF'}"
+        f"  P5={'ON' if use_p5 else 'OFF'}"
     )
     print(f"[設定] {cfg_label}  out_suffix='{args.out_suffix}'")
 
@@ -291,7 +357,22 @@ def main() -> None:
             records.append(rec)
             continue
 
-        trans = detect_maneuvers_for_sat(sat_tle, use_p2=use_p2, use_p3=use_p3)
+        # P5：查找該衛星觀測期間的平均 F10.7
+        sat_f107: float | None = None
+        if use_p5:
+            if sw_daily is not None and not sat_tle.empty:
+                t_min = sat_tle["epoch_dt"].min().normalize()
+                t_max = sat_tle["epoch_dt"].max().normalize()
+                mask  = (sw_daily.index >= t_min) & (sw_daily.index <= t_max)
+                if mask.any():
+                    sat_f107 = float(sw_daily.loc[mask, "f107"].mean())
+            else:
+                sat_f107 = 130.0  # 未指定 CSV 時使用中等值
+
+        trans = detect_maneuvers_for_sat(
+            sat_tle, sat_name=rec["sat_name"],
+            use_p2=use_p2, use_p3=use_p3, use_p5=use_p5, f107=sat_f107
+        )
 
         if trans.empty:
             rec["tle_status"] = "ok_no_transitions"
@@ -330,7 +411,10 @@ def main() -> None:
                 w1     = w0 + pd.Timedelta(days=7)
                 w_data = sat_tle[(sat_tle["epoch_dt"] >= w0) & (sat_tle["epoch_dt"] < w1)]
                 if len(w_data) >= 3:
-                    w_tr = detect_maneuvers_for_sat(w_data, use_p2=use_p2, use_p3=use_p3)
+                    w_tr = detect_maneuvers_for_sat(
+                        w_data, sat_name=rec["sat_name"],
+                        use_p2=use_p2, use_p3=use_p3, use_p5=use_p5, f107=sat_f107
+                    )
                     if not w_tr.empty and w_tr["flagged"].any():
                         rec["multi_window_detected"] = True
                         break

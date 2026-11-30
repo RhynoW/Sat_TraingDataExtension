@@ -16,15 +16,15 @@ import pandas as pd
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
 # ── 設定 ─────────────────────────────────────────────────────────────────────
-DB_PATH    = r"C:\STK_Python\CCIT_Orbit_Maneuvers\GCP_Version\space_db.duckdb"
+DB_PATH    = str(Path(__file__).parent.parent / "space_db.duckdb")
 VAL_CSV    = r"output/validation_full.csv"
 ANN_CSV    = r"output/annotations_leo_full.csv"
 OUT_MD     = r"output/maneuver_behavior_report.md"
 OUT_CSV    = r"output/maneuver_behavior_classified.csv"
 
 DATE_START = "2026-05-01"
-DATE_END   = "2026-05-30"
-OBS_DAYS   = 30.0   # DATE_END - DATE_START 的天數差
+DATE_END   = "2026-06-23"
+OBS_DAYS   = 54.0   # DATE_END - DATE_START 的天數差（含首尾）
 
 THR_DA_SM  = 1.0
 THR_DI     = 0.02
