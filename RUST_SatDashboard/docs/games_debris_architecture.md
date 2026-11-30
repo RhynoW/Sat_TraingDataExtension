@@ -128,7 +128,8 @@ sequenceDiagram
 | `expected_g1_cat_real`、`expected_g1_g1_real` | v0.1.20：上一列的兩個分量（第一代×目錄、第一代×第一代） |
 | `pair_terms`、`timed_out` | v0.1.20：累計的配對項數（同一配對在不同快照各算一項）；是否因時間上限提早結束 |
 | `snaps`、`screen_km`、`dt_scale`、`no_feedback`、`rng_keyed` | v0.1.20：本次使用的驗證設定 |
-| `model` | v0.1.36：本次使用的模型設定 `frame`、`dv_sigma_max`、`dv_truncated`（k < 5）、`ejecta`、`ejecta_frac`、`mass_rescale`；介面以此顯示信心標籤 |
+| `model` | v0.1.36：本次使用的模型設定 `frame`、`dv_sigma_max`、`dv_truncated`（k < 5）、`ejecta`、`ejecta_frac`、`mass_rescale`；v0.1.37 加 `legacy_defaults`（未指定 `dv_sigma_max`、沿用 API 舊預設截斷 1σ 時為 true）。介面以此顯示信心標籤 |
+| `mass_budget_first`、`mass_budget_warn_events` | v0.1.37（外部審查第二輪 2.3）：第一次解體的質量預算比（縮放前抽樣總質量 ÷ 母體質量）；比值超出 0.5–1.5 的解體次數（含第一次） |
 | `expected_linear` | 全部期望碰撞 ÷ 倍率。加速時多出的後代碎片也算進去，所以**偏高**（未補償連鎖偏差）。`expected_real` 為相容舊版的同義欄位 |
 | `cat_reentered` | 已消失的目錄物件（阻力再入、被撞毀、被決策移除） |
 | `payload_life`、`payload_failed` | 有效載荷失效情境的平均壽命（未用時為 null）與期末已失效的顆數 |
@@ -236,6 +237,7 @@ sequenceDiagram
    - 完全解體：兩者都毀，碎片總質量 = 兩者合計。速度基準依 `frame`：`parent`（v0.1.36 預設）各母體的碎片沿用各自速度；`cm` 以質心速度。
    - 非完全解體：撞擊物毀、目標扣掉被打掉的質量（`ejecta`），參考質量 = m_s·v_rel²。`parent` 時撞擊物的碎片沿用撞擊物速度。
    - 事件另記 `m_proj`、`m_target`、`m_eject`、`m_target_after`、`frame` 與判定理由 `reason`（外部審查 2.3）。
+   - v0.1.37：所有解體事件另記 `mass_budget`（每個母體部分的質量預算比）與 `mass_budget_warn`；第一次解體另記 `l_max`；非完全解體記 `damage_modeled`（`ejecta = none` 時為 false，目標受損程度未建模）。
    - 以碰撞模型產生下一代碎片，代數 = 兩者較大代數 + 1；每次事件最多 600 個碎片（`PER_EVENT_MAX`）。
 
 ### 4.6 緩解決策（`actions`）

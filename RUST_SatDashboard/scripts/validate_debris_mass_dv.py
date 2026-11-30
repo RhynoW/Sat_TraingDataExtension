@@ -13,7 +13,7 @@ out = {}
 for name, extra in cases:
     per = {y: [] for y in V.YEARS}; half = []; err = []; am = []
     for seed in range(1, SEEDS + 1):
-        d = V.post(URL, dict(V.COSMOS, seed=seed, n_frag=V.N_CAT, **extra))
+        d = V.post(URL, {**V.COSMOS, "seed": seed, "n_frag": V.N_CAT, **extra})
         s, h = V.survival(d, 0.1)
         for y in V.YEARS: per[y].append(s[y])
         half.append(h); err.append(V.log_err(s))

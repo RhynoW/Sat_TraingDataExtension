@@ -31,8 +31,11 @@ OBS = {1: 25.3, 2: 4.8, 3: 0.9, 5: 0.2}
 OBS_HALF = 192
 YEARS = (1, 2, 3, 5)
 N_CAT = round(0.1 * 2200 ** 0.75 * 0.1 ** -1.71)   # 1,647
+# 物理參數一律明確指定，不依賴 API 預設（外部審查第二輪 2.1）。v0.1.18 以前沒有 Δv 截斷，所以「v0.1.18 基準」「Ap 驅動」「編目等效」三組明確指定不截斷（10）；
+# v0.1.19–v0.1.36 的 API 預設為截斷 1σ，若在這段期間以舊版腳本重跑，這三組會以截斷執行，與名稱不符
 COSMOS = {"orbit": {"alt_km": 480, "inc_deg": 82.6, "name": "Cosmos 1408"}, "mass_kg": 2200, "collision": True,
-          "years": 5, "accel": 1, "solar": "series", "epoch": "2021-11-15"}
+          "years": 5, "accel": 1, "solar": "series", "epoch": "2021-11-15",
+          "frame": "parent", "ejecta": "edu", "mass_rescale": True, "dv_sigma_max": 1.0}
 
 
 def post(url: str, body: dict) -> dict:
@@ -74,9 +77,9 @@ def log_err(s: dict[int, float]) -> float:
 
 def run_cosmos(url: str, seeds: int, rng: np.random.Generator) -> dict:
     cases = [
-        ("v0.1.18 基準（Ap 固定 15、n = 1,000）", {"n_frag": 1000, "ap_fixed": 15}, 0.0),
-        ("Ap 驅動（n = 1,000）", {"n_frag": 1000}, 0.0),
-        ("編目等效（L ≥ 10 cm）", {"n_frag": N_CAT}, 0.1),
+        ("v0.1.18 基準（Ap 固定 15、n = 1,000）", {"n_frag": 1000, "ap_fixed": 15, "dv_sigma_max": 10.0}, 0.0),
+        ("Ap 驅動（n = 1,000）", {"n_frag": 1000, "dv_sigma_max": 10.0}, 0.0),
+        ("編目等效（L ≥ 10 cm）", {"n_frag": N_CAT, "dv_sigma_max": 10.0}, 0.1),
         ("編目等效＋Δv 截斷 2σ", {"n_frag": N_CAT, "dv_sigma_max": 2.0}, 0.1),
         ("編目等效＋Δv 截斷 1.5σ", {"n_frag": N_CAT, "dv_sigma_max": 1.5}, 0.1),
         ("編目等效＋Δv 截斷 1σ", {"n_frag": N_CAT, "dv_sigma_max": 1.0}, 0.1),
@@ -87,7 +90,7 @@ def run_cosmos(url: str, seeds: int, rng: np.random.Generator) -> dict:
         per = {y: [] for y in YEARS}
         half, err = [], []
         for seed in range(1, seeds + 1):
-            d = post(url, dict(COSMOS, seed=seed, **extra))
+            d = post(url, {**COSMOS, "seed": seed, **extra})
             s, h = survival(d, lmin)
             for y in YEARS:
                 per[y].append(s[y])
@@ -108,7 +111,7 @@ def run_mono(url: str, seeds: int) -> dict:
     res = {m: {"s1": [], "alive_end": [], "gen1": []} for m in ("low", "mid", "high")}
     for seed in range(1, seeds + 1):
         for m in res:
-            d = post(url, dict(COSMOS, seed=seed, n_frag=1000, solar=m))
+            d = post(url, {**COSMOS, "seed": seed, "n_frag": 1000, "solar": m})
             s, _ = survival(d)
             res[m]["s1"].append(s[1])
             res[m]["alive_end"].append(d["summary"]["alive_end"])
