@@ -33,7 +33,7 @@ According to the IDS orbit product description, common satellite codes include:
 
 ## Install
 ```bash
-pip install requests beautifulsoup4 pandas numpy scipy pyyaml sgp4 astropy lxml
+pip install requests beautifulsoup4 pandas numpy scipy pyyaml sgp4 'astropy>=8.0' lxml
 ```
 
 For authenticated CDDIS access, set:
