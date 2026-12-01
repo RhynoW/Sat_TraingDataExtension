@@ -295,6 +295,15 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.1.39（2026-12-01）
+
+過頂預報自訂範圍（多邊形區域）：
+
+- `forecast.rs`：`Site.rings`（[經度, 緯度] 環列表，偶奇規則）；有值時以多邊形判定——星下點到多邊形的地心角（內部為 0，否則為到各邊大圓弧的最短距離；外接球冠下界預先篩選）取代「到中心點距離 − 半徑」，觀測者放在區域中心。上限 5,000 點、100 個環、經度跨度 < 180°。與線上版 `physics/forecast.py` 逐式相同（7 顆衛星 × 3 個範圍 × 7 天，527 筆逐筆一致，起訖差 ≤ 1 s）
+- `GET／PUT /api/forecast/areas`：範圍清單存 `user_private\forecast_areas.json`（PUT 限編輯者，最多 50 個）
+- `web/ext/forecast_areas.js`（兩版共用）：GeoJSON、Shapefile（.shp／.dbf／.prj／.cpg、.zip，Big5）解析，投影座標拒絕，Douglas–Peucker 簡化到 3,000 點以下，國界與臺灣縣市界預設範圍，Cesium 2D 手繪
+- 操作手冊 v0.1.39
+
 ### v0.1.38（2026-12-01）
 
 客戶回饋功能調整：

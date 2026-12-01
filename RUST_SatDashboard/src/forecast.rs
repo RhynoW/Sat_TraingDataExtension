@@ -53,6 +53,10 @@ pub struct Site {
     pub radius_km: f64,
     #[serde(default)]
     pub note: String,
+    /// 自訂範圍（多邊形區域）：環列表，每個環為 [經度, 緯度] 點列（偶奇規則：外環＋內環＝挖洞，多個外環＝多塊）。
+    /// 有值時忽略 lat／lon／radius_km，以多邊形判定；仰角、方位等輸出以區域中心計
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub rings: Vec<Vec<[f64; 2]>>,
 }
 
 fn sites_file(cfg: &Config) -> std::path::PathBuf {
@@ -65,13 +69,16 @@ pub fn legacy_sites(cfg: &Config) -> Option<Vec<Site>> {
 }
 
 fn default_sites() -> Vec<Site> {
-    vec![Site { name: "台北".into(), lat: 25.0330, lon: 121.5654, alt_m: 10.0, radius_km: 0.0, note: String::new() }]
+    vec![Site { name: "台北".into(), lat: 25.0330, lon: 121.5654, alt_m: 10.0, radius_km: 0.0, note: String::new(), rings: Vec::new() }]
 }
 
 
 fn check_site(s: &Site) -> Result<(), String> {
     if s.name.trim().is_empty() || s.name.chars().count() > 64 {
         return Err("中心點名稱需 1–64 字元".into());
+    }
+    if !s.rings.is_empty() {
+        check_rings(&s.name, &s.rings)?;
     }
     if !(-90.0..=90.0).contains(&s.lat) || !(-180.0..=360.0).contains(&s.lon) {
         return Err(format!("「{}」經緯度超出範圍", s.name));
@@ -166,19 +173,184 @@ struct Target {
     obs: Observer,
     unit: [f64; 3],
     r_rad: f64,
+    poly: Option<Poly>,
 }
 
 impl Target {
-    fn new(s: Site) -> Self {
+    fn new(mut s: Site) -> Self {
+        let poly = if s.rings.is_empty() { None } else { Poly::new(&s.rings) };
+        if let Some(pg) = &poly {
+            // 區域：觀測者（仰角、方位、日照）放在區域中心；半徑不用
+            s.lat = pg.center_ll.0;
+            s.lon = pg.center_ll.1;
+            s.radius_km = 0.0;
+        }
         let (la, lo) = (s.lat.to_radians(), s.lon.to_radians());
         Self {
             obs: Observer::new(s.lat, s.lon, s.alt_m / 1000.0),
             unit: [la.cos() * lo.cos(), la.cos() * lo.sin(), la.sin()],
             r_rad: s.radius_km / RE,
+            poly,
             site: s,
         }
     }
 }
+
+// ── 自訂範圍（多邊形）幾何 ─────────────────────────────────────────────────────
+// 與線上版 physics/forecast.py 的 Poly 逐式相同。
+//   距離＝星下點到多邊形的地心角（rad）：在多邊形內為 0；否則為到各邊（大圓弧）的最短距離。
+//   內外判定：經度以區域中心為基準展開後的經緯度平面偶奇規則（區域不可跨越 ±180° 以上）。
+//   預先篩選：星下點到外接球冠中心的距離減球冠半徑 > 0.6 rad（約 34°，大於低軌衛星的可見地心角）時，
+//   直接回傳這個下界（必為負的判定值，不影響過頂時段）。
+
+pub const MAX_RING_POINTS: usize = 5000;
+pub const MAX_RINGS: usize = 100;
+const POLY_FAR: f64 = 0.6;
+
+fn unit_ll(lat: f64, lon: f64) -> [f64; 3] {
+    let (la, lo) = (lat.to_radians(), lon.to_radians());
+    [la.cos() * lo.cos(), la.cos() * lo.sin(), la.sin()]
+}
+fn dot3(a: &[f64; 3], b: &[f64; 3]) -> f64 {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+}
+fn cross3(a: &[f64; 3], b: &[f64; 3]) -> [f64; 3] {
+    [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+}
+fn wrap180(x: f64) -> f64 {
+    ((x + 540.0) % 360.0) - 180.0
+}
+
+/// 去掉重複的收尾點後的環（至少 3 點）
+fn ring_points(r: &[[f64; 2]]) -> Vec<[f64; 2]> {
+    let mut v: Vec<[f64; 2]> = r.to_vec();
+    while v.len() > 1 && v.first() == v.last() {
+        v.pop();
+    }
+    v
+}
+
+pub fn check_rings(name: &str, rings: &[Vec<[f64; 2]>]) -> Result<(), String> {
+    if rings.len() > MAX_RINGS {
+        return Err(format!("「{name}」範圍的環最多 {MAX_RINGS} 個"));
+    }
+    let mut total = 0;
+    for r in rings {
+        let v = ring_points(r);
+        if v.len() < 3 {
+            return Err(format!("「{name}」範圍的每個環至少需要 3 個點"));
+        }
+        total += v.len();
+        if v.iter().any(|p| !(p[0].is_finite() && p[1].is_finite() && (-180.0..=180.0).contains(&p[0]) && (-90.0..=90.0).contains(&p[1]))) {
+            return Err(format!("「{name}」範圍的經緯度超出範圍"));
+        }
+    }
+    if total > MAX_RING_POINTS {
+        return Err(format!("「{name}」範圍共 {total} 個點，上限 {MAX_RING_POINTS}（請簡化）"));
+    }
+    let pg = Poly::new(rings).ok_or_else(|| format!("「{name}」範圍無效"))?;
+    let span = pg.ll.iter().flatten().map(|p| p[0]).fold(f64::NEG_INFINITY, f64::max) - pg.ll.iter().flatten().map(|p| p[0]).fold(f64::INFINITY, f64::min);
+    if span >= 180.0 || pg.cap_r > 1.4 {
+        return Err(format!("「{name}」範圍太大（經度跨度需小於 180°、半徑小於約 80°）"));
+    }
+    Ok(())
+}
+
+struct Poly {
+    /// 各環頂點單位向量
+    xyz: Vec<Vec<[f64; 3]>>,
+    /// 各環頂點 [展開經度, 緯度]（以區域中心經度為基準）
+    ll: Vec<Vec<[f64; 2]>>,
+    ref_lon: f64,
+    center: [f64; 3],
+    center_ll: (f64, f64),
+    cap_r: f64,
+}
+
+impl Poly {
+    fn new(rings: &[Vec<[f64; 2]>]) -> Option<Self> {
+        let rs: Vec<Vec<[f64; 2]>> = rings.iter().map(|r| ring_points(r)).filter(|r| r.len() >= 3).collect();
+        if rs.is_empty() {
+            return None;
+        }
+        let xyz: Vec<Vec<[f64; 3]>> = rs.iter().map(|r| r.iter().map(|p| unit_ll(p[1], p[0])).collect()).collect();
+        let mut c = [0.0; 3];
+        for v in xyz.iter().flatten() {
+            c[0] += v[0];
+            c[1] += v[1];
+            c[2] += v[2];
+        }
+        let n = (c[0] * c[0] + c[1] * c[1] + c[2] * c[2]).sqrt();
+        if n < 1e-9 {
+            return None;
+        }
+        let center = [c[0] / n, c[1] / n, c[2] / n];
+        let center_ll = (center[2].clamp(-1.0, 1.0).asin().to_degrees(), center[1].atan2(center[0]).to_degrees());
+        let cap_r = xyz.iter().flatten().map(|v| dot3(v, &center).clamp(-1.0, 1.0).acos()).fold(0.0, f64::max);
+        let ref_lon = center_ll.1;
+        let ll = rs.iter().map(|r| r.iter().map(|p| [wrap180(p[0] - ref_lon), p[1]]).collect()).collect();
+        Some(Self { xyz, ll, ref_lon, center, center_ll, cap_r })
+    }
+
+    fn inside(&self, lon: f64, lat: f64) -> bool {
+        let x = wrap180(lon - self.ref_lon);
+        let mut c = false;
+        for r in &self.ll {
+            let n = r.len();
+            for i in 0..n {
+                let (a, b) = (r[i], r[(i + 1) % n]);
+                if (a[1] > lat) != (b[1] > lat) && x < (b[0] - a[0]) * (lat - a[1]) / (b[1] - a[1]) + a[0] {
+                    c = !c;
+                }
+            }
+        }
+        c
+    }
+
+    /// 點到大圓弧 AB 的地心角
+    fn seg(p: &[f64; 3], a: &[f64; 3], b: &[f64; 3]) -> f64 {
+        let da = dot3(p, a).clamp(-1.0, 1.0).acos();
+        let db = dot3(p, b).clamp(-1.0, 1.0).acos();
+        let n = cross3(a, b);
+        let nn = dot3(&n, &n).sqrt();
+        if nn < 1e-12 {
+            return da.min(db);
+        }
+        let n = [n[0] / nn, n[1] / nn, n[2] / nn];
+        let s = dot3(p, &n);
+        let cp = [p[0] - s * n[0], p[1] - s * n[1], p[2] - s * n[2]];
+        let cn = dot3(&cp, &cp).sqrt();
+        if cn < 1e-12 {
+            return da.min(db);
+        }
+        let cp = [cp[0] / cn, cp[1] / cn, cp[2] / cn];
+        if dot3(&cross3(a, &cp), &n) >= 0.0 && dot3(&cross3(&cp, b), &n) >= 0.0 {
+            s.abs().clamp(0.0, 1.0).asin()
+        } else {
+            da.min(db)
+        }
+    }
+
+    /// 星下點（單位向量、經度、緯度）到區域的地心角（rad）
+    fn dist(&self, u: &[f64; 3], lon: f64, lat: f64) -> f64 {
+        let dc = dot3(u, &self.center).clamp(-1.0, 1.0).acos();
+        if dc - self.cap_r > POLY_FAR {
+            return dc - self.cap_r;
+        }
+        if self.inside(lon, lat) {
+            return 0.0;
+        }
+        let mut best = f64::INFINITY;
+        for r in &self.xyz {
+            let n = r.len();
+            for i in 0..n {
+                best = best.min(Self::seg(u, &r[i], &r[(i + 1) % n]));
+            }
+        }
+        best
+    }
+}
+
 
 // ── 幾何 ─────────────────────────────────────────────────────────────────────
 
@@ -232,13 +404,16 @@ fn geo(s: &SatState, tg: &Target) -> Geo {
     let n1 = (e[0] * e[0] + e[1] * e[1] + e[2] * e[2]).sqrt();
     let n2 = (v2[0] * v2[0] + v2[1] * v2[1] + v2[2] * v2[2]).sqrt().max(1e-9);
     let c = (-(e[0] * v2[0] + e[1] * v2[1] + e[2] * v2[2]) / (n1 * n2)).clamp(-1.0, 1.0);
-    let d = (s.u[0] * tg.unit[0] + s.u[1] * tg.unit[1] + s.u[2] * tg.unit[2]).clamp(-1.0, 1.0);
-    Geo { el, az, rng, off_nadir: c.acos().to_degrees(), lam: d.acos(), sub_lat: s.llh[0], sub_lon: s.llh[1], alt: s.llh[2] }
+    let lam = match &tg.poly {
+        Some(pg) => pg.dist(&s.u, s.llh[1], s.llh[0]),
+        None => (s.u[0] * tg.unit[0] + s.u[1] * tg.unit[1] + s.u[2] * tg.unit[2]).clamp(-1.0, 1.0).acos(),
+    };
+    Geo { el, az, rng, off_nadir: c.acos().to_degrees(), lam, sub_lat: s.llh[0], sub_lon: s.llh[1], alt: s.llh[2] }
 }
 
 /// 過頂判定值（≥ 0 在時段內；單位：度）
 fn g_vis(x: &Geo, tg: &Target, mask: f64) -> f64 {
-    if tg.r_rad <= 0.0 {
+    if tg.r_rad <= 0.0 && tg.poly.is_none() {
         x.el - mask
     } else {
         (lam_eps(x.alt, mask) + tg.r_rad - x.lam).to_degrees()
@@ -247,7 +422,7 @@ fn g_vis(x: &Geo, tg: &Target, mask: f64) -> f64 {
 
 /// 可偵照判定值（≥ 0 可偵照；單位：度）
 fn g_img(x: &Geo, tg: &Target, eta: f64) -> f64 {
-    if tg.r_rad <= 0.0 {
+    if tg.r_rad <= 0.0 && tg.poly.is_none() {
         if x.el < 0.0 {
             return -90.0;
         }
@@ -1063,6 +1238,7 @@ fn jerr(s: StatusCode, m: impl Into<String>) -> Response {
 pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
     r.route("/forecast", get(page))
         .route("/api/forecast/sites", get(api_sites).put(api_sites_put))
+        .route("/api/forecast/areas", get(api_areas).put(api_areas_put))
         .route("/api/forecast/attrs", get(api_attrs).put(api_attrs_put))
         .route("/api/forecast/run", post(api_run))
         .route("/api/forecast/jobs", get(api_jobs))
@@ -1108,6 +1284,50 @@ async fn api_sites_put(State(st): St, Extension(c): Extension<Caller>, Json(b): 
             Json(json!({"ok": true, "updated": upd, "added": add})).into_response()
         }
         Err(e) => jerr(StatusCode::BAD_REQUEST, e),
+    }
+}
+
+// ── 自訂範圍（多邊形區域）清單：存 user_private\forecast_areas.json ─────────────────────
+
+const MAX_AREAS: usize = 50;
+
+fn areas_file(cfg: &Config) -> std::path::PathBuf {
+    cfg.home.join("user_private").join("forecast_areas.json")
+}
+
+async fn api_areas(State(st): St) -> Json<Value> {
+    let v: Vec<Site> = std::fs::read(areas_file(&st.cfg)).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+    Json(json!({"areas": v}))
+}
+
+/// 整份取代區域清單（編輯者以上）
+async fn api_areas_put(State(st): St, Extension(c): Extension<Caller>, Json(b): Json<Vec<Site>>) -> Response {
+    if !c.can_edit() {
+        return jerr(StatusCode::FORBIDDEN, "需要編輯者以上權限");
+    }
+    if b.len() > MAX_AREAS {
+        return jerr(StatusCode::BAD_REQUEST, format!("自訂範圍最多 {MAX_AREAS} 個"));
+    }
+    for a in &b {
+        if a.rings.is_empty() {
+            return jerr(StatusCode::BAD_REQUEST, format!("「{}」沒有範圍邊界", a.name));
+        }
+        if let Err(e) = check_site(a) {
+            return jerr(StatusCode::BAD_REQUEST, e);
+        }
+    }
+    let p = areas_file(&st.cfg);
+    if let Some(d) = p.parent() {
+        let _ = std::fs::create_dir_all(d);
+    }
+    let tmp = p.with_extension("json.part");
+    let r = std::fs::write(&tmp, serde_json::to_vec(&b).unwrap_or_default()).and_then(|_| std::fs::rename(&tmp, &p));
+    match r {
+        Ok(()) => {
+            st.satadmin.audit(&c.name(), "過頂預報範圍", &format!("儲存自訂範圍 {} 個", b.len()));
+            Json(json!({"ok": true, "count": b.len()})).into_response()
+        }
+        Err(e) => jerr(StatusCode::INTERNAL_SERVER_ERROR, format!("無法寫入：{e}")),
     }
 }
 
@@ -1292,6 +1512,72 @@ async fn api_job_file(Path((id, file)): Path<(String, String)>) -> Response {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn poly_distance() {
+        // 1°×1° 方塊（121–122E、23–24N）
+        let sq = vec![vec![[121.0, 23.0], [122.0, 23.0], [122.0, 24.0], [121.0, 24.0], [121.0, 23.0]]];
+        let pg = Poly::new(&sq).unwrap();
+        let d = |lat: f64, lon: f64| pg.dist(&unit_ll(lat, lon), lon, lat).to_degrees();
+        assert_eq!(d(23.5, 121.5), 0.0, "內部");
+        assert!((d(23.5, 120.5) - 0.458).abs() < 0.01, "西邊 0.5° 經度（cos 23.5° 縮短）：{}", d(23.5, 120.5));
+        assert!((d(25.0, 121.5) - 1.0).abs() < 0.01, "北邊 1°：{}", d(25.0, 121.5));
+        assert!((d(22.0, 121.5) - 1.0).abs() < 0.01, "南邊 1°");
+        // 角落：到頂點的距離
+        let corner = unit_ll(25.0, 123.0);
+        assert!((pg.dist(&corner, 123.0, 25.0) - dot3(&corner, &unit_ll(24.0, 122.0)).acos()).abs() < 1e-3);
+        // 挖洞（偶奇規則）
+        let holed = vec![sq[0].clone(), vec![[121.4, 23.4], [121.6, 23.4], [121.6, 23.6], [121.4, 23.6]]];
+        let ph = Poly::new(&holed).unwrap();
+        assert!(ph.dist(&unit_ll(23.5, 121.5), 121.5, 23.5) > 0.0, "洞內不算區域");
+        // 換日線附近
+        let dl = vec![vec![[179.0, -1.0], [180.0, -1.0], [180.0, 1.0], [179.0, 1.0]]];
+        let pd = Poly::new(&dl).unwrap();
+        assert_eq!(pd.dist(&unit_ll(0.0, 179.5), 179.5, 0.0), 0.0);
+        assert!((pd.dist(&unit_ll(0.0, -179.5), -179.5, 0.0).to_degrees() - 0.5).abs() < 0.01, "跨換日線的外側");
+        // 遠處用下界
+        assert!(pg.dist(&unit_ll(-60.0, -60.0), -60.0, -60.0) > 1.0);
+        // 檢查
+        assert!(check_rings("x", &sq).is_ok());
+        assert!(check_rings("x", &[vec![[0.0, 0.0], [1.0, 1.0]]]).is_err(), "少於 3 點");
+        assert!(check_rings("x", &[vec![[0.0, 0.0], [200.0, 0.0], [0.0, 1.0]]]).is_err(), "經度超界");
+        assert!(check_rings("x", &[vec![[-170.0, 0.0], [170.0, 0.0], [170.0, 10.0], [-170.0, 10.0]]]).is_ok(), "跨換日線的小區域");
+        assert!(check_rings("x", &[vec![[-100.0, 0.0], [100.0, 0.0], [100.0, 10.0], [-100.0, 10.0]]]).is_err(), "太大");
+    }
+
+    #[test]
+    fn area_matches_circle() {
+        // 以 72 邊形近似半徑 200 km 的圓：過頂時段應與「中心點＋半徑」幾乎相同
+        let (lat0, lon0, rk) = (25.0f64, 121.5f64, 200.0f64);
+        let ang = rk / RE;
+        let mut ring = Vec::new();
+        for i in 0..72 {
+            let b = (i as f64 * 5.0).to_radians();
+            let la = (lat0.to_radians().sin() * ang.cos() + lat0.to_radians().cos() * ang.sin() * b.cos()).asin();
+            let lo = lon0.to_radians() + (b.sin() * ang.sin() * lat0.to_radians().cos()).atan2(ang.cos() - lat0.to_radians().sin() * la.sin());
+            ring.push([lo.to_degrees(), la.to_degrees()]);
+        }
+        let circle = Site { name: "圓".into(), lat: lat0, lon: lon0, alt_m: 0.0, radius_km: rk, note: String::new(), rings: Vec::new() };
+        let area = Site { name: "多邊形".into(), lat: 0.0, lon: 0.0, alt_m: 0.0, radius_km: 0.0, note: String::new(), rings: vec![ring] };
+        let tc = Target::new(circle);
+        let ta = Target::new(area);
+        assert!((ta.site.lat - lat0).abs() < 0.05 && (ta.site.lon - lon0).abs() < 0.05, "區域中心");
+        // 星下點掃過中心附近一條經線：判定值差異 < 0.05°（72 邊形與圓的差）
+        for k in -40..=40 {
+            let lat = lat0 + k as f64 * 0.1;
+            let u = unit_ll(lat, lon0 + 1.0);
+            let x = Geo { el: 0.0, az: 0.0, rng: 0.0, off_nadir: 0.0, lam: dot3(&u, &tc.unit).acos(), sub_lat: lat, sub_lon: lon0 + 1.0, alt: 500.0 };
+            let xa = Geo { lam: ta.poly.as_ref().unwrap().dist(&u, lon0 + 1.0, lat), ..x };
+            let (gc, ga) = (g_vis(&x, &tc, 10.0), g_vis(&xa, &ta, 10.0));
+            if x.lam >= tc.r_rad {
+                // 區域外：判定值（決定過頂起訖）應幾乎相同
+                assert!((gc - ga).abs() < 0.05, "lat {lat}: 圓 {gc} 多邊形 {ga}");
+            } else {
+                // 區域內：兩者都在時段內（圓的判定值會繼續增加，多邊形固定為可見地心角）
+                assert!(gc > 0.0 && ga > 0.0);
+            }
+        }
+    }
+
     use super::*;
 
     fn brief_fixture() -> Result_ {
@@ -1389,7 +1675,7 @@ mod tests {
             norad: 25544, name: "ISS".into(), orig: String::new(), group: String::new(), sensor: "optical".into(),
             look: 30.0, look_from: "預設", line1: l1.into(), line2: l2.into(),
         };
-        let site = Site { name: "台北".into(), lat: 25.033, lon: 121.565, alt_m: 10.0, radius_km: 0.0, note: String::new() };
+        let site = Site { name: "台北".into(), lat: 25.033, lon: 121.565, alt_m: 10.0, radius_km: 0.0, note: String::new(), rings: Vec::new() };
         let tg = vec![Target::new(site.clone())];
         let req: Req = serde_json::from_value(json!({"sites": [site], "norads": [25544], "only_coverable": false, "daylight": "none"})).unwrap();
         let t0 = Utc.with_ymd_and_hms(2024, 1, 1, 12, 0, 0).unwrap();

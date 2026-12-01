@@ -230,9 +230,13 @@
   // ── 執行 ──
   function setLook(v) { $('look').value = v; }
   function run() {
-    var s = sites();
-    if (!s.length) { msg('run-msg', '請至少設定一個中心點'); return; }
-    if (s.some(function (x) { return !x.name || isNaN(x.lat) || isNaN(x.lon); })) { msg('run-msg', '每個中心點都需要名稱與經緯度'); return; }
+    var s0 = sites();
+    if (s0.some(function (x) { return !x.name || isNaN(x.lat) || isNaN(x.lon); })) { msg('run-msg', '每個中心點都需要名稱與經緯度'); return; }
+    var s = s0.concat(AREAS.used());
+    if (!s.length) { msg('run-msg', '請至少設定一個中心點，或勾選一個自訂範圍'); return; }
+    if (s.length > 30) { msg('run-msg', '中心點加自訂範圍最多 30 個（目前 ' + s.length + ' 個）'); return; }
+    var seen = {}, dup = s.filter(function (x) { var k = x.name.toUpperCase(); if (seen[k]) return true; seen[k] = 1; return false; })[0];
+    if (dup) { msg('run-msg', '名稱重複：「' + dup.name + '」（中心點與自訂範圍的名稱需各不相同）'); return; }
     var groups = Array.prototype.map.call(document.querySelectorAll('.g-chk:checked'), function (c) { return c.value; });
     var norads = ($('norads').value.match(/\d+/g) || []).map(Number);
     var sp = period();
@@ -279,13 +283,19 @@
     }).join('') || '<tr><td colspan="14" class="muted">期間內沒有符合條件的過頂</td></tr>';
   }
 
-  window.FC = { addPoi: addPoi, addSite: addSite, saveSites: saveSites, run: run, setLook: setLook,
+  // 自訂範圍（多邊形區域）：存在本機資料目錄 user_privateorecast_areas.json（編輯者以上可儲存）
+  var AREAS = window.ForecastAreas.ui({
+    canSave: true,
+    load: function () { return api('GET', '/api/forecast/areas').then(function (j) { return j.areas || []; }); },
+    save: function (list) { return api('PUT', '/api/forecast/areas', list).then(function (j) { return '已儲存 ' + j.count + ' 個範圍'; }); },
+  }, sites);
+  window.FC = { addPoi: addPoi, addSite: addSite, saveSites: saveSites, run: run, setLook: setLook, areas: AREAS,
     addAttr: addAttr, saveAttrs: saveAttrs, importAttrs: importAttrs, exportAttrs: exportAttrs };
   initPeriod();
   loadAttrs();
   api('GET', '/api/auth/me').then(function (m) {
     ME = m;
-    if (!(m.perms || []).includes('modify')) { $('btn-save-sites').style.display = 'none'; $('btn-save-attrs').style.display = 'none'; }
+    if (!(m.perms || []).includes('modify')) { $('btn-save-sites').style.display = 'none'; $('btn-save-attrs').style.display = 'none'; AREAS.setCanSave(false); }
   });
   api('GET', '/api/forecast/sites').then(function (j) { j.sites.forEach(siteRow); POIS = j.pois || []; fillPoiSel(); });
   loadGroups();
