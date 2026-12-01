@@ -849,8 +849,9 @@ async fn api_layer_ssn(State(st): St) -> Resp {
 }
 
 /// 內建向量圖層（資料目錄 geojson\ 沒有同名檔時使用；scripts/sync_web.py 自 Python 版同步）
-const EMBED_GEOJSON: [&str; 3] = [
+const EMBED_GEOJSON: [&str; 4] = [
     "Taiwan-admin-ploygon.geojson",
+    "Taiwan-main-island-admin.geojson",
     "openflights-airports.geojson",
     "submarine-cables.geojson",
 ];

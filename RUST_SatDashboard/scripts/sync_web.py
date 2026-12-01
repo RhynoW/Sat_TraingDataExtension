@@ -131,7 +131,7 @@ def copy_embedded_data() -> None:
     shutil.copy2(PKG / "DB" / "sat_metadata.csv", ROOT / "config" / "sat_metadata.csv")
     dst = WEB / "assets" / "geojson"
     dst.mkdir(parents=True, exist_ok=True)
-    for f in ("Taiwan-admin-ploygon.geojson", "openflights-airports.geojson", "submarine-cables.geojson"):
+    for f in ("Taiwan-admin-ploygon.geojson", "Taiwan-main-island-admin.geojson", "openflights-airports.geojson", "submarine-cables.geojson"):
         shutil.copy2(PKG / "geojson" / f, dst / f)
     print("copy config/sat_metadata.csv, web/assets/geojson/*")
 
