@@ -162,7 +162,7 @@ python scripts\publish_hf.py --local out\hf    # 只輸出到資料夾，搭配 
 ### 網路圖磚與 Himawari
 
 - 圖資目錄沿用 `Rust_WMTS_Server/static/layers.js`（同步為 `web/static/js/map_layers.js`）：NLSC、中研院百年歷史地圖、臺北市歷史圖資、地調中心液化潛勢、防災／地籍等疊圖。
-- Cesium 以 WebGL 貼圖使用圖磚，遠端沒有 CORS 標頭就會被擋，因此一律走本機代理 `/api/tiles/*`；快取在 `%LOCALAPPDATA%\SatDashboard\tile_cache`（可用 `SATDASH_TILE_CACHE` 改位置），看過的區域離線也能顯示。代理只放行圖資目錄出現過的網域與 NASA GIBS。
+- Cesium 以 WebGL 貼圖使用圖磚，遠端沒有 CORS 標頭就會被擋，因此一律走本機代理 `/api/tiles/*`；快取在 `<資料目錄>\cache\tiles`（v0.1.38 起；舊版的 `%LOCALAPPDATA%\SatDashboard\tile_cache` 讀得到時自動複製過來；可用 `SATDASH_TILE_CACHE` 改位置），看過或在 `/offline` 預先下載的區域離線也能顯示；上游連線失敗後 60 秒內直接用快取。代理只放行圖資目錄出現過的網域、NASA GIBS，以及管理者登錄的自訂圖磚服務（`user_private\custom_tiles.json`，同一協定＋主機＋埠；內網 IP 須該服務勾選允許，回送與 169.254.x 一律拒絕）。
 - Himawari 全圓盤（地球儀疊圖）：NASA GIBS 重投影之 Himawari-9 AHI 紅外 Band 13／可見光 Band 3／氣團 RGB，每 10 分鐘，可回看 24 小時並播放近 2 小時動畫；資料約落後 1 小時。
 - JMA 最新全圓盤影像（面板內顯示與下載）：取自 [JMA 氣象衛星中心](https://www.data.jma.go.jp/mscweb/data/himawari/list_fd_.html)，約落後 10~20 分鐘；紅外、可見光、水氣、真彩色、氣團、Sandwich、夜間微物理、沙塵等 10 種。JMA 檔名只有時分、每天覆蓋，`/api/himawari/jma_latest` 以 Last-Modified 找今天最新的一格，`/api/himawari/jma_img` 代理影像（`dl=1` 下載）。影像為地球同步視角且已含海岸線，不疊到地球儀上。
 - 需要 `geojson` 檔或金鑰的疊圖（OSM 主題、攝影機、Sentinel、Google 等）不在此面板內。
@@ -294,6 +294,20 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 ```
 
 ## 版本紀錄
+
+### v0.1.38（2026-12-01）
+
+客戶回饋功能調整：
+
+- 衛星管理
+  - 衛星更名查詢結果的群組標籤加 ✕，可直接從該群組移除（沿用 `POST /api/satadmin/groups/{id}/members` 的 `remove`）
+  - 群組成員表在名稱下方顯示更名備註
+  - CSV 匯入 `note` 空白時保留原備註（`satadmin.rs import_csv`，含單元測試）
+- 過頂預報：改為開始／結束日期＋24 小時制時間（前端換算 `days`，最長 62 天）；地面 POI 寫入後提示地球儀圖層，地球儀分頁取得焦點時重新載入 POI 圖層
+- 自訂圖磚服務（`tiles.rs`）：管理者登錄 XYZ／WMTS RESTful 樣板或由 WMTS GetCapabilities 解析（`GET /api/tiles/custom/caps`，不跟隨轉址、最多 5 MB，瀏覽器端解析 XML）；存 `user_private\custom_tiles.json`。圖磚代理的放行範圍改為「內建圖資目錄 ∪ 已登錄服務的協定＋主機＋埠」：可用 http 與非預設埠；IP 位址中回送、鏈路本地（169.254.x）、未指定、多播一律拒絕，私有網段須該服務勾選「允許內網位址」；localhost 一律拒絕
+- 離線準備（新模組 `offline.rs`，頁面 `/offline`，管理者）：資料庫更新、星歷重抓（沿用既有 API）、雲量預報預先下載（WorldView-1/2/3、GeoEye-1 在地面 POI 的過頂軌跡兩側 ±4° 網格＋POI 單點；MET Norway 約 12 次／秒）、圖磚預先下載（範圍×層級，單次上限 200,000 張）
+- 圖磚快取改存 `<資料目錄>\cache\tiles`（舊位置讀得到時自動複製）；雲量預報改存 `<資料目錄>\cache\wx`（保留 10 天）；上游連線失敗後 60 秒內直接使用快取（離線斷路）
+- 操作手冊 v0.1.38
 
 ### v0.1.37（2026-12-01）
 

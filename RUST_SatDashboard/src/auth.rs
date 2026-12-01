@@ -457,6 +457,8 @@ fn admin_only(method: &Method, path: &str) -> bool {
         || path == "/api/ais/key"
         || (path.starts_with("/api/update/") && method != Method::GET)
         || (path.starts_with("/api/ephemeris/") && method != Method::GET)
+        || path.starts_with("/api/offline/")
+        || (path.starts_with("/api/tiles/custom") && (method != Method::GET || path == "/api/tiles/custom/caps"))
 }
 
 fn json_err(status: StatusCode, msg: &str) -> Response {

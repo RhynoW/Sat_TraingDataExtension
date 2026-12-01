@@ -34,6 +34,7 @@ mod satadmin;
 mod suggest;
 mod changes;
 mod obs;
+mod offline;
 mod launch;
 mod state;
 mod tiles;

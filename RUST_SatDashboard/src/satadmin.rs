@@ -1070,6 +1070,8 @@ pub fn import_csv(d: &mut Data, text: &str, by: &str, cur_names: &HashMap<u32, S
                     Some(x) if !x.orig.is_empty() => x.orig.clone(),
                     _ => cur_names.get(&nid).cloned().unwrap_or_default(),
                 };
+                // note 空白＝保留原備註（避免只想改名時清掉英文名稱等備註）
+                let note = if note.is_empty() { d.names.get(&nid).map(|x| x.note.clone()).unwrap_or_default() } else { note.clone() };
                 let changed = d.names.get(&nid).map_or(true, |x| x.name != name || x.note != note);
                 if changed {
                     d.names.insert(nid, NameRec { name: name.clone(), orig, note: note.clone(), by: by.into(), at: now_iso(), status: "manual".into(), review: "unreviewed".into(), ..Default::default() });
@@ -1173,6 +1175,13 @@ mod tests {
         let v = import_csv(&mut d, "40003,新名字\n", "ed", &cur).unwrap();
         assert_eq!(v["renamed"], 1);
         assert!(d.audit.len() >= 2);
+        // note 空白保留原備註；有填才取代
+        let v = import_csv(&mut d, "norad_id,name,note\n40001,遙感三十號A,\n", "ed", &cur).unwrap();
+        assert_eq!(v["renamed"], 1);
+        assert_eq!(d.names[&40001].name, "遙感三十號A");
+        assert_eq!(d.names[&40001].note, "測試", "備註空白不清掉原備註");
+        import_csv(&mut d, "norad_id,name,note\n40001,遙感三十號A,Yaogan-30A\n", "ed", &cur).unwrap();
+        assert_eq!(d.names[&40001].note, "Yaogan-30A");
     }
 
     #[test]

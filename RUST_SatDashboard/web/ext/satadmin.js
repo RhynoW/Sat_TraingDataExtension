@@ -72,7 +72,9 @@
         (r.name_status && r.name_status !== 'manual' ? ' <span class="muted">[' + esc(r.name_status) + (r.name_confidence ? '/' + esc(r.name_confidence) : '') + ']</span>' : '') : esc(r.name);
       nm += stBadge(r);
       if (r.note) nm += '<div class="muted">' + esc(r.note) + '</div>';
-      var grp = (r.groups || []).map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join('');
+      var grp = (r.groups || []).map(function (g, i) {
+        return '<span class="tag">' + esc(g) + '<button class="tag-x edit-only" title="從此群組移除" onclick="SA.rmFromGroup(' + r.norad_id + ',' + i + ')">✕</button></span>';
+      }).join('');
       var ops = '<button onclick="SA.rename(' + r.norad_id + ')">更名</button> ' +
         (r.custom ? '<button class="dan" onclick="SA.unrename(' + r.norad_id + ')">還原</button> ' : '') +
         '<button onclick="SA.addToGroup(' + r.norad_id + ')">加入群組</button> <button onclick="SA.loadSuggest([' + r.norad_id + '])">建議名稱</button>';
@@ -267,7 +269,8 @@
     var sensorOpts = Object.keys(SENSOR_LABEL).map(function (k) { return '<option value="' + k + '"' + (k === (g.sensor || '') ? ' selected' : '') + '>' + SENSOR_LABEL[k] + '</option>'; }).join('');
     var mem = (g.members || []).map(function (r) {
       return '<tr><td class="edit-only"><input type="checkbox" class="mchk" value="' + r.norad_id + '"/></td><td class="num">' + r.norad_id + '</td><td>' +
-        (r.custom ? '<span class="cust">✎ ' + esc(r.name) + '</span>' : esc(r.name || '—')) + '</td><td>' + esc(r.orig_name || '—') + '</td><td>' + esc(r.intl_code || '—') +
+        (r.custom ? '<span class="cust">✎ ' + esc(r.name) + '</span>' : esc(r.name || '—')) + (r.note ? '<div class="muted">' + esc(r.note) + '</div>' : '') +
+        '</td><td>' + esc(r.orig_name || '—') + '</td><td>' + esc(r.intl_code || '—') +
         '</td><td class="num">' + esc(fmtT(r.tle_epoch)) + '</td><td>' + esc(r.country || '—') + '</td><td>' + stBadge(r) + (r.in_catalog ? '' : ' <span class="muted">不在目前目錄</span>') + '</td></tr>';
     }).join('');
     box.innerHTML =
@@ -338,6 +341,20 @@
           .then(function () { GROUPS = []; relookup(); }).catch(function (e) { alert(e.message); });
       };
     });
+  }
+
+  // 查詢結果的群組標籤 ✕：從該群組移除（標籤是群組路徑，依路徑找群組 id）
+  function rmFromGroup(nid, i) {
+    var row = LAST_ROWS.find(function (r) { return r.norad_id === nid; });
+    var path = row && (row.groups || [])[i];
+    if (!path) return;
+    if (!confirm('把 ' + nid + ' 從群組「' + path + '」移除？')) return;
+    api('GET', '/api/satadmin/groups?members=0').then(function (j) {
+      GROUPS = j.groups;
+      var g = GROUPS.find(function (x) { return x.path === path; });
+      if (!g) throw new Error('找不到群組「' + path + '」，請重新查詢');
+      return api('POST', '/api/satadmin/groups/' + g.id + '/members', { remove: [nid] });
+    }).then(function () { GROUPS = []; relookup(); }).catch(function (e) { alert(e.message); });
   }
 
   // ── 衛星失能（DECAY）──
@@ -584,7 +601,7 @@
   $('ch-days').addEventListener('change', loadChanges);
   $('ch-q').addEventListener('keydown', function (e) { if (e.key === 'Enter') renderChanges(); });
   window.SA = { loadChanges: loadChanges, changesCsv: changesCsv, chSuggest: chSuggest, loadSuggest: loadSuggest, sgCheck: sgCheck, applySuggest: applySuggest, lookup: lookup, rename: rename, unrename: unrename, loadDup: loadDup, loadNamed: loadNamed, importCsv: importCsv, newGroup: newGroup,
-    saveGroup: saveGroup, delGroup: delGroup, addMembers: function () { addMembers(); }, removeChecked: removeChecked, addToGroup: addToGroup,
+    saveGroup: saveGroup, delGroup: delGroup, addMembers: function () { addMembers(); }, removeChecked: removeChecked, addToGroup: addToGroup, rmFromGroup: rmFromGroup,
     setup: setup, addUser: addUser, toggleUser: toggleUser, resetPw: resetPw, delUser: delUser, showPw: showPw, logout: logout, loadAudit: loadAudit,
     loadDecay: loadDecay, loadRecent: loadRecent, refresh: refresh, saveCred: saveCred, delCred: delCred };
   loadMe().then(function () {
