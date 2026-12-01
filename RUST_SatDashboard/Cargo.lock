@@ -2161,7 +2161,7 @@ dependencies = [
 
 [[package]]
 name = "sat_dashboard"
-version = "0.1.36"
+version = "0.1.37"
 dependencies = [
  "anyhow",
  "argon2",

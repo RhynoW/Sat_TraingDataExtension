@@ -295,6 +295,18 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.1.37（2026-12-01）
+
+依第二輪外部審查意見第一批修訂碎片產生模型（處理對照見 `docs/衛星殘骸產生_系統架構_外部審查版.md` 第 0.1 節，Revision 3）：
+
+- `debris_engine.rs`
+  - 質量預算診斷：每次解體記 `mass_budget`（縮放前抽樣總質量 ÷ 母體或分配質量）與 `mass_budget_warn`（超出 0.5–1.5）；第一次解體另記 `l_max`；摘要加 `mass_budget_first`、`mass_budget_warn_events`
+  - `summary.model.legacy_defaults`：未指定 `dv_sigma_max`、沿用 API 舊預設截斷 1σ 時為 true
+  - `ejecta = none` 的事件加 `damage_modeled: false`，判定理由註明目標受損程度未建模
+- 碎片連鎖介面：結果摘要加質量預算列、「API 舊預設」與質量縮放標籤
+- 驗證腳本 `validate_debris.py` 明確指定全部物理參數；審查文件 Revision 3（質量預算案例、不確定性來源、驗證計畫、λ 定義）；開發文件更新 API
+- 操作手冊 v0.1.37
+
 ### v0.1.36（2026-11-27）
 
 依 2026-11-27 外部審查意見修訂碎片產生模型（處理對照見 `docs/衛星殘骸產生_系統架構_外部審查版.md` 第 0 節）：
