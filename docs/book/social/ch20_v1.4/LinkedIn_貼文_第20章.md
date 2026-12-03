@@ -45,7 +45,7 @@
 📖 線上閱讀第 20 章：
 https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=book&ch=20
 
-🔗 互動案例 Case 33（繁中／English／日本語）：
+🔗 互動案例 Case 33 更新：新增 SupGP 與 Space-Track TLE 公開資料實測（繁中／English／日本語）
 https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case33
 
 #太空態勢感知 #SpaceSituationalAwareness #低軌衛星 #Starlink #通訊韌性 #太空碎片 #國家安全 #台灣太空
@@ -84,7 +84,7 @@ The question for Taiwan is not "can we use Starlink?" but whether it can draw on
 📖 Read Chapter 20 online:
 https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=book&lang=en&ch=20
 
-🔗 Interactive Case 33 (Traditional Chinese / English / Japanese):
+🔗 Interactive Case 33, updated: now with a public-data check against SupGP and Space-Track TLEs (Traditional Chinese / English / Japanese)
 https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case33&lang=en
 
 The English edition is an AI-assisted translation; the Traditional Chinese original prevails.

@@ -14650,7 +14650,7 @@ def render_storymap_case33():
           ("受影響型號未公布，無法驗證", "対象の型式が非公表のため検証できない", "Affected models not disclosed, so it cannot be checked")],
          [("離軌以舊衛星為主", "軌道離脱は主に古い衛星", "The deorbit mainly involves older satellites"),
           ("🟡 資料吻合，未逐顆確認", "🟡 データは整合、1機ずつは未確認", "🟡 Consistent with data, not confirmed one by one"),
-          ("公告未指明型號；SupGP 中 12/01 後仍在下降的 779 顆有 96% 為 2020–2023 年發射（見⑥）", "発表は型式を示さず。SupGP で 12/01 以後も降下中の779機の96%が2020〜2023年打ち上げ（⑥参照）", "The announcement names no models; 96% of the 779 SupGP satellites still descending after 1 Dec launched in 2020–2023 (see ⑥)")],
+          ("公告未指明型號；SupGP 中 12/01 後仍在下降的 779 顆有 94% 為 2020–2023 年發射（見⑥）", "発表は型式を示さず。SupGP で 12/01 以後も降下中の779機の94%が2020〜2023年打ち上げ（⑥参照）", "The announcement names no models; 94% of the 779 SupGP satellites still descending after 1 Dec launched in 2020–2023 (see ⑥)")],
          [("離軌從 12/01 才開始", "軌道離脱は 12/01 に始まった", "The deorbit started on 1 Dec"),
           ("❌ 資料不支持", "❌ データは支持しない", "❌ Not supported by data"),
           ("TLE 顯示同時下降的顆數自 10 月中起加速，12/01 前已達約 815–830 顆（見⑥）", "TLE では同時降下数が10月中旬から加速し、12/01 以前に約815〜830機に達していた（⑥参照）", "TLEs show the number descending at once accelerating from mid-October and already about 815–830 before 1 Dec (see ⑥)")],
@@ -14701,9 +14701,9 @@ def render_storymap_case33():
 
 
     # ── ⑥ 公開資料實測：SupGP 與 TLE ────────────────────────────────────────
-    st.header(T3("⑥ 公開資料實測：SupGP 與 Space-Track TLE（2026-12-03 分析）",
-                 "⑥ 公開データによる検証：SupGP と Space-Track TLE（2026-12-03 分析）",
-                 "⑥ Checking public data: SupGP and Space-Track TLEs (analysis of 3 Dec 2026)"))
+    st.header(T3("⑥ 公開資料實測：SupGP 與 Space-Track TLE（2026-12-03 分析，12-04 更新）",
+                 "⑥ 公開データによる検証：SupGP と Space-Track TLE（2026-12-03 分析、12-04 更新）",
+                 "⑥ Checking public data: SupGP and Space-Track TLEs (analysis of 3 Dec 2026, updated 4 Dec)"))
     st.info(T3(
         "**結論**：資料支持「Starlink 正在大規模離軌，而且以舊衛星為主」，但不支持「從 12/01 才開始」。下降趨勢至少從 10 月中就在加速；12/01 的公告比較像是對外說明一項已經在進行的作業（本頁推論）。",
         "**結論**：データは「Starlink が大規模に軌道離脱を進めており、主に古い衛星である」ことを支持するが、「12/01 に始まった」ことは支持しない。降下の傾向は少なくとも10月中旬から加速している。12/01 の発表は、すでに進行中の作業を対外的に説明したものに近い（本ページの推論）。",
@@ -14724,13 +14724,13 @@ def render_storymap_case33():
     )
     st.markdown(T3(
         "12/01 後仍在下降的 779 顆：\n"
-        "- **以舊衛星為主**：96% 是 2020–2023 年發射（2021 年 175 顆、2022 年 336 顆、2023 年 200 顆），2024 年以後只有 47 顆。\n"
+        "- **以舊衛星為主**：94% 是 2020–2023 年發射（2021 年 175 顆、2022 年 336 顆、2023 年 200 顆），2024 年以後只有 47 顆。\n"
         "- **確實在離開工作軌道**：下降前多在 500–570 km 的工作軌道，目前 397 顆位於 400–450 km、165 顆在 400 km 以下，中位下降速率約 3–4 km/天。這是往再入方向走，不是在工作軌道之間調整高度。",
         "12/01 以後も降下中の779機：\n"
-        "- **主に古い衛星**：96%が2020〜2023年の打ち上げ（2021年175機、2022年336機、2023年200機）で、2024年以降は47機のみ。\n"
+        "- **主に古い衛星**：94%が2020〜2023年の打ち上げ（2021年175機、2022年336機、2023年200機）で、2024年以降は47機のみ。\n"
         "- **運用軌道を確かに離れつつある**：降下前は多くが500〜570 kmの運用軌道にあり、現在は397機が400〜450 km、165機が400 km未満。降下速度の中央値は1日約3〜4 km。運用軌道間の高度調整ではなく、再突入に向かう動きである。",
         "The 779 still descending after 1 Dec:\n"
-        "- **Mostly older satellites**: 96% launched in 2020–2023 (175 in 2021, 336 in 2022, 200 in 2023); only 47 launched in 2024 or later.\n"
+        "- **Mostly older satellites**: 94% launched in 2020–2023 (175 in 2021, 336 in 2022, 200 in 2023); only 47 launched in 2024 or later.\n"
         "- **Genuinely leaving operational orbits**: most sat in 500–570 km operational shells before descending; now 397 are at 400–450 km and 165 below 400 km, with a median descent rate of about 3–4 km/day. That is a path toward reentry, not a shift between operational altitudes.",
     ))
     st.markdown(T3(
@@ -14757,22 +14757,27 @@ def render_storymap_case33():
         "- **Possibly a different operation**: there was also a wave in June–July (about 700 satellites), possibly tied to another operation at the time, such as the plan to lower 4,400 Starlink satellites reported by Space.com; this has not been checked satellite by satellite.\n"
         "- **Final pre-reentry phase**: the number of satellites below 300 km has held at around 50 throughout, so the reentry pace is steady and did not jump on 1 Dec.",
     ))
+    st.markdown(T3(
+        "**12 月 4 日更新**：SupGP 存檔已補進 12 月 3 日的三次抓取（最晚軌道歷元 12-03 16:36 UTC）。本專案以自己的方法重算（用截至 12 月 2 日 18:15 的資料重算得 780 顆，與上表的 779 顆相符），加入新資料後：12/01 後仍以超過 1 km/天下降的有 770 顆，其中 94% 為 2020–2023 年發射，2024 年以後 44 顆；400 km 以下由 166 顆增為 180 顆，中位下降速率約每天 3.4 km。少掉的 17 顆都是下降速率放慢到每天 0.6–1.0 km、落到門檻以下，不是停止下降；新增的 7 顆中，有 3 顆 12/01 前持平、這次才越過門檻（NORAD 55928、56468、64117）。SupGP 全部 Starlink 中，低於 350 km 的由 222 顆增為 227 顆，低於 300 km 的維持在約 55 顆。\n\nSpace-Track SATCAT 的再入紀錄（DECAY 欄位）顯示，9 月至 11 月 Starlink 每週再入約 4–18 顆，多數週在 10–16 顆，12 月 1 日前後沒有跳升；12 月 2 日與 3 日各有 1 顆再入（STARLINK-3057、STARLINK-4422），正好是 SupGP 中消失的兩顆。SATCAT 登錄再入通常落後數天，本週數字還不完整。",
+        "**12月4日更新**：SupGP アーカイブに12月3日の取得3回分が加わった（最新の元期は12-03 16:36 UTC）。本プロジェクト独自の方法で再計算すると（12月2日18:15までのデータでは780機となり、上表の779機と一致する）、新データでは、12/01以後も1日1 km超で降下中の衛星は770機で、うち94%が2020〜2023年の打ち上げ、2024年以降は44機である。400 km未満は166機から180機に増え、降下速度の中央値は1日約3.4 kmである。外れた17機はいずれも降下速度が1日0.6〜1.0 kmに落ちてしきい値を下回っただけで、降下が止まったわけではない。新たに加わった7機のうち3機は12/01以前は横ばいで、今回初めてしきい値を超えた（NORAD 55928、56468、64117）。SupGP の Starlink 全体では、350 km未満が222機から227機に増え、300 km未満は約55機で横ばいである。\n\nSpace-Track SATCAT の再突入記録（DECAY 欄）では、9〜11月の Starlink の再突入は週約4〜18機、多くの週は10〜16機で、12月1日前後に急増はない。12月2日と3日に各1機が再突入した（STARLINK-3057、STARLINK-4422）。これは SupGP から消えた2機と一致する。SATCAT の再突入登録は通常数日遅れるため、今週の数は不完全である。",
+        "**Update, December 4**: the SupGP archive now includes three pulls on December 3 (latest epoch 12-03 16:36 UTC). Recomputing with this project's own method (which gives 780 on the data up to December 2, 18:15, matching the 779 above), the new data show 770 satellites still descending faster than 1 km/day after 12/01, 94% of them launched in 2020–2023 and 44 in 2024 or later; those below 400 km rose from 166 to 180, with a median descent rate of about 3.4 km per day. The 17 that dropped out all slowed to 0.6–1.0 km per day, just under the threshold, rather than stopping; of the 7 newcomers, 3 had been flat before 12/01 and have only now crossed the threshold (NORAD 55928, 56468, 64117). Across all Starlink satellites in SupGP, those below 350 km rose from 222 to 227, and those below 300 km held at about 55.\n\nSpace-Track SATCAT reentry records (the DECAY field) show Starlink reentries of about 4–18 a week from September to November, mostly 10–16, with no jump around December 1; one satellite reentered on each of December 2 and 3 (STARLINK-3057 and STARLINK-4422), exactly the two that vanished from SupGP. SATCAT usually logs reentries a few days late, so this week's count is incomplete.",
+    ))
     st.warning(T3(
         "**限制**\n"
         "- **無法逐顆對應**：SupGP 存檔目前只有一週，公告也沒有附名單，無法確認這約 800 顆就是公告中的 1,000 顆；只能說數量級與「以舊衛星為主」兩點吻合。\n"
         "- **下降不等於離軌**：少數可能只是調整高度。本頁以「已低於 450 km 且仍在下降」作為離軌跡象，這是推論，不是營運方確認。\n"
-        "- **資料缺口**：12-03 的兩次排程抓取沒有執行，最後一次是 12-02 18:15；Space-Track 最後一天（12-02）只收到約 6,100 顆，資料還不完整。\n\n"
-        "後續最直接的追蹤指標：每週新增的再入數（SATCAT 的 DECAY 欄位），以及 SupGP 中低於 350 km 的顆數是否上升。",
+        "- **資料缺口**：Space-Track 最後一天（12 月 2 日）只收到約 6,100 顆，週平均表的最後一列不完整；SupGP 存檔已補進 12 月 3 日的資料（當天 UTC 四次排程中有一次缺漏）。\n\n"
+        "後續最直接的追蹤指標，仍是每週新增的再入數（SATCAT 的 DECAY 欄位），以及 SupGP 中低於 350 km 的顆數是否上升；到 12 月 3 日為止，前者沒有跳升，後者小幅增加（222→227 顆）。",
         "**限界**\n"
         "- **1機ずつ対応づけられない**：SupGP アーカイブはまだ1週間分しかなく、発表にも名簿がないため、この約800機が発表の1,000機だとは確認できない。言えるのは、桁と「主に古い衛星」の2点が一致することだけである。\n"
         "- **降下＝軌道離脱ではない**：一部は高度調整にすぎない可能性がある。本ページは「450 km未満でなお降下中」を軌道離脱の兆候としているが、これは推論で、運用者の確認ではない。\n"
-        "- **データの欠落**：12-03 の定期取得2回が実行されず、最後の取得は 12-02 18:15。Space-Track の最終日（12-02）は約6,100機分しか届いておらず、データは不完全である。\n\n"
-        "今後の追跡で最も直接的な指標は、週ごとの新規再突入数（SATCAT の DECAY 欄）と、SupGP で350 km未満の機数が増えるかどうかである。",
+        "- **データの欠落**：Space-Track の最終日（12月2日）は約6,100機分しか届いておらず、週平均表の最終行は不完全である。SupGP アーカイブには12月3日分が加わった（同日 UTC の定期取得4回のうち1回が欠落）。\n\n"
+        "今後の追跡で最も直接的な指標は、引き続き週ごとの新規再突入数（SATCAT の DECAY 欄）と、SupGP で350 km未満の機数が増えるかどうかである。12月3日時点で、前者に急増はなく、後者はわずかに増えた（222→227機）。",
         "**Limitations**\n"
         "- **No one-to-one match**: the SupGP archive covers only one week and the announcement came with no list, so these ~800 cannot be confirmed as the announced 1,000; only the order of magnitude and the \"mostly older satellites\" pattern agree.\n"
         "- **Descending is not deorbiting**: a few may just be changing altitude. This page treats \"below 450 km and still descending\" as a sign of deorbit; that is an inference, not operator confirmation.\n"
-        "- **Data gaps**: the two scheduled pulls on 3 Dec did not run (last pull 2 Dec 18:15), and Space-Track's last day (2 Dec) had only about 6,100 Starlink satellites, so it is incomplete.\n\n"
-        "The most direct indicators to track next: weekly new reentries (the DECAY field in SATCAT), and whether the count of SupGP satellites below 350 km rises.",
+        "- **Data gaps**: Space-Track's last day (December 2) had only about 6,100 satellites, so the last row of the weekly table is incomplete; the SupGP archive now includes December 3 (one of that day's four scheduled pulls, in UTC, is missing).\n\n"
+        "The most direct indicators to track remain weekly new reentries (the DECAY field in SATCAT) and whether the count of SupGP satellites below 350 km rises; as of December 3, the first shows no jump and the second has risen slightly (222 → 227).",
     ))
 
     # ── ⑦ 意義 ───────────────────────────────────────────────────────────────
@@ -14792,9 +14797,9 @@ def render_storymap_case33():
         "The reporting also notes researchers' concern about pollution left in the atmosphere as satellites burn up; a mass deorbit brings that issue to the fore.",
     ))
     st.caption(T3(
-        f"外部來源：Starlink（X，{S['x']}）、The Register（{S['reg']}）、Spaceflight Now（{S['sfn']}）；延伸閱讀：PCMag（{S['pcmag']}）、FCC（{S['fcc']}）、Space.com〈SpaceX lowering orbits of 4,400 Starlink satellites for safety's sake〉。⑥的實測資料：CelesTrak SupGP（本專案存檔）與 Space-Track 公開 TLE。",
-        f"外部ソース：Starlink（X、{S['x']}）、The Register（{S['reg']}）、Spaceflight Now（{S['sfn']}）。参考：PCMag（{S['pcmag']}）、FCC（{S['fcc']}）、Space.com「SpaceX lowering orbits of 4,400 Starlink satellites for safety's sake」。⑥の検証データ：CelesTrak SupGP（本プロジェクトのアーカイブ）と Space-Track 公開 TLE。",
-        f"External sources: Starlink (X, {S['x']}), The Register ({S['reg']}), Spaceflight Now ({S['sfn']}); further reading: PCMag ({S['pcmag']}), FCC ({S['fcc']}), Space.com, \"SpaceX lowering orbits of 4,400 Starlink satellites for safety's sake\". Data for ⑥: CelesTrak SupGP (this project's archive) and public Space-Track TLEs.",
+        f"外部來源：Starlink（X，{S['x']}）、The Register（{S['reg']}）、Spaceflight Now（{S['sfn']}）；延伸閱讀：PCMag（{S['pcmag']}）、FCC（{S['fcc']}）、Space.com〈SpaceX lowering orbits of 4,400 Starlink satellites for safety's sake〉。⑥的實測資料：CelesTrak SupGP（本專案存檔）、Space-Track 公開 TLE 與 SATCAT 再入紀錄。",
+        f"外部ソース：Starlink（X、{S['x']}）、The Register（{S['reg']}）、Spaceflight Now（{S['sfn']}）。参考：PCMag（{S['pcmag']}）、FCC（{S['fcc']}）、Space.com「SpaceX lowering orbits of 4,400 Starlink satellites for safety's sake」。⑥の検証データ：CelesTrak SupGP（本プロジェクトのアーカイブ）、Space-Track 公開 TLE と SATCAT 再突入記録。",
+        f"External sources: Starlink (X, {S['x']}), The Register ({S['reg']}), Spaceflight Now ({S['sfn']}); further reading: PCMag ({S['pcmag']}), FCC ({S['fcc']}), Space.com, \"SpaceX lowering orbits of 4,400 Starlink satellites for safety's sake\". Data for ⑥: CelesTrak SupGP (this project's archive), public Space-Track TLEs and SATCAT reentry records.",
     ))
 
 
