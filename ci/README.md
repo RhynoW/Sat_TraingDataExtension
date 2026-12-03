@@ -12,6 +12,13 @@
 > 失敗只警告、不影響前面已完成的 SatDashboard 發布；可單獨重跑
 > `python ci/sync_maneuver_dataset.py`（`--dry-run` 只統計新增列數）。
 
+> **2026-12-03 更新**：併入 Formosa SDA（`..\RPO_Watch`，https://rhynowu-formosa-sda.hf.space ）。
+> `download_tle_unified.bat` 現為 7 步：第 4 步每次以本機 `space_db.duckdb` 補跑每日接近篩檢到今天
+> （`run_daily.py`，每補一天約 1.2 分鐘）；帶 `publish` 時第 7 步匯出快照、上傳私有 Dataset
+> `RhynoWu/internal-briefing-data` 並重啟 Space（`deploy/publish.py --data-only`）。
+> 需要 scipy，`.venv` 沒有，預設用系統 Python 3.13，可先 `set RPO_PY=...` 指定。
+> 兩步失敗都只警告；第 4 步沒完成時第 7 步自動略過，避免上傳舊快照。
+
 ## 用法（本機執行，需要本機 `.env` 已有效的 Space-Track 帳密、且已 `hf auth login`）
 
 ```
