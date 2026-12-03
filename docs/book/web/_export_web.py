@@ -1,10 +1,13 @@
-"""把 v1.0 送審版全書匯出為線上閱讀用內容（data/book/），供 book_reader.py 讀取。
+"""把 v1.4 全書匯出為線上閱讀用內容（data/book/），供 book_reader.py 讀取。
 
 用法：python docs/book/web/_export_web.py
-- 來源：docs/book/v1.0_送審版/全書_送審版_v1.3.md（已合併、已驗收的全書）
+      加 --keep-ext：不重新匯出延伸篇 S1–S3，沿用 data/book/chapters/S*.md（延伸篇初稿修訂中時用）。
+- 來源：docs/book/v1.4/全書_v1.4.md（v1.4 新增第 20 章，原第 20、21 章順延為第 21、22 章）；
+  圖檔基準仍為 docs/book/v1.0_送審版/img（與 _build_book.py --v14 相同）。
+- v1.4 新增圖（../v1.4/img/，第 20 章圖 20-1～20-5）著作權歸屬未確認，線上版不轉載，改為圖說方框。
 - 輸出：data/book/book.json、data/book/chapters/NN.md、data/book/img/…（圖片縮至寬 1,600 像素以內）
 - 中央氣象署圖檔（img/cwa/）網站載明「非經授權禁止轉載」，線上版不轉載，改為連到原產品頁的說明。
-- 延伸模擬篇 S1–S3（docs/book/sim_chapters/S*_初稿.md）排在第 21 章之後、附錄之前（與 _build_book.py --with-ext 相同），
+- 延伸模擬篇 S1–S3（docs/book/sim_chapters/S*_初稿.md）排在第 22 章之後、附錄之前（與 _build_book.py --with-ext 相同），
   章號 S1–S3，圖片放在 data/book/img/ext/。
 """
 import json
@@ -17,7 +20,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
 BOOK = ROOT / "docs" / "book" / "v1.0_送審版"
-SRC = BOOK / "全書_送審版_v1.3.md"
+SRC = ROOT / "docs" / "book" / "v1.4" / "全書_v1.4.md"
 OUT = ROOT / "data" / "book"
 MAXW = 1600
 EXT_DIR = ROOT / "docs" / "book" / "sim_chapters"
@@ -33,7 +36,7 @@ I18N_META = {
            "宇宙状況把握の基礎：低軌道通信衛星の軌道異常と宇宙事象のインテリジェント検出",
            "表紙写真：NASA（iss036e024096）、国際宇宙ステーション第36次長期滞在クルー Karen Nyberg 撮影、2013-07-22 16:44:23 UTC、夜の台湾"),
 }
-META = {"author": "Sat_Dashboard", "version": "v1.3", "date": "2026.11.19", "copyright": "©Sat_Dashboard", "license": "請來信洽詢"}
+META = {"author": "Sat_Dashboard", "version": "v1.4", "date": "2026.12.03", "copyright": "©Sat_Dashboard", "license": "請來信洽詢"}
 
 
 def web_image(rel: str) -> str:
@@ -61,6 +64,17 @@ def convert(md: str) -> str:
     out, i = [], 0
     while i < len(lines):
         l = lines[i]
+        m14 = re.match(r"^!\[([^\]]*)\]\(\.\./v1\.4/img/[^)]+\)\s*$", l)
+        if m14:
+            # v1.4 新增圖（著作權歸屬未確認）：跳過圖片行，圖說改為方框
+            j = i + 1
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            label = m14.group(1)
+            cap = lines[j].replace(label + "　", "", 1) if j < len(lines) else ""
+            out += [f"> **{label}（線上版未轉載；著作權歸屬未確認）**　{cap}", ""]
+            i = j + 1
+            continue
         m = re.match(r"^!\[([^\]]*)\]\((img/[^)]+)\)\s*$", l)
         if m and m.group(2).startswith("img/cwa/"):
             # 跳過圖片行與緊接的圖說（兩行），改為連結說明
@@ -90,13 +104,17 @@ def main():
     k = re.search(r"^# 附錄", text, re.M).start()
     body, appx = text[:k], text[k:]
     parts = [p for p in re.split(r"^(?=# 第 \d+ 章)", body, flags=re.M) if p.strip()]
-    assert len(parts) == 21, len(parts)
+    assert len(parts) == 22, len(parts)
     toc = []
     for n, p in enumerate(parts, 1):
         title = p.split("\n", 1)[0][2:].strip()
         (OUT / "chapters" / f"{n:02d}.md").write_text(convert(p), encoding="utf-8")
         toc.append({"id": f"{n:02d}", "title": title})
     for cid in EXT_IDS:                                            # 延伸模擬篇
+        if "--keep-ext" in sys.argv:                               # 沿用已匯出的延伸篇（初稿修訂中時用）
+            title = (OUT / "chapters" / f"{cid}.md").read_text(encoding="utf-8").split("\n", 1)[0][2:].strip()
+            toc.append({"id": cid, "title": title})
+            continue
         f = next(EXT_DIR.glob(f"{cid}_*_初稿.md"))
         p = f.read_text(encoding="utf-8").replace("](img/", "](img/ext/")
         title = p.split("\n", 1)[0][2:].strip()
