@@ -276,6 +276,12 @@ L: dict[str, dict[str, str]] = {
     "storymap_case32_card_desc": {"zh": "從 Orbital Watch 的單向非機密簡報，到 JCO 發布的 NOTSO、邀請制可含機密的 CIC，以及付費會員制的 Space ISAC——比較四者的參與門檻、資訊等級與角色，並說明 TraCSS 與它們的差異、機密共享的制度難題，以及公開 TLE 機動偵測在「非機密早期預警」層的位置與限制。",
                                   "ja": "Orbital Watch の一方向の非機密ブリーフから、JCO が出す NOTSO、招待制で機密を含みうる CIC、有料会員制の Space ISAC まで——4 つの参加条件・情報区分・役割を比べ、TraCSS との違い、機密共有の制度的課題、そして公開 TLE による機動検出が「非機密の早期警戒」層で占める位置と限界を説明する。",
                                   "en": "From Orbital Watch's one-way unclassified briefings to JCO's NOTSOs, the invitation-only and possibly classified CIC, and the paid-membership Space ISAC — comparing entry bars, classification levels and roles, how TraCSS differs, the institutional hurdles of classified sharing, and where public-TLE maneuver detection fits (and falls short) in the unclassified early-warning layer."},
+    "storymap_case33_card_title": {"zh": "案例三十三：Starlink 主動下令約 1,000 顆衛星受控離軌——提高安全標準，還是另有布局？",
+                                   "ja": "事例三十三：Starlink が約1,000機の衛星に制御落下を自ら指示——安全基準の引き上げか、別の狙いか？",
+                                   "en": "Case 33: Starlink Orders About 1,000 Satellites into Controlled Deorbit — A Higher Safety Bar, or Something More?"},
+    "storymap_case33_card_desc": {"zh": "SpaceX 要求每顆 Starlink 衛星都必須與地面保持持續聯繫，做不到的約 1,000 顆分批受控離軌，下降時仍避撞、再入落在公海。宣布時間落在 FCC 核准 100 萬顆 Starmind 並暫緩 600 km 以上替代處置方式的 6–7 天後——整理時間線，區分已報導的事實與「回應 FCC」「法規護城河」等推論，並說明它在公開 TLE 上會留下什麼痕跡。",
+                                  "ja": "SpaceX はすべての Starlink 衛星に地上との常時接続を求め、満たせない約1,000機を段階的に制御落下させる。降下中も衝突回避を続け、再突入は公海上。発表は FCC が100万機の Starmind を承認し600 km以上の代替廃棄方法を保留した6〜7日後——時系列を整理し、報道された事実と「FCC への対応」「規制の堀」などの推論を区別し、公開 TLE に残る痕跡を説明する。",
+                                  "en": "SpaceX now requires every Starlink satellite to keep continuous contact with the ground; the roughly 1,000 that cannot will be deorbited in controlled batches, dodging conjunctions on the way down and reentering over open ocean. It came 6–7 days after the FCC approved 1 million Starmind satellites and deferred alternative disposal above 600 km — a timeline, a split between reported facts and inferences such as \"a response to the FCC\" or \"a regulatory moat\", and what it should look like in public TLEs."},
 
     # ── 資料後端 bootstrap ───────────────────────────────────────────────────
     "warn_hf_secret": {"zh": "HF secret 建立提示（private repo 才需要）：{e}",
@@ -1915,7 +1921,7 @@ def render_storymap_landing():
             st.session_state["storymap_case"] = "case13"
             st.rerun()
 
-    for _n in range(14, 33):
+    for _n in range(14, 34):
         _card = st.container(border=True)
         with _card:
             st.subheader(t(f"storymap_case{_n}_card_title"))
@@ -14483,6 +14489,186 @@ def render_storymap_case32():
     ))
 
 
+# --- render_storymap_case33 ---
+_CASE33_SRC = {
+    "x": "https://x.com/Starlink/status/2127899959060222013",
+    "reg": "https://www.theregister.com/offbeat/2026/12/02/starlink-raises-the-safety-bar-sending-1000-satellites-back-to-earth/5314032",
+    "pcmag": "https://www.pcmag.com/news/another-mass-burn-starlink-to-deorbit-about-1000-satellites",
+    "fcc": "https://www.fcc.gov/document/fcc-authorizes-1-million-satellites-data-centers-space-0",
+    "sfn": "https://spaceflightnow.com/2026/11/26/fcc-green-lights-spacexs-plan-to-launch-1-million-starmind-data-center-satellites/",
+    "game": "https://rhynowu-atrdc-satdashboard-i18n.hf.space/game",
+}
+
+
+def render_storymap_case33():
+    if st.button(t("storymap_back"), key="back_from_case33"):
+        st.session_state["storymap_case"] = None
+        st.rerun()
+    S = _CASE33_SRC
+
+    st.title(T3(
+        "案例三十三：Starlink 主動下令約 1,000 顆衛星受控離軌——提高安全標準，還是另有布局？",
+        "事例三十三：Starlink が約1,000機の衛星に制御落下を自ら指示——安全基準の引き上げか、別の狙いか？",
+        "Case 33: Starlink Orders About 1,000 Satellites into Controlled Deorbit — A Higher Safety Bar, or Something More?",
+    ))
+    st.subheader(T3(
+        "SpaceX 要求每顆 Starlink 衛星都必須與地面保持持續聯繫，做不到的約 1,000 顆將分批受控離軌。時間點落在 FCC 核准 100 萬顆 Starmind 之後幾天——哪些是事實，哪些只是推論？",
+        "SpaceX はすべての Starlink 衛星に地上との常時接続を求め、満たせない約1,000機を段階的に制御落下させる。FCC が100万機の Starmind を承認した数日後というタイミング——どこまでが事実で、どこからが推論か？",
+        "SpaceX now requires every Starlink satellite to keep continuous contact with the ground, and the roughly 1,000 that cannot will be deorbited in controlled batches. It came days after the FCC approved 1 million Starmind satellites — which parts are fact, and which are inference?",
+    ))
+    st.info(T3(
+        f"**資料口徑**：Starlink 原始貼文（[X]({S['x']})）本專案無法直接讀取，內容以 [The Register]({S['reg']})（2026-12-02）的轉述為準；"
+        f"FCC 核准內容以 [Spaceflight Now]({S['sfn']})（2026-11-26，引用 FCC 命令 DA-26-1273A1）為準。[PCMag]({S['pcmag']}) 與 [FCC 公告頁]({S['fcc']}) 列為延伸閱讀，本頁未引用其中內容。"
+        "以上皆為他方口徑，本專案未獨立查證；本頁的判讀與推論另行標示。",
+        f"**データの基準**：Starlink の元投稿（[X]({S['x']})）は本プロジェクトから直接読めないため、[The Register]({S['reg']})（2026-12-02）の引用に基づく。"
+        f"FCC の承認内容は [Spaceflight Now]({S['sfn']})（2026-11-26、FCC 命令 DA-26-1273A1 を引用）に基づく。[PCMag]({S['pcmag']}) と [FCC の公表ページ]({S['fcc']}) は参考資料として挙げ、本ページでは内容を引用していない。"
+        "いずれも他者の基準で、本プロジェクトは独自に検証していない。本ページの判読と推論は別に示す。",
+        f"**Data basis**: this project could not read Starlink's original post ([X]({S['x']})) directly, so its content follows [The Register]({S['reg']})'s account (2 Dec 2026). "
+        f"The FCC approval follows [Spaceflight Now]({S['sfn']}) (26 Nov 2026, citing FCC order DA-26-1273A1). [PCMag]({S['pcmag']}) and the [FCC announcement page]({S['fcc']}) are listed as further reading; nothing on this page is quoted from them. "
+        "All of these are third-party statements this project has not independently verified; this page's own reading and inferences are labeled separately.",
+    ))
+
+    # ── ① 發生了什麼 ─────────────────────────────────────────────────────────
+    st.header(T3("① 發生了什麼", "① 何が起きたのか", "① What happened"))
+    st.markdown(T3(
+        "- **規模**：約 1,000 顆（The Register 寫「approximately 1,000」，未給精確數字）。\n"
+        "- **原因**：Starlink 提高安全標準，要求所有衛星都必須與地面保持持續聯繫；不符合的衛星將離軌。這是 SpaceX 自己的艦隊安全更新，報導沒有提到任何主管機關的要求。\n"
+        "- **怎麼降**：Starlink 表示，這些衛星在下降過程中會持續主動避撞，並把再入地點規劃在遠離有人島嶼的公海上空；所有 Starlink 衛星都設計為再入時完全燒毀。\n"
+        "- **沒說的**：Starlink 沒有公布時間表，也沒有說明受影響的是哪些型號；The Register 詢問後 SpaceX 未回覆。\n"
+        "- **艦隊規模**：The Register 稱目前在軌運作衛星約 17,000 顆，其中略多於 11,000 顆是 Starlink；Spaceflight Now 引述 Jonathan McDowell 的統計為將近 11,200 顆。約 1,000 顆大約是 Starlink 在軌數量的 9%（本頁換算）。",
+        "- **規模**：約1,000機（The Register は「approximately 1,000」と書き、正確な数は示していない）。\n"
+        "- **理由**：Starlink は安全基準を引き上げ、すべての衛星に地上との常時接続を求めた。満たさない衛星は軌道離脱させる。SpaceX 自身のフリート安全更新で、報道には規制当局の要求への言及はない。\n"
+        "- **降ろし方**：Starlink によれば、これらの衛星は降下中も能動的な衝突回避を続け、再突入は有人の島から離れた公海上空を狙う。すべての Starlink 衛星は再突入時に完全に燃え尽きる設計である。\n"
+        "- **明かされていないこと**：Starlink は時間表も対象の型式も公表していない。The Register の問い合わせに SpaceX は回答していない。\n"
+        "- **フリート規模**：The Register によれば現在運用中の衛星は約17,000機で、そのうち11,000機強が Starlink。Spaceflight Now は Jonathan McDowell の集計として約11,200機を挙げる。約1,000機は Starlink の在軌数の約9%にあたる（本ページの換算）。",
+        "- **Scale**: about 1,000 satellites (The Register says \"approximately 1,000\" and gives no exact count).\n"
+        "- **Reason**: Starlink raised its safety criteria to require every satellite to keep continuous contact with the ground; those that do not meet it will be deorbited. It is SpaceX's own fleet-safety update; the reporting mentions no regulator requiring it.\n"
+        "- **How they come down**: Starlink says the satellites will keep active collision avoidance throughout descent, with reentries targeted over the open ocean away from populated islands; all Starlink satellites are designed to fully demise on reentry.\n"
+        "- **What was not said**: Starlink gave no timeline and did not identify the satellite models affected; SpaceX did not respond to The Register's questions.\n"
+        "- **Fleet size**: The Register puts active satellites in orbit at roughly 17,000, just over 11,000 of them Starlink; Spaceflight Now cites Jonathan McDowell's count of nearly 11,200. About 1,000 is roughly 9% of Starlink's on-orbit fleet (this page's arithmetic).",
+    ))
+    st.warning(T3(
+        "**不是「一個下午燒掉 1,000 顆」**：這是沒有公布時間表、分批進行的受控離軌。每顆衛星要先降低軌道，再由大氣阻力完成再入，整個過程會延續一段時間。",
+        "**「一日の午後に1,000機を燃やす」のではない**：時間表の公表されていない、段階的な制御落下である。各衛星はまず軌道を下げ、その後大気抵抗で再突入するため、過程はしばらく続く。",
+        "**Not \"1,000 satellites burned up in one afternoon\"**: this is a batched, controlled deorbit with no published timeline. Each satellite first lowers its orbit, then drag completes the reentry, so the process plays out over time.",
+    ))
+
+    # ── ② 時間線 ─────────────────────────────────────────────────────────────
+    st.header(T3("② 時間線：FCC 核准與離軌宣布", "② 時系列：FCC の承認と軌道離脱の発表", "② Timeline: the FCC approval and the deorbit announcement"))
+    _case32_table(
+        [("日期", "日付", "Date"), ("事件", "出来事", "Event"), ("出處", "出典", "Source")],
+        [[("2026-01-30", "2026-01-30", "30 Jan 2026"),
+          ("SpaceX 向 FCC 申請最多 100 萬顆 Starmind 軌道資料中心衛星", "SpaceX が FCC に最大100万機の Starmind 軌道データセンター衛星を申請", "SpaceX petitions the FCC for up to 1 million Starmind orbital data-center satellites"),
+          ("Spaceflight Now", "Spaceflight Now", "Spaceflight Now")],
+         [("2026-11-25", "2026-11-25", "25 Nov 2026"),
+          ("FCC 有條件核准：殼層每層 50 km、高度 500–1,002 km，傾角 30° 與太陽同步；里程碑為 2033-11-25 首顆部署、2038-11-25 部署 50%、2040-11-25 全數部署",
+           "FCC が条件付きで承認：各シェル幅50 km、高度500〜1,002 km、傾斜角30°と太陽同期。マイルストーンは2033-11-25に初号機、2038-11-25に50%、2040-11-25に全機",
+           "FCC conditionally approves: 50 km-wide shells at 500–1,002 km, 30° and sun-synchronous inclinations; milestones are first satellite by 25 Nov 2033, 50% by 25 Nov 2038, full constellation by 25 Nov 2040"),
+          ("Spaceflight Now（引 FCC 命令）", "Spaceflight Now（FCC 命令を引用）", "Spaceflight Now (citing the FCC order)")],
+         [("2026-11-25", "2026-11-25", "25 Nov 2026"),
+          ("同一命令暫緩 SpaceX 以「非大氣再入」方式（例如送入日心軌道）處置衛星的豁免請求：SpaceX 提供的資訊不足以判斷是否合規；部署任何不以大氣再入處置的 Starmind 衛星前，須先申請修改授權。Spaceflight Now 指出這會影響 600 km 以上運作的衛星",
+           "同じ命令で、大気再突入以外（例：太陽周回軌道への投入）の廃棄方法に関する SpaceX の免除申請を保留：適合性を判断する情報が不足しているため。大気再突入で廃棄しない Starmind 衛星を配備する前に、認可の変更申請が必要。Spaceflight Now は高度600 km以上で運用する衛星に影響すると指摘",
+           "The same order defers SpaceX's waiver request for disposal other than atmospheric reentry (e.g. heliocentric orbits): SpaceX had not provided enough information to determine compliance, and before deploying any Starmind satellite not disposed of by reentry it must apply to modify the authorization. Spaceflight Now notes this affects satellites operating above 600 km"),
+          ("Spaceflight Now（引 FCC 命令）", "Spaceflight Now（FCC 命令を引用）", "Spaceflight Now (citing the FCC order)")],
+         [("2026-12-01／02", "2026-12-01／02", "1/2 Dec 2026"),
+          ("Starlink 宣布約 1,000 顆衛星受控離軌（X 貼文日期本專案無法直接確認；The Register 報導刊於 12-02）",
+           "Starlink が約1,000機の制御落下を発表（X 投稿の日付は本プロジェクトで直接確認できない。The Register の記事は12-02付）",
+           "Starlink announces controlled deorbit of about 1,000 satellites (this project could not confirm the X post's date directly; The Register's report is dated 2 Dec)"),
+          ("The Register", "The Register", "The Register")]],
+    )
+    st.markdown(T3(
+        "兩件事相隔約 6–7 天，時間點確實敏感。但 Starlink 的說法只提到安全標準，報導中沒有任何官方說法把離軌和 FCC 的核准或暫緩連在一起。",
+        "両者の間隔は約6〜7日で、タイミングは確かに微妙である。ただし Starlink の説明は安全基準にしか触れておらず、報道には軌道離脱を FCC の承認や保留と結びつける公式の説明はない。",
+        "The two events are about 6–7 days apart, so the timing is sensitive. But Starlink's statement mentions only its safety criteria, and nothing official in the reporting links the deorbit to the FCC approval or deferral.",
+    ))
+
+    # ── ③ 事實與推論 ─────────────────────────────────────────────────────────
+    st.header(T3("③ 已證實的事實 vs 合理推論", "③ 確認された事実と妥当な推論", "③ Established facts vs reasonable inferences"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("目前狀態", "現状", "Status"), ("依據", "根拠", "Basis")],
+        [[("約 1,000 顆因無法持續與地面聯繫而離軌", "地上との常時接続ができない約1,000機を軌道離脱", "About 1,000 satellites deorbited for lacking continuous ground contact"),
+          ("✅ 已報導（他方口徑）", "✅ 報道あり（他者の基準）", "✅ Reported (third-party)"),
+          ("Starlink 貼文，經 The Register 轉述", "Starlink の投稿（The Register の引用）", "Starlink's post as quoted by The Register")],
+         [("下降時持續避撞、再入落在公海", "降下中も衝突回避、再突入は公海上", "Collision avoidance during descent, reentry over open ocean"),
+          ("✅ 已報導（他方口徑）", "✅ 報道あり（他者の基準）", "✅ Reported (third-party)"),
+          ("同上", "同上", "Same")],
+         [("FCC 暫緩 600 km 以上的替代處置方式", "FCC が600 km以上の代替廃棄方法を保留", "FCC deferred alternative disposal above 600 km"),
+          ("✅ 已報導（他方口徑）", "✅ 報道あり（他者の基準）", "✅ Reported (third-party)"),
+          ("Spaceflight Now 引 FCC 命令；「600 km 以上」為該報導的說明", "Spaceflight Now が FCC 命令を引用。「600 km以上」は同記事の説明", "Spaceflight Now citing the FCC order; \"above 600 km\" is the article's gloss")],
+         [("離軌是對 FCC 的回應", "軌道離脱は FCC への対応である", "The deorbit is a response to the FCC"),
+          ("❓ 未證實", "❓ 未確認", "❓ Unconfirmed"),
+          ("沒有官方說法；只有時間相近", "公式説明はなく、時期が近いだけ", "No official statement; only the timing")],
+         [("建立「法規護城河」：以高標準墊高競爭對手門檻", "「規制の堀」を築く：高い基準で競合のハードルを上げる", "Building a \"regulatory moat\" by raising the bar for rivals"),
+          ("🟡 推論", "🟡 推論", "🟡 Inference"),
+          ("市場評論的解讀，無直接證據", "市場の論評による解釈で、直接の証拠はない", "Commentary, no direct evidence")],
+         [("為下一代衛星騰出軌道與頻率", "次世代衛星のために軌道と周波数を空ける", "Freeing orbits and spectrum for next-generation satellites"),
+          ("🟡 推論", "🟡 推論", "🟡 Inference"),
+          ("受影響型號未公布，無法驗證", "対象の型式が非公表のため検証できない", "Affected models not disclosed, so it cannot be checked")],
+         [("一個下午燒毀 1,000 顆", "一日の午後に1,000機が燃え尽きる", "1,000 satellites burned up in one afternoon"),
+          ("❌ 不正確", "❌ 不正確", "❌ Inaccurate"),
+          ("分批進行、未公布時間表", "段階的に実施、時間表は非公表", "Batched, no published timeline")]],
+    )
+
+    # ── ④ 為什麼「持續聯繫」是安全問題 ───────────────────────────────────────
+    st.header(T3("④ 為什麼「與地面持續聯繫」是碎片安全問題", "④ なぜ「地上との常時接続」がデブリ安全の問題なのか", "④ Why \"continuous contact with the ground\" is a debris-safety issue"))
+    st.markdown(T3(
+        "衛星失聯後就無法執行避撞，也無法在任務結束時主動離軌；就碰撞風險而言，它和一顆失效衛星沒有差別。"
+        "巨型星座的長期風險，主要來自這些無法控制的物體：運作中的衛星可以彼此協調、互相閃避，失效的不行。\n\n"
+        f"本專案 Sat_Dashboard 線上版的「百萬顆衛星：長期風險與管控」模擬器（[{S['game']}]({S['game']})）用平均場模型比較不同管控情境。"
+        "依模型的簡單算術：100 萬顆、壽命 5 年，每年約 20 萬顆退役；離軌成功率 90% 時每年留下 2 萬顆失效衛星，99% 時 2,000 顆，99.9% 時 200 顆。"
+        "主動把失聯風險高的衛星提早降下來，等於直接減少未來的失效衛星；這和 Starlink 這次說法的方向一致（本頁判讀）。",
+        "衛星が通信を失うと衝突回避も運用終了時の能動的な軌道離脱もできず、衝突リスクの面では故障衛星と変わらない。"
+        "巨大コンステレーションの長期リスクは主にこうした制御できない物体から生じる。運用中の衛星は互いに調整して回避できるが、故障衛星はできない。\n\n"
+        f"本プロジェクトの Sat_Dashboard オンライン版「100万機衛星：長期リスクと管理」シミュレーター（[{S['game']}]({S['game']})）は平均場モデルで管理シナリオを比較する。"
+        "モデルの単純な計算では、100万機・寿命5年なら毎年約20万機が退役する。軌道離脱の成功率が90%なら毎年2万機、99%なら2,000機、99.9%なら200機の故障衛星が残る。"
+        "通信喪失のリスクが高い衛星を早めに降ろすことは、将来の故障衛星を直接減らすことになり、今回の Starlink の説明と方向が一致する（本ページの判読）。",
+        "Once a satellite loses contact it can neither dodge conjunctions nor deorbit itself at end of life; for collision risk it is no different from a dead satellite. "
+        "The long-term risk of a mega-constellation comes mainly from such uncontrollable objects: active satellites can coordinate and avoid each other, dead ones cannot.\n\n"
+        f"This project's Sat_Dashboard online \"Million satellites: long-term risk and governance\" simulator ([{S['game']}]({S['game']})) compares governance scenarios with a mean-field model. "
+        "Simple arithmetic from the model: 1 million satellites with 5-year lives means about 200,000 retirements a year; at 90% disposal success, 20,000 dead satellites are left each year, at 99% 2,000, at 99.9% 200. "
+        "Bringing down satellites at high risk of losing contact early directly reduces future derelicts, which matches the direction of Starlink's stated rationale (this page's reading).",
+    ))
+
+    # ── ⑤ 在 TLE 上會看到什麼 ────────────────────────────────────────────────
+    st.header(T3("⑤ 在公開 TLE 上會看到什麼", "⑤ 公開 TLE には何が現れるか", "⑤ What it should look like in public TLEs"))
+    st.markdown(T3(
+        "以下為本專案依過去 Starlink 離軌行為的推論，尚待之後的 TLE 驗證：\n"
+        "- **主動降軌階段**：半長軸持續下降、下降速率明顯快於同高度的自然衰減，機動偵測的規則通道可能把它判成機動（見案例五「主動機動與大氣阻力」）。\n"
+        "- **批次特徵**：若同一軌道面多顆衛星同時開始降軌，會出現案例六所說的「一次調整一整批」。\n"
+        "- **訓練標籤**：受控離軌是真實的主動機動，但不是在軌調整；若要拿來當機動標籤，需要另外標記，以免混入在軌維持的類別。\n"
+        "- **編目變化**：數週到數月內，這些衛星會陸續再入並從在軌目錄中移除；確切節奏要看 Starlink 實際的降軌速度。",
+        "以下は過去の Starlink の軌道離脱から本プロジェクトが推論したもので、今後の TLE で検証が必要である：\n"
+        "- **能動的な降下段階**：軌道長半径が下がり続け、同じ高度の自然減衰より明らかに速い。機動検出のルール経路が機動と判定する可能性がある（事例五「能動機動と大気抵抗」参照）。\n"
+        "- **一括の特徴**：同じ軌道面の複数機が同時に降下を始めれば、事例六の「一度に一群を調整」が現れる。\n"
+        "- **学習ラベル**：制御落下は本物の能動機動だが軌道上の調整ではない。機動ラベルに使うなら別に印を付け、軌道維持のクラスに混ぜないようにする必要がある。\n"
+        "- **カタログの変化**：数週間から数か月のうちに、これらの衛星は順次再突入し在軌カタログから外れる。正確なペースは Starlink の実際の降下速度による。",
+        "The following is this project's inference from past Starlink deorbits and still needs checking against future TLEs:\n"
+        "- **Active lowering**: semi-major axis falls steadily and clearly faster than natural decay at the same altitude, so the detector's rule channel may flag it as a maneuver (see Case 5, \"active maneuvers vs atmospheric drag\").\n"
+        "- **Batch signature**: if several satellites in one plane start lowering together, it shows up as the \"whole batch adjusted at once\" pattern from Case 6.\n"
+        "- **Training labels**: a controlled deorbit is a genuine active maneuver but not station-keeping; if used as a maneuver label it should be tagged separately so it does not mix into the station-keeping class.\n"
+        "- **Catalog changes**: over weeks to months these satellites will reenter and drop out of the on-orbit catalog; the exact pace depends on how fast Starlink actually lowers them.",
+    ))
+
+    # ── ⑥ 意義 ───────────────────────────────────────────────────────────────
+    st.header(T3("⑥ 重點", "⑥ 要点", "⑥ Takeaways"))
+    st.success(T3(
+        "這次宣布顯示 SpaceX 有能力對大型低軌星座做主動、分批的管理：自訂標準、找出不合格的衛星、受控降下。"
+        "至於「回應 FCC」「法規護城河」「為下一代騰位」，目前都只是合理推論，不是已證實的事實。"
+        "另外，報導也提到研究人員關切衛星再入燒毀時留在大氣中的污染物；大規模離軌把這個問題帶到檯面上。",
+        "今回の発表は、SpaceX が大規模な低軌道コンステレーションを能動的・段階的に管理できることを示した：自ら基準を定め、基準を満たさない衛星を特定し、制御して降ろす。"
+        "「FCC への対応」「規制の堀」「次世代のための場所づくり」は、現時点ではいずれも妥当な推論にとどまり、確認された事実ではない。"
+        "また報道は、衛星が再突入で燃え尽きる際に大気に残る汚染物質への研究者の懸念にも触れている。大規模な軌道離脱はこの問題を表に出した。",
+        "The announcement shows SpaceX can manage a large LEO constellation actively and in batches: set its own standard, find the satellites that fail it, and bring them down under control. "
+        "\"A response to the FCC\", \"a regulatory moat\" and \"making room for the next generation\" all remain reasonable inferences, not established facts. "
+        "The reporting also notes researchers' concern about pollution left in the atmosphere as satellites burn up; a mass deorbit brings that issue to the fore.",
+    ))
+    st.caption(T3(
+        f"外部來源：Starlink（X，{S['x']}）、The Register（{S['reg']}）、Spaceflight Now（{S['sfn']}）；延伸閱讀：PCMag（{S['pcmag']}）、FCC（{S['fcc']}）。",
+        f"外部ソース：Starlink（X、{S['x']}）、The Register（{S['reg']}）、Spaceflight Now（{S['sfn']}）。参考：PCMag（{S['pcmag']}）、FCC（{S['fcc']}）。",
+        f"External sources: Starlink (X, {S['x']}), The Register ({S['reg']}), Spaceflight Now ({S['sfn']}); further reading: PCMag ({S['pcmag']}), FCC ({S['fcc']}).",
+    ))
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 # StoryMap 獨立進入點（2026-09-10 新增）：網址帶 ?mode=storymap（可選 &case=case3..case7）
@@ -14493,7 +14679,7 @@ if "app_mode_v" not in st.session_state and _qp.get("mode") in ("tool", "storyma
 if "storymap_case" not in st.session_state and _qp.get("case") in (
         "case3", "case4", "case5", "case6", "case7", "case8", "case9", "case10", "case1", "case2",
         "case11", "case12", "case13", "case14", "case15", "case16", "case17", "case18", "case19", "case20",
-        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32"):
+        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33"):
     st.session_state["storymap_case"] = _qp.get("case")
     st.session_state.setdefault("app_mode_v", "storymap")
 
@@ -14607,6 +14793,8 @@ if st.session_state.get("app_mode_v") == "storymap":
         render_storymap_case31()
     elif _case == "case32":
         render_storymap_case32()
+    elif _case == "case33":
+        render_storymap_case33()
     else:
         render_storymap_landing()
     st.stop()
