@@ -276,6 +276,12 @@ L: dict[str, dict[str, str]] = {
     "storymap_case32_card_desc": {"zh": "從 Orbital Watch 的單向非機密簡報，到 JCO 發布的 NOTSO、邀請制可含機密的 CIC，以及付費會員制的 Space ISAC——比較四者的參與門檻、資訊等級與角色，並說明 TraCSS 與它們的差異、機密共享的制度難題，以及公開 TLE 機動偵測在「非機密早期預警」層的位置與限制。",
                                   "ja": "Orbital Watch の一方向の非機密ブリーフから、JCO が出す NOTSO、招待制で機密を含みうる CIC、有料会員制の Space ISAC まで——4 つの参加条件・情報区分・役割を比べ、TraCSS との違い、機密共有の制度的課題、そして公開 TLE による機動検出が「非機密の早期警戒」層で占める位置と限界を説明する。",
                                   "en": "From Orbital Watch's one-way unclassified briefings to JCO's NOTSOs, the invitation-only and possibly classified CIC, and the paid-membership Space ISAC — comparing entry bars, classification levels and roles, how TraCSS differs, the institutional hurdles of classified sharing, and where public-TLE maneuver detection fits (and falls short) in the unclassified early-warning layer."},
+    "storymap_case34_card_title": {"zh": "案例三十四：SHIYAN 32-02——曾釋放子衛星的中國實驗衛星，與路透社報導的太空武器測試",
+                                   "ja": "事例三十四：SHIYAN 32-02——子衛星を放出した中国の実験衛星と、ロイターが報じた宇宙兵器試験",
+                                   "en": "Case 34: SHIYAN 32-02 — A Chinese Experimental Satellite That Released a Sub-Satellite, and Reuters' Space-Weapon Report"},
+    "storymap_case34_card_desc": {"zh": "路透社 2026-12-01 引述匿名人士稱，中國 10 月下旬在低軌測試新型太空武器、未產生碎片場。公開 TLE 顯示：SHIYAN 32-02 在 2025-12-17 釋放子衛星（LeoLabs 證實）後升軌約 20 km；2026 年 10 月下旬，它與同批的 32-03 在約 440 km 共平面軌道上接近到約 90 km 後先後升軌分開。整理已報導的事實、本專案的軌道判讀，以及兩者之間仍未證實的連結。",
+                                  "ja": "ロイターは 2026-12-01、匿名の関係者の話として、中国が10月下旬に低軌道で新型宇宙兵器を試験し、デブリ場は生じなかったと報じた。公開 TLE では、SHIYAN 32-02 は 2025-12-17 に子衛星を放出（LeoLabs が確認）した後に約20 km 上昇し、2026年10月下旬には同じ打ち上げの 32-03 と高度約440 km の同一軌道面で約90 km まで接近した後、相次いで高度を上げて離れた。報道された事実、本プロジェクトの軌道判読、両者の間のまだ確認されていない関係を整理する。",
+                                  "en": "On 1 Dec 2026 Reuters, citing anonymous sources, reported that China tested a new space weapon in LEO in late October without creating a debris field. Public TLEs show SHIYAN 32-02 raising its orbit by about 20 km after releasing a sub-satellite on 17 Dec 2025 (confirmed by LeoLabs), and, in late October 2026, closing to about 90 km of its sibling 32-03 in a shared ~440 km plane before the two raised their orbits in turn and separated. This case separates reported facts, this project's orbit reading, and the still-unconfirmed link between them."},
     "storymap_case33_card_title": {"zh": "案例三十三：Starlink 主動下令約 1,000 顆衛星受控離軌——提高安全標準，還是另有布局？",
                                    "ja": "事例三十三：Starlink が約1,000機の衛星に制御落下を自ら指示——安全基準の引き上げか、別の狙いか？",
                                    "en": "Case 33: Starlink Orders About 1,000 Satellites into Controlled Deorbit — A Higher Safety Bar, or Something More?"},
@@ -1921,7 +1927,7 @@ def render_storymap_landing():
             st.session_state["storymap_case"] = "case13"
             st.rerun()
 
-    for _n in range(14, 34):
+    for _n in range(14, 35):
         _card = st.container(border=True)
         with _card:
             st.subheader(t(f"storymap_case{_n}_card_title"))
@@ -14754,6 +14760,224 @@ def render_storymap_case33():
     ))
 
 
+# --- render_storymap_case34 ---
+_CASE34_SRC = {
+    "reuters": "https://www.reuters.com/business/media-telecom/china-tested-new-space-weapon-orbit-october-sources-say-2026-12-01/",
+    "spacecom": "https://www.space.com/space-exploration/satellites/china-just-tested-a-mysterious-satellite-smashing-weapon-in-earth-orbit-report",
+    "cbs": "https://www.cbsnews.com/news/china-test-space-weapon-trump-beijing-us-russia-race-militarize-space/",
+    "leolabs": "https://x.com/LeoLabs_Space/status/2003500275445932526",
+}
+# 2025-12-12 00:00 起每 6 小時的平均高度（半長軸減地球半徑，km）；來源：Space-Track 公開 TLE（本專案存檔）
+_CASE34_DEC_T0 = "2025-12-12 00:00"
+_CASE34_DEC_ALT = {
+    "SHIYAN 32-01": [437.9, 437.8, 437.8, 437.7, 437.7, 437.6, 437.6, 437.6, 437.6, 437.5, 437.5, 437.4, 437.4, 437.4, 437.3, 437.3, 437.3, 437.3, 437.2, 437.2, 437.2, 437.1, 437.1, 437.1, 437.1, 437.1, 437.0, 437.0, 437.0, 437.0, 436.9, 436.8, 436.8, 436.7, 436.7, 436.7],
+    "SHIYAN 32-02": [431.0, 431.0, 430.8, 430.6, 430.5, 430.5, 430.4, 430.3, 430.3, 430.2, 430.1, 430.1, 429.9, 429.9, 429.9, 430.0, 430.0, 433.0, 449.7, 449.7, 449.6, 449.6, 449.6, 449.6, 449.6, 449.5, 449.5, 449.5, 449.5, 449.4, 449.4, 449.3, 449.3, 449.3, 449.2, 449.2],
+    "SHIYAN 32-03": [437.2, 437.1, 437.1, 437.1, 437.0, 437.0, 437.0, 436.9, 436.9, 436.9, 436.9, 436.8, 436.8, 436.8, 436.7, 436.7, 436.7, 436.7, 436.6, 436.6, 436.6, 436.6, 436.6, 436.5, 436.5, 436.5, 436.5, 436.4, 436.4, 436.4, 436.3, 436.3, 436.3, 438.7, 438.7, 438.7],
+}
+# 2026-10-10 起每日 SHIYAN 32-02 與 32-03 的最近距離（km；SGP4、每 2 分鐘取樣、各取當時最新 TLE）
+_CASE34_OCT_T0 = "2026-10-10"
+_CASE34_OCT_DMIN = [207.8, 196.1, 189.6, 186.8, 187.2, 190.0, 197.0, 266.2, 265.8, 267.2, 271.6, 263.0, 247.8, 233.9, 222.6, 212.2, 202.4, 193.9, 186.8, 151.5, 117.5, 90.2, 922.3, 2131.2, 3384.5, 2897.0, 1980.3, 1404.7, 932.3, 427.6, 128.4, 264.7, 221.1, 183.3]
+# 2026-10-08 起每日平均高度（km）
+_CASE34_OCT_ALT_T0 = "2026-10-08"
+_CASE34_OCT_ALT = {
+    "SHIYAN 32-02": [439.5, 439.3, 439.6, 439.4, 439.3, 439.2, 439.1, 439.0, 442.0, 442.0, 441.9, 441.8, 441.7, 441.8, 441.7, 441.7, 441.6, 441.6, 441.5, 441.5, 441.4, 441.6, 441.5, 441.4, 441.4, 441.3, 449.0, 452.5, 456.0, 453.1, 453.0, 452.9, 449.7, 449.6, 449.5],
+    "SHIYAN 32-03": [439.7, 439.6, 439.5, 439.4, 439.3, 439.2, 439.1, 439.1, 442.0, 441.9, 441.9, 441.8, 441.8, 441.7, 441.6, 441.6, 441.5, 441.5, 441.5, 441.4, 441.4, 441.3, 441.3, 445.6, 449.9, 449.9, 449.8, 449.8, 449.7, 449.6, 449.5, 449.4, 449.4, 449.3, 449.2],
+}
+
+
+def render_storymap_case34():
+    if st.button(t("storymap_back"), key="back_from_case34"):
+        st.session_state["storymap_case"] = None
+        st.rerun()
+    S = _CASE34_SRC
+
+    st.title(T3(
+        "案例三十四：SHIYAN 32-02——曾釋放子衛星的中國實驗衛星，與路透社報導的太空武器測試",
+        "事例三十四：SHIYAN 32-02——子衛星を放出した中国の実験衛星と、ロイターが報じた宇宙兵器試験",
+        "Case 34: SHIYAN 32-02 — A Chinese Experimental Satellite That Released a Sub-Satellite, and Reuters' Space-Weapon Report",
+    ))
+    st.subheader(T3(
+        "路透社說中國 10 月下旬在低軌測試了一種動能太空武器，卻沒有公布衛星名稱。公開 TLE 能找出哪些可疑軌道？又有哪些事情是 TLE 看不到的？",
+        "ロイターは中国が10月下旬に低軌道で運動エネルギー型の宇宙兵器を試験したと報じたが、衛星名は明かしていない。公開 TLE でどの軌道が疑わしいと言えるのか。TLE では何が見えないのか。",
+        "Reuters says China tested a kinetic space weapon in LEO in late October but named no satellite. Which orbits look suspicious in public TLEs — and what can TLEs not see?",
+    ))
+    st.warning(T3(
+        "**先講結論**：本頁沒有證據證明 SHIYAN 32-02 就是路透社所說的武器。它被列為候選，是因為兩件可以在公開資料上看到的事：2025 年 12 月曾釋放子衛星，以及 2026 年 10 月下旬與 32-03 的接近與分離。兩者與路透社報導之間的連結，都是本頁的推論。",
+        "**結論から**：SHIYAN 32-02 がロイターの言う兵器だという証拠は本ページにはない。候補に挙げたのは、公開データで見える二つの事実——2025年12月の子衛星放出と、2026年10月下旬の 32-03 との接近・離脱——による。それらとロイター報道との関係は、いずれも本ページの推論である。",
+        "**Bottom line first**: this page has no evidence that SHIYAN 32-02 is the weapon Reuters described. It is listed as a candidate because of two things visible in public data — a sub-satellite release in December 2025 and a close approach to and separation from 32-03 in late October 2026. Any link between these and the Reuters report is this page's inference.",
+    ))
+
+    st.info(T3(
+        "**本頁引用來源說明**\n"
+        f"- **路透社（Reuters）**：2026 年 12 月 1 日獨家報導〈[China tested new space weapon in orbit in October, sources say]({S['reuters']})〉，引述 4 名匿名知情人士。本頁①與⑤中關於「10 月下旬測試」「動能武器」「數個月前入軌」「未產生碎片場」以及美中雙方回應的內容，皆出自這篇報導（依作者提供的摘要；Space.com、CBS News 為後續轉述）。路透社沒有點名任何衛星。\n"
+        f"- **LeoLabs**：其官方 X 帳號貼文（[連結]({S['leolabs']})）與附圖。本頁③中關於「SHIYAN 32-02 於 2025-12-17 釋放子衛星」「紐西蘭雷達捕捉並確認」「與俄羅斯 COSMOS 2583 模式相似」，以及分離時刻約 10:00 UTC、相對速度約 0.009 km/s 的數值，皆出自 LeoLabs；數值為本頁自其附圖判讀。\n"
+        "- **本專案分析**：SHIYAN 32 各星的高度變化、2026 年 10 月下旬 32-02 與 32-03 的距離與機動，以及「OBJECT E」可能是子衛星的判斷，是本專案以 Space-Track 公開 TLE 與 SATCAT 所做的分析與推論，不是路透社或 LeoLabs 的說法。\n"
+        "- 路透社與 LeoLabs 談的是兩件不同時間的事；把 SHIYAN 32-02 和路透社報導連在一起，是本頁的推論。",
+        "**本ページの引用元**\n"
+        f"- **ロイター（Reuters）**：2026年12月1日の独自報道「[China tested new space weapon in orbit in October, sources say]({S['reuters']})」。匿名の関係者4人を引用している。①と⑤のうち「10月下旬の試験」「運動エネルギー兵器」「数か月前の軌道投入」「デブリ場なし」および米中の反応は、すべてこの報道による（著者提供の要約に基づく。Space.com、CBS News は後続の転載）。ロイターはどの衛星も名指ししていない。\n"
+        f"- **LeoLabs**：公式 X アカウントの投稿（[リンク]({S['leolabs']})）と添付図。③のうち「SHIYAN 32-02 が 2025-12-17 に子衛星を放出」「ニュージーランドのレーダーで捕捉・確認」「ロシアの COSMOS 2583 と同様のパターン」、および分離時刻約 10:00 UTC、相対速度約0.009 km/s の数値は LeoLabs による。数値は本ページが添付図から読み取った。\n"
+        "- **本プロジェクトの分析**：SHIYAN 32 各機の高度変化、2026年10月下旬の 32-02 と 32-03 の距離と機動、「OBJECT E」が子衛星である可能性の判断は、Space-Track の公開 TLE と SATCAT に基づく本プロジェクトの分析・推論であり、ロイターや LeoLabs の主張ではない。\n"
+        "- ロイターと LeoLabs が述べているのは時期の異なる別々の出来事であり、SHIYAN 32-02 をロイター報道と結びつけるのは本ページの推論である。",
+        "**Sources used on this page**\n"
+        f"- **Reuters**: the exclusive of 1 December 2026, \"[China tested new space weapon in orbit in October, sources say]({S['reuters']})\", citing four anonymous sources. Everything in ① and ⑤ about the \"late-October test\", the \"kinetic weapon\", \"launched months earlier\", \"no debris field\" and the US and Chinese responses comes from this report (per the author's summary; Space.com and CBS News are follow-up coverage). Reuters named no satellite.\n"
+        f"- **LeoLabs**: its official X post ([link]({S['leolabs']})) and attached image. In ③, \"SHIYAN 32-02 released a sub-satellite on 17 Dec 2025\", \"captured and confirmed by its New Zealand radar\", \"similar to Russia's COSMOS 2583\", and the separation time of about 10:00 UTC and relative speed of about 0.009 km/s all come from LeoLabs; the numbers were read by this page from its image.\n"
+        "- **This project's analysis**: the SHIYAN 32 altitude changes, the late-October 2026 distance and maneuvers of 32-02 and 32-03, and the judgment that \"OBJECT E\" may be the sub-satellite are this project's analysis and inference from public Space-Track TLEs and SATCAT, not claims by Reuters or LeoLabs.\n"
+        "- Reuters and LeoLabs describe two separate events at different times; linking SHIYAN 32-02 to the Reuters report is this page's inference.",
+    ))
+
+    # ── ① 路透社報導了什麼 ───────────────────────────────────────────────────
+    st.header(T3("① 路透社報導了什麼", "① ロイターは何を報じたか", "① What Reuters reported"))
+    _case32_table(
+        [("項目", "項目", "Item"), ("報導內容", "報道内容", "As reported"), ("查證狀態", "検証状況", "Status")],
+        [[("測試時間與地點", "時期と場所", "Time and place"),
+          ("10 月下旬，距地表數百公里的低地球軌道", "10月下旬、地表から数百 km の低軌道", "Late October, low Earth orbit a few hundred km up"),
+          ("路透社引述 4 名匿名知情人士", "ロイターが匿名の関係者4人を引用", "Reuters citing four anonymous sources")],
+         [("武器類型", "兵器の種類", "Weapon type"),
+          ("一名消息人士稱，屬可用飛彈或實體投射物攻擊衛星的「動能武器系統」的一部分", "関係者1人によれば、ミサイルや物理的な投射物で衛星を攻撃できる「運動エネルギー兵器システム」の一部", "One source called it part of a \"kinetic weapon system\" able to strike satellites with missiles or physical projectiles"),
+          ("單一消息來源的描述，非公開的技術規格", "単一の情報源の説明で、公開された技術仕様ではない", "A single source's description, not a published specification")],
+         [("入軌時間", "軌道投入", "When it reached orbit"),
+          ("兩名消息人士稱數個月前已送入軌道，未提供日期", "関係者2人によれば数か月前に軌道投入、日付は示されていない", "Two sources said it was launched months earlier, no date given"),
+          ("發射載具、衛星名稱與軌道參數皆未公開", "ロケット、衛星名、軌道要素はいずれも非公表", "Launcher, satellite name and orbit not disclosed")],
+         [("碎片", "デブリ", "Debris"),
+          ("兩名消息人士稱未產生會危及他星的碎片場", "関係者2人によれば他の衛星を脅かすデブリ場は生じていない", "Two sources said no debris field endangering other spacecraft was created"),
+          ("是對結果的描述，不代表沒有命中或測試失敗", "結果の説明であり、命中しなかった・失敗したことを意味しない", "Describes the outcome; does not mean it missed or failed")],
+         [("美方與中方", "米中の反応", "US and China"),
+          ("五角大廈官員證實「知悉」；中國國防部未回應，駐美使館稱不知情並反對太空武器化", "国防総省当局者は「把握している」と確認。中国国防部は回答せず、在米大使館は承知していないとし宇宙の兵器化に反対", "A Pentagon official confirmed awareness; China's defense ministry did not respond, and its US embassy said it was unaware and opposes weaponizing space"),
+          ("美方證實知悉，未證實細節；中方未證實也未否認", "米側は把握を確認したが詳細は確認せず、中国側は肯定も否定もしていない", "US confirmed awareness, not details; China neither confirmed nor denied")]],
+    )
+    st.caption(T3(
+        f"資料口徑：依作者提供的路透社報導摘要整理（[Reuters]({S['reuters']})、[Space.com]({S['spacecom']})、[CBS News]({S['cbs']})）；本專案未直接讀取原文，未獨立查證。",
+        f"データの基準：著者が提供したロイター報道の要約に基づく（[Reuters]({S['reuters']})、[Space.com]({S['spacecom']})、[CBS News]({S['cbs']})）。本プロジェクトは原文を直接読んでおらず、独自に検証していない。",
+        f"Basis: the author's summary of the Reuters report ([Reuters]({S['reuters']}), [Space.com]({S['spacecom']}), [CBS News]({S['cbs']})); this project did not read the originals directly and has not verified them independently.",
+    ))
+
+    # ── ② SHIYAN 32 是什麼 ──────────────────────────────────────────────────
+    st.header(T3("② SHIYAN 32 是什麼", "② SHIYAN 32 とは", "② What SHIYAN 32 is"))
+    st.markdown(T3(
+        "依 Space-Track 編目（2025-255 號發射）：2025 年 11 月 8 日以長征十一號自黃海海上發射區（YSLA）發射，同批有 SHIYAN 32-01、32-02、32-03 三顆酬載，另有一個類型標為 UNKNOWN 的「OBJECT E」（2025-12-23 再入）與一塊火箭碎片。三顆酬載都在傾角約 53°、高度約 380–450 km 的軌道。「實驗」系列衛星的任務，中方通常只說是新技術驗證。\n\n"
+        "32-02 與 32-03 幾乎共平面（傾角、升交點赤經與半長軸都非常接近），前後相距約 200 km，像是一對編隊飛行的衛星（本頁判讀）。",
+        "Space-Track のカタログ（2025-255 号の打ち上げ）によれば、2025年11月8日に長征11号で黄海の海上発射区域（YSLA）から打ち上げられ、SHIYAN 32-01、32-02、32-03 の3機のペイロードのほか、種類が UNKNOWN の「OBJECT E」（2025-12-23 再突入）とロケットの破片1個が登録されている。3機とも傾斜角約53°、高度約380〜450 km の軌道にある。「実験」シリーズの任務について、中国側は通常、新技術の検証とだけ説明している。\n\n"
+        "32-02 と 32-03 はほぼ同一軌道面にあり（傾斜角、昇交点赤経、軌道長半径がきわめて近い）、前後に約200 km 離れて飛ぶ、編隊飛行のペアのように見える（本ページの判読）。",
+        "Per the Space-Track catalog (launch 2025-255): launched on 8 Nov 2025 by a Long March 11 from the Yellow Sea launch area (YSLA), with three payloads — SHIYAN 32-01, 32-02 and 32-03 — plus an \"OBJECT E\" of type UNKNOWN (reentered 23 Dec 2025) and one rocket fragment. All three payloads fly at about 53° inclination and 380–450 km. China usually describes the Shiyan (\"experiment\") series only as new-technology verification.\n\n"
+        "32-02 and 32-03 are almost coplanar (inclination, RAAN and semi-major axis are all very close) and fly about 200 km apart along track, like a formation-flying pair (this page's reading).",
+    ))
+
+    # ── ③ 2025-12-17：子衛星釋放 ─────────────────────────────────────────────
+    st.header(T3("③ 2025-12-17：SHIYAN 32-02 釋放子衛星", "③ 2025-12-17：SHIYAN 32-02 が子衛星を放出", "③ 17 Dec 2025: SHIYAN 32-02 releases a sub-satellite"))
+    st.markdown(T3(
+        f"LeoLabs 公開表示（[X]({S['leolabs']})），其紐西蘭雷達在 2025 年 12 月 17 日 SHIYAN 32-02 釋放子衛星後不久就捕捉到該物體，並以多目標偵測工具確認；LeoLabs 稱這與俄羅斯衛星（最近一次為 COSMOS 2583）釋放子衛星的模式相似。LeoLabs 公布的比較圖顯示，兩物體的距離曲線在 12 月 17 日約 10:00 UTC 交會，相對速度約 0.009 km/s（約 9 m/s），是低速釋放，不是撞擊或爆炸。\n\n"
+        "本專案存檔的公開 TLE 與這個時間吻合：32-02 的遠地點在 12 月 18 日 00:00 前後先升高，近地點在 12:00 前後再升高，平均高度從約 430 km 升到約 450 km，看起來是釋放後兩次點火、主動拉開距離（本頁判讀）。同批的 32-01、32-03 在同一期間沒有類似變化。編目中的「OBJECT E」軌道約 312–346 km、6 天後再入，與「較低、很快衰減的子物體」相符；它是否就是這顆子衛星，屬推論，本專案存檔中沒有它的 TLE 可以直接核對。",
+        f"LeoLabs は公開投稿（[X]({S['leolabs']})）で、ニュージーランドのレーダーが 2025年12月17日の SHIYAN 32-02 からの子衛星放出直後にその物体を捉え、複数物体検出ツールで確認したと述べた。LeoLabs はこれをロシア衛星（直近では COSMOS 2583）の子衛星放出と同様のパターンだとしている。LeoLabs が公開した比較図では、両物体の距離曲線は12月17日 10:00 UTC ごろに交わり、相対速度は約0.009 km/s（約9 m/s）で、衝突や爆発ではなく低速の放出である。\n\n"
+        "本プロジェクトが保存している公開 TLE もこの時刻と整合する。32-02 は12月18日 00:00 ごろにまず遠地点、12:00 ごろに近地点が上がり、平均高度は約430 km から約450 km に上昇した。放出後に2回噴射して自ら距離を取ったように見える（本ページの判読）。同じ打ち上げの 32-01、32-03 には同時期に同様の変化はない。カタログの「OBJECT E」は高度約312〜346 km で6日後に再突入しており、「低く、すぐに減衰する子物体」と合う。これがその子衛星かどうかは推論であり、本プロジェクトのアーカイブにはその TLE がなく直接は確認できない。",
+        f"LeoLabs said publicly ([X]({S['leolabs']})) that its New Zealand radar captured the object soon after SHIYAN 32-02 released a sub-satellite on 17 December 2025, confirmed with its multi-object detection tool; LeoLabs likened it to sub-satellite releases by Russian satellites, most recently COSMOS 2583. LeoLabs' comparison plot shows the two objects' separation curves crossing around 10:00 UTC on 17 December, with a relative speed of about 0.009 km/s (about 9 m/s) — a slow release, not a collision or explosion.\n\n"
+        "Public TLEs archived by this project match that timing: 32-02's apogee rose around 00:00 on 18 December and its perigee around 12:00, lifting its mean altitude from about 430 km to about 450 km — it looks like two burns to open distance after the release (this page's reading). Its siblings 32-01 and 32-03 show no similar change in the same period. The catalog's \"OBJECT E\", at about 312–346 km and reentering six days later, fits a \"lower, fast-decaying sub-object\"; whether it is the sub-satellite is an inference, as this project's archive holds no TLEs for it.",
+    ))
+    _t = pd.date_range(_CASE34_DEC_T0, periods=36, freq="6h")
+    _fig = go.Figure()
+    for _name, _vals in _CASE34_DEC_ALT.items():
+        _fig.add_trace(go.Scatter(x=_t[:len(_vals)], y=_vals, mode="lines", name=_name, line=dict(width=2)))
+    _fig.add_vline(x=pd.Timestamp("2025-12-17 10:00").timestamp() * 1000, line_dash="dot", line_color="gray")
+    _fig.update_layout(height=360, margin=dict(l=10, r=10, t=40, b=10),
+                       title=T3("SHIYAN 32 三顆的平均高度（2025-12-12 至 12-23）；虛線為 LeoLabs 所示分離時刻",
+                                "SHIYAN 32 の3機の平均高度（2025-12-12〜12-23）。点線は LeoLabs が示した分離時刻",
+                                "Mean altitude of the three SHIYAN 32 satellites (12–23 Dec 2025); dotted line marks LeoLabs' separation time"),
+                       yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"), legend=dict(orientation="h", y=-0.2))
+    st.plotly_chart(_fig, use_container_width=True)
+
+    # ── ④ 2026 年 10 月下旬 ─────────────────────────────────────────────────
+    st.header(T3("④ 2026 年 10 月下旬：32-02 與 32-03 的接近與分離", "④ 2026年10月下旬：32-02 と 32-03 の接近と離脱", "④ Late October 2026: 32-02 and 32-03 close in and separate"))
+    _case32_table(
+        [("日期", "日付", "Date"), ("公開 TLE 上看到的變化", "公開 TLE に見える変化", "What public TLEs show")],
+        [[("10-16", "10-16", "16 Oct"),
+          ("兩顆同時升軌約 3 km，維持約 190–270 km 的前後間距", "2機が同時に約3 km 上昇し、前後約190〜270 km の間隔を維持", "Both raise their orbits by about 3 km at the same time, keeping 190–270 km apart along track")],
+         [("10-29 至 10-31", "10-29〜10-31", "29–31 Oct"),
+          ("每日最近距離從約 187 km 縮到約 90 km", "1日ごとの最接近距離が約187 km から約90 km に縮まる", "Daily closest distance shrinks from about 187 km to about 90 km")],
+         [("10-31", "10-31", "31 Oct"),
+          ("32-03 升軌約 8.5 km，兩星開始分開；11-03 距離拉大到約 3,400 km", "32-03 が約8.5 km 上昇して離れ始め、11-03 には約3,400 km まで開く", "32-03 climbs about 8.5 km and the two start to drift apart, reaching about 3,400 km on 3 Nov")],
+         [("11-03 至 11-06", "11-03〜11-06", "3–6 Nov"),
+          ("32-02 分段升軌約 15 km 再微調下降，開始追趕", "32-02 が段階的に約15 km 上昇した後わずかに下げ、追いかけ始める", "32-02 climbs about 15 km in steps, then trims down and starts to catch up")],
+         [("11-09", "11-09", "9 Nov"),
+          ("最近距離回到約 128 km，之後維持約 180–260 km", "最接近距離は約128 km に戻り、その後は約180〜260 km を維持", "Closest distance back to about 128 km, then holding at about 180–260 km")]],
+    )
+    _d = pd.date_range(_CASE34_OCT_T0, periods=len(_CASE34_OCT_DMIN), freq="D")
+    _fig2 = make_subplots(specs=[[{"secondary_y": False}]])
+    _fig2.add_trace(go.Scatter(x=_d, y=_CASE34_OCT_DMIN, mode="lines+markers", name=T3("每日最近距離", "1日ごとの最接近距離", "Daily closest distance"), line=dict(width=2)))
+    _fig2.add_vrect(x0="2026-10-20", x1="2026-11-01", fillcolor="orange", opacity=0.12, line_width=0)
+    _fig2.update_yaxes(type="log", title_text=T3("距離（km，對數尺度）", "距離（km、対数）", "Distance (km, log scale)"))
+    _fig2.update_layout(height=360, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
+                        title=T3("SHIYAN 32-02 與 32-03 的每日最近距離（2026-10-10 至 11-12）；橘色為路透社所說的「10 月下旬」",
+                                 "SHIYAN 32-02 と 32-03 の1日ごとの最接近距離（2026-10-10〜11-12）。橙色はロイターの言う「10月下旬」",
+                                 "Daily closest distance between SHIYAN 32-02 and 32-03 (10 Oct – 12 Nov 2026); orange marks Reuters' \"late October\""))
+    st.plotly_chart(_fig2, use_container_width=True)
+    _d2 = pd.date_range(_CASE34_OCT_ALT_T0, periods=35, freq="D")
+    _fig3 = go.Figure()
+    for _name, _vals in _CASE34_OCT_ALT.items():
+        _fig3.add_trace(go.Scatter(x=_d2[:len(_vals)], y=_vals, mode="lines", name=_name, line=dict(width=2)))
+    _fig3.update_layout(height=320, margin=dict(l=10, r=10, t=40, b=10),
+                        title=T3("兩顆的平均高度（2026-10-08 至 11-11）", "2機の平均高度（2026-10-08〜11-11）", "Mean altitude of the two (8 Oct – 11 Nov 2026)"),
+                        yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"), legend=dict(orientation="h", y=-0.25))
+    st.plotly_chart(_fig3, use_container_width=True)
+    st.caption(T3(
+        "計算方式：Space-Track 公開 TLE（本專案存檔），以 SGP4 每 2 分鐘取樣、各取當時最新的 TLE，求每日最近距離；高度為半長軸減地球半徑的每日中位數。TLE 位置誤差約為公里級，距離小於數公里時不可靠。",
+        "計算方法：Space-Track の公開 TLE（本プロジェクトのアーカイブ）を SGP4 で2分ごとに伝播し、各時点で最新の TLE を用いて1日ごとの最接近距離を求めた。高度は軌道長半径から地球半径を引いた日ごとの中央値。TLE の位置誤差は km 級で、数 km 未満の距離は信頼できない。",
+        "Method: public Space-Track TLEs (this project's archive), propagated with SGP4 every 2 minutes using the latest TLE at each time, to get the daily closest distance; altitude is the daily median of semi-major axis minus Earth radius. TLE position errors are on the order of a kilometer, so distances below a few km are unreliable.",
+    ))
+
+    # ── ⑤ 事實與推論 ─────────────────────────────────────────────────────────
+    st.header(T3("⑤ 已證實的事實 vs 推論", "⑤ 確認された事実と推論", "⑤ Established facts vs inferences"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("目前狀態", "現状", "Status"), ("依據", "根拠", "Basis")],
+        [[("中國 10 月下旬在低軌測試動能太空武器，未產生碎片場", "中国が10月下旬に低軌道で運動エネルギー兵器を試験、デブリ場なし", "China tested a kinetic space weapon in LEO in late October, with no debris field"),
+          ("✅ 已報導（匿名來源）", "✅ 報道あり（匿名の情報源）", "✅ Reported (anonymous sources)"),
+          ("路透社；五角大廈證實知悉", "ロイター。国防総省は把握を確認", "Reuters; Pentagon confirmed awareness")],
+         [("SHIYAN 32-02 曾於 2025-12-17 釋放子衛星", "SHIYAN 32-02 は 2025-12-17 に子衛星を放出した", "SHIYAN 32-02 released a sub-satellite on 17 Dec 2025"),
+          ("✅ 已報導（他方口徑），與 TLE 吻合", "✅ 報道あり（他者の基準）、TLE と整合", "✅ Reported (third party), consistent with TLEs"),
+          ("LeoLabs；本專案 TLE 顯示 32-02 隨後升軌約 20 km", "LeoLabs。本プロジェクトの TLE では 32-02 がその後約20 km 上昇", "LeoLabs; this project's TLEs show 32-02 climbing about 20 km afterwards")],
+         [("32-02 與 32-03 在 10 月下旬有協同機動", "32-02 と 32-03 は10月下旬に協調した機動を行った", "32-02 and 32-03 maneuvered in coordination in late October"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"),
+          ("本專案 TLE 分析：10-16 同步升軌、10-29 至 31 接近到約 90 km、之後先後升軌", "本プロジェクトの TLE 分析：10-16 同時上昇、10-29〜31 に約90 km まで接近、その後相次いで上昇", "This project's TLE analysis: joint climb on 16 Oct, closing to about 90 km on 29–31 Oct, then climbs in turn")],
+         [("SHIYAN 32-02 就是路透社所說的武器", "SHIYAN 32-02 がロイターの言う兵器である", "SHIYAN 32-02 is the weapon Reuters described"),
+          ("❓ 未證實", "❓ 未確認", "❓ Unconfirmed"),
+          ("沒有任何報導點名；它在 2025-11 發射，距 10 月約 11 個月，與「數個月前」不完全吻合", "どの報道も名指ししていない。打ち上げは 2025-11 で10月まで約11か月あり、「数か月前」とは完全には一致しない", "No report names it; it launched in Nov 2025, about 11 months before October, which only loosely fits \"months earlier\"")],
+         [("10 月下旬的接近就是那次測試", "10月下旬の接近がその試験である", "The late-October approach was the test"),
+          ("🟡 推論", "🟡 推論", "🟡 Inference"),
+          ("時間落在「10 月下旬」，但最近距離約 90 km，公開 TLE 看不到更近的交會或投射物", "時期は「10月下旬」に入るが最接近は約90 km で、それより近い接近や投射物は公開 TLE では見えない", "The timing falls in \"late October\", but the closest approach was about 90 km and public TLEs show nothing closer or any projectile")]],
+    )
+
+    # ── ⑥ 公開 TLE 的限制 ────────────────────────────────────────────────────
+    st.header(T3("⑥ 公開 TLE 看得到什麼、看不到什麼", "⑥ 公開 TLE で見えるもの、見えないもの", "⑥ What public TLEs can and cannot see"))
+    st.markdown(T3(
+        "- **看得到**：衛星高度與軌道面的改變、成對衛星的接近與分離、新編目的物體與再入。\n"
+        "- **看不到**：公分到數十公分的小型投射物、公里以內的精細交會幾何、未公開編目的物體，以及任何意圖。\n"
+        "- **時間解析度**：TLE 約數小時到一天更新一次，短暫的接近或點火可能落在兩筆 TLE 之間。\n"
+        "- **篩選範圍**：本頁只深入檢查了 SHIYAN 32 這一組；本專案對所有中國低軌物體的全面近接篩選在本頁發布時尚未完成，其他候選可能更符合路透社的描述。",
+        "- **見える**：衛星の高度や軌道面の変化、ペア衛星の接近と離脱、新たにカタログ化された物体と再突入。\n"
+        "- **見えない**：数 cm〜数十 cm の小さな投射物、1 km 以内の細かな接近の幾何、カタログ非公開の物体、そしてあらゆる意図。\n"
+        "- **時間分解能**：TLE の更新は数時間〜1日に1回程度で、短時間の接近や噴射は2つの TLE の間に収まることがある。\n"
+        "- **調査範囲**：本ページが詳しく調べたのは SHIYAN 32 の組だけである。中国の全低軌道物体を対象にした本プロジェクトの網羅的な接近スクリーニングは本ページ公開時点で完了しておらず、ロイターの説明により合う候補が他にある可能性がある。",
+        "- **Visible**: changes in altitude and orbital plane, pairs of satellites closing and separating, newly catalogued objects and reentries.\n"
+        "- **Not visible**: small projectiles from centimeters to tens of centimeters, fine approach geometry within a kilometer, objects the public catalog withholds, and any intent.\n"
+        "- **Time resolution**: TLEs update every few hours to once a day, so a brief approach or burn can fall between two element sets.\n"
+        "- **Scope**: this page examined only the SHIYAN 32 group in depth; this project's full proximity screening of all Chinese LEO objects was not finished when this page was published, and other candidates may fit the Reuters description better.",
+    ))
+
+    # ── ⑦ 重點 ───────────────────────────────────────────────────────────────
+    st.header(T3("⑦ 重點", "⑦ 要点", "⑦ Takeaways"))
+    st.success(T3(
+        "SHIYAN 32-02 已有一次經第三方證實的子衛星釋放，2026 年 10 月下旬又和 32-03 在約 440 km 的共平面軌道上做了接近與分離，因此值得列為路透社報導的候選之一；但這只是「值得追蹤」，不是「已經找到」。\n\n"
+        "對台灣而言，重點不在點名哪一顆衛星，而在建立能力：持續監看鄰近國家實驗衛星的成對機動、子物體釋放與異常接近，並把「公開資料看得到的」和「報導說的」分開標示。低碎片、近距離的在軌能力若屬實，低軌通訊、導航與遙測衛星面對的威脅會更難即時察覺。",
+        "SHIYAN 32-02 には第三者が確認した子衛星放出が1回あり、2026年10月下旬には 32-03 と高度約440 km の同一軌道面で接近と離脱を行った。そのためロイター報道の候補の一つとして追う価値はあるが、それは「追跡する価値がある」ということであり、「見つかった」ということではない。\n\n"
+        "台湾にとって重要なのは特定の衛星を名指しすることではなく、能力を築くことである。近隣国の実験衛星のペア機動、子物体の放出、異常な接近を継続的に監視し、「公開データで見えること」と「報道が述べること」を分けて示す。低デブリで近距離の軌道上能力が事実なら、低軌道の通信・測位・観測衛星が直面する脅威は、即時に察知するのがより難しくなる。",
+        "SHIYAN 32-02 has one third-party-confirmed sub-satellite release, and in late October 2026 it closed in on and separated from 32-03 in a shared ~440 km plane, so it is worth tracking as one candidate for the Reuters report — \"worth tracking\", not \"found\".\n\n"
+        "For Taiwan, the point is not naming a satellite but building the capability: continuously watching neighboring countries' experimental satellites for paired maneuvers, sub-object releases and unusual approaches, and labeling what public data show separately from what reports say. If low-debris, close-range on-orbit capabilities are real, threats to LEO communications, navigation and imaging satellites become harder to notice in time.",
+    ))
+    st.caption(T3(
+        f"外部來源：Reuters（{S['reuters']}）、Space.com（{S['spacecom']}）、CBS News（{S['cbs']}）、LeoLabs（X，{S['leolabs']}）。軌道資料：Space-Track 公開 TLE 與 SATCAT（本專案存檔，2026-12-03 分析）。",
+        f"外部ソース：Reuters（{S['reuters']}）、Space.com（{S['spacecom']}）、CBS News（{S['cbs']}）、LeoLabs（X、{S['leolabs']}）。軌道データ：Space-Track 公開 TLE と SATCAT（本プロジェクトのアーカイブ、2026-12-03 分析）。",
+        f"External sources: Reuters ({S['reuters']}), Space.com ({S['spacecom']}), CBS News ({S['cbs']}), LeoLabs (X, {S['leolabs']}). Orbit data: public Space-Track TLEs and SATCAT (this project's archive, analysis of 3 Dec 2026).",
+    ))
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 # StoryMap 獨立進入點（2026-09-10 新增）：網址帶 ?mode=storymap（可選 &case=case3..case7）
@@ -14764,7 +14988,7 @@ if "app_mode_v" not in st.session_state and _qp.get("mode") in ("tool", "storyma
 if "storymap_case" not in st.session_state and _qp.get("case") in (
         "case3", "case4", "case5", "case6", "case7", "case8", "case9", "case10", "case1", "case2",
         "case11", "case12", "case13", "case14", "case15", "case16", "case17", "case18", "case19", "case20",
-        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33"):
+        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34"):
     st.session_state["storymap_case"] = _qp.get("case")
     st.session_state.setdefault("app_mode_v", "storymap")
 
@@ -14880,6 +15104,8 @@ if st.session_state.get("app_mode_v") == "storymap":
         render_storymap_case32()
     elif _case == "case33":
         render_storymap_case33()
+    elif _case == "case34":
+        render_storymap_case34()
     else:
         render_storymap_landing()
     st.stop()
