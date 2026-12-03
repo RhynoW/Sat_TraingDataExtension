@@ -83,7 +83,9 @@ def left_photo(n):
 
 def visual(n):
     if n not in PHOTO_VISUALS:
-        return _visual(n)
+        if V14 and n == 20:
+            return _visual_v14_20()
+        return _visual(n - 1 if V14 and n > 20 else n)
     src, credit = PHOTO_VISUALS[n]
     return (f'<svg class="visual" viewBox="0 0 210 150" preserveAspectRatio="xMidYMid slice">'
             f'<defs><linearGradient id="vp{n}g" x1="0" y1="0" x2="0" y2="1"><stop offset=".80" stop-color="#fff"/>'
@@ -108,20 +110,63 @@ if WITH_EXT:
     VERSION, DATE = "v1.3＋延伸模擬篇", "2026.11.23"
     if not ARGS:
         TMP = SIMDIR / "pdf" / "_build_tmp"
+# --v14：v1.4（新增第 20 章，原第 20、21 章順延為 21、22）；章節來源 docs/book/v1.4/，圖檔沿用送審版 img（<base>），
+# 輸出到 v1.4/，不覆蓋送審版檔案。未加此選項時，行為與原本相同。
+V14 = "--v14" in sys.argv
+EPI = 22 if V14 else 21          # 結語章號
+NCH = EPI                         # 全書章數
+CHAPTER_COPY = D / ("章首文案_全書_v1.4.md" if V14 else "章首文案_全書.md")
+IMG_BASE = BOOKDIR                # 圖檔所在（v1.4 不複製圖檔）
+if V14:
+    BOOKDIR = D.parent / "v1.4"
+    SRC = BOOKDIR / "全書_v1.4.md"
+    OUT_HTML = BOOKDIR / "全書_排版版_v1.4.html"
+    OUT_PDF = BOOKDIR / "全書_排版版_v1.4.pdf"
+    VERSION, DATE = "v1.4", "2026.12.03"
+    if not ARGS:
+        TMP = BOOKDIR / "_build_tmp"
+    PHOTO_VISUALS = {(EPI if k == 21 else k): v for k, v in PHOTO_VISUALS.items()}
+    LEFT_PHOTOS = {(EPI if k == 21 else k): v for k, v in LEFT_PHOTOS.items()}
 TMP.mkdir(parents=True, exist_ok=True)
+
+
+def _visual_v14_20():
+    """v1.4 第 20 章章首主視覺：一個軌道面上的衛星分批降軌（琥珀），其餘維持軌道（藍）；示意。"""
+    from _visuals import A, C, G, GRID, T, txt
+    import math
+    body = GRID
+    cx, cy = 105, 92
+    body += f'<circle cx="{cx}" cy="{cy}" r="34" fill="none" stroke="{G}" stroke-opacity=".5" stroke-width=".4"/>'
+    body += f'<ellipse cx="{cx}" cy="{cy}" rx="62" ry="22" fill="none" stroke="{C}" stroke-opacity=".55" stroke-width=".35"/>'
+    for k in range(18):
+        a = 2 * math.pi * k / 18
+        x, y = cx + 62 * math.cos(a), cy + 22 * math.sin(a)
+        body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.1" fill="{C}"/>'
+    for k, (rr, ang) in enumerate([(56, 200), (50, 214), (44, 228), (38, 242)]):
+        a = math.radians(ang)
+        x, y = cx + rr * math.cos(a), cy + rr * 22 / 62 * math.sin(a) + (62 - rr) * 0.55
+        body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.3" fill="{A}"/>'
+    body += f'<path d="M{cx - 58} {cy - 9} C {cx - 60} {cy + 10}, {cx - 40} {cy + 30}, {cx - 22} {cy + 36}" fill="none" stroke="{A}" stroke-dasharray="1.2 1.2" stroke-width=".5"/>'
+    body += txt(18, 26, "受控離軌：分批降軌、持續避撞、公海再入", T, 3)
+    body += txt(18, 32, "示意｜約 1,000 顆，Starlink 在軌約 9%", G, 2.5, "start", ".75")
+    body += txt(192, 138, "持續聯繫 → 可控制 → 可驗證", C, 2.6, "end")
+    return (f'<svg class="visual" viewBox="0 0 210 150" preserveAspectRatio="xMidYMid slice">'
+            f'<defs><linearGradient id="vm20g" x1="0" y1="0" x2="0" y2="1"><stop offset=".78" stop-color="#fff"/>'
+            f'<stop offset="1" stop-color="#000"/></linearGradient><mask id="vm20"><rect width="210" height="150" fill="url(#vm20g)"/></mask></defs>'
+            f'<g mask="url(#vm20)">{body}</g></svg>')
 
 TITLE = "從衛星軌道論國家安全"
 SUB = "太空態勢感知的基礎——智慧化低軌通訊衛星軌道異常與太空事件偵測演算法研究"
 
 # ---------- 章首文案 ----------
 meta = {}
-for line in (D / "章首文案_全書.md").read_text(encoding="utf-8").splitlines():
+for line in CHAPTER_COPY.read_text(encoding="utf-8").splitlines():
     m = re.match(r"^\| (\d\d) \| (.+?) \| (.+?) \| (.+?) \| (.+?) \| (.+?) \|$", line)
     if m:
         n = int(m.group(1))
         cases = [] if "無主案例" in m.group(5) else [c.strip() for c in m.group(5).split("／")]
         meta[n] = dict(title=m.group(2), q=m.group(3), route=[r.strip() for r in m.group(4).split("→")], cases=cases)
-assert sorted(meta) == list(range(1, 22))
+assert sorted(meta) == list(range(1, NCH + 1))
 
 # ---------- 拆章 ----------
 text = SRC.read_text(encoding="utf-8")
@@ -132,7 +177,7 @@ if re.search(r"^# 附錄", text, re.M):
     text, appendix_md = text[:k], text[k:]
 parts = re.split(r"^(?=# 第 \d+ 章)", text, flags=re.M)
 parts = [p for p in parts if p.strip()]
-assert len(parts) == 21
+assert len(parts) == NCH
 
 
 def md2html(t):
@@ -186,7 +231,12 @@ def linkify(h):
     return "".join(out)
 
 
+TITLE_BREAKS = {"Starlink 主動下令約 1,000 顆衛星受控離軌，對台灣的啟示": "Starlink 主動下令<br>約 1,000 顆衛星受控離軌，<br>對台灣的啟示"}
+
+
 def br_title(t):
+    if t in TITLE_BREAKS:
+        return TITLE_BREAKS[t]
     for sep in ("：", "，"):
         if sep in t:
             a, b = t.split(sep, 1)
@@ -328,7 +378,7 @@ APPX_TITLES = [t.split("　", 1)[-1].strip() for t in re.findall(r"^# (附錄.+)
 
 def opener(c, page_left_label):
     n, m = c["n"], meta[c["n"]]
-    num = "EPILOGUE" if n == 21 else f"CHAPTER {n:02d}"
+    num = "EPILOGUE" if n == EPI else f"CHAPTER {n:02d}"
     chips = []
     for r in m["route"]:
         cls = "chip case" if r.startswith("Case") else "chip"
@@ -338,7 +388,7 @@ def opener(c, page_left_label):
         f'<div><b>CASE {int(re.match(r"Case (\d+)", cs).group(1)):02d}</b>{html.escape(cs.split("｜", 1)[1])}</div>'
         for cs in m["cases"])
     goals = "".join("<li>" + re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(g)) + "</li>" for g in c["goals"])
-    run = f"第 {n} 章　{m['title']}" if n != 21 else "結語"
+    run = f"第 {n} 章　{m['title']}" if n != EPI else "結語"
     return f"""
 <div class="op op-l" id="op{n}">
   <div class="bignum">{n:02d}</div>
@@ -361,8 +411,8 @@ def opener(c, page_left_label):
 
 def build(toc_pages, pads=frozenset()):
     toc = "".join(
-        f'<li><span class="tn">{"結語" if c["n"] == 21 else f"第 {c["n"]} 章"}</span>'
-        f'<span class="tt">{html.escape(meta[c["n"]]["title"]) if c["n"] != 21 else ""}</span>'
+        f'<li><span class="tn">{"結語" if c["n"] == EPI else f"第 {c["n"]} 章"}</span>'
+        f'<span class="tt">{html.escape(meta[c["n"]]["title"]) if c["n"] != EPI else ""}</span>'
         f'<span class="dots"></span><span class="tp">{toc_pages.get(c["n"], "")}</span></li>'
         for c in chapters) + "".join(
         f'<li class="ext"><span class="tn">{"延伸模擬篇" if k == "part" else f"延伸篇 {k}"}</span>'
@@ -372,7 +422,7 @@ def build(toc_pages, pads=frozenset()):
     named = []
     for c in chapters:
         n = c["n"]
-        run = "結語" if n == 21 else f"第 {n} 章　{meta[n]['title']}"
+        run = "結語" if n == EPI else f"第 {n} 章　{meta[n]['title']}"
         named.append(f'@page c{n}:right {{ @top-right {{ content: "{run}"; }} }}')
     sections = "".join(
         ('<div class="pad"></div>' if c["n"] in pads else "") + opener(c, "") + f'<section class="chap" style="page:c{c["n"]}">{c["html"]}</section>' for c in chapters)
@@ -387,7 +437,7 @@ def build(toc_pages, pads=frozenset()):
         named.append('@page capp:right { @top-right { content: "附錄"; } }')
     sections += LAST_PAGE
     return f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-{f'<base href="{BOOKDIR.as_uri()}/">' if WITH_EXT else ""}<title>{TITLE}</title>
+{f'<base href="{BOOKDIR.as_uri()}/">' if WITH_EXT else (f'<base href="{IMG_BASE.as_uri()}/">' if V14 else "")}<title>{TITLE}</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 window.MathJax = {{ tex: {{ inlineMath: [["\\\\(", "\\\\)"]], displayMath: [["\\\\[", "\\\\]"]] }},
@@ -556,8 +606,8 @@ def chapter_pages(pdf):
     found = {}
     for i, p in enumerate(doc):
         t = p.get_text().replace(" ", "")
-        for n in range(1, 22):
-            key = "EPILOGUE" if n == 21 else f"CHAPTER{n:02d}"
+        for n in range(1, NCH + 1):
+            key = "EPILOGUE" if n == EPI else f"CHAPTER{n:02d}"
             if n not in found and key in t:
                 found[n] = i + 1
         for k in EXT_KEYS:
@@ -565,7 +615,7 @@ def chapter_pages(pdf):
                 found[k] = i + 1
         for k, at in enumerate(APPX_TITLES):
             key = f"appx{k}"
-            if key not in found and 21 in found and "附錄" in t and ("附錄" + at.replace(" ", "")) in t.replace("　", ""):
+            if key not in found and EPI in found and "附錄" in t and ("附錄" + at.replace(" ", "")) in t.replace("　", ""):
                 found[key] = i + 1
     return found, doc.page_count
 
@@ -608,7 +658,7 @@ for f in ["cover.pdf", "inner.pdf", "back.pdf"]:
         assert d.page_count == 1, (f, d.page_count)
     out.insert_pdf(d)
 out.set_metadata({"title": f"{TITLE}：{SUB}", "author": "Sat_Dashboard", "subject": "太空態勢感知"})
-toc = [[1, "封面", 1], [1, "目錄", 4]] + [[1, ("結語" if n == 21 else f"第 {n} 章　{meta[n]['title']}"), p + 1] for n, p in sorted((k, v) for k, v in pages2.items() if isinstance(k, int))] + ([[1, "延伸模擬篇", pages2[EXT_KEYS[0]]]] if EXT_KEYS else []) + [[1, f"延伸篇 {k}　{EXT_META[k]['title']}", pages2[k] + 1] for k in EXT_KEYS] + [[1, f"附錄　{t}", pages2[f"appx{k}"] + 1] for k, t in enumerate(APPX_TITLES) if f"appx{k}" in pages2] + [[1, "封底", out.page_count]]
+toc = [[1, "封面", 1], [1, "目錄", 4]] + [[1, ("結語" if n == EPI else f"第 {n} 章　{meta[n]['title']}"), p + 1] for n, p in sorted((k, v) for k, v in pages2.items() if isinstance(k, int))] + ([[1, "延伸模擬篇", pages2[EXT_KEYS[0]]]] if EXT_KEYS else []) + [[1, f"延伸篇 {k}　{EXT_META[k]['title']}", pages2[k] + 1] for k in EXT_KEYS] + [[1, f"附錄　{t}", pages2[f"appx{k}"] + 1] for k, t in enumerate(APPX_TITLES) if f"appx{k}" in pages2] + [[1, "封底", out.page_count]]
 out.set_toc(toc)
 out.save(OUT_PDF, garbage=3, deflate=True)
 

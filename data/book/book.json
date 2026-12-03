@@ -2,8 +2,8 @@
  "title": "從衛星軌道論國家安全",
  "subtitle": "太空態勢感知的基礎：智慧化低軌通訊衛星軌道異常與太空事件偵測",
  "author": "Sat_Dashboard",
- "version": "v1.3",
- "date": "2026.11.19",
+ "version": "v1.4",
+ "date": "2026.12.03",
  "copyright": "©Sat_Dashboard",
  "license": "請來信洽詢",
  "chapters": [
@@ -85,11 +85,15 @@
   },
   {
    "id": "20",
-   "title": "第 20 章　未來：自主太空態勢感知與數位孿生"
+   "title": "第 20 章　Starlink 主動下令約 1,000 顆衛星受控離軌，對台灣的啟示"
   },
   {
    "id": "21",
-   "title": "第 21 章　結語"
+   "title": "第 21 章　未來：自主太空態勢感知與數位孿生"
+  },
+  {
+   "id": "22",
+   "title": "第 22 章　結語"
   },
   {
    "id": "S1",
@@ -138,8 +142,9 @@
     "17": "Chapter 17　Reproducible, Auditable, and Maintainable AI Systems",
     "18": "Chapter 18　Field Validation: FORMOSAT, Starlink, and Non-Cooperative Targets",
     "19": "Chapter 19　From Orbital Anomalies to National-Security Decisions",
-    "20": "Chapter 20　The Future: Autonomous Space Situational Awareness and Digital Twins",
-    "21": "Chapter 21　Epilogue",
+    "20": "Chapter 20　Starlink's Controlled Deorbit of About 1,000 Satellites: Lessons for Taiwan",
+    "21": "Chapter 21　The Future: Autonomous Space Situational Awareness and Digital Twins",
+    "22": "Chapter 22　Epilogue",
     "A1": "Appendix　Case Map",
     "A2": "Appendix　References and Further Reading"
    }
@@ -168,8 +173,9 @@
     "17": "第17章　再現可能、審査可能、運用可能なAIシステム",
     "18": "第18章　実戦検証：FORMOSAT、Starlinkと非協力対象",
     "19": "第19章　軌道異常から国家安全保障上の意思決定へ",
-    "20": "第20章　未来：自律的な宇宙状況把握とデジタルツイン",
-    "21": "第21章　結語",
+    "20": "第20章　Starlink が約1,000機の衛星に制御落下を自ら指示——台湾への示唆",
+    "21": "第21章　未来：自律的な宇宙状況把握とデジタルツイン",
+    "22": "第22章　結語",
     "A1": "付録　事例マップ",
     "A2": "付録　参考文献と関連文献"
    }
