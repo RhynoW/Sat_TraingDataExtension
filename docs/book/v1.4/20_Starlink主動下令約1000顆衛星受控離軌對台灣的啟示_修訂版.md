@@ -64,6 +64,8 @@ Case 33 處理的問題是：一則營運商的自我宣布、一份主管機關
 | 離軌是對 FCC 的回應。 | 未證實。 | 沒有官方說法，只有時間相近。 |
 | 建立「法規護城河」。 | 推論。 | 市場評論的解讀，無直接證據。 |
 | 為下一代衛星騰出軌道與頻率。 | 推論。 | 受影響型號未公布，無法驗證。 |
+| 離軌以舊衛星為主。 | 資料吻合，未逐顆確認。 | 公告未指明型號；SupGP 中 12/01 後仍在下降的 779 顆，96% 為 2020–2023 年發射。⁹ |
+| 離軌從 12 月 1 日才開始。 | 資料不支持。 | TLE 顯示同時下降的顆數自 10 月中加速，12/01 前已達約 815–830 顆。⁹ |
 | 一個下午燒毀 1,000 顆。 | 不正確。 | 分批進行，未公布時間表。 |
 
 這張表的用意，和第 19 章處理 Case 31 時把外部報導與本專案判讀分開相同：可以被引用的只有第一類；第二類可以討論，但必須標明是推論。
@@ -106,12 +108,43 @@ Starmind 衛星本身也比 Starlink 大得多。以下三張圖同樣取自 Mob
 
 ### 在公開 TLE 上會看到什麼
 
-以下是本書依過去 Starlink 離軌行為所做的推論，尚待之後的 TLE 驗證：
+以下是本書依過去 Starlink 離軌行為所做的推論，初步實測見下一節：
 
 - **主動降軌**：半長軸持續下降，下降速率明顯快於同高度的自然衰減。第 5 章的阻力判讀與第 8 章的規則層可能把它判成機動。
 - **批次特徵**：若同一軌道面多顆衛星同時開始降軌，會出現第 13 章所說的群體同步訊號。
 - **訓練標籤**：受控離軌是真實的主動機動，但不是在軌維持。用來當機動標籤時應另外標記，以免混入站位保持的類別。
 - **編目變化**：數週到數月內，這些衛星會陸續再入並從在軌目錄移除。第 12 章的再入守門會在這個階段發揮作用。
+
+### 公開資料實測：SupGP 與 Space-Track TLE
+
+宣布後兩天，本專案以兩組公開資料做了初步檢驗：CelesTrak 的 SupGP 星曆（本專案存檔，2026-11-26 至 12-02，共 10,574 顆 Starlink），以及 Space-Track 的公開 TLE（回溯到 2026 年 6 月）。⁹結論是：資料支持「Starlink 正在大規模離軌，而且以舊衛星為主」，但不支持「從 12 月 1 日才開始」。下降趨勢至少從 10 月中就在加速，12 月 1 日的公告比較像是對外說明一項已經在進行的作業；這是本書的推論，不是 Starlink 的說明。
+
+| 項目 | 12/01 前 | 12/01 後 |
+|---|---|---|
+| 下降超過 1 km/天的顆數（SupGP） | 860 | 779 |
+| 12/01 前持平、12/01 後才開始下降 | — | 24 顆，分散在 2021–2025 各年發射，沒有集中在舊衛星。 |
+
+12 月 1 日後仍在下降的 779 顆有兩個特徵。第一，以舊衛星為主：96% 是 2020–2023 年發射（2021 年 175 顆、2022 年 336 顆、2023 年 200 顆），2024 年以後只有 47 顆。第二，它們確實在離開工作軌道：下降前多在 500–570 km，目前 397 顆位於 400–450 km、165 顆在 400 km 以下，中位下降速率約每天 3–4 km。這是往再入方向走，不是在工作軌道之間調整高度。
+
+Space-Track TLE 顯示，同時處於下降狀態（超過 1 km/天）的 Starlink 顆數，以週平均計：
+
+| 期間 | 同時下降的顆數 |
+|---|---|
+| 9 月中至 10 月初 | 約 280–340 顆 |
+| 10 月 19 日那週 | 約 520 顆 |
+| 11 月中 | 約 580–630 顆 |
+| 11 月 27 日至 12 月 1 日 | 約 815–830 顆（高原） |
+| 12 月 2 日 | 795 顆 |
+
+推估每顆衛星開始下降的日期，4 月以後持續都有，10 月與 11 月各約 125–135 顆，是最新一波加速。6–7 月另有一波（約 700 顆），可能與當時另一項作業有關，例如 Space.com 報導過的 4,400 顆 Starlink 調降軌道計畫；這點沒有逐顆驗證。高度低於 300 km、進入再入前最後階段的衛星一直維持在約 50 顆，表示再入節奏相當穩定，沒有在 12 月 1 日突然加快。
+
+這次檢驗有三項限制：
+
+- **無法逐顆對應**：SupGP 存檔只有一週，公告也沒有附名單，無法確認這約 800 顆就是公告中的 1,000 顆；只能說數量級與「以舊衛星為主」兩點吻合。
+- **下降不等於離軌**：少數可能只是調整高度。本書以「已低於 450 km 且仍在下降」作為離軌跡象，這是推論，不是營運方確認。
+- **資料缺口**：12 月 3 日的兩次排程抓取沒有執行，最後一次是 12 月 2 日 18:15；Space-Track 最後一天（12 月 2 日）只收到約 6,100 顆，資料還不完整。
+
+後續最直接的追蹤指標，是每週新增的再入數（SATCAT 的 DECAY 欄位），以及 SupGP 中低於 350 km 的顆數是否上升。這個例子也說明本章的主旨：營運商宣布了什麼，公開軌道資料可以獨立檢驗到什麼程度，又在哪裡停下來。
 
 ### 國安意涵
 
@@ -168,6 +201,7 @@ Starmind 衛星本身也比 Starlink 大得多。以下三張圖同樣取自 Mob
 - [ ] 能說明《電信管理法》修正的放寬內容與附帶條件，以及它為什麼是安全框架而不是單純開放。
 - [ ] 能說明國際低軌服務作為備援的價值與限制，以及自主衛星的規模缺口。
 - [ ] 能說明公開 TLE 監測能看到星座的軌道行為，但不能判斷衛星是否失聯或營運商的動機。
+- [ ] 能以 SupGP 與 TLE 實測說明，為什麼資料支持「以舊衛星為主」，卻不支持「從 12 月 1 日才開始」，以及這項檢驗的限制。
 
 ## 本章外部事件來源
 
@@ -177,6 +211,7 @@ Starmind 衛星本身也比 Starlink 大得多。以下三張圖同樣取自 Mob
 - Federal Communications Commission. (2026, November 25). *FCC authorizes 1 million satellites for data centers in space* [延伸閱讀，未引用]. https://www.fcc.gov/document/fcc-authorizes-1-million-satellites-data-centers-space-0
 - PCMag. (2026, December). *Another mass burn: Starlink to deorbit about 1,000 satellites* [延伸閱讀，未引用]. https://www.pcmag.com/news/another-mass-burn-starlink-to-deorbit-about-1000-satellites
 - Mobile01. (2026). [Discussion thread with SpaceX satellite illustrations]. https://www.mobile01.com/topicdetail.php?f=780&t=7264008 （存取日期 2026-12-03；本章用於：圖 20-2～20-5；頁面本書無法直接讀取，圖片原始出處未查證）
+- Space.com. (2026). *SpaceX lowering orbits of 4,400 Starlink satellites for safety's sake* [延伸閱讀，未引用內容；網址未查核]. （本章用於：6–7 月下降波可能相關作業的線索）
 - Spaceflight Now. (2026, November 26). *FCC green lights SpaceX's plan to launch 1 million Starmind data center satellites*. https://spaceflightnow.com/2026/11/26/fcc-green-lights-spacexs-plan-to-launch-1-million-starmind-data-center-satellites/ （存取日期 2026-12-03；本章用於：申請日期、殼層與里程碑、暫緩替代處置方式、Starlink 在軌數量）
 - Starlink. (2026, December). [Post on X announcing controlled deorbit of about 1,000 satellites] [延伸閱讀，經 The Register 轉述]. https://x.com/Starlink/status/2127899959060222013
 - Taipei Times. (2026, May 3). EDITORIAL: Sovereign satellites key to resilience. *Taipei Times*. https://www.taipeitimes.com/News/editorials/archives/2026/05/03/2003856650 （存取日期 2026-12-03；本章用於：自主低軌衛星系統的主張）
@@ -196,3 +231,4 @@ Starmind 衛星本身也比 Starlink 大得多。以下三張圖同樣取自 Mob
 6. 本專案（2026）。*研究案例集*，Case 33。未出版內部資料。
 7. 本專案（2026）。*Sat_Dashboard 線上版：百萬顆衛星長期風險與管控*。https://rhynowu-atrdc-satdashboard-i18n.hf.space/game
 8. Taipei Times（2026 年 5 月 3 日）。EDITORIAL: Sovereign satellites key to resilience。
+9. 本專案（2026 年 12 月 3 日）。*Starlink 下降趨勢分析：CelesTrak SupGP 存檔（2026-11-26 至 12-02）與 Space-Track 公開 TLE（2026-06 起）*。未出版內部資料。

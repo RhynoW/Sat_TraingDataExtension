@@ -1,7 +1,7 @@
 # 第 20 章（v1.4）LinkedIn 貼文（中文／英文）
 
 使用方式：LinkedIn 不支援 Markdown，請複製「貼文內容」區塊內的純文字。
-附件：單章 PDF（第20章_Starlink主動下令約1000顆衛星受控離軌對台灣的啟示_單章.pdf，14 頁：封面、扉頁、版權頁、第 20 章 10 頁（全書第 235–244 頁）、封底；取自全書排版版 v1.4）可用「文件」上傳，文件標題填「第 20 章　Starlink 主動下令約 1,000 顆衛星受控離軌，對台灣的啟示」／"Chapter 20: Starlink's Controlled Deorbit of About 1,000 Satellites — Lessons for Taiwan"。檔案約 18.4 MB，在 LinkedIn 文件 100 MB 上限內。
+附件：單章 PDF（第20章_Starlink主動下令約1000顆衛星受控離軌對台灣的啟示_單章.pdf，16 頁：封面、扉頁、版權頁、第 20 章 12 頁（全書第 235–246 頁）、封底；取自全書排版版 v1.4）可用「文件」上傳，文件標題填「第 20 章　Starlink 主動下令約 1,000 顆衛星受控離軌，對台灣的啟示」／"Chapter 20: Starlink's Controlled Deorbit of About 1,000 Satellites — Lessons for Taiwan"。檔案約 18.7 MB，在 LinkedIn 文件 100 MB 上限內。
 
 圖片注意：圖 20-1～20-5 著作權歸屬都未確認。圖 20-1 是 Starfactory 內部照片，取自 X 帳號 XFreeze 的貼文；圖 20-2～20-5 取自 Mobile01 的附圖。圖 20-3（AI1 說明圖）與圖 20-5（Starmind 說明圖）右下角有 AI 影像工具常見的星形標記，可能經過生成或編修，圖上數據也未查證。PDF 公開上傳前，請先確認可否使用；若不確定，可先移除這些圖再上傳。
 
