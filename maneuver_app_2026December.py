@@ -14805,12 +14805,12 @@ _CASE34_SRC = {
     "cbs": "https://www.cbsnews.com/news/china-test-space-weapon-trump-beijing-us-russia-race-militarize-space/",
     "leolabs": "https://x.com/LeoLabs_Space/status/2003500275445932526",
 }
-# 2025-12-12 00:00 起每 6 小時的平均高度（半長軸減地球半徑，km）；來源：Space-Track 公開 TLE（本專案存檔）
+# 2025-12-12 00:00 起每 6 小時的高度中位數（無 TLE 的時段為 None）（半長軸減地球半徑，km）；來源：Space-Track 公開 TLE（本專案存檔）
 _CASE34_DEC_T0 = "2025-12-12 00:00"
 _CASE34_DEC_ALT = {
-    "SHIYAN 32-01": [437.9, 437.8, 437.8, 437.7, 437.7, 437.6, 437.6, 437.6, 437.6, 437.5, 437.5, 437.4, 437.4, 437.4, 437.3, 437.3, 437.3, 437.3, 437.2, 437.2, 437.2, 437.1, 437.1, 437.1, 437.1, 437.1, 437.0, 437.0, 437.0, 437.0, 436.9, 436.8, 436.8, 436.7, 436.7, 436.7],
-    "SHIYAN 32-02": [431.0, 431.0, 430.8, 430.6, 430.5, 430.5, 430.4, 430.3, 430.3, 430.2, 430.1, 430.1, 429.9, 429.9, 429.9, 430.0, 430.0, 433.0, 449.7, 449.7, 449.6, 449.6, 449.6, 449.6, 449.6, 449.5, 449.5, 449.5, 449.5, 449.4, 449.4, 449.3, 449.3, 449.3, 449.2, 449.2],
-    "SHIYAN 32-03": [437.2, 437.1, 437.1, 437.1, 437.0, 437.0, 437.0, 436.9, 436.9, 436.9, 436.9, 436.8, 436.8, 436.8, 436.7, 436.7, 436.7, 436.7, 436.6, 436.6, 436.6, 436.6, 436.6, 436.5, 436.5, 436.5, 436.5, 436.4, 436.4, 436.4, 436.3, 436.3, 436.3, 438.7, 438.7, 438.7],
+    "SHIYAN 32-01": [437.9, None, None, 437.8, None, 437.8, 437.7, 437.7, None, 437.6, 437.6, 437.6, 437.6, None, None, 437.5, 437.5, None, 437.4, 437.4, 437.4, None, 437.3, 437.3, None, 437.3, 437.3, 437.2, None, 437.2, 437.2, 437.1, 437.1, 437.1, 437.1, 437.1, 437.0, 437.0, 437.0, 437.0, None, None, 436.9, 436.8, 436.8, None, 436.7, 436.7],
+    "SHIYAN 32-02": [431.0, 431.0, None, 430.8, 430.6, None, 430.5, 430.5, None, 430.4, 430.3, 430.3, 430.2, None, None, 430.1, 430.1, None, 429.9, 429.9, 429.9, None, 430.0, 430.0, None, 433.0, None, 449.7, None, 449.7, 449.6, 449.6, 449.6, None, 449.6, 449.6, 449.5, 449.5, 449.5, 449.5, 449.4, None, 449.4, 449.3, 449.3, 449.3, 449.2, 449.2],
+    "SHIYAN 32-03": [437.2, 437.1, 437.1, None, 437.1, 437.0, 437.0, 437.0, None, 436.9, None, 436.9, 436.9, None, None, 436.9, 436.8, None, None, 436.8, 436.8, None, 436.7, 436.7, None, 436.7, 436.7, 436.6, None, 436.6, 436.6, 436.6, 436.6, None, 436.5, 436.5, 436.5, 436.5, 436.4, 436.4, None, 436.4, 436.3, 436.3, 436.3, None, 438.7, 438.7],
 }
 # 2026-10-10 起每日 SHIYAN 32-02 與 32-03 的最近距離（km；SGP4、每 2 分鐘取樣、各取當時最新 TLE）
 _CASE34_OCT_T0 = "2026-10-10"
@@ -14910,10 +14910,10 @@ def render_storymap_case34():
         f"LeoLabs said publicly ([X]({S['leolabs']})) that its New Zealand radar captured the object soon after SHIYAN 32-02 released a sub-satellite on 17 December 2025, confirmed with its multi-object detection tool; LeoLabs likened it to sub-satellite releases by Russian satellites, most recently COSMOS 2583. LeoLabs' comparison plot shows the two objects' separation curves crossing around 10:00 UTC on 17 December, with a relative speed of about 0.009 km/s (about 9 m/s) — a slow release, not a collision or explosion.\n\n"
         "Public TLEs archived by this project match that timing: 32-02's apogee rose around 00:00 on 18 December and its perigee around 12:00, lifting its mean altitude from about 430 km to about 450 km — it looks like two burns to open distance after the release (this page's reading). Its siblings 32-01 and 32-03 show no similar change in the same period. The catalog's \"OBJECT E\", at about 312–346 km and reentering six days later, fits a \"lower, fast-decaying sub-object\"; whether it is the sub-satellite is an inference, as this project's archive holds no TLEs for it.",
     ))
-    _t = pd.date_range(_CASE34_DEC_T0, periods=36, freq="6h")
+    _t = pd.date_range(_CASE34_DEC_T0, periods=48, freq="6h")
     _fig = go.Figure()
     for _name, _vals in _CASE34_DEC_ALT.items():
-        _fig.add_trace(go.Scatter(x=_t[:len(_vals)], y=_vals, mode="lines", name=_name, line=dict(width=2)))
+        _fig.add_trace(go.Scatter(x=_t[:len(_vals)], y=_vals, mode="lines", name=_name, line=dict(width=2), connectgaps=True))
     _fig.add_vline(x=pd.Timestamp("2025-12-17 10:00").timestamp() * 1000, line_dash="dot", line_color="gray")
     _fig.update_layout(height=360, margin=dict(l=10, r=10, t=40, b=10),
                        title=T3("SHIYAN 32 三顆的平均高度（2025-12-12 至 12-23）；虛線為 LeoLabs 所示分離時刻",
