@@ -6,8 +6,9 @@ use rust_embed::RustEmbed;
 
 #[derive(RustEmbed)]
 #[folder = "web/"]
-// PDF 一律不內嵌：web/static/docs/ 的簡報 PDF 只在本機（.gitignore 排除），避免發布的 exe 夾帶（+15 MB）
-#[exclude = "**/*.pdf"]
+// static/ 下的 PDF 不內嵌：web/static/docs/ 的簡報 PDF 只在本機（.gitignore 排除），避免發布的 exe 夾帶（+15 MB）。
+// 操作手冊 PDF 放在 web/assets/docs/（/manual.pdf），照常內嵌。
+#[exclude = "static/**/*.pdf"]
 pub struct Web;
 
 pub const SSN_STATIONS_DEFAULT: &str = include_str!("../config/ssn_stations.geojson");

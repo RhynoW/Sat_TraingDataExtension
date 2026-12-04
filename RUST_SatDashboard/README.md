@@ -295,6 +295,12 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.2.1（2026-12-04）
+
+- 單顆衛星 3D 追蹤頁 `/tracker?norad=`（`web/ext/tracker.html`、`tracker.js`；`tracker.js` 與線上版 `scenario04/web/static/js/tracker.js` 共用）：Cesium 目標衛星、未來一圈軌道、地面軌跡、可見範圍、觀測站連線、同星座鄰近衛星（可點選切換）；左側目標詳情（國別：中國紅字、其他灰字；軌道根數、TLE 年齡），右側過境倒數與過境／事件序列／近距離（`/api/conjunctions` 50 km）分頁，底部儀表列，時間快轉 10×／60×／300×；觀測站取自 `/api/mission/config`。地球儀資訊卡新增「🎯 衛星追蹤」按鈕
+- 操作手冊 PDF 版 `/manual.pdf`（線上版 `tools/build_manual_pdf.py` 以 Chromium 列印，目錄與章節參照可點選、含書籤與頁碼），放在 `web/assets/docs/` 內嵌；rust-embed 只排除 `static/**/*.pdf`
+- 操作手冊 v0.2.1
+
 ### v0.2.0（2026-12-01）
 
 客戶回饋第八、九項，以及全球國界解析度提升：

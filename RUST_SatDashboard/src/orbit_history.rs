@@ -31,6 +31,8 @@ pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
         .route("/tracker", get(|| async { page("ext/tracker.html") }))   // 單顆衛星追蹤畫面（web/ext/tracker.js）
         .route("/orbit-tuner", get(|| async { page("templates/orbit_tuner.html") }))
         .route("/manual", get(|| async { page("templates/manual.html") }))
+        // 操作手冊 PDF 版（線上版 tools/build_manual_pdf.py 產生，複製到 web/assets/docs/ 內嵌）
+        .route("/manual.pdf", get(|| async { crate::assets::serve("assets/docs/SatDashboard_manual.pdf", 3600) }))
         .route("/api/orbit/history", get(history))
         .route("/api/orbit/limits", get(limits))
 }
