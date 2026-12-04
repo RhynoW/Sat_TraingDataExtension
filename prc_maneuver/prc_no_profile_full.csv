@@ -1,0 +1,1379 @@
+﻿norad_id,name_en,intl_code,launch_date,launch_site,perigee,apogee,inc,score,has_profile
+67647,OBJECT B,2026-021B,2026-01-31,"Jiuquan Satellite Launch Center, China (JSC)",398.0,601.0,97.6,,False
+67646,OBJECT A,2026-021A,2026-01-31,"Jiuquan Satellite Launch Center, China (JSC)",491.0,516.0,97.5,3.3488,False
+67530,HULIANWANG DIGUI-154,2026-013J,2026-01-19,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67529,HULIANWANG DIGUI-153,2026-013H,2026-01-19,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67528,HULIANWANG DIGUI-152,2026-013G,2026-01-19,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67527,HULIANWANG DIGUI-151,2026-013F,2026-01-19,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67526,HULIANWANG DIGUI-150,2026-013E,2026-01-19,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67525,HULIANWANG DIGUI-149,2026-013D,2026-01-19,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67524,HULIANWANG DIGUI-148,2026-013C,2026-01-19,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67523,HULIANWANG DIGUI-147,2026-013B,2026-01-19,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67522,HULIANWANG DIGUI-146,2026-013A,2026-01-19,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67483,ION-SCV-021,2026-012A,2026-01-17,"Jiuquan Satellite Launch Center, China (JSC)",574.0,591.0,97.5,,False
+67481,SZ-20 MODULE,2025-082C,2025-04-24,"Jiuquan Satellite Launch Center, China (JSC)",375.0,386.0,41.5,,False
+67474,ALSAT 3A,2026-009A,2026-01-15,"Jiuquan Satellite Launch Center, China (JSC)",494.0,513.0,97.5,,False
+67443,HULIANWANG DIGUI-145,2026-007J,2026-01-13,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67442,HULIANWANG DIGUI-144,2026-007H,2026-01-13,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67441,HULIANWANG DIGUI-143,2026-007G,2026-01-13,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67440,HULIANWANG DIGUI-142,2026-007F,2026-01-13,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67439,HULIANWANG DIGUI-141,2026-007E,2026-01-13,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67438,HULIANWANG DIGUI-140,2026-007D,2026-01-13,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67437,HULIANWANG DIGUI-139,2026-007C,2026-01-13,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67436,HULIANWANG DIGUI-138,2026-007B,2026-01-13,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67435,HULIANWANG DIGUI-137,2026-007A,2026-01-13,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67403,SJ-29B,2025-315C,2025-12-30,Wenchang Satellite Launch Center (WSC),,,3.2,,False
+67302,SJ-29A,2025-315A,2025-12-31,Wenchang Satellite Launch Center (WSC),,,3.2,,False
+67246,FENGYUNG-4C,2025-312A,2025-12-26,"Xichang Space Center, China (XSC)",,,0.0,,False
+67244,HULIANWANG DIGUI-136,2025-311J,2025-12-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67243,HULIANWANG DIGUI-135,2025-311H,2025-12-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67242,HULIANWANG DIGUI-134,2025-311G,2025-12-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67241,HULIANWANG DIGUI-133,2025-311F,2025-12-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67240,HULIANWANG DIGUI-132,2025-311E,2025-12-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67239,HULIANWANG DIGUI-131,2025-311D,2025-12-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67238,HULIANWANG DIGUI-130,2025-311C,2025-12-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67237,HULIANWANG DIGUI-129,2025-311B,2025-12-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67236,HULIANWANG DIGUI-128,2025-311A,2025-12-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67226,TJS-23,2025-306A,2025-12-20,"Taiyaun Space Center, China (TSC)",,,5.8,,False
+67225,OBJECT E,2025-255E,2025-11-08,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+67067,HULIANWANG DIGUI-127,2025-295J,2025-12-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67066,HULIANWANG DIGUI-126,2025-295H,2025-12-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67065,HULIANWANG DIGUI-125,2025-295G,2025-12-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67064,HULIANWANG DIGUI-124,2025-295F,2025-12-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67063,HULIANWANG DIGUI-123,2025-295E,2025-12-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67062,HULIANWANG DIGUI-122,2025-295D,2025-12-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67061,HULIANWANG DIGUI-121,2025-295C,2025-12-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67060,HULIANWANG DIGUI-120,2025-295B,2025-12-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67059,HULIANWANG DIGUI-119,2025-295A,2025-12-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+67001,OBJECT J,2025-292J,2025-12-10,"Jiuquan Satellite Launch Center, China (JSC)",547.0,566.0,97.6,,False
+67000,OBJECT H,2025-292H,2025-12-10,"Jiuquan Satellite Launch Center, China (JSC)",545.0,563.0,97.6,,False
+66999,OBJECT G,2025-292G,2025-12-10,"Jiuquan Satellite Launch Center, China (JSC)",546.0,565.0,97.6,,False
+66998,OBJECT F,2025-292F,2025-12-10,"Jiuquan Satellite Launch Center, China (JSC)",546.0,565.0,97.6,,False
+66997,OBJECT E,2025-292E,2025-12-10,"Jiuquan Satellite Launch Center, China (JSC)",547.0,566.0,97.6,,False
+66996,OBJECT D,2025-292D,2025-12-10,"Jiuquan Satellite Launch Center, China (JSC)",548.0,566.0,97.6,,False
+66995,OBJECT C,2025-292C,2025-12-10,"Jiuquan Satellite Launch Center, China (JSC)",547.0,566.0,97.6,,False
+66993,OBJECT A,2025-292A,2025-12-10,"Jiuquan Satellite Launch Center, China (JSC)",547.0,566.0,97.6,,False
+66990,TJS-22,2025-290A,2025-12-09,"Xichang Space Center, China (XSC)",,,1.7,,False
+66957,HULIANWANG DIGUI-118,2025-287E,2025-12-08,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+66956,HULIANWANG DIGUI-117,2025-287D,2025-12-08,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+66955,HULIANWANG DIGUI-116,2025-287C,2025-12-08,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+66954,HULIANWANG DIGUI-115,2025-287B,2025-12-08,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+66953,HULIANWANG DIGUI-114,2025-287A,2025-12-08,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+66923,HULIANWANG DIGUI-113,2025-286J,2025-12-06,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66922,HULIANWANG DIGUI-112,2025-286H,2025-12-06,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66921,HULIANWANG DIGUI-111,2025-286G,2025-12-06,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66920,HULIANWANG DIGUI-110,2025-286F,2025-12-06,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66919,HULIANWANG DIGUI-109,2025-286E,2025-12-06,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66918,HULIANWANG DIGUI-108,2025-286D,2025-12-06,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66917,HULIANWANG DIGUI-107,2025-286C,2025-12-06,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66916,HULIANWANG DIGUI-106,2025-286B,2025-12-06,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66915,HULIANWANG DIGUI-105,2025-286A,2025-12-06,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66586,TJS-21,2025-269A,2025-11-21,"Xichang Space Center, China (XSC)",,,63.3,,False
+66549,SJ-28,2025-277A,2025-11-30,Wenchang Satellite Launch Center (WSC),,,4.7,,False
+66547,SJ-30C,2025-266C,2025-11-19,"Jiuquan Satellite Launch Center, China (JSC)",520.0,534.0,51.8,1.2367,False
+66546,SJ-30B,2025-266B,2025-11-19,"Jiuquan Satellite Launch Center, China (JSC)",519.0,534.0,51.8,1.3041,False
+66545,SJ-30A,2025-266A,2025-11-19,"Jiuquan Satellite Launch Center, China (JSC)",519.0,535.0,51.8,1.4905,False
+66515,SZ-21 MODULE,2025-246C,2025-10-31,"Jiuquan Satellite Launch Center, China (JSC)",365.0,367.0,41.5,1.0268,False
+66420,HULIANWANG DIGUI-104,2025-258J,2025-11-10,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66419,HULIANWANG DIGUI-103,2025-258H,2025-11-10,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66418,HULIANWANG DIGUI-102,2025-258G,2025-11-10,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66417,HULIANWANG DIGUI-101,2025-258F,2025-11-10,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66416,HULIANWANG DIGUI-100,2025-258E,2025-11-10,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66415,HULIANWANG DIGUI-99,2025-258D,2025-11-10,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66414,HULIANWANG DIGUI-98,2025-258C,2025-11-10,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66413,HULIANWANG DIGUI-97,2025-258B,2025-11-10,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66412,HULIANWANG DIGUI-96,2025-258A,2025-11-10,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66410,OBJECT B,2025-256B,2025-11-09,"Jiuquan Satellite Launch Center, China (JSC)",723.0,742.0,98.3,1.1187,False
+66409,OBJECT A,2025-256A,2025-11-09,"Jiuquan Satellite Launch Center, China (JSC)",723.0,742.0,98.3,1.1255,False
+66376,SHIYAN 32-01,2025-255A,2025-11-08,"Jiuquan Satellite Launch Center, China (JSC)",421.0,439.0,53.0,1.0799,False
+66313,YAOGAN-46,2025-250A,2025-11-03,Wenchang Satellite Launch Center (WSC),,,20.1,,False
+66263,SZ-21,2025-246A,2025-09-03,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+66177,STARLINK-35352,2025-242C,2025-10-26,"Xichang Space Center, China (XSC)",481.0,483.0,53.2,,False
+66176,OBJECT B,2025-242B,2025-10-26,"Xichang Space Center, China (XSC)",360.0,469.0,97.4,2.8743,False
+66142,TJS-20,2025-238A,2025-10-23,Wenchang Satellite Launch Center (WSC),,,5.7,,False
+66057,OBJECT E,2025-234E,2025-10-19,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+66056,OBJECT D,2025-234D,2025-10-19,"Jiuquan Satellite Launch Center, China (JSC)",505.0,508.0,97.4,,False
+66055,OBJECT C,2025-234C,2025-10-19,"Jiuquan Satellite Launch Center, China (JSC)",491.0,514.0,97.4,,False
+66054,OBJECT B,2025-234B,2025-10-19,"Jiuquan Satellite Launch Center, China (JSC)",504.0,520.0,97.5,,False
+66053,OBJECT A,2025-234A,2025-10-19,"Jiuquan Satellite Launch Center, China (JSC)",463.0,480.0,97.4,,False
+66050,QIANFAN-108,2025-233T,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66049,QIANFAN-107,2025-233S,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66048,QIANFAN-106,2025-233R,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66047,QIANFAN-105,2025-233Q,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66046,QIANFAN-104,2025-233P,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66045,QIANFAN-103,2025-233N,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66044,QIANFAN-102,2025-233M,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66042,QIANFAN-100,2025-233K,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66041,QIANFAN-99,2025-233J,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66040,QIANFAN-98,2025-233H,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66039,QIANFAN-97,2025-233G,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66038,QIANFAN-96,2025-233F,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66037,QIANFAN-95,2025-233E,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66036,QIANFAN-94,2025-233D,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66035,QIANFAN-93,2025-233C,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66034,QIANFAN-92,2025-233B,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66033,QIANFAN-91,2025-233A,2025-10-17,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+66003,HULIANWANG DIGUI-95,2025-231J,2025-10-16,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66002,HULIANWANG DIGUI-94,2025-231H,2025-10-16,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66001,HULIANWANG DIGUI-93,2025-231G,2025-10-16,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+66000,HULIANWANG DIGUI-92,2025-231F,2025-10-16,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65999,HULIANWANG DIGUI-91,2025-231E,2025-10-16,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65998,HULIANWANG DIGUI-90,2025-231D,2025-10-16,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65997,HULIANWANG DIGUI-89,2025-231C,2025-10-16,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65996,HULIANWANG DIGUI-88,2025-231B,2025-10-16,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65995,HULIANWANG DIGUI-87,2025-231A,2025-10-16,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65946,OBJECT B,2025-227B,2025-10-13,"Jiuquan Satellite Launch Center, China (JSC)",467.0,494.0,80.2,,False
+65945,OBJECT A,2025-227A,2025-10-13,"Jiuquan Satellite Launch Center, China (JSC)",496.0,510.0,80.0,1.0028,False
+65944,OBJECT D,2025-226D,2025-10-11,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+65940,OBJECT C,2025-226C,2025-10-11,"Yellow Sea Launch Area, China (YSLA)",519.0,539.0,97.6,1.0623,False
+65939,OBJECT B,2025-226B,2025-10-11,"Yellow Sea Launch Area, China (YSLA)",530.0,558.0,97.6,2.8665,False
+65938,OBJECT A,2025-226A,2025-10-11,"Yellow Sea Launch Area, China (YSLA)",517.0,538.0,97.6,,False
+65852,SHIYAN 30 02,2025-222B,2025-09-29,"Xichang Space Center, China (XSC)",592.0,598.0,35.0,2.1896,False
+65851,SHIYAN 30 01,2025-222A,2025-09-30,"Xichang Space Center, China (XSC)",592.0,598.0,35.0,2.3009,False
+65821,HULIANWANG DIGUI-86,2025-220E,2025-09-27,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+65820,HULIANWANG DIGUI-85,2025-220D,2025-09-27,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+65819,HULIANWANG DIGUI-84,2025-220C,2025-09-27,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+65818,HULIANWANG DIGUI-83,2025-220B,2025-09-27,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+65817,HULIANWANG DIGUI-82,2025-220A,2025-09-27,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+65620,HJS-7D,2025-209D,2025-09-16,"Jiuquan Satellite Launch Center, China (JSC)",,,50.0,,False
+65619,HJS-7C,2025-209C,2025-09-16,"Jiuquan Satellite Launch Center, China (JSC)",,,50.0,,False
+65618,HJS-7B,2025-209B,2025-09-16,"Jiuquan Satellite Launch Center, China (JSC)",,,50.0,,False
+65617,HJS-7A,2025-209A,2025-09-16,"Jiuquan Satellite Launch Center, China (JSC)",,,50.0,,False
+65563,YAOGAN 45,2025-201M,2025-09-08,"Yellow Sea Launch Area, China (YSLA)",,,20.0,,False
+65549,OBJECT F,2025-199F,2025-09-06,"Taiyaun Space Center, China (TSC)",637.0,736.0,86.0,,False
+65548,OBJECT E,2025-199E,2025-09-06,"Taiyaun Space Center, China (TSC)",800.0,817.0,86.0,,False
+65544,OBJECT A,2025-199A,2025-09-06,"Taiyaun Space Center, China (TSC)",802.0,820.0,86.0,,False
+65491,OBJECT-D,2025-197D,2025-09-05,"Jiuquan Satellite Launch Center, China (JSC)",487.0,505.0,97.4,,False
+65490,OBJECT-C,2025-197C,2025-09-05,"Jiuquan Satellite Launch Center, China (JSC)",493.0,511.0,97.4,,False
+65489,OBJECT-B,2025-197B,2025-09-05,"Jiuquan Satellite Launch Center, China (JSC)",497.0,514.0,97.4,,False
+65488,OBJECT-A,2025-197A,2025-09-05,"Jiuquan Satellite Launch Center, China (JSC)",535.0,552.0,97.4,,False
+65486,SHIYAN 29,2025-196A,2025-09-05,"Xichang Space Center, China (XSC)",,,28.7,,False
+65313,HULIANWANG DIGUI-81,2025-187J,2025-08-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65312,HULIANWANG DIGUI-80,2025-187H,2025-08-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65311,HULIANWANG DIGUI-79,2025-187G,2025-08-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65310,HULIANWANG DIGUI-78,2025-187F,2025-08-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65309,HULIANWANG DIGUI-77,2025-187E,2025-08-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65308,HULIANWANG DIGUI-76,2025-187D,2025-08-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65307,HULIANWANG DIGUI-75,2025-187C,2025-08-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65306,HULIANWANG DIGUI-74,2025-187B,2025-08-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65305,HULIANWANG DIGUI-73,2025-187A,2025-08-25,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65262,OBJECT D,2025-180D,2025-08-19,"Jiuquan Satellite Launch Center, China (JSC)",521.0,539.0,97.5,1.0395,False
+65260,OBJECT B,2025-180B,2025-08-19,"Jiuquan Satellite Launch Center, China (JSC)",520.0,539.0,97.5,,False
+65259,OBJECT A,2025-180A,2025-08-19,"Jiuquan Satellite Launch Center, China (JSC)",504.0,521.0,97.5,2.6022,False
+65232,HULIANWANG DIGUI-72,2025-178E,2025-08-17,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+65231,HULIANWANG DIGUI-71,2025-178D,2025-08-17,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+65230,HULIANWANG DIGUI-70,2025-178C,2025-08-17,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+65229,HULIANWANG DIGUI-69,2025-178B,2025-08-17,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+65228,HULIANWANG DIGUI-68,2025-178A,2025-08-17,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+65226,OBJECT A,2025-177A,2025-08-17,"Xichang Space Center, China (XSC)",798.0,804.0,11.0,2.0099,False
+65173,HULIANWANG DIGUI-67,2025-174K,2025-08-13,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+65172,HULIANWANG DIGUI-66,2025-174J,2025-08-13,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+65171,HULIANWANG DIGUI-65,2025-174H,2025-08-13,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+65170,HULIANWANG DIGUI-64,2025-174G,2025-08-13,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+65169,HULIANWANG DIGUI-63,2025-174F,2025-08-13,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+65168,HULIANWANG DIGUI-62,2025-174E,2025-08-13,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+65167,HULIANWANG DIGUI-61,2025-174D,2025-08-13,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+65166,HULIANWANG DIGUI-60,2025-174C,2025-08-13,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+65165,HULIANWANG DIGUI-59,2025-174B,2025-08-13,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+65164,HULIANWANG DIGUI-58,2025-174A,2025-08-13,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+65114,HULIANWANG DIGUI-57,2025-168J,2025-08-04,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65113,HULIANWANG DIGUI-56,2025-168H,2025-08-04,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65112,HULIANWANG DIGUI-55,2025-168G,2025-08-04,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65111,HULIANWANG DIGUI-54,2025-168F,2025-08-04,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65110,HULIANWANG DIGUI-53,2025-168E,2025-08-04,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65109,HULIANWANG DIGUI-52,2025-168D,2025-08-04,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65108,HULIANWANG DIGUI-51,2025-168C,2025-08-04,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65107,HULIANWANG DIGUI-50,2025-168B,2025-08-04,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65106,HULIANWANG DIGUI-49,2025-168A,2025-08-04,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65051,HULIANWANG DIGUI-48,2025-162J,2025-07-30,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65050,HULIANWANG DIGUI-47,2025-162H,2025-07-30,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65049,HULIANWANG DIGUI-46,2025-162G,2025-07-30,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65048,HULIANWANG DIGUI-45,2025-162F,2025-07-30,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65047,HULIANWANG DIGUI-44,2025-162E,2025-07-30,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65046,HULIANWANG DIGUI-43,2025-162D,2025-07-30,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65045,HULIANWANG DIGUI-42,2025-162C,2025-07-30,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65044,HULIANWANG DIGUI-41,2025-162B,2025-07-30,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+65043,HULIANWANG DIGUI-40,2025-162A,2025-07-30,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+64962,ENSHI XIDA SHANQUAN,2025-160A,2025-07-29,"Jiuquan Satellite Launch Center, China (JSC)",457.0,470.0,97.4,,False
+64960,HULIANWANG DIGUI-39,2025-159E,2025-07-27,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+64959,HULIANWANG DIGUI-38,2025-159D,2025-07-27,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+64958,HULIANWANG DIGUI-37,2025-159C,2025-07-27,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+64957,HULIANWANG DIGUI-36,2025-159B,2025-07-27,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+64956,HULIANWANG DIGUI-35,2025-159A,2025-07-27,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+64753,SHIYAN 28B-01 (SY-28B 01),2025-145A,2025-07-03,"Xichang Space Center, China (XSC)",799.0,803.0,11.0,1.8469,False
+64470,CHINASAT-9C,2025-132A,2025-06-20,"Xichang Space Center, China (XSC)",,,0.0,,False
+64393,ZHANGHENG 1-02,2025-128A,2025-06-14,"Jiuquan Satellite Launch Center, China (JSC)",501.0,519.0,97.3,3.9131,False
+64287,HULIANWANG DIGUI-34,2025-121E,2025-06-05,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+64286,HULIANWANG DIGUI-33,2025-121D,2025-06-05,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+64285,HULIANWANG DIGUI-32,2025-121C,2025-06-05,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+64284,HULIANWANG DIGUI-31,2025-121B,2025-06-05,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+64283,HULIANWANG DIGUI-30,2025-121A,2025-06-05,"Taiyaun Space Center, China (TSC)",,,86.5,,False
+64197,TIANWEN-2,2025-114A,2025-05-28,"Xichang Space Center, China (XSC)",,,,,False
+64094,TJS-19 AKM,2025-097C,2025-05-12,"Xichang Space Center, China (XSC)",,,3.4,,False
+64092,OBJECT F,2025-108F,2025-05-21,"Jiuquan Satellite Launch Center, China (JSC)",492.0,507.0,97.5,,False
+64091,OBJECT E,2025-108E,2025-05-21,"Jiuquan Satellite Launch Center, China (JSC)",499.0,514.0,97.5,3.405,False
+64090,OBJECT D,2025-108D,2025-05-21,"Jiuquan Satellite Launch Center, China (JSC)",512.0,527.0,97.5,1.6542,False
+64088,OBJECT B,2025-108B,2025-05-21,"Jiuquan Satellite Launch Center, China (JSC)",508.0,523.0,97.5,2.1918,False
+64087,OBJECT A,2025-108A,2025-05-21,"Jiuquan Satellite Launch Center, China (JSC)",525.0,529.0,97.5,1.2399,False
+64062,CHINASAT 3B,2025-106A,2025-05-20,Wenchang Satellite Launch Center (WSC),,,0.0,,False
+64053,OBJECT F,2025-103F,2025-05-17,"Jiuquan Satellite Launch Center, China (JSC)",515.0,521.0,97.4,,False
+64052,OBJECT E,2025-103E,2025-05-17,"Jiuquan Satellite Launch Center, China (JSC)",503.0,509.0,97.4,,False
+64051,OBJECT D,2025-103D,2025-05-17,"Jiuquan Satellite Launch Center, China (JSC)",517.0,523.0,97.4,,False
+64050,OBJECT C,2025-103C,2025-05-17,"Jiuquan Satellite Launch Center, China (JSC)",511.0,518.0,97.4,,False
+64049,OBJECT B,2025-103B,2025-05-17,"Jiuquan Satellite Launch Center, China (JSC)",512.0,517.0,97.4,,False
+64048,OBJECT A,2025-103A,2025-05-17,"Jiuquan Satellite Launch Center, China (JSC)",514.0,517.0,97.4,1.8428,False
+63993,OBJECT M,2025-100M,2025-05-14,"Jiuquan Satellite Launch Center, China (JSC)",468.0,480.0,97.4,1.6853,False
+63990,OBJECT J,2025-100J,2025-05-14,"Jiuquan Satellite Launch Center, China (JSC)",477.0,490.0,97.4,3.0238,False
+63989,OBJECT H,2025-100H,2025-05-14,"Jiuquan Satellite Launch Center, China (JSC)",473.0,486.0,97.4,2.8879,False
+63988,OBJECT G,2025-100G,2025-05-14,"Jiuquan Satellite Launch Center, China (JSC)",487.0,504.0,97.4,1.6296,False
+63985,OBJECT D,2025-100D,2025-05-14,"Jiuquan Satellite Launch Center, China (JSC)",479.0,492.0,97.4,1.8528,False
+63983,OBJECT B,2025-100B,2025-05-14,"Jiuquan Satellite Launch Center, China (JSC)",464.0,477.0,97.4,1.7894,False
+63924,TJS-19,2025-097A,2025-05-12,"Xichang Space Center, China (XSC)",,,3.4,,False
+63696,HULIANWANG DIGUI-29,2025-086K,2025-04-28,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+63695,HULIANWANG DIGUI-28,2025-086J,2025-04-28,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+63694,HULIANWANG DIGUI-27,2025-086H,2025-04-28,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+63693,HULIANWANG DIGUI-26,2025-086G,2025-04-28,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+63692,HULIANWANG DIGUI-25,2025-086F,2025-04-28,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+63691,HULIANWANG DIGUI-24,2025-086E,2025-04-28,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+63690,HULIANWANG DIGUI-23,2025-086D,2025-04-28,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+63689,HULIANWANG DIGUI-22,2025-086C,2025-04-28,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+63688,HULIANWANG DIGUI-21,2025-086B,2025-04-28,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+63687,HULIANWANG DIGUI-20,2025-086A,2025-04-28,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+63662,TIANLIAN-2 05,2025-084A,2025-04-27,"Xichang Space Center, China (XSC)",,,4.7,,False
+63632,SZ-20,2025-082A,2025-04-24,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+63629,TJS-17 AKM,2025-073C,2025-04-10,"Xichang Space Center, China (XSC)",,,0.9,,False
+63604,SHIYAN 27F,2025-078F,2025-04-18,"Taiyaun Space Center, China (TSC)",,,99.7,,False
+63603,SHIYAN 27E,2025-078E,2025-04-18,"Taiyaun Space Center, China (TSC)",,,99.7,,False
+63602,SHIYAN 27D,2025-078D,2025-04-18,"Taiyaun Space Center, China (TSC)",,,99.7,,False
+63601,SHIYAN 27C,2025-078C,2025-04-18,"Taiyaun Space Center, China (TSC)",,,99.7,,False
+63600,SHIYAN 27B,2025-078B,2025-04-18,"Taiyaun Space Center, China (TSC)",,,99.7,,False
+63599,SHIYAN 27A,2025-078A,2025-04-18,"Taiyaun Space Center, China (TSC)",,,99.7,,False
+63524,TJS-17,2025-073A,2025-04-10,"Xichang Space Center, China (XSC)",,,0.9,,False
+63432,TIANPING-3A02,2025-068A,2025-04-03,"Taiyaun Space Center, China (TSC)",457.0,779.0,43.0,,False
+63431,HJS-6D,2025-067D,2025-04-01,"Jiuquan Satellite Launch Center, China (JSC)",461.0,474.0,55.0,2.0994,False
+63430,HJS-6C,2025-067C,2025-04-01,"Jiuquan Satellite Launch Center, China (JSC)",460.0,474.0,55.0,2.4016,False
+63428,HJS-6A,2025-067A,2025-04-01,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+63397,TJS-16,2025-064A,2025-03-29,Wenchang Satellite Launch Center (WSC),,,0.9,,False
+63361,TIANLIAN-2 04,2025-062A,2025-03-26,"Xichang Space Center, China (XSC)",,,4.6,,False
+63349,YUNYAO-1 48,2025-059F,2025-03-21,"Jiuquan Satellite Launch Center, China (JSC)",529.0,553.0,97.6,1.3729,False
+63348,YUNYAO-1 47,2025-059E,2025-03-21,"Jiuquan Satellite Launch Center, China (JSC)",529.0,554.0,97.6,1.3155,False
+63347,YUNYAO-1 46,2025-059D,2025-03-21,"Jiuquan Satellite Launch Center, China (JSC)",533.0,551.0,97.6,1.5674,False
+63346,YUNYAO-1 45,2025-059C,2025-03-21,"Jiuquan Satellite Launch Center, China (JSC)",530.0,554.0,97.6,1.397,False
+63345,YUNYAO-1 44,2025-059B,2025-03-21,"Jiuquan Satellite Launch Center, China (JSC)",529.0,555.0,97.6,3.5734,False
+63344,YUNYAO-1 43,2025-059A,2025-03-21,"Jiuquan Satellite Launch Center, China (JSC)",531.0,553.0,97.6,1.4513,False
+63299,TJS-15 AKM,2025-045C,2025-03-09,"Xichang Space Center, China (XSC)",,,1.0,,False
+63298,OBJECT H,2025-055H,2025-03-17,"Jiuquan Satellite Launch Center, China (JSC)",473.0,482.0,97.6,,False
+63297,OBJECT G,2025-055G,2025-03-17,"Jiuquan Satellite Launch Center, China (JSC)",498.0,511.0,97.6,,False
+63296,OBJECT F,2025-055F,2025-03-17,"Jiuquan Satellite Launch Center, China (JSC)",519.0,536.0,97.6,1.4722,False
+63295,OBJECT E,2025-055E,2025-03-17,"Jiuquan Satellite Launch Center, China (JSC)",517.0,537.0,97.6,1.4392,False
+63294,OBJECT D,2025-055D,2025-03-17,"Jiuquan Satellite Launch Center, China (JSC)",516.0,539.0,97.6,2.2468,False
+63291,OBJECT A,2025-055A,2025-03-17,"Jiuquan Satellite Launch Center, China (JSC)",516.0,539.0,97.6,1.961,False
+63209,TIANYAN 23,2025-051B,2025-03-15,"Jiuquan Satellite Launch Center, China (JSC)",440.0,448.0,97.5,,False
+63176,QIANFAN-90,2025-046T,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63175,QIANFAN-89,2025-046S,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63174,QIANFAN-88,2025-046R,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63173,QIANFAN-87,2025-046Q,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63172,QIANFAN-86,2025-046P,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63171,QIANFAN-85,2025-046N,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63170,QIANFAN-84,2025-046M,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63169,QIANFAN-83,2025-046L,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63168,QIANFAN-82,2025-046K,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63167,QIANFAN-81,2025-046J,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63166,QIANFAN-80,2025-046H,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63165,QIANFAN-79,2025-046G,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63164,QIANFAN-78,2025-046F,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63163,QIANFAN-77,2025-046E,2025-03-11,Wenchang Satellite Launch Center (WSC),902.0,926.0,89.0,,False
+63162,QIANFAN-76,2025-046D,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63161,QIANFAN-75,2025-046C,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63160,QIANFAN-74,2025-046B,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63159,QIANFAN-73,2025-046A,2025-03-11,Wenchang Satellite Launch Center (WSC),,,89.0,,False
+63157,TJS-15,2025-045A,2025-03-09,"Xichang Space Center, China (XSC)",,,0.2,,False
+63126,SUPERVIEW NEO-1 04,2025-040B,2025-02-27,"Jiuquan Satellite Launch Center, China (JSC)",507.0,510.0,97.3,1.5808,False
+63125,SUPERVIEW NEO-1 03,2025-040A,2025-02-27,"Jiuquan Satellite Launch Center, China (JSC)",507.0,510.0,97.3,3.9726,False
+63075,CHINASAT 10R,2025-036A,2025-02-22,"Xichang Space Center, China (XSC)",,,0.0,,False
+62979,HULIANWANG DIGUI-19,2025-030J,2025-02-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+62978,HULIANWANG DIGUI-18,2025-030H,2025-02-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+62977,HULIANWANG DIGUI-17,2025-030G,2025-02-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+62976,HULIANWANG DIGUI-16,2025-030F,2025-02-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+62975,HULIANWANG DIGUI-15,2025-030E,2025-02-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+62974,HULIANWANG DIGUI-14,2025-030D,2025-02-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+62973,HULIANWANG DIGUI-13,2025-030C,2025-02-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+62972,HULIANWANG DIGUI-12,2025-030B,2025-02-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+62971,HULIANWANG DIGUI-11,2025-030A,2025-02-11,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+62804,TJS-14,2025-017A,2025-01-23,"Xichang Space Center, China (XSC)",,,1.0,,False
+62802,QIANFAN-72,2025-016T,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62801,QIANFAN-71,2025-016S,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62800,QIANFAN-70,2025-016R,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62799,QIANFAN-69,2025-016Q,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62798,QIANFAN-68,2025-016P,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62797,QIANFAN-67,2025-016N,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62796,QIANFAN-66,2025-016M,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62795,QIANFAN-65,2025-016L,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62794,QIANFAN-64,2025-016K,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62793,QIANFAN-63,2025-016J,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62792,QIANFAN-62,2025-016H,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62791,QIANFAN-61,2025-016G,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62790,QIANFAN-60,2025-016F,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62789,QIANFAN-59,2025-016E,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62788,QIANFAN-58,2025-016D,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62787,QIANFAN-57,2025-016C,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62786,QIANFAN-56,2025-016B,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62785,QIANFAN-55,2025-016A,2025-01-23,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62733,OBJECT E,2025-013E,2025-01-20,"Jiuquan Satellite Launch Center, China (JSC)",537.0,547.0,97.6,1.4578,False
+62732,OBJECT D,2025-013D,2025-01-20,"Jiuquan Satellite Launch Center, China (JSC)",536.0,546.0,97.6,1.6683,False
+62731,OBJECT C,2025-013C,2025-01-20,"Jiuquan Satellite Launch Center, China (JSC)",532.0,550.0,97.6,3.367,False
+62730,OBJECT B,2025-013B,2025-01-20,"Jiuquan Satellite Launch Center, China (JSC)",533.0,550.0,97.6,2.3995,False
+62729,OBJECT A,2025-013A,2025-01-20,"Jiuquan Satellite Launch Center, China (JSC)",475.0,489.0,97.6,,False
+62728,OBJECT D,2025-012D,2025-01-17,"Jiuquan Satellite Launch Center, China (JSC)",400.0,407.0,97.4,3.084,False
+62727,OBJECT C,2025-012C,2025-01-17,"Jiuquan Satellite Launch Center, China (JSC)",490.0,501.0,97.4,,False
+62726,OBJECT B,2025-012B,2025-01-17,"Jiuquan Satellite Launch Center, China (JSC)",506.0,518.0,97.4,,False
+62725,OBJECT A,2025-012A,2025-01-17,"Jiuquan Satellite Launch Center, China (JSC)",515.0,525.0,97.4,1.0946,False
+62721,OBJECT H,2023-195H,2023-12-14,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+62485,SJ-25,2025-002A,2025-01-06,"Xichang Space Center, China (XSC)",,,4.9,,False
+62374,TJS-12,2024-246A,2024-12-20,"Xichang Space Center, China (XSC)",,,0.9,,False
+62336,PIESAT-2 12,2024-241D,2024-12-16,"Taiyaun Space Center, China (TSC)",532.0,534.0,97.5,2.0596,False
+62335,PIESAT-2 11,2024-241C,2024-12-16,"Taiyaun Space Center, China (TSC)",532.0,534.0,97.5,3.3404,False
+62334,PIESAT-2 10,2024-241B,2024-12-16,"Taiyaun Space Center, China (TSC)",532.0,534.0,97.5,1.2625,False
+62333,PIESAT-2 09,2024-241A,2024-12-16,"Taiyaun Space Center, China (TSC)",532.0,534.0,97.5,2.3509,False
+62332,HULIANWANG DIGUI-10,2024-240K,2024-12-16,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+62331,HULIANWANG DIGUI-09,2024-240J,2024-12-16,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+62330,HULIANWANG DIGUI-08,2024-240H,2024-12-16,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+62329,HULIANWANG DIGUI-07,2024-240G,2024-12-16,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+62328,HULIANWANG DIGUI-06,2024-240F,2024-12-16,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+62327,HULIANWANG DIGUI-05,2024-240E,2024-12-16,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+62326,HULIANWANG DIGUI-04,2024-240D,2024-12-16,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+62325,HULIANWANG DIGUI-03,2024-240C,2024-12-16,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+62324,HULIANWANG DIGUI-02,2024-240B,2024-12-16,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+62323,HULIANWANG DIGUI-01,2024-240A,2024-12-16,Wenchang Satellite Launch Center (WSC),,,86.5,,False
+62300,OBJECT D,2021-035D,2021-04-29,Wenchang Satellite Launch Center (WSC),,,,,False
+62294,GJZ 05,2024-238E,2024-12-12,"Jiuquan Satellite Launch Center, China (JSC)",982.0,995.0,59.9,2.3342,False
+62293,GJZ 04,2024-238D,2024-12-12,"Jiuquan Satellite Launch Center, China (JSC)",983.0,994.0,59.9,1.7661,False
+62292,GJZ 03,2024-238C,2024-12-12,"Jiuquan Satellite Launch Center, China (JSC)",979.0,997.0,59.9,1.5318,False
+62290,GJZ 01,2024-238A,2024-12-12,"Jiuquan Satellite Launch Center, China (JSC)",973.0,,59.9,,False
+62255,QIANFAN-54,2024-232U,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62254,QIANFAN-53,2024-232T,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62253,QIANFAN-52,2024-232S,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62252,QIANFAN-51,2024-232R,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62251,QIANFAN-50,2024-232Q,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62250,QIANFAN-49,2024-232P,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62249,QIANFAN-48,2024-232N,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62248,QIANFAN-47,2024-232M,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62247,QIANFAN-46,2024-232L,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62246,QIANFAN-45,2024-232K,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62245,QIANFAN-44,2024-232J,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62244,QIANFAN-43,2024-232H,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62243,QIANFAN-42,2024-232G,2024-12-05,"Taiyaun Space Center, China (TSC)",805.0,830.0,89.0,2.2952,False
+62242,QIANFAN-41,2024-232F,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62241,QIANFAN-40,2024-232E,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62240,QIANFAN-39,2024-232D,2024-12-05,"Taiyaun Space Center, China (TSC)",801.0,827.0,89.0,,False
+62239,QIANFAN-38,2024-232C,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62238,QIANFAN-37,2024-232B,2024-12-05,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+62188,TJS-13,2024-227A,2024-12-03,"Xichang Space Center, China (XSC)",,,63.7,,False
+62186,OBJECT B,2024-226B,2024-11-30,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+62185,OBJECT A,2024-226A,2024-11-30,Wenchang Satellite Launch Center (WSC),,,50.0,,False
+62079,SUPERVIEW NEO-2 03,2024-218B,2024-11-24,"Jiuquan Satellite Launch Center, China (JSC)",513.0,515.0,97.4,2.0582,False
+62077,SZ-18 MODULE,2024-078F,2024-04-25,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+62056,OBJECT E,2024-013E,2024-01-17,Wenchang Satellite Launch Center (WSC),,,,,False
+61983,TIANZHOU 8,2024-211A,2024-11-15,Wenchang Satellite Launch Center (WSC),,,,,False
+61937,OBJECT B,2024-208B,2024-11-13,"Taiyaun Space Center, China (TSC)",,,,,False
+61908,OBJECT Q,2024-205Q,2024-11-11,"Jiuquan Satellite Launch Center, China (JSC)",515.0,531.0,97.4,1.3913,False
+61907,OBJECT P,2024-205P,2024-11-11,"Jiuquan Satellite Launch Center, China (JSC)",515.0,531.0,97.4,,False
+61906,OBJECT N,2024-205N,2024-11-11,"Jiuquan Satellite Launch Center, China (JSC)",464.0,474.0,97.4,,False
+61903,OBJECT K,2024-205K,2024-11-11,"Jiuquan Satellite Launch Center, China (JSC)",481.0,494.0,97.4,1.4623,False
+61901,OBJECT H,2024-205H,2024-11-11,"Jiuquan Satellite Launch Center, China (JSC)",478.0,490.0,97.4,,False
+61900,OBJECT G,2024-205G,2024-11-11,"Jiuquan Satellite Launch Center, China (JSC)",530.0,559.0,97.4,4.3925,False
+61899,OL-1 (OMANLENS-1),2024-205F,2024-11-11,"Jiuquan Satellite Launch Center, China (JSC)",513.0,527.0,97.4,,False
+61897,OBJECT D,2024-205D,2024-11-11,"Jiuquan Satellite Launch Center, China (JSC)",514.0,530.0,97.4,3.8364,False
+61895,OBJECT B,2024-205B,2024-11-11,"Jiuquan Satellite Launch Center, China (JSC)",481.0,493.0,97.4,,False
+61894,OBJECT A,2024-206A,2024-11-11,"Jiuquan Satellite Launch Center, China (JSC)",529.0,554.0,97.4,4.3121,False
+61872,OBJECT D,2024-204D,2024-11-09,"Jiuquan Satellite Launch Center, China (JSC)",489.0,502.0,97.4,,False
+61871,OBJECT C,2024-204C,2024-11-09,"Jiuquan Satellite Launch Center, China (JSC)",494.0,508.0,97.4,,False
+61870,OBJECT B,2024-204B,2024-11-09,"Jiuquan Satellite Launch Center, China (JSC)",482.0,496.0,97.4,,False
+61869,OBJECT A,2024-204A,2024-11-09,"Jiuquan Satellite Launch Center, China (JSC)",482.0,497.0,97.4,2.1815,False
+61683,SZ-19,2024-195A,2024-10-23,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+61616,TIANPING 3B-02,2024-189C,2024-10-22,"Taiyaun Space Center, China (TSC)",570.0,572.0,97.5,4.0837,False
+61615,TIANPING 3B-01,2024-189B,2024-10-22,"Taiyaun Space Center, China (TSC)",571.0,571.0,97.5,2.5251,False
+61614,TIANPING 3A-01,2024-189A,2024-10-22,"Taiyaun Space Center, China (TSC)",570.0,572.0,97.5,3.7479,False
+61569,QIANFAN-36,2024-185T,2024-10-15,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+61568,QIANFAN-35,2024-185S,2024-10-15,"Taiyaun Space Center, China (TSC)",802.0,808.0,89.0,,False
+61565,QIANFAN-32,2024-185P,2024-10-15,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+61564,QIANFAN-31,2024-185N,2024-10-15,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+61563,QIANFAN-30,2024-185M,2024-10-15,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+61562,QIANFAN-29,2024-185L,2024-10-15,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+61561,QIANFAN-28,2024-185K,2024-10-15,"Taiyaun Space Center, China (TSC)",801.0,809.0,89.0,1.041,False
+61560,QIANFAN-27,2024-185J,2024-10-15,"Taiyaun Space Center, China (TSC)",803.0,812.0,89.0,,False
+61503,HG-03,2024-181A,2024-10-10,"Xichang Space Center, China (XSC)",,,0.0,,False
+61444,SJ-19,2024-177A,2024-09-27,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+61443,OBJECT G,2024-174G,2024-09-24,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+61263,OBJECT F,2024-174F,2024-09-24,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+61242,OBJECT E,2024-174E,2024-09-24,"Jiuquan Satellite Launch Center, China (JSC)",484.0,503.0,97.5,,False
+61241,OBJECT D,2024-174D,2024-09-24,"Jiuquan Satellite Launch Center, China (JSC)",479.0,497.0,97.4,,False
+61240,OBJECT C,2024-174C,2024-09-24,"Jiuquan Satellite Launch Center, China (JSC)",509.0,520.0,97.4,3.2604,False
+61238,OBJECT A,2024-174A,2024-09-24,"Jiuquan Satellite Launch Center, China (JSC)",514.0,517.0,97.5,,False
+61236,OBJECT K,2024-173J,2024-09-24,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+61235,OBJECT J,2024-173I,2024-09-24,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+61234,OBJECT H,2024-173H,2024-09-24,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+61233,OBJECT G,2024-173G,2024-09-24,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+61232,OBJECT F,2024-173F,2024-09-24,"Yellow Sea Launch Area, China (YSLA)",376.0,384.0,97.4,2.3946,False
+61231,OBJECT E,2024-173E,2024-09-24,"Yellow Sea Launch Area, China (YSLA)",514.0,517.0,97.4,1.7317,False
+61230,OBJECT D,2024-173D,2024-09-24,"Yellow Sea Launch Area, China (YSLA)",483.0,497.0,97.4,3.5655,False
+61229,OBJECT C,2024-173C,2024-09-24,"Yellow Sea Launch Area, China (YSLA)",431.0,448.0,97.3,1.6917,False
+61228,OBJECT B,2024-173B,2024-09-24,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+61227,OBJECT A,2024-173A,2024-09-24,"Yellow Sea Launch Area, China (YSLA)",400.0,407.0,97.3,1.8044,False
+61193,JILIN-01 KUANFU 02B 5,2024-169E,2024-09-20,"Taiyaun Space Center, China (TSC)",537.0,553.0,97.6,3.9447,False
+61192,JILIN-01 KUANFU 02B 4,2024-169D,2024-09-20,"Taiyaun Space Center, China (TSC)",539.0,552.0,97.6,4.0261,False
+61191,JILIN-01 KUANFU 02B 3,2024-169C,2024-09-20,"Taiyaun Space Center, China (TSC)",534.0,556.0,97.6,4.1493,False
+61187,BEIDOU 3M27,2024-168C,2024-09-19,"Xichang Space Center, China (XSC)",,,54.5,,False
+61186,BEIDOU 3M25,2024-168B,2024-09-19,"Xichang Space Center, China (XSC)",,,54.5,,False
+60950,YAOGAN-43 02F,2024-156F,2024-09-03,"Xichang Space Center, China (XSC)",503.0,505.0,35.0,1.7248,False
+60949,YAOGAN-43 02E,2024-156E,2024-09-03,"Xichang Space Center, China (XSC)",502.0,508.0,35.0,3.7616,False
+60948,YAOGAN-43 02D,2024-156D,2024-09-03,"Xichang Space Center, China (XSC)",501.0,507.0,35.0,1.2592,False
+60752,OBJECT H,2024-153H,2024-08-29,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+60747,OBJECT C,2024-153C,2024-08-29,"Yellow Sea Launch Area, China (YSLA)",454.0,468.0,97.7,,False
+60746,OBJECT B,2024-153B,2024-08-29,"Yellow Sea Launch Area, China (YSLA)",472.0,487.0,97.7,,False
+60745,OBJECT A,2024-153A,2024-08-29,"Yellow Sea Launch Area, China (YSLA)",448.0,458.0,97.7,,False
+60606,CHINASAT 4A,2024-151A,2024-08-22,Wenchang Satellite Launch Center (WSC),,,1.5,,False
+60466,YAOGAN-43 O1J,2024-148J,2024-08-16,"Xichang Space Center, China (XSC)",465.0,476.0,35.0,2.1054,False
+60465,YAOGAN-43 O1H,2024-148H,2024-08-16,"Xichang Space Center, China (XSC)",490.0,499.0,35.0,4.397,False
+60464,YAOGAN-43 O1G,2024-148G,2024-08-16,"Xichang Space Center, China (XSC)",483.0,491.0,35.0,2.0505,False
+60463,YAOGAN-43 O1F,2024-148F,2024-08-16,"Xichang Space Center, China (XSC)",477.0,486.0,35.0,4.1823,False
+60462,YAOGAN-43 O1E,2024-148E,2024-08-16,"Xichang Space Center, China (XSC)",501.0,508.0,35.0,3.2796,False
+60461,YAOGAN-43 O1D,2024-148D,2024-08-16,"Xichang Space Center, China (XSC)",486.0,488.0,35.0,2.3326,False
+60460,YAOGAN-43 O1C,2024-148C,2024-08-16,"Xichang Space Center, China (XSC)",499.0,506.0,35.0,1.6479,False
+60459,YAOGAN-43 O1B,2024-148B,2024-08-16,"Xichang Space Center, China (XSC)",466.0,477.0,35.0,1.3622,False
+60458,YAOGAN-43 O1A,2024-148A,2024-08-16,"Xichang Space Center, China (XSC)",470.0,475.0,35.0,3.4089,False
+60396,QIANFAN-18,2024-140T,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60395,QIANFAN-17,2024-140S,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60394,QIANFAN-16,2024-140R,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60393,QIANFAN-15,2024-140Q,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60392,QIANFAN-14,2024-140P,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60391,QIANFAN-13,2024-140N,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60390,QIANFAN-12,2024-140M,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60389,QIANFAN-11,2024-140L,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60388,QIANFAN-10,2024-140K,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60387,QIANFAN-9,2024-140J,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60386,QIANFAN-8,2024-140H,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60385,QIANFAN-7,2024-140G,2024-08-06,"Taiyaun Space Center, China (TSC)",794.0,818.0,89.0,,False
+60384,QIANFAN-6,2024-140F,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60383,QIANFAN-5,2024-140E,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60382,QIANFAN-4,2024-140D,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60381,QIANFAN-3,2024-140C,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60380,QIANFAN-2,2024-140B,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60379,QIANFAN-1,2024-140A,2024-08-06,"Taiyaun Space Center, China (TSC)",,,89.0,,False
+60327,HG-02,2024-135A,2024-08-01,"Xichang Space Center, China (XSC)",,,0.0,,False
+60212,TIANHUI 5D,2024-127B,2024-07-04,"Taiyaun Space Center, China (TSC)",611.0,614.0,97.8,1.8342,False
+60179,CHINASAT-3A,2024-122A,2024-06-29,Wenchang Satellite Launch Center (WSC),,,0.0,,False
+60089,OBJECT B,2024-116B,2024-06-22,"Xichang Space Center, China (XSC)",622.0,630.0,29.0,,False
+60088,OBJECT A,2024-116A,2024-06-22,"Xichang Space Center, China (XSC)",619.0,625.0,29.0,,False
+60058,DRO-B,2024-048D,2024-03-13,"Xichang Space Center, China (XSC)",,,,,False
+60015,OBJECT D,2024-110D,2024-06-06,"Jiuquan Satellite Launch Center, China (JSC)",496.0,510.0,97.6,,False
+60013,OBJECT B,2024-110B,2024-06-06,"Jiuquan Satellite Launch Center, China (JSC)",501.0,517.0,97.6,1.0383,False
+59921,OBJECT E,2024-105E,2024-05-30,"Jiuquan Satellite Launch Center, China (JSC)",506.0,525.0,97.6,2.1266,False
+59920,OBJECT D,2024-105D,2024-05-30,"Jiuquan Satellite Launch Center, China (JSC)",499.0,517.0,97.6,,False
+59918,OBJECT B,2024-105B,2024-05-30,"Jiuquan Satellite Launch Center, China (JSC)",511.0,529.0,97.6,,False
+59917,OBJECT A,2024-105A,2024-05-30,"Jiuquan Satellite Launch Center, China (JSC)",513.0,533.0,97.6,,False
+59915,PAKSAT MM1R,2024-104A,2024-05-30,"Xichang Space Center, China (XSC)",,,0.0,,False
+59884,OBJECT G,2023-195G,2023-12-14,"Jiuquan Satellite Launch Center, China (JSC)",598.0,602.0,50.0,,False
+59813,OBJECT D,2024-095D,2024-05-21,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+59811,OBJECT B,2024-095B,2024-05-21,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+59706,ZHIHUI TIANWANG-1 01B,2024-087B,2024-05-09,"Xichang Space Center, China (XSC)",,,53.1,,False
+59705,ZHIHUI TIANWANG-1 01A,2024-087A,2024-05-09,"Xichang Space Center, China (XSC)",,,53.1,,False
+59678,OBJECT B,2024-085B,2024-05-07,"Taiyaun Space Center, China (TSC)",,,,,False
+59677,HAIWANGXING 01 (NEPTUNE),2024-085A,2024-05-07,"Taiyaun Space Center, China (TSC)",,,,,False
+59629,ICECUBE-Q,2024-082C,2024-05-03,Wenchang Satellite Launch Center (WSC),,,,,False
+59624,SZ-17 MODULE,2023-164C,2023-10-26,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+59591,SZ-18,2024-078A,2024-04-25,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+59557,YAOGAN-42 02,2024-075A,2024-04-20,"Xichang Space Center, China (XSC)",500.0,507.0,35.0,1.5638,False
+59395,YAOGAN 42-01,2024-063A,2024-04-02,"Xichang Space Center, China (XSC)",501.0,507.0,35.0,,False
+59228,DRO-A,2024-048A,2024-03-13,"Xichang Space Center, China (XSC)",,,,,False
+59069,HG-01,2024-040A,2024-02-29,"Xichang Space Center, China (XSC)",,,0.1,,False
+59020,TJS-11,2024-037A,2024-02-23,Wenchang Satellite Launch Center (WSC),,,4.3,,False
+58910,GEESAT 2-06,2024-023F,2024-02-02,"Xichang Space Center, China (XSC)",559.0,568.0,50.0,,False
+58908,GEESAT 2-04,2024-023D,2024-02-02,"Xichang Space Center, China (XSC)",580.0,588.0,50.0,,False
+58907,GEESAT 2-03,2024-023C,2024-02-02,"Xichang Space Center, China (XSC)",580.0,589.0,50.0,,False
+58825,OBJECT F,2024-016F,2024-01-23,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+58824,OBJECT E,2024-016E,2024-01-23,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+58823,OBJECT D,2024-016D,2024-01-23,"Jiuquan Satellite Launch Center, China (JSC)",429.0,438.0,97.4,,False
+58821,OBJECT B,2024-016B,2024-01-23,"Jiuquan Satellite Launch Center, China (JSC)",395.0,400.0,97.4,1.6406,False
+58820,OBJECT A,2024-016A,2024-01-23,"Jiuquan Satellite Launch Center, China (JSC)",420.0,427.0,97.4,,False
+58816,DALIAN-1 LIANLI,2023-063C,2023-05-10,Wenchang Satellite Launch Center (WSC),,,,,False
+58811,TIANZHOU 7,2024-013A,2024-01-17,Wenchang Satellite Launch Center (WSC),,,,,False
+58759,YUNYAO-1 19,2024-009B,2024-01-11,"Yellow Sea Launch Area, China (YSLA)",520.0,528.0,50.0,4.4396,False
+58756,TIANXING-1 02,2024-008A,2024-01-11,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+58753,EINSTEIN PROBE,2024-007A,2024-01-09,"Xichang Space Center, China (XSC)",563.0,576.0,29.0,,False
+58703,TIANMU-1 18,2024-004D,2024-01-05,"Jiuquan Satellite Launch Center, China (JSC)",493.0,496.0,97.5,1.9353,False
+58702,TIANMU-1 17,2024-004C,2024-01-05,"Jiuquan Satellite Launch Center, China (JSC)",492.0,497.0,97.5,1.7664,False
+58701,TIANMU-1 16,2024-004B,2024-01-05,"Jiuquan Satellite Launch Center, China (JSC)",492.0,497.0,97.5,,False
+58700,TIANMU-1 15,2024-004A,2024-01-05,"Jiuquan Satellite Launch Center, China (JSC)",491.0,499.0,97.5,,False
+58693,HJS-4C,2023-212C,2023-12-30,"Jiuquan Satellite Launch Center, China (JSC)",,,50.0,,False
+58692,HJS-4B,2023-212B,2023-12-30,"Jiuquan Satellite Launch Center, China (JSC)",,,50.0,,False
+58691,HJS-4A,2023-212A,2023-12-30,"Jiuquan Satellite Launch Center, China (JSC)",,,50.0,,False
+58663,TIANMU-1 22,2023-208D,2023-12-27,"Jiuquan Satellite Launch Center, China (JSC)",482.0,485.0,97.4,1.9556,False
+58662,TIANMU-1 21,2023-208C,2023-12-27,"Jiuquan Satellite Launch Center, China (JSC)",468.0,477.0,97.4,,False
+58661,TIANMU-1 20,2023-208B,2023-12-27,"Jiuquan Satellite Launch Center, China (JSC)",475.0,483.0,97.4,,False
+58660,TIANMU-1 19,2023-208A,2023-12-27,"Jiuquan Satellite Launch Center, China (JSC)",480.0,485.0,97.4,,False
+58655,BEIDOU 3 M26,2023-207B,2023-12-26,"Xichang Space Center, China (XSC)",,,55.7,,False
+58654,BEIDOU 3 M28,2023-207A,2023-12-26,"Xichang Space Center, China (XSC)",,,55.7,,False
+58648,TIANMU-1 14,2023-205D,2023-12-25,"Jiuquan Satellite Launch Center, China (JSC)",490.0,499.0,97.3,,False
+58647,TIANMU-1 13,2023-205C,2023-12-25,"Jiuquan Satellite Launch Center, China (JSC)",491.0,499.0,97.4,,False
+58646,TIANMU-1 12,2023-205B,2023-12-25,"Jiuquan Satellite Launch Center, China (JSC)",491.0,498.0,97.4,,False
+58645,TIANMU-1 11,2023-205A,2023-12-25,"Jiuquan Satellite Launch Center, China (JSC)",490.0,500.0,97.4,,False
+58586,DEAR-1,2023-199A,2023-12-17,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+58582,YAOGAN-41,2023-196A,2023-12-15,Wenchang Satellite Launch Center (WSC),,,3.3,,False
+58573,PRC TEST SPACECRAFT 3,2023-195A,2023-12-14,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+58557,YAOGAN-39 05A,2023-194A,2023-12-10,"Xichang Space Center, China (XSC)",499.0,508.0,35.0,1.0175,False
+58554,HONGHU 1,2023-193B,2023-12-08,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+58553,TIANYI 33,2023-193A,2023-12-08,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+58504,OBJECT C,2023-189C,2023-12-04,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+58503,OBJECT B,2023-189B,2023-12-04,"Jiuquan Satellite Launch Center, China (JSC)",343.0,351.0,97.4,3.729,False
+58502,OBJECT A,2023-189A,2023-12-04,"Jiuquan Satellite Launch Center, China (JSC)",468.0,483.0,97.4,,False
+58498,XINGCHI-1 02B,2023-187C,2023-12-04,"Jiuquan Satellite Launch Center, China (JSC)",611.0,627.0,97.9,,False
+58497,MISRSAT-2,2023-187B,2023-12-04,"Jiuquan Satellite Launch Center, China (JSC)",619.0,635.0,97.9,,False
+58496,XINGCHI-1 02A,2023-187A,2023-12-04,"Jiuquan Satellite Launch Center, China (JSC)",615.0,633.0,97.9,,False
+58427,CHUANG XIN 20C (CX-20C),2023-181C,2023-11-23,"Xichang Space Center, China (XSC)",,,50.0,,False
+58426,CHUANG XIN 20B (CX-20B),2023-181B,2023-11-23,"Xichang Space Center, China (XSC)",,,50.0,,False
+58425,CHUANG XIN 20A (CX-20A),2023-181A,2023-11-23,"Xichang Space Center, China (XSC)",,,50.0,,False
+58349,HAIYANG 3A,2023-176A,2023-11-16,"Jiuquan Satellite Launch Center, China (JSC)",779.0,791.0,98.5,2.2972,False
+58253,CHINASAT-6E,2023-172A,2023-11-09,"Xichang Space Center, China (XSC)",,,0.0,,False
+58204,TJS-10,2023-169A,2023-11-03,Wenchang Satellite Launch Center (WSC),,,2.3,,False
+58201,TIANHUI 5B,2023-168C,2023-10-31,"Taiyaun Space Center, China (TSC)",611.0,614.0,97.8,,False
+58199,TIANHUI 5A,2023-168A,2023-10-31,"Taiyaun Space Center, China (TSC)",612.0,614.0,97.8,,False
+58198,SZ-16 MODULE,2023-077G,2023-05-30,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+58146,SZ-17,2023-164A,2023-10-26,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+58141,YAOGAN-39 04A,2023-163A,2023-10-23,"Xichang Space Center, China (XSC)",501.0,508.0,35.0,1.1402,False
+58073,YUNHAI 1-04,2023-159A,2023-10-15,"Jiuquan Satellite Launch Center, China (JSC)",788.0,792.0,98.5,2.0986,False
+57986,YAOGAN-39 03A,2023-152A,2023-10-05,"Xichang Space Center, China (XSC)",502.0,506.0,35.0,1.2378,False
+57958,YAOGAN-33 04,2023-149A,2023-09-26,"Jiuquan Satellite Launch Center, China (JSC)",704.0,705.0,98.2,3.0262,False
+57886,YAOGAN-39 02A,2023-145A,2023-09-17,"Xichang Space Center, China (XSC)",501.0,506.0,35.0,1.2649,False
+57833,YAOGAN-40 01C,2023-139D,2023-09-10,"Taiyaun Space Center, China (TSC)",857.0,860.0,86.0,,False
+57832,YAOGAN-40 01B,2023-139C,2023-09-10,"Taiyaun Space Center, China (TSC)",857.0,860.0,86.0,,False
+57830,YAOGAN-40 01A,2023-139A,2023-09-10,"Taiyaun Space Center, China (TSC)",857.0,860.0,86.0,,False
+57797,YAOGAN-33 03,2023-136A,2023-09-06,"Jiuquan Satellite Launch Center, China (JSC)",698.0,711.0,98.2,4.117,False
+57795,TIANQI 24,2023-135D,2023-09-05,"Yellow Sea Launch Area, China (YSLA)",812.0,832.0,50.0,,False
+57794,TIANQI 23,2023-135C,2023-09-05,"Yellow Sea Launch Area, China (YSLA)",812.0,832.0,50.0,,False
+57793,TIANQI 22,2023-135B,2023-09-05,"Yellow Sea Launch Area, China (YSLA)",813.0,832.0,50.0,,False
+57792,TIANQI 21,2023-135A,2023-09-05,"Yellow Sea Launch Area, China (YSLA)",813.0,832.0,50.0,,False
+57727,YAOGAN-39 01A,2023-130A,2023-08-31,"Xichang Space Center, China (XSC)",502.0,505.0,35.0,1.1773,False
+57630,HEAD-3E,2023-121E,2023-08-14,"Xichang Space Center, China (XSC)",683.0,694.0,45.0,,False
+57629,HEAD-3D,2023-121D,2023-08-14,"Xichang Space Center, China (XSC)",686.0,696.0,45.0,,False
+57628,HEAD-3C,2023-121C,2023-08-14,"Xichang Space Center, China (XSC)",689.0,698.0,45.0,,False
+57627,HEAD-3B,2023-121B,2023-08-14,"Xichang Space Center, China (XSC)",692.0,699.0,45.0,,False
+57626,HEAD-3A,2023-121A,2023-08-14,"Xichang Space Center, China (XSC)",694.0,703.0,45.0,2.4987,False
+57624,LUDI TANCE-4 01A,2023-120A,2023-08-12,"Xichang Space Center, China (XSC)",,,15.2,,False
+57586,OBJECT G,2023-117G,2023-08-10,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+57585,OBJECT F,2023-117F,2023-08-10,"Jiuquan Satellite Launch Center, China (JSC)",443.0,453.0,97.4,,False
+57584,OBJECT E,2023-117E,2023-08-10,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+57583,OBJECT D,2023-117D,2023-08-10,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+57582,OBJECT C,2023-117C,2023-08-10,"Jiuquan Satellite Launch Center, China (JSC)",457.0,468.0,97.4,,False
+57581,OBJECT B,2023-117B,2023-08-10,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+57580,OBJECT A,2023-117A,2023-08-10,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+57490,FENGYUN 3F,2023-111A,2023-08-03,"Jiuquan Satellite Launch Center, China (JSC)",832.0,833.0,98.7,,False
+57452,YAOGAN-36 05A,2023-106A,2023-07-26,"Xichang Space Center, China (XSC)",503.0,504.0,35.0,1.098,False
+57428,OBJECT E,2023-104E,2023-07-23,"Taiyaun Space Center, China (TSC)",,,,,False
+57427,OBJECT D,2023-104D,2023-07-23,"Taiyaun Space Center, China (TSC)",,,,,False
+57426,OBJECT C,2023-104C,2023-07-23,"Taiyaun Space Center, China (TSC)",484.0,498.0,97.3,2.5959,False
+57425,OBJECT B,2023-104B,2023-07-23,"Taiyaun Space Center, China (TSC)",204.0,220.0,97.3,,False
+57424,OBJECT A,2023-104A,2023-07-23,"Taiyaun Space Center, China (TSC)",467.0,479.0,97.3,1.785,False
+57422,QIANKUN-1,2023-103B,2023-07-22,"Jiuquan Satellite Launch Center, China (JSC)",226.0,294.0,96.2,,False
+57421,XINGSHIDAI-16,2023-103A,2023-07-22,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+57402,TIANMU-1 10,2023-101D,2023-07-20,"Jiuquan Satellite Launch Center, China (JSC)",481.0,490.0,97.3,,False
+57401,TIANMU-1 09,2023-101C,2023-07-20,"Jiuquan Satellite Launch Center, China (JSC)",482.0,489.0,97.3,,False
+57400,TIANMU-1 08,2023-101B,2023-07-20,"Jiuquan Satellite Launch Center, China (JSC)",481.0,489.0,97.3,,False
+57399,TIANMU-1 07,2023-101A,2023-07-20,"Jiuquan Satellite Launch Center, China (JSC)",482.0,488.0,97.3,,False
+57289,OBJECT B,2023-095B,2023-07-09,"Jiuquan Satellite Launch Center, China (JSC)",,,86.5,,False
+57288,OBJECT A,2023-095A,2023-07-09,"Jiuquan Satellite Launch Center, China (JSC)",,,86.5,,False
+57047,SHIYAN 25 (SY-25),2023-087A,2023-06-20,"Taiyaun Space Center, China (TSC)",269.0,289.0,96.7,,False
+57043,OBJECT AR,2023-085AR,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57042,OBJECT AQ,2023-085AQ,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57041,OBJECT AP,2023-085AP,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57040,OBJECT AN,2023-085AN,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57039,OBJECT AM,2023-085AM,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57035,OBJECT AH,2023-085AH,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57034,OBJECT AG,2023-085AG,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57033,OBJECT AF,2023-085AF,2023-06-15,"Taiyaun Space Center, China (TSC)",207.0,230.0,97.5,,False
+57032,OBJECT AE,2023-085AE,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57030,OBJECT AC,2023-085AC,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57029,OBJECT AB,2023-085AB,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57028,OBJECT AA,2023-085AA,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57027,OBJECT Z,2023-085Z,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57025,OBJECT X,2023-085X,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57024,OBJECT W,2023-085W,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57022,OBJECT U,2023-085U,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57021,OBJECT T,2023-085T,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57020,OBJECT S,2023-085S,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57019,OBJECT R,2023-085R,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57018,OBJECT Q,2023-085Q,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57017,OBJECT P,2023-085P,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57016,OBJECT N,2023-085N,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57015,OBJECT M,2023-085M,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57013,OBJECT K,2023-085K,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57011,OBJECT H,2023-085H,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57010,OBJECT G,2023-085G,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57009,OBJECT F,2023-085F,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57008,OBJECT E,2023-085E,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57007,OBJECT D,2023-085D,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57006,OBJECT C,2023-085C,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+57005,OBJECT B,2023-085B,2023-06-15,"Taiyaun Space Center, China (TSC)",,,,,False
+56873,SZ-15 MODULE,2022-162C,2022-11-29,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56872,OBJECT AC,2023-081AC,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56871,OBJECT AB,2023-081AB,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56870,OBJECT AA,2023-081AA,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56868,OBJECT Y,2023-081Y,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56867,OBJECT X,2023-081X,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56866,OBJECT W,2023-081W,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",495.0,508.0,97.3,,False
+56865,OBJECT V,2023-081V,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56864,OBJECT U,2023-081U,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56863,OBJECT T,2023-081T,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56862,OBJECT S,2023-081S,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56861,OBJECT R,2023-081R,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56860,OBJECT Q,2023-081Q,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56859,OBJECT P,2023-081P,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56858,OBJECT N,2023-081N,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56857,OBJECT M,2023-081M,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56856,OBJECT L,2023-081L,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56855,OBJECT K,2023-081K,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56854,OBJECT J,2023-081J,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56853,OBJECT H,2023-081H,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56852,OBJECT G,2023-081G,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56851,OBJECT F,2023-081F,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56850,OBJECT E,2023-081E,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56849,OBJECT D,2023-081D,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56848,OBJECT C,2023-081C,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56847,OBJECT B,2023-081B,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56846,OBJECT A,2023-081A,2023-06-07,"Jiuquan Satellite Launch Center, China (JSC)",504.0,507.0,97.4,,False
+56738,OBJECT H,2023-069H,2023-05-21,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56733,OBJECT C,2023-069C,2023-05-21,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56564,BEIDOU 3 G4,2023-066A,2023-05-17,"Xichang Space Center, China (XSC)",,,0.6,,False
+56446,TIANZHOU 6,2023-063A,2023-05-10,Wenchang Satellite Launch Center (WSC),,,,,False
+56159,OBJECT A,2023-049A,2023-04-02,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+56158,OBJECT B,2023-048B,2023-03-31,"Jiuquan Satellite Launch Center, China (JSC)",855.0,,63.4,,False
+56157,OBJECT A,2023-048A,2023-03-31,"Jiuquan Satellite Launch Center, China (JSC)",,,63.4,,False
+56155,OBJECT C,2023-047C,2023-03-30,"Taiyaun Space Center, China (TSC)",529.0,532.0,97.5,,False
+56154,OBJECT B,2023-047B,2023-03-30,"Taiyaun Space Center, China (TSC)",529.0,531.0,97.5,,False
+56153,OBJECT A,2023-047A,2023-03-30,"Taiyaun Space Center, China (TSC)",529.0,532.0,97.5,,False
+55976,TIANMU-1 06,2023-039D,2023-03-22,"Jiuquan Satellite Launch Center, China (JSC)",435.0,440.0,97.5,1.4078,False
+55975,TIANMU-1 05,2023-039C,2023-03-22,"Jiuquan Satellite Launch Center, China (JSC)",437.0,442.0,97.5,1.6603,False
+55974,TIANMU-1 04,2023-039B,2023-03-22,"Jiuquan Satellite Launch Center, China (JSC)",435.0,441.0,97.5,1.4533,False
+55973,TIANMU-1 03,2023-039A,2023-03-22,"Jiuquan Satellite Launch Center, China (JSC)",437.0,441.0,97.5,1.2278,False
+55912,GAOFEN 13 02,2023-036A,2023-03-17,"Xichang Space Center, China (XSC)",,,1.0,,False
+55861,SHIYAN 19 (SY-19),2023-034A,2023-03-15,"Jiuquan Satellite Launch Center, China (JSC)",411.0,416.0,97.4,,False
+55844,HORUS 2,2023-032A,2023-03-13,"Jiuquan Satellite Launch Center, China (JSC)",501.0,504.0,97.4,,False
+55690,HORUS 1,2023-025A,2023-02-24,"Jiuquan Satellite Launch Center, China (JSC)",501.0,504.0,97.4,,False
+55686,CHINASAT-26,2023-023A,2023-02-23,"Xichang Space Center, China (XSC)",,,0.1,,False
+55447,APSTAR 6E SPS,2023-005C,2023-01-12,"Xichang Space Center, China (XSC)",,,28.6,,False
+55261,OBJECT P,2023-007P,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55260,OBJECT N,2023-007N,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55259,OBJECT M,2023-007M,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55258,OBJECT L,2023-007L,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55257,OBJECT K,2023-007K,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55256,OBJECT J,2023-007J,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55254,OBJECT G,2023-007G,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55253,OBJECT F,2023-007F,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55252,OBJECT E,2023-007E,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55251,OBJECT D,2023-007D,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55250,OBJECT C,2023-007C,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55249,OBJECT B,2023-007B,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55248,OBJECT A,2023-007A,2023-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+55243,SHIYAN 22B (SY-22B),2023-006B,2023-01-13,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+55242,SHIYAN 22A (SY-22A),2023-006A,2023-01-13,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+55239,APSTAR 6E,2023-005A,2023-01-12,"Xichang Space Center, China (XSC)",,,0.0,,False
+55180,SJ-23 AKM,2023-002C,2023-01-08,Wenchang Satellite Launch Center (WSC),,,3.5,,False
+55137,OBJECT E,2023-003E,2023-01-09,"Jiuquan Satellite Launch Center, China (JSC)",415.0,422.0,97.1,,False
+55136,OBJECT D,2023-003D,2023-01-09,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+55135,OBJECT C,2023-003C,2023-01-09,"Jiuquan Satellite Launch Center, China (JSC)",415.0,421.0,97.2,,False
+55134,OBJECT B,2023-003B,2023-01-09,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+55133,OBJECT A,2023-003A,2023-01-09,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+55131,SJ-23,2023-002A,2023-01-08,Wenchang Satellite Launch Center (WSC),,,3.5,,False
+54878,SHIYAN 10 02 (SY-10 02),2022-178A,2022-12-29,"Xichang Space Center, China (XSC)",,,,,False
+54818,GAOFEN 11 04,2022-176A,2022-12-27,"Taiyaun Space Center, China (TSC)",500.0,502.0,97.4,3.954,False
+54751,OBJECT Q,2022-167Q,2022-12-09,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+54748,YAOGAN-36 04B,2022-171C,2022-12-14,"Xichang Space Center, China (XSC)",499.0,508.0,35.0,1.245,False
+54700,SHIYAN 20B (SY-20B),2022-169B,2022-12-12,"Jiuquan Satellite Launch Center, China (JSC)",786.0,815.0,60.0,,False
+54699,SHIYAN 20A (SY-20A),2022-169A,2022-12-12,"Jiuquan Satellite Launch Center, China (JSC)",789.0,812.0,60.0,,False
+54693,OBJECT M,2022-167M,2022-12-09,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+54688,OBJECT G,2022-167G,2022-12-09,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+54684,CAS-5A (FO-118),2022-167C,2022-12-09,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+54682,OBJECT A,2022-167A,2022-12-09,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+54640,GAOFEN 5 01A,2022-165A,2022-12-08,"Taiyaun Space Center, China (TSC)",707.0,708.0,98.2,,False
+54588,JIAOTONG VDES,2022-164A,2022-12-07,"Jiuquan Satellite Launch Center, China (JSC)",739.0,752.0,98.2,,False
+54376,YAOGAN-36 03C,2022-160E,2022-11-27,"Xichang Space Center, China (XSC)",496.0,510.0,35.0,1.1317,False
+54249,YAOGAN-34 03,2022-154A,2022-11-15,"Jiuquan Satellite Launch Center, China (JSC)",,,63.4,,False
+54235,YUNHAI 3,2022-151A,2022-11-11,"Taiyaun Space Center, China (TSC)",854.0,856.0,98.8,,False
+54230,CHINASAT 19,2022-148A,2022-11-05,"Xichang Space Center, China (XSC)",,,0.0,,False
+54214,SHIYAN 20C (SY-20C),2022-142A,2022-10-29,"Jiuquan Satellite Launch Center, China (JSC)",793.0,808.0,60.0,,False
+54042,YAOGAN-36 02A,2022-133A,2022-10-14,"Xichang Space Center, China (XSC)",483.0,525.0,35.0,,False
+54029,ASO-S,2022-129A,2022-10-08,"Jiuquan Satellite Launch Center, China (JSC)",716.0,736.0,98.3,,False
+54021,CENTISPACE-1 S6,2022-126B,2022-10-07,"Yellow Sea Launch Area, China (YSLA)",685.0,702.0,55.0,,False
+54020,CENTISPACE-1 S5,2022-126A,2022-10-07,"Yellow Sea Launch Area, China (YSLA)",684.0,699.0,55.0,,False
+53950,OBJECT C,2022-121C,2022-09-26,"Taiyaun Space Center, China (TSC)",,,,,False
+53949,OBJECT B,2022-121B,2022-09-26,"Taiyaun Space Center, China (TSC)",,,,,False
+53948,OBJECT A,2022-121A,2022-09-26,"Taiyaun Space Center, China (TSC)",,,,,False
+53946,YAOGAN-36 01B,2022-120D,2022-09-26,"Xichang Space Center, China (XSC)",,,,,False
+53885,OBJECT B,2022-118B,2022-09-24,"Taiyaun Space Center, China (TSC)",,,,,False
+53884,OBJECT A,2022-118A,2022-09-24,"Taiyaun Space Center, China (TSC)",,,,,False
+53877,YUNHAI 1-03,2022-115A,2022-09-20,"Jiuquan Satellite Launch Center, China (JSC)",787.0,793.0,98.6,2.1234,False
+53876,CHUANG XIN 16B (CX-16B),2022-102B,2022-08-23,"Xichang Space Center, China (XSC)",455.0,455.0,29.0,3.1048,False
+53813,CHINASAT 1E,2022-112A,2022-09-13,Wenchang Satellite Launch Center (WSC),,,0.0,,False
+53760,YAOGAN-35 05A,2022-109A,2022-09-06,"Xichang Space Center, China (XSC)",499.0,509.0,35.0,,False
+53758,CENTISPACE-1 S4,2022-108B,2022-09-06,"Jiuquan Satellite Launch Center, China (JSC)",687.0,702.0,53.5,,False
+53757,CENTISPACE-1 S3,2022-108A,2022-09-06,"Jiuquan Satellite Launch Center, China (JSC)",689.0,704.0,53.5,,False
+53698,YAOGAN-33 02,2022-106A,2022-09-02,"Jiuquan Satellite Launch Center, China (JSC)",702.0,707.0,98.2,3.4167,False
+53587,BEIJING 3B,2022-103A,2022-08-24,"Taiyaun Space Center, China (TSC)",598.0,631.0,97.8,3.9933,False
+53586,CHUANG XIN 16A (CX-16A),2022-102A,2022-08-23,"Xichang Space Center, China (XSC)",553.0,560.0,29.0,2.8278,False
+53522,YAOGAN-35 04A,2022-101A,2022-08-19,"Xichang Space Center, China (XSC)",497.0,511.0,35.0,,False
+53459,OBJECT R,2022-098R,2022-08-10,"Taiyaun Space Center, China (TSC)",,,,,False
+53458,OBJECT Q,2022-098Q,2022-08-10,"Taiyaun Space Center, China (TSC)",,,,,False
+53457,OBJECT P,2022-098P,2022-08-10,"Taiyaun Space Center, China (TSC)",,,,,False
+53456,OBJECT N,2022-098N,2022-08-10,"Taiyaun Space Center, China (TSC)",,,,,False
+53455,OBJECT M,2022-098M,2022-08-10,"Taiyaun Space Center, China (TSC)",,,,,False
+53454,OBJECT L,2022-098L,2022-08-10,"Taiyaun Space Center, China (TSC)",,,,,False
+53387,OBJECT D,2022-095D,2022-08-09,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+53369,OBJECT C,2022-095C,2022-08-09,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+53368,OBJECT B,2022-095B,2022-08-09,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+53367,OBJECT A,2022-095A,2022-08-09,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+53347,OBJECT B,2022-090B,2022-08-04,"Taiyaun Space Center, China (TSC)",,,,,False
+53346,OBJECT A,2022-090A,2022-08-04,"Taiyaun Space Center, China (TSC)",506.0,512.0,97.3,2.4215,False
+53316,YAOGAN-35 03A,2022-088A,2022-07-29,"Xichang Space Center, China (XSC)",375.0,393.0,35.0,2.7481,False
+53303,OBJECT E,2022-087E,2022-07-27,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+53302,OBJECT D,2022-087D,2022-07-27,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+53301,OBJECT C,2022-087C,2022-07-27,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+53300,OBJECT B,2022-087B,2022-07-27,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+53299,OBJECT A,2022-087A,2022-07-27,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+53130,SUPERVIEW NEO-2 02,2022-082C,2022-07-15,"Taiyaun Space Center, China (TSC)",498.0,501.0,97.4,,False
+53128,SUPERVIEW NEO-2 O1,2022-082A,2022-07-15,"Taiyaun Space Center, China (TSC)",498.0,501.0,97.4,,False
+53100,TIANLIAN-2 03,2022-078A,2022-07-12,"Xichang Space Center, China (XSC)",,,0.5,,False
+52912,GAOFEN 12 (03),2022-069A,2022-06-27,"Jiuquan Satellite Launch Center, China (JSC)",635.0,638.0,97.8,4.617,False
+52909,YAOGAN-35 02C,2022-068C,2022-06-23,"Xichang Space Center, China (XSC)",,,,,False
+52908,YAOGAN-35 02B,2022-068B,2022-06-23,"Xichang Space Center, China (XSC)",422.0,427.0,35.0,4.2673,False
+52793,GEESAT 1-09,2022-058J,2022-06-02,"Xichang Space Center, China (XSC)",569.0,579.0,50.0,,False
+52789,GEESAT 1-05,2022-058E,2022-06-02,"Xichang Space Center, China (XSC)",573.0,575.0,50.0,,False
+52718,OBJECT C,2022-056C,2022-05-20,"Jiuquan Satellite Launch Center, China (JSC)",877.0,895.0,86.0,,False
+52717,OBJECT B,2022-056B,2022-05-20,"Jiuquan Satellite Launch Center, China (JSC)",,,86.0,,False
+52716,OBJECT A,2022-056A,2022-05-20,"Jiuquan Satellite Launch Center, China (JSC)",874.0,898.0,86.0,,False
+52450,JILIN-01 GAOFEN 3D 33,2022-048H,2022-05-05,"Taiyaun Space Center, China (TSC)",,,,,False
+52449,JILIN-01 GAOFEN 3D 32,2022-048G,2022-05-05,"Taiyaun Space Center, China (TSC)",,,,,False
+52447,JILIN-01 GAOFEN 3D 30,2022-048E,2022-05-05,"Taiyaun Space Center, China (TSC)",366.0,371.0,97.6,4.157,False
+52392,JILIN-01 GAOFEN 3D 7,2022-046E,2022-04-30,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+52388,JILIN-01 GAOFEN 4A,2022-046A,2022-04-30,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+52255,CHINASAT 6D,2022-038A,2022-04-15,"Xichang Space Center, China (XSC)",,,0.1,,False
+52200,GAOFEN 3 03,2022-035A,2022-04-06,"Jiuquan Satellite Launch Center, China (JSC)",757.0,760.0,98.4,,False
+52156,OBJECT D,2022-032D,2022-03-30,"Jiuquan Satellite Launch Center, China (JSC)",537.0,548.0,97.6,,False
+52155,OBJECT C,2022-032C,2022-03-30,"Jiuquan Satellite Launch Center, China (JSC)",554.0,586.0,97.6,,False
+52153,OBJECT A,2022-032A,2022-03-30,"Jiuquan Satellite Launch Center, China (JSC)",575.0,592.0,97.6,,False
+52151,PUJIANG 2 (PJ-2),2022-031B,2022-03-29,"Taiyaun Space Center, China (TSC)",583.0,601.0,97.9,,False
+52150,TK-2,2022-031A,2022-03-29,"Taiyaun Space Center, China (TSC)",553.0,576.0,97.8,,False
+52084,YAOGAN-34 02,2022-027A,2022-03-17,"Jiuquan Satellite Launch Center, China (JSC)",,,63.4,,False
+51953,OBJECT H,2022-023H,2022-03-05,"Xichang Space Center, China (XSC)",442.0,571.0,63.6,,False
+51952,OBJECT G,2022-023G,2022-03-05,"Xichang Space Center, China (XSC)",,,,,False
+51951,OBJECT F,2022-023F,2022-03-05,"Xichang Space Center, China (XSC)",435.0,604.0,63.5,4.2825,False
+51950,OBJECT E,2022-023E,2022-03-05,"Xichang Space Center, China (XSC)",943.0,,63.5,,False
+51949,OBJECT D,2022-023D,2022-03-05,"Xichang Space Center, China (XSC)",440.0,599.0,63.5,3.3305,False
+51948,OBJECT C,2022-023C,2022-03-05,"Xichang Space Center, China (XSC)",453.0,587.0,63.5,2.9859,False
+51947,OBJECT B,2022-023B,2022-03-05,"Xichang Space Center, China (XSC)",454.0,585.0,63.5,1.6856,False
+51946,OBJECT A,2022-023A,2022-03-05,"Xichang Space Center, China (XSC)",450.0,588.0,63.5,2.5573,False
+51846,OBJECT Y,2022-019Y,2022-02-27,Wenchang Satellite Launch Center (WSC),365.0,369.0,97.4,3.5906,False
+51845,OBJECT X,2022-019X,2022-02-27,Wenchang Satellite Launch Center (WSC),,,,,False
+51843,OBJECT V,2022-019V,2022-02-27,Wenchang Satellite Launch Center (WSC),417.0,428.0,97.4,,False
+51842,OBJECT U,2022-019U,2022-02-27,Wenchang Satellite Launch Center (WSC),,,,,False
+51838,OBJECT Q,2022-019Q,2022-02-27,Wenchang Satellite Launch Center (WSC),,,,,False
+51837,OBJECT P,2022-019P,2022-02-27,Wenchang Satellite Launch Center (WSC),,,,,False
+51836,OBJECT N,2022-019N,2022-02-27,Wenchang Satellite Launch Center (WSC),,,,,False
+51834,OBJECT L,2022-019L,2022-02-27,Wenchang Satellite Launch Center (WSC),269.0,275.0,97.4,,False
+51833,OBJECT K,2022-019K,2022-02-27,Wenchang Satellite Launch Center (WSC),,,,,False
+51832,OBJECT J,2022-019J,2022-02-27,Wenchang Satellite Launch Center (WSC),506.0,520.0,97.4,,False
+51830,OBJECT G,2022-019G,2022-02-27,Wenchang Satellite Launch Center (WSC),,,,,False
+51829,OBJECT F,2022-019F,2022-02-27,Wenchang Satellite Launch Center (WSC),,,,,False
+51828,OBJECT E,2022-019E,2022-02-27,Wenchang Satellite Launch Center (WSC),404.0,413.0,97.4,,False
+51827,OBJECT D,2022-019D,2022-02-27,Wenchang Satellite Launch Center (WSC),388.0,396.0,97.4,1.232,False
+51826,OBJECT C,2022-019C,2022-02-27,Wenchang Satellite Launch Center (WSC),,,,,False
+51825,OBJECT B,2022-019B,2022-02-27,Wenchang Satellite Launch Center (WSC),379.0,387.0,97.4,1.5056,False
+51824,OBJECT A,2022-019A,2022-02-27,Wenchang Satellite Launch Center (WSC),,,,,False
+51822,LT-1 O1B,2022-018A,2022-02-26,"Jiuquan Satellite Launch Center, China (JSC)",609.0,611.0,97.8,,False
+51284,LT-1 O1A,2022-007A,2022-01-25,"Jiuquan Satellite Launch Center, China (JSC)",609.0,611.0,97.8,,False
+51102,SHIYAN 13 (SY-13),2022-004A,2022-01-17,"Taiyaun Space Center, China (TSC)",395.0,,98.5,,False
+50574,TJS-9,2021-135A,2021-12-29,"Xichang Space Center, China (XSC)",,,0.1,,False
+50573,TIANHUI 4B,2021-134B,2021-12-29,"Jiuquan Satellite Launch Center, China (JSC)",430.0,444.0,89.0,,False
+50572,TIANHUI 4A,2021-134A,2021-12-29,"Jiuquan Satellite Launch Center, China (JSC)",430.0,445.0,89.0,,False
+50466,XW-3 (CAS 9),2021-131B,2021-12-26,"Taiyaun Space Center, China (TSC)",759.0,764.0,98.5,,False
+50465,ZY-1 02E,2021-131A,2021-12-26,"Taiyaun Space Center, China (TSC)",780.0,782.0,98.4,,False
+50322,SHIYAN 12 02 (SY-12 02),2021-129B,2021-12-23,Wenchang Satellite Launch Center (WSC),,,3.5,,False
+50321,SHIYAN 12 01 (SY-12 01),2021-129A,2021-12-23,Wenchang Satellite Launch Center (WSC),,,3.5,,False
+50005,TIANLIAN 2-02,2021-124A,2021-12-13,"Xichang Space Center, China (XSC)",,,0.6,,False
+49962,SHIJIAN 6 05B (SJ-6 05B),2021-122B,2021-12-10,"Jiuquan Satellite Launch Center, China (JSC)",538.0,540.0,97.4,,False
+49813,JINZIJING 1 03,2021-117B,2021-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+49812,OBJECT A,2021-117A,2021-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+49505,CHINASAT 1D,2021-114A,2021-11-26,"Xichang Space Center, China (XSC)",,,0.1,,False
+49501,SHIYAN 11 (SY-11),2021-112A,2021-11-24,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+49495,GAOFEN 3 02,2021-109A,2021-11-22,"Jiuquan Satellite Launch Center, China (JSC)",757.0,760.0,98.4,,False
+49492,GAOFEN 11 3,2021-107A,2021-11-20,"Taiyaun Space Center, China (TSC)",498.0,506.0,97.2,2.9021,False
+49393,YAOGAN-35 C,2021-101D,2021-11-06,"Xichang Space Center, China (XSC)",498.0,510.0,35.0,,False
+49391,YAOGAN-35 B,2021-101B,2021-11-06,"Xichang Space Center, China (XSC)",,,,,False
+49387,SDGSAT 1,2021-100A,2021-11-05,"Taiyaun Space Center, China (TSC)",510.0,520.0,97.3,3.8904,False
+49383,YAOGAN-32 2A,2021-099A,2021-11-03,"Jiuquan Satellite Launch Center, China (JSC)",686.0,689.0,98.2,1.55,False
+49382,SJ-21 AKM,2021-094C,2021-10-24,"Xichang Space Center, China (XSC)",,,11.1,,False
+49330,SJ-21,2021-094A,2021-10-24,"Xichang Space Center, China (XSC)",,,4.9,,False
+49325,OBJECT L,2021-091L,2021-10-14,"Taiyaun Space Center, China (TSC)",,,,,False
+49324,OBJECT K,2021-091K,2021-10-14,"Taiyaun Space Center, China (TSC)",,,,,False
+49323,OBJECT J,2021-091J,2021-10-14,"Taiyaun Space Center, China (TSC)",,,,,False
+49322,OBJECT H,2021-091H,2021-10-14,"Taiyaun Space Center, China (TSC)",,,,,False
+49320,OBJECT F,2021-091F,2021-10-14,"Taiyaun Space Center, China (TSC)",,,,,False
+49319,OBJECT E,2021-091E,2021-10-14,"Taiyaun Space Center, China (TSC)",393.0,399.0,97.4,,False
+49317,OBJECT C,2021-091C,2021-10-14,"Taiyaun Space Center, China (TSC)",,,,,False
+49315,OBJECT A,2021-091A,2021-10-14,"Taiyaun Space Center, China (TSC)",,,,,False
+49258,SHIYAN 10 (SY-10),2021-087A,2021-09-27,"Xichang Space Center, China (XSC)",,,63.1,,False
+49125,CHINASAT 9B,2021-080A,2021-09-09,"Xichang Space Center, China (XSC)",,,0.0,,False
+49122,GAOFEN-5 02,2021-079A,2021-09-07,"Taiyaun Space Center, China (TSC)",707.0,708.0,98.3,1.79,False
+49115,TJS-7,2021-077A,2021-08-24,"Xichang Space Center, China (XSC)",,,0.3,,False
+49114,RSW-02,2021-076C,2021-08-24,"Jiuquan Satellite Launch Center, China (JSC)",,,86.4,,False
+49113,PAYLOAD B,2021-076B,2021-08-24,"Jiuquan Satellite Launch Center, China (JSC)",853.0,884.0,86.4,,False
+49112,RSW-01,2021-076A,2021-08-24,"Jiuquan Satellite Launch Center, China (JSC)",,,86.4,,False
+49072,TIANHUI 2-02B,2021-074B,2021-08-18,"Taiyaun Space Center, China (TSC)",522.0,524.0,97.5,,False
+49071,TIANHUI 2-02A,2021-074A,2021-08-18,"Taiyaun Space Center, China (TSC)",522.0,524.0,97.5,,False
+49062,CHINASAT 2E,2021-071A,2021-08-05,"Xichang Space Center, China (XSC)",,,0.0,,False
+49060,KL-BETA B,2021-070B,2021-08-04,"Taiyaun Space Center, China (TSC)",915.0,924.0,89.0,3.3517,False
+49059,KL-BETA A,2021-070A,2021-08-04,"Taiyaun Space Center, China (TSC)",920.0,921.0,89.0,4.1658,False
+49047,OBJECT E,2021-062E,2021-07-04,"Jiuquan Satellite Launch Center, China (JSC)",803.0,809.0,98.7,,False
+49029,YAOGAN-30 AF,2021-065D,2021-07-19,"Xichang Space Center, China (XSC)",564.0,570.0,35.0,,False
+49028,YAOGAN-30 AE,2021-065C,2021-07-19,"Xichang Space Center, China (XSC)",567.0,568.0,35.0,,False
+49027,TIANQI-15,2021-065B,2021-07-19,"Xichang Space Center, China (XSC)",541.0,548.0,35.0,,False
+49026,YAOGAN-30 AD,2021-065A,2021-07-19,"Xichang Space Center, China (XSC)",564.0,571.0,35.0,,False
+49024,OBJECT D,2021-062D,2021-07-04,"Jiuquan Satellite Launch Center, China (JSC)",798.0,803.0,98.7,,False
+49022,NINGXIA-1 10,2021-064E,2021-07-09,"Taiyaun Space Center, China (TSC)",865.0,878.0,45.0,,False
+49021,NINGXIA-1 9,2021-064D,2021-07-09,"Taiyaun Space Center, China (TSC)",865.0,878.0,45.0,,False
+49020,NINGXIA-1 8,2021-064C,2021-07-09,"Taiyaun Space Center, China (TSC)",866.0,878.0,45.0,,False
+49019,NINGXIA-1 7,2021-064B,2021-07-09,"Taiyaun Space Center, China (TSC)",866.0,877.0,45.0,,False
+49018,NINGXIA-1 6,2021-064A,2021-07-09,"Taiyaun Space Center, China (TSC)",866.0,878.0,45.0,,False
+49011,TIANLIAN 1-O5,2021-063A,2021-07-06,"Xichang Space Center, China (XSC)",,,1.4,,False
+49008,FENGYUN 3E,2021-063A,2021-07-04,"Jiuquan Satellite Launch Center, China (JSC)",832.0,834.0,98.8,,False
+49005,OBJECT C,2021-062C,2021-07-03,"Taiyaun Space Center, China (TSC)",,,,,False
+49004,OBJECT B,2021-062B,2021-07-03,"Taiyaun Space Center, China (TSC)",,,,,False
+48863,YAOGAN-30 AC,2021-055D,2021-06-18,"Xichang Space Center, China (XSC)",565.0,569.0,35.0,,False
+48861,YAOGAN-30 AB,2021-055B,2021-06-18,"Xichang Space Center, China (XSC)",565.0,569.0,35.0,,False
+48860,YAOGAN-30 AA,2021-055A,2021-06-18,"Xichang Space Center, China (XSC)",565.0,569.0,35.0,,False
+48842,OBJECT C,2021-050C,2021-06-11,"Taiyaun Space Center, China (TSC)",,,,,False
+48841,OBJECT B,2021-050B,2021-06-11,"Taiyaun Space Center, China (TSC)",,,,,False
+48840,OBJECT A,2021-050A,2021-06-11,"Taiyaun Space Center, China (TSC)",,,,,False
+48808,FENGYUN 4B,2021-047A,2021-06-02,"Xichang Space Center, China (XSC)",,,0.1,,False
+48621,HAIYANG 2D,2021-043A,2021-05-19,"Jiuquan Satellite Launch Center, China (JSC)",951.0,967.0,66.0,,False
+48426,TIANQI-12,2021-039D,2021-05-06,"Xichang Space Center, China (XSC)",537.0,543.0,35.0,,False
+48425,YAOGAN-30 Z,2021-039C,2021-05-06,"Xichang Space Center, China (XSC)",566.0,568.0,35.0,,False
+48424,YAOGAN-30 Y,2021-039B,2021-05-06,"Xichang Space Center, China (XSC)",564.0,570.0,35.0,,False
+48423,YAOGAN-30 X,2021-039A,2021-05-06,"Xichang Space Center, China (XSC)",565.0,570.0,35.0,,False
+48340,YAOGAN-34,2021-037A,2021-04-30,"Jiuquan Satellite Launch Center, China (JSC)",,,63.4,,False
+48257,OBJECT K,2021-033K,2021-04-27,"Taiyaun Space Center, China (TSC)",,,,,False
+48253,OBJECT F,2021-033F,2021-04-27,"Taiyaun Space Center, China (TSC)",,,,,False
+48252,OBJECT E,2021-033E,2021-04-27,"Taiyaun Space Center, China (TSC)",,,,,False
+48251,OBJECT D,2021-033D,2021-04-27,"Taiyaun Space Center, China (TSC)",,,,,False
+48250,OBJECT C,2021-033C,2021-04-27,"Taiyaun Space Center, China (TSC)",,,,,False
+48248,OBJECT A,2021-033A,2021-04-27,"Taiyaun Space Center, China (TSC)",,,,,False
+48157,SHIYAN 6 03 (SY-6 03),2021-028A,2021-04-08,"Taiyaun Space Center, China (TSC)",946.0,,99.5,,False
+48079,GAOFEN 12 (02),2021-026A,2021-03-30,"Jiuquan Satellite Launch Center, China (JSC)",632.0,640.0,98.0,2.6722,False
+47859,OBJECT F,2021-020F,2021-03-13,"Jiuquan Satellite Launch Center, China (JSC)",976.0,,63.4,,False
+47857,YAOGAN-31 M,2021-020D,2021-03-13,"Jiuquan Satellite Launch Center, China (JSC)",971.0,,63.4,,False
+47856,YAOGAN-31 L,2021-020C,2021-03-13,"Jiuquan Satellite Launch Center, China (JSC)",971.0,,63.4,,False
+47855,OBJECT B,2021-020B,2021-03-13,"Jiuquan Satellite Launch Center, China (JSC)",978.0,,63.4,,False
+47854,YAOGAN-31 K,2021-020A,2021-03-13,"Jiuquan Satellite Launch Center, China (JSC)",971.0,,63.4,,False
+47851,SHIYAN 9 (SY-9),2021-019A,2021-03-11,Wenchang Satellite Launch Center (WSC),,,16.7,,False
+47697,OBJECT G,2021-014G,2021-02-24,"Jiuquan Satellite Launch Center, China (JSC)",996.0,,63.4,,False
+47695,YAOGAN-31 J,2021-014E,2021-02-24,"Jiuquan Satellite Launch Center, China (JSC)",969.0,,63.4,,False
+47694,OBJECT D,2021-014D,2021-02-24,"Jiuquan Satellite Launch Center, China (JSC)",975.0,,63.4,,False
+47693,YAOGAN-31 H,2021-014C,2021-02-24,"Jiuquan Satellite Launch Center, China (JSC)",969.0,,63.4,,False
+47692,OBJECT B,2021-014B,2021-02-24,"Jiuquan Satellite Launch Center, China (JSC)",978.0,,63.4,,False
+47691,YAOGAN-31 G,2021-014A,2021-02-24,"Jiuquan Satellite Launch Center, China (JSC)",969.0,,63.4,,False
+47613,TJS-6,2021-010A,2021-02-04,"Xichang Space Center, China (XSC)",,,0.4,,False
+47536,YAOGAN-31 F,2021-007E,2021-01-29,"Jiuquan Satellite Launch Center, China (JSC)",970.0,,63.4,,False
+47533,YAOGAN-31 E,2021-007B,2021-01-29,"Jiuquan Satellite Launch Center, China (JSC)",970.0,,63.4,,False
+47532,YAOGAN-31 D,2021-007A,2021-01-29,"Jiuquan Satellite Launch Center, China (JSC)",970.0,,63.4,,False
+47321,TIANTONG-1 3,2021-003A,2021-01-19,"Xichang Space Center, China (XSC)",,,1.8,,False
+47303,WEINA 2,2020-103B,2020-12-27,"Jiuquan Satellite Launch Center, China (JSC)",682.0,687.0,98.1,,False
+47302,YAOGAN-33,2020-103A,2020-12-27,"Jiuquan Satellite Launch Center, China (JSC)",701.0,707.0,98.1,2.1595,False
+47299,TIANQI-8,2020-102D,2020-12-22,Wenchang Satellite Launch Center (WSC),,,,,False
+47298,XJY-7,2020-102C,2020-12-22,Wenchang Satellite Launch Center (WSC),,,,,False
+47297,HAISI 1,2020-102B,2020-12-22,Wenchang Satellite Launch Center (WSC),,,,,False
+47296,YUANGUANG,2020-102A,2020-12-22,Wenchang Satellite Launch Center (WSC),,,,,False
+47235,GECAM-B,2020-094B,2020-12-09,"Xichang Space Center, China (XSC)",562.0,576.0,29.0,,False
+47234,GECAM-A,2020-094A,2020-12-09,"Xichang Space Center, China (XSC)",566.0,580.0,29.0,,False
+47097,CHANG'E 5,2020-087A,2020-11-23,Wenchang Satellite Launch Center (WSC),,,,,False
+46916,TIANTONG-1 2,2020-082A,2020-11-12,"Xichang Space Center, China (XSC)",,,0.9,,False
+46810,TIANQI-6,2020-076D,2020-10-26,"Xichang Space Center, China (XSC)",547.0,561.0,35.0,,False
+46809,YAOGAN-30 W,2020-076C,2020-10-26,"Xichang Space Center, China (XSC)",563.0,571.0,35.0,,False
+46808,YAOGAN-30 V,2020-076B,2020-10-26,"Xichang Space Center, China (XSC)",566.0,568.0,35.0,,False
+46807,YAOGAN-30 U,2020-076A,2020-10-26,"Xichang Space Center, China (XSC)",567.0,568.0,35.0,,False
+46610,GAOFEN 13,2020-071A,2020-10-11,"Xichang Space Center, China (XSC)",,,0.3,,False
+46479,HJ-2B,2020-067B,2020-09-27,"Taiyaun Space Center, China (TSC)",646.0,649.0,97.9,,False
+46478,HJ-2A,2020-067A,2020-09-27,"Taiyaun Space Center, China (TSC)",645.0,650.0,97.9,,False
+46469,HAIYANG 2C,2020-066A,2020-09-21,"Jiuquan Satellite Launch Center, China (JSC)",950.0,968.0,66.0,,False
+46461,JILIN-01 GAOFEN 3I,2020-065H,2020-09-15,"Yellow Sea Launch Area, China (YSLA)",349.0,358.0,97.2,3.9154,False
+46460,JILIN-01 GAOFEN 3H,2020-065G,2020-09-15,"Yellow Sea Launch Area, China (YSLA)",397.0,404.0,97.2,4.297,False
+46456,JILIN-01 GAOFEN 3D,2020-065C,2020-09-15,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+46455,JILIN-01 GAOFEN 3C,2020-065B,2020-09-15,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+46396,GAOFEN 11 2,2020-064A,2020-09-07,"Taiyaun Space Center, China (TSC)",490.0,516.0,97.5,4.0559,False
+46234,OBJECT C,2020-058C,2020-08-23,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+46233,OBJECT B,2020-058B,2020-08-23,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+46026,TSINGHUA SCIENCE,2020-054B,2020-08-06,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+45941,OBJECT C,2020-051C,2020-07-25,"Taiyaun Space Center, China (TSC)",,,,,False
+45939,OBJECT A,2020-051A,2020-07-25,"Taiyaun Space Center, China (TSC)",506.0,513.0,97.3,3.6627,False
+45863,APSTAR 6D,2020-045A,2020-07-09,"Xichang Space Center, China (XSC)",,,0.0,,False
+45859,SHIYAN 6 02 (SY-6 02),2020-043A,2020-07-04,"Jiuquan Satellite Launch Center, China (JSC)",606.0,790.0,98.2,,False
+45857,BY70-2,2020-042B,2020-07-03,"Taiyaun Space Center, China (TSC)",,,,,False
+45856,GAOFEN DUOMO (GFDM),2020-042A,2020-07-03,"Taiyaun Space Center, China (TSC)",639.0,654.0,97.8,1.0316,False
+45807,BEIDOU 3 G3,2020-040A,2020-06-23,"Xichang Space Center, China (XSC)",,,2.2,,False
+45795,ZHEDA PIXING 3A,2020-039B,2020-06-17,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+45794,GAOFEN 9 03,2020-039A,2020-06-17,"Jiuquan Satellite Launch Center, China (JSC)",472.0,488.0,97.5,3.993,False
+45721,HAIYANG 1D,2020-036A,2020-06-10,"Taiyaun Space Center, China (TSC)",782.0,787.0,98.4,1.88,False
+45624,HEAD-4,2020-034A,2020-05-31,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+45612,XJS H,2020-032B,2020-05-29,"Xichang Space Center, China (XSC)",,,,,False
+45611,XJS G,2020-032A,2020-05-29,"Xichang Space Center, China (XSC)",,,,,False
+45603,XINGYUN-2 02,2020-028B,2020-05-12,"Jiuquan Satellite Launch Center, China (JSC)",532.0,547.0,97.5,,False
+45602,XINGYUN-2 01,2020-028A,2020-05-12,"Jiuquan Satellite Launch Center, China (JSC)",532.0,546.0,97.5,,False
+45462,YAOGAN-30 T,2020-021C,2020-03-24,"Xichang Space Center, China (XSC)",566.0,568.0,35.0,,False
+45461,YAOGAN-30 S,2020-021B,2020-03-24,"Xichang Space Center, China (XSC)",565.0,569.0,35.0,,False
+45460,YAOGAN-30 R,2020-021A,2020-03-24,"Xichang Space Center, China (XSC)",565.0,569.0,35.0,,False
+45344,BEIDOU 3 G2,2020-017A,2020-03-09,"Xichang Space Center, China (XSC)",,,2.7,,False
+45251,OBJECT C,2020-014C,2020-02-19,"Xichang Space Center, China (XSC)",,,,,False
+45250,OBJECT B,2020-014B,2020-02-19,"Xichang Space Center, China (XSC)",,,,,False
+45024,YINHE-1,2020-004A,2020-01-16,"Jiuquan Satellite Launch Center, China (JSC)",632.0,647.0,86.4,,False
+45019,OBJECT D,2020-003D,2020-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+45017,NUSAT-7 (SOPHIE),2020-003B,2020-01-15,"Taiyaun Space Center, China (TSC)",,,,,False
+45016,OBJECT A,2020-003A,2020-01-15,"Taiyaun Space Center, China (TSC)",536.0,549.0,97.5,,False
+44978,TJS-5,2020-002A,2020-01-07,"Xichang Space Center, China (XSC)",,,0.2,,False
+44910,SJ-20,2019-097A,2019-12-27,Wenchang Satellite Launch Center (WSC),,,4.7,,False
+44891,OBJECT N,2019-093M,2019-12-20,"Taiyaun Space Center, China (TSC)",476.0,484.0,98.1,,False
+44890,OBJECT M,2019-093L,2019-12-20,"Taiyaun Space Center, China (TSC)",490.0,520.0,97.8,,False
+44889,OBJECT L,2019-093K,2019-12-20,"Taiyaun Space Center, China (TSC)",585.0,600.0,97.8,,False
+44887,OBJECT J,2019-093J,2019-12-20,"Taiyaun Space Center, China (TSC)",590.0,608.0,97.8,,False
+44886,OBJECT H,2019-093H,2019-12-20,"Taiyaun Space Center, China (TSC)",583.0,598.0,97.8,,False
+44885,FLORIPASAT-1,2019-093G,2019-12-20,"Taiyaun Space Center, China (TSC)",557.0,573.0,97.8,,False
+44884,OBJECT F,2019-093F,2019-12-20,"Taiyaun Space Center, China (TSC)",567.0,582.0,97.8,,False
+44883,OBJECT E,2019-093E,2019-12-20,"Taiyaun Space Center, China (TSC)",629.0,634.0,97.8,,False
+44882,OBJECT D,2019-093D,2019-12-20,"Taiyaun Space Center, China (TSC)",553.0,570.0,97.8,,False
+44881,CAS-6 (TO-108),2019-093C,2019-12-20,"Taiyaun Space Center, China (TSC)",607.0,626.0,97.8,,False
+44880,OBJECT B,2019-093B,2019-12-20,"Taiyaun Space Center, China (TSC)",581.0,596.0,97.8,,False
+44879,OBJECT,2019-093A,2019-12-20,"Taiyaun Space Center, China (TSC)",582.0,597.0,97.8,,False
+44865,BEIDOU 3M20,2019-090B,2019-12-16,"Xichang Space Center, China (XSC)",,,56.5,,False
+44864,BEIDOU 3M19,2019-090A,2019-12-16,"Xichang Space Center, China (XSC)",,,56.5,,False
+44843,OBJECT F,2019-087F,2019-12-07,"Taiyaun Space Center, China (TSC)",,,,,False
+44842,OBJECT E,2019-087E,2019-12-07,"Taiyaun Space Center, China (TSC)",,,,,False
+44840,OBJECT C,2019-087C,2019-12-07,"Taiyaun Space Center, China (TSC)",,,,,False
+44839,OBJECT B,2019-087B,2019-12-07,"Taiyaun Space Center, China (TSC)",,,,,False
+44819,GAOFEN 12,2019-082A,2019-11-27,"Taiyaun Space Center, China (TSC)",635.0,636.0,97.8,2.7451,False
+44794,BEIDOU 3M22,2019-078B,2019-11-23,"Xichang Space Center, China (XSC)",,,54.0,,False
+44793,BEIDOU 3M21,2019-078A,2019-11-23,"Xichang Space Center, China (XSC)",,,54.0,,False
+44786,KL-ALPHA B,2019-077B,2019-11-17,"Jiuquan Satellite Launch Center, China (JSC)",,,88.9,,False
+44785,KL-ALPHA A,2019-077A,2019-11-17,"Jiuquan Satellite Launch Center, China (JSC)",,,88.9,,False
+44783,NINGXIA-1 5,2019-076E,2019-11-13,"Taiyaun Space Center, China (TSC)",886.0,902.0,45.0,,False
+44782,NINGXIA-1 4,2019-076D,2019-11-13,"Taiyaun Space Center, China (TSC)",885.0,903.0,45.0,,False
+44781,NINGXIA-1 3,2019-076C,2019-11-13,"Taiyaun Space Center, China (TSC)",887.0,901.0,45.0,,False
+44780,NINGXIA-1 2,2019-076B,2019-11-13,"Taiyaun Space Center, China (TSC)",889.0,899.0,45.0,,False
+44779,NINGXIA-1 1,2019-076A,2019-11-13,"Taiyaun Space Center, China (TSC)",886.0,902.0,45.0,,False
+44709,BEIDOU 3 IGSO-3,2019-073A,2019-11-04,"Xichang Space Center, China (XSC)",,,54.9,,False
+44703,GAOFEN 7,2019-072A,2019-11-03,"Taiyaun Space Center, China (TSC)",499.0,518.0,97.3,2.6588,False
+44637,TJS-4,2019-070A,2019-10-17,"Xichang Space Center, China (XSC)",,,0.0,,False
+44622,GAOFEN 10R,2019-066A,2019-10-04,"Taiyaun Space Center, China (TSC)",623.0,632.0,98.0,3.4273,False
+44547,YUNHAI 1-02,2019-063A,2019-09-25,"Jiuquan Satellite Launch Center, China (JSC)",785.0,794.0,98.4,1.5112,False
+44543,BEIDOU 3M24,2019-061B,2019-09-22,"Xichang Space Center, China (XSC)",,,54.4,,False
+44542,BEIDOU 3M23,2019-061A,2019-09-22,"Xichang Space Center, China (XSC)",,,54.4,,False
+44534,ZHUHAI-1 03A,2019-060A,2019-09-19,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+44530,TAURUS-1,2019-059C,2019-09-12,"Taiyaun Space Center, China (TSC)",658.0,671.0,98.6,,False
+44529,BNU-1,2019-059B,2019-09-12,"Taiyaun Space Center, China (TSC)",730.0,747.0,98.6,,False
+44528,ZY-1 02D,2019-059A,2019-09-12,"Taiyaun Space Center, China (TSC)",779.0,782.0,98.3,,False
+44520,KX-09,2019-058B,2019-08-30,"Jiuquan Satellite Launch Center, China (JSC)",579.0,591.0,97.8,,False
+44519,XAIOXIANG-1 07,2019-058A,2019-08-30,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+44493,CHINASAT-18,2019-053A,2019-08-19,"Xichang Space Center, China (XSC)",175.0,,28.5,,False
+44488,OBJECT C,2019-052C,2019-08-17,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+44487,OBJECT B,2019-052B,2019-08-17,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+44486,OBJECT A,2019-052A,2019-08-17,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+44451,YAOGAN-30 Q,2019-045C,2019-07-26,"Xichang Space Center, China (XSC)",567.0,567.0,35.0,,False
+44450,YAOGAN-30 P,2019-045B,2019-07-26,"Xichang Space Center, China (XSC)",562.0,572.0,35.0,,False
+44449,YAOGAN-30 N,2019-045A,2019-07-26,"Xichang Space Center, China (XSC)",564.0,570.0,35.0,,False
+44337,BEIDOU 3 IGSO-2,2019-035A,2019-06-24,"Xichang Space Center, China (XSC)",,,55.2,,False
+44316,OBJECT G,2019-032G,2019-06-05,"Yellow Sea Launch Area, China (YSLA)",491.0,502.0,45.0,,False
+44314,OBJECT E,2019-032E,2019-06-05,"Yellow Sea Launch Area, China (YSLA)",461.0,470.0,45.0,,False
+44313,OBJECT D,2019-032D,2019-06-05,"Yellow Sea Launch Area, China (YSLA)",,,,,False
+44312,OBJECT C,2019-032C,2019-06-05,"Yellow Sea Launch Area, China (YSLA)",478.0,484.0,45.0,,False
+44311,OBJECT B,2019-032B,2019-06-05,"Yellow Sea Launch Area, China (YSLA)",477.0,513.0,45.0,4.0321,False
+44310,OBJECT A,2019-032A,2019-06-05,"Yellow Sea Launch Area, China (YSLA)",489.0,498.0,45.0,,False
+44231,BEIDOU 2 G8,2019-027A,2019-05-17,"Xichang Space Center, China (XSC)",,,1.5,,False
+44209,TIANHUI 2-01B,2019-024C,2019-04-29,"Taiyaun Space Center, China (TSC)",522.0,524.0,97.5,,False
+44204,BEIDOU 3 IGSO-1,2019-023A,2019-04-20,"Xichang Space Center, China (XSC)",,,58.6,,False
+44076,TIANLIAN 2-01,2019-017A,2019-03-31,"Xichang Space Center, China (XSC)",,,0.3,,False
+44067,CHINASAT 6C,2019-012A,2019-03-09,"Xichang Space Center, China (XSC)",,,0.1,,False
+43946,JILIN-01-10,2019-005E,2019-01-21,"Jiuquan Satellite Launch Center, China (JSC)",493.0,504.0,97.5,3.407,False
+43944,XIAOXIANG 3,2019-005C,2019-01-21,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43943,JILIN-01-09,2019-005B,2019-01-21,"Jiuquan Satellite Launch Center, China (JSC)",512.0,516.0,97.5,3.5752,False
+43920,CHINASAT 2D,2019-001A,2019-01-10,"Xichang Space Center, China (XSC)",,,0.0,,False
+43917,TJS-3 AKM,2018-110C,2018-12-24,"Xichang Space Center, China (XSC)",,,4.5,,False
+43915,YUNHAI 2 6,2018-112G,2018-12-29,"Jiuquan Satellite Launch Center, China (JSC)",797.0,807.0,50.0,,False
+43914,HONGYAN 1,2018-112F,2018-12-29,"Jiuquan Satellite Launch Center, China (JSC)",,,50.0,,False
+43913,YUNHAI 2 5,2018-112E,2018-12-29,"Jiuquan Satellite Launch Center, China (JSC)",799.0,806.0,50.0,,False
+43912,YUNHAI 2 4,2018-112D,2018-12-29,"Jiuquan Satellite Launch Center, China (JSC)",791.0,814.0,50.0,,False
+43911,YUNHAI 2 3,2018-112C,2018-12-29,"Jiuquan Satellite Launch Center, China (JSC)",802.0,803.0,50.0,,False
+43910,YUNHAI 2 2,2018-112B,2018-12-29,"Jiuquan Satellite Launch Center, China (JSC)",799.0,806.0,50.0,,False
+43909,YUNHAI 2 1,2018-112A,2018-12-29,"Jiuquan Satellite Launch Center, China (JSC)",802.0,803.0,50.0,,False
+43874,TJS-3,2018-110A,2018-12-24,"Xichang Space Center, China (XSC)",,,2.3,,False
+43871,HONGYUN 1,2018-108A,2018-12-21,"Jiuquan Satellite Launch Center, China (JSC)",,,99.8,,False
+43844,OBJECT P,2018-102P,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43843,OBJECT N,2018-102N,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43842,OBJECT M,2018-102M,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43841,OBJECT L,2018-102L,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43840,OBJECT K,2018-102K,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43839,OBJECT J,2018-102J,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43838,OBJECT H,2018-102H,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43837,OBJECT G,2018-102G,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43836,OBJECT F,2018-102F,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43835,OBJECT E,2018-102E,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43834,OBJECT D,2018-102D,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",398.0,403.0,97.3,,False
+43833,SAUDISAT 5B,2018-102C,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",482.0,499.0,97.3,,False
+43832,OBJECT B,2018-102B,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43831,SAUDISAT 5A,2018-102A,2018-12-07,"Jiuquan Satellite Launch Center, China (JSC)",484.0,499.0,97.3,,False
+43714,TIANPING 1B,2018-094E,2018-11-19,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43713,JIADING 1,2018-094D,2018-11-19,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43712,TIANPING 1A,2018-094C,2018-11-19,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43710,TIANZHI 1,2018-094A,2018-11-19,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43707,BEIDOU 3M18,2018-093B,2018-11-18,"Xichang Space Center, China (XSC)",,,54.2,,False
+43706,BEIDOU 3M17,2018-093A,2018-11-18,"Xichang Space Center, China (XSC)",,,54.2,,False
+43683,BEIDOU 3G1,2018-085A,2018-11-01,"Xichang Space Center, China (XSC)",,,2.9,,False
+43669,XIAOXIANG-4,2018-083H,2018-10-29,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43668,OBJECT G,2018-083G,2018-10-29,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43666,CUBEBEL-1(BSUSAT-1),2018-083E,2018-10-29,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43665,TY-4,2018-083D,2018-10-29,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43664,XIAOXIANG-3,2018-083C,2018-10-29,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43663,OBJECT B,2018-083B,2018-10-29,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43662,CFOSAT,2018-083A,2018-10-29,"Jiuquan Satellite Launch Center, China (JSC)",523.0,525.0,97.4,2.1508,False
+43655,HAIYANG 2B,2018-081A,2018-10-24,"Taiyaun Space Center, China (TSC)",972.0,975.0,99.3,,False
+43648,BEIDOU 3M16,2018-078B,2018-10-15,"Xichang Space Center, China (XSC)",,,54.2,,False
+43647,BEIDOU 3M15,2018-078A,2018-10-15,"Xichang Space Center, China (XSC)",,,54.2,,False
+43643,YAOGAN-32 B,2018-077B,2018-10-09,"Jiuquan Satellite Launch Center, China (JSC)",685.0,696.0,98.2,2.425,False
+43642,YAOGAN-32 A,2018-077A,2018-10-09,"Jiuquan Satellite Launch Center, China (JSC)",689.0,692.0,98.2,3.015,False
+43636,CENTISPACE-1 S1,2018-075A,2018-09-29,"Jiuquan Satellite Launch Center, China (JSC)",694.0,707.0,97.9,,False
+43623,BEIDOU 3M14,2018-072B,2018-09-19,"Xichang Space Center, China (XSC)",,,56.6,,False
+43622,BEIDOU 3M13,2018-072A,2018-09-19,"Xichang Space Center, China (XSC)",,,56.6,,False
+43611,TELSTAR 18V,2018-068C,2018-09-07,"Taiyaun Space Center, China (TSC)",,,0.0,,False
+43609,HAIYANG 1C,2018-068A,2018-09-07,"Taiyaun Space Center, China (TSC)",778.0,793.0,98.5,1.54,False
+43603,BEIDOU 3M12,2018-067B,2018-08-24,"Xichang Space Center, China (XSC)",,,54.2,,False
+43602,BEIDOU 3M11,2018-067A,2018-08-24,"Xichang Space Center, China (XSC)",,,54.2,,False
+43585,GAOFEN 11,2018-063A,2018-07-31,"Taiyaun Space Center, China (TSC)",414.0,417.0,97.1,,False
+43582,BEIDOU 3M10,2018-062B,2018-07-29,"Xichang Space Center, China (XSC)",,,54.1,,False
+43581,BEIDOU 3M9,2018-062A,2018-07-29,"Xichang Space Center, China (XSC)",,,54.1,,False
+43539,BEIDOU IGSO-7,2018-057A,2018-07-09,"Xichang Space Center, China (XSC)",,,55.2,,False
+43530,PRSS 1,2018-056B,2018-07-09,"Jiuquan Satellite Launch Center, China (JSC)",630.0,632.0,97.8,,False
+43529,PAKTES 1A,2018-056A,2018-07-09,"Jiuquan Satellite Launch Center, China (JSC)",564.0,593.0,98.1,,False
+43519,XJS B,2018-054B,2018-06-27,"Xichang Space Center, China (XSC)",,,,,False
+43518,XJS A,2018-054A,2018-06-27,"Xichang Space Center, China (XSC)",,,,,False
+43497,FENGYUN 2H AKM,2018-050C,2018-06-05,"Xichang Space Center, China (XSC)",,,4.7,,False
+43491,FENGYUN 2H,2018-050A,2018-06-05,"Xichang Space Center, China (XSC)",,,2.8,,False
+43485,LUOJIA-1 01,2018-048B,2018-06-02,"Jiuquan Satellite Launch Center, China (JSC)",608.0,621.0,97.8,,False
+43484,GAOFEN 6,2018-048A,2018-06-02,"Jiuquan Satellite Launch Center, China (JSC)",638.0,657.0,97.8,,False
+43461,GAOFEN-5,2018-043A,2018-05-08,"Taiyaun Space Center, China (TSC)",697.0,700.0,98.4,,False
+43450,APSTAR 6C,2018-041A,2018-05-03,"Xichang Space Center, China (XSC)",,,0.0,,False
+43443,ZHUHAI-1 OHS-04,2018-040E,2018-04-26,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43442,ZHUHAI-1 OHS-03,2018-040D,2018-04-26,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43439,ZHUHAI-1 OHS-01,2018-040A,2018-04-26,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43279,WEINA 1B,2018-034E,2018-04-10,"Jiuquan Satellite Launch Center, China (JSC)",896.0,,63.4,,False
+43277,YAOGAN-31 C,2018-034C,2018-04-10,"Jiuquan Satellite Launch Center, China (JSC)",896.0,,63.4,,False
+43276,YAOGAN-31 B,2018-034B,2018-04-10,"Jiuquan Satellite Launch Center, China (JSC)",896.0,,63.4,,False
+43275,YAOGAN-31 A,2018-034A,2018-04-10,"Jiuquan Satellite Launch Center, China (JSC)",896.0,,63.4,,False
+43262,GAOFEN 1-04,2018-031D,2018-03-31,"Taiyaun Space Center, China (TSC)",647.0,649.0,98.1,4.16,False
+43259,GAOFEN 1-02,2018-031A,2018-03-31,"Taiyaun Space Center, China (TSC)",647.0,649.0,98.1,3.88,False
+43246,BEIDOU 3M8,2018-029B,2018-03-29,"Xichang Space Center, China (XSC)",,,54.3,,False
+43245,BEIDOU 3M7,2018-029A,2018-03-29,"Xichang Space Center, China (XSC)",,,54.3,,False
+43236,LKW-4,2018-025A,2018-03-17,"Jiuquan Satellite Launch Center, China (JSC)",404.0,408.0,97.6,2.666,False
+43208,BEIDOU 3M6,2018-018B,2018-02-12,"Xichang Space Center, China (XSC)",,,56.6,,False
+43207,BEIDOU 3M5,2018-018A,2018-02-12,"Xichang Space Center, China (XSC)",,,56.6,,False
+43197,GOMX4-A,2018-015F,2018-02-02,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43196,GOMX4-B,2018-015E,2018-02-02,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43195,NUSAT 4,2018-015D,2018-02-02,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43194,ZHANGHENG-1,2018-015C,2018-02-02,"Jiuquan Satellite Launch Center, China (JSC)",498.0,523.0,97.7,4.5678,False
+43172,YAOGAN-30 M,2018-011D,2018-01-25,"Xichang Space Center, China (XSC)",566.0,568.0,35.0,,False
+43171,YAOGAN-30 L,2018-011C,2018-01-25,"Xichang Space Center, China (XSC)",566.0,569.0,35.0,,False
+43170,YAOGAN-30 K,2017-011B,2018-01-25,"Xichang Space Center, China (XSC)",564.0,570.0,35.0,,False
+43169,WEINA 1A,2018-011A,2018-01-25,"Xichang Space Center, China (XSC)",571.0,574.0,35.0,,False
+43160,JILIN-01-08,2018-008F,2018-01-19,"Jiuquan Satellite Launch Center, China (JSC)",471.0,480.0,97.2,,False
+43159,JILIN-01-07,2018-008E,2018-01-19,"Jiuquan Satellite Launch Center, China (JSC)",467.0,479.0,97.2,,False
+43158,QUANTUTONG 1,2018-008D,2018-01-19,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43157,KEPLER-0 (KIPP),2018-008C,2018-01-19,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43156,ZHOU ENLAI,2018-008B,2018-01-19,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43155,XIAOXIANG 2 (TY-2),2018-008A,2018-01-19,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+43108,BEIDOU 3M4,2018-003B,2018-01-11,"Xichang Space Center, China (XSC)",,,54.4,,False
+43107,BEIDOU 3M3,2018-003A,2018-01-11,"Xichang Space Center, China (XSC)",,,54.4,,False
+43100,SUPERVIEW-1 04,2018-002B,2018-01-09,"Taiyaun Space Center, China (TSC)",,,,,False
+43083,YAOGAN-30 J,2017-085C,2017-12-25,"Xichang Space Center, China (XSC)",564.0,570.0,35.0,,False
+43082,YAOGAN-30 H,2017-085B,2017-12-25,"Xichang Space Center, China (XSC)",564.0,571.0,35.0,,False
+43081,YAOGAN-30 G,2017-085A,2017-12-25,"Xichang Space Center, China (XSC)",564.0,570.0,35.0,,False
+43080,LKW-2,2017-084A,2017-12-23,"Jiuquan Satellite Launch Center, China (JSC)",495.0,499.0,97.1,3.0437,False
+43039,ALCOMSAT 1,2017-078A,2017-12-10,"Xichang Space Center, China (XSC)",,,0.0,,False
+43034,LKW-1,2017-077A,2017-12-03,"Jiuquan Satellite Launch Center, China (JSC)",501.0,505.0,97.1,4.1175,False
+43030,YAOGAN-30 F,2017-075C,2017-11-24,"Xichang Space Center, China (XSC)",566.0,568.0,35.0,,False
+43029,YAOGAN-30 E,2017-075B,2017-11-24,"Xichang Space Center, China (XSC)",564.0,570.0,35.0,,False
+43028,YAOGAN-30 D,2017-075A,2017-11-24,"Xichang Space Center, China (XSC)",565.0,569.0,35.0,,False
+43024,JILIN-01-06,2017-074C,2017-11-21,"Taiyaun Space Center, China (TSC)",470.0,480.0,97.5,,False
+43023,JILIN-01-05,2017-074B,2017-11-21,"Taiyaun Space Center, China (TSC)",471.0,479.0,97.5,,False
+43022,JILIN-01-04,2017-074A,2017-11-21,"Taiyaun Space Center, China (TSC)",449.0,456.0,97.5,,False
+43011,HEAD-1,2017-072B,2017-11-14,"Taiyaun Space Center, China (TSC)",795.0,811.0,99.0,,False
+43010,FENGYUN 3D,2017-072A,2017-11-14,"Taiyaun Space Center, China (TSC)",833.0,834.0,99.0,,False
+43002,BEIDOU-3 M2,2017-069B,2017-11-05,"Xichang Space Center, China (XSC)",,,56.6,,False
+43001,BEIDOU-3 M1,2017-069A,2017-11-05,"Xichang Space Center, China (XSC)",,,56.6,,False
+42954,VRSS-2,2017-060A,2017-10-09,"Jiuquan Satellite Launch Center, China (JSC)",621.0,645.0,97.7,,False
+42947,YAOGAN-30 C,2017-058C,2017-09-29,"Xichang Space Center, China (XSC)",558.0,565.0,35.0,,False
+42946,YAOGAN-30 B,2017-058B,2017-09-29,"Xichang Space Center, China (XSC)",565.0,569.0,35.0,,False
+42945,YAOGAN-30 A,2017-058A,2017-09-29,"Xichang Space Center, China (XSC)",565.0,567.0,35.0,,False
+42763,CHINASAT 9A,2017-035A,2017-06-18,"Xichang Space Center, China (XSC)",,,4.8,,False
+42761,ZHUHAI-1 01 (CAS 4A),2017-034D,2017-06-15,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+42760,NUSAT-3,2017-034C,2017-06-15,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+42759,ZHUHAI-1 02 (CAS 4B),2017-034B,2017-06-15,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+42662,CHINASAT 16,2017-018A,2017-04-12,"Xichang Space Center, China (XSC)",,,0.1,,False
+41915,KAIDUN 1,2017-002C,2017-01-09,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+41914,JILIN-1-03,2017-002B,2017-01-09,"Jiuquan Satellite Launch Center, China (JSC)",449.0,460.0,97.2,,False
+41913,XY S 1,2017-002A,2017-01-09,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+41911,TJS-2,2017-001A,2017-01-05,"Xichang Space Center, China (XSC)",,,0.6,,False
+41908,SUPERVIEW-1 02,2016-083B,2016-12-28,"Taiyaun Space Center, China (TSC)",,,,,False
+41907,SUPERVIEW-1 01,2016-083A,2016-12-28,"Taiyaun Space Center, China (TSC)",,,,,False
+41901,SPARK 2,2016-081D,2016-12-21,"Jiuquan Satellite Launch Center, China (JSC)",686.0,721.0,98.5,,False
+41900,SPARK 1,2016-081C,2016-12-21,"Jiuquan Satellite Launch Center, China (JSC)",685.0,718.0,98.5,,False
+41899,YIJIAN,2016-081B,2016-12-21,"Jiuquan Satellite Launch Center, China (JSC)",684.0,713.0,98.5,,False
+41898,TANSAT,2016-081A,2016-12-21,"Jiuquan Satellite Launch Center, China (JSC)",687.0,715.0,98.5,,False
+41882,FENGYUN 4A,2016-077A,2016-12-10,"Xichang Space Center, China (XSC)",,,2.1,,False
+41869,TIANLIAN 1-04,2016-072A,2016-11-22,"Xichang Space Center, China (XSC)",,,0.7,,False
+41857,YUNHAI 1,2016-068A,2016-11-11,"Jiuquan Satellite Launch Center, China (JSC)",787.0,793.0,98.6,1.7266,False
+41842,XIAOXIANG 1,2016-066B,2016-11-09,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+41841,XPNAV-1,2016-066A,2016-11-09,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+41838,SJ-17 (SHIJIAN-17),2016-065A,2016-11-03,Wenchang Satellite Launch Center (WSC),,,5.5,,False
+41731,QSS,2016-051A,2016-08-15,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+41727,GAOFEN 3,2016-049A,2016-08-09,"Taiyaun Space Center, China (TSC)",757.0,760.0,98.4,,False
+41725,TIANTONG-1 1,2016-048A,2016-08-05,"Xichang Space Center, China (XSC)",,,3.7,,False
+41634,SJ 16-02,2016-043A,2016-06-29,"Jiuquan Satellite Launch Center, China (JSC)",589.0,601.0,75.0,,False
+41586,BEIDOU G7,2016-037A,2016-06-12,"Xichang Space Center, China (XSC)",,,1.5,,False
+41556,ZIYUAN 3-2,2016-033A,2016-05-30,"Taiyaun Space Center, China (TSC)",500.0,518.0,97.4,3.2615,False
+41434,BEIDOU IGSO 6,2016-021A,2016-03-29,"Xichang Space Center, China (XSC)",,,60.1,,False
+41315,BEIDOU M3-S,2016-006A,2016-02-01,"Xichang Space Center, China (XSC)",,,56.6,,False
+41238,BELINTERSAT 1,2016-001A,2016-01-15,"Xichang Space Center, China (XSC)",,,0.0,,False
+41194,GAOFEN 4,2015-083A,2015-12-28,"Xichang Space Center, China (XSC)",,,0.4,,False
+41173,DAMPE,2015-078A,2015-12-17,"Jiuquan Satellite Launch Center, China (JSC)",473.0,490.0,97.5,,False
+41103,CHINASAT 1C,2015-073A,2015-12-09,"Xichang Space Center, China (XSC)",,,6.9,,False
+41038,YAOGAN 29,2015-069A,2015-11-26,"Taiyaun Space Center, China (TSC)",627.0,627.0,98.0,,False
+41034,LAOSAT 1,2015-067A,2015-11-20,"Xichang Space Center, China (XSC)",,,0.0,,False
+41026,YAOGAN 28,2015-064A,2015-11-08,"Taiyaun Space Center, China (TSC)",486.0,503.0,97.3,4.1416,False
+41021,CHINASAT 2C (ZX 2C),2015-063A,2015-11-03,"Xichang Space Center, China (XSC)",,,0.1,,False
+40988,TIANHUI 1-03,2015-061A,2015-10-26,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+40982,APSTAR 9,2015-059A,2015-10-16,"Xichang Space Center, China (XSC)",,,0.0,,False
+40961,JILIN 1,2015-057D,2015-10-07,"Jiuquan Satellite Launch Center, China (JSC)",631.0,655.0,97.7,,False
+40960,LINGQIAO VIDEO B,2015-057C,2015-10-07,"Jiuquan Satellite Launch Center, China (JSC)",633.0,657.0,97.7,,False
+40959,LINGQIAO VIDEO A,2015-057B,2015-10-07,"Jiuquan Satellite Launch Center, China (JSC)",633.0,657.0,97.7,,False
+40958,LQSAT,2015-057A,2015-10-07,"Jiuquan Satellite Launch Center, China (JSC)",635.0,659.0,97.7,,False
+40938,BEIDOU I2-S,2015-053A,2015-09-29,"Xichang Space Center, China (XSC)",,,,,False
+40925,PUJIANG 1 (PJ-1),2015-051A,2015-09-25,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+40912,KAITUO 1B,2015-049P,2015-09-19,"Taiyaun Space Center, China (TSC)",,,,,False
+40911,XW-2B,2015-049N,2015-09-19,"Taiyaun Space Center, China (TSC)",,,,,False
+40910,XW-2F,2015-049M,2015-09-19,"Taiyaun Space Center, China (TSC)",,,,,False
+40909,XW-2E,2015-049L,2015-09-19,"Taiyaun Space Center, China (TSC)",,,,,False
+40908,LILACSAT 2,2015-049K,2015-09-19,"Taiyaun Space Center, China (TSC)",423.0,433.0,97.5,,False
+40907,XW-2D,2015-049J,2015-09-19,"Taiyaun Space Center, China (TSC)",,,,,False
+40906,XW-2C,2015-049H,2015-09-19,"Taiyaun Space Center, China (TSC)",,,,,False
+40905,OBJECT G,2015-049G,2015-09-19,"Taiyaun Space Center, China (TSC)",389.0,398.0,97.5,,False
+40904,KAITUO 1A,2015-049F,2015-09-19,"Taiyaun Space Center, China (TSC)",,,,,False
+40902,ZDPS 2B,2015-049D,2015-09-19,"Taiyaun Space Center, China (TSC)",,,,,False
+40901,ZDPS 2A,2015-049C,2015-09-19,"Taiyaun Space Center, China (TSC)",,,,,False
+40899,OBJECT A,2015-049A,2015-09-19,"Taiyaun Space Center, China (TSC)",,,,,False
+40894,GAOFEN 9,2015-047A,2015-09-14,"Jiuquan Satellite Launch Center, China (JSC)",608.0,648.0,97.6,,False
+40892,TJS-1,2015-046A,2015-09-12,"Xichang Space Center, China (XSC)",,,0.1,,False
+40878,YAOGAN 27,2015-040A,2015-08-27,"Taiyaun Space Center, China (TSC)",,,100.1,,False
+40749,BEIDOU-3 M2,2015-037B,2015-07-25,"Xichang Space Center, China (XSC)",,,54.9,,False
+40748,BEIDOU-3 M1,2015-037A,2015-07-25,"Xichang Space Center, China (XSC)",,,54.9,,False
+40549,BEIDOU I1-S,2015-019A,2015-03-30,"Xichang Space Center, China (XSC)",,,49.4,,False
+40369,FENGYUN 2G AKM,2014-090C,2014-12-31,"Xichang Space Center, China (XSC)",,,7.4,,False
+40367,FENGYUN 2G,2014-090A,2014-12-31,"Xichang Space Center, China (XSC)",,,5.4,,False
+40362,YAOGAN 26,2014-088A,2014-12-27,"Taiyaun Space Center, China (TSC)",438.0,444.0,97.1,4.0506,False
+40340,YAOGAN 25C,2014-080C,2014-12-10,"Jiuquan Satellite Launch Center, China (JSC)",828.0,,63.4,,False
+40339,YAOGAN 25B,2014-080B,2014-12-10,"Jiuquan Satellite Launch Center, China (JSC)",828.0,,63.4,,False
+40338,YAOGAN 25A,2014-080A,2014-12-10,"Jiuquan Satellite Launch Center, China (JSC)",828.0,,63.4,,False
+40336,CBERS-4,2014-079A,2014-12-07,"Taiyaun Space Center, China (TSC)",780.0,781.0,98.3,1.755,False
+40310,YAOGAN 24,2014-072A,2014-11-20,"Jiuquan Satellite Launch Center, China (JSC)",639.0,659.0,98.1,1.0632,False
+40305,YAOGAN 23,2014-071A,2014-11-14,"Taiyaun Space Center, China (TSC)",,,,,False
+40286,SJ-11-08,2014-066A,2014-10-27,"Jiuquan Satellite Launch Center, China (JSC)",672.0,690.0,98.3,,False
+40275,YAOGAN 22,2014-063A,2014-10-20,"Taiyaun Space Center, China (TSC)",,,100.8,,False
+40261,SJ-11-07,2014-059A,2014-09-28,"Jiuquan Satellite Launch Center, China (JSC)",680.0,697.0,98.0,,False
+40144,TIANTUO 2,2014-053B,2014-09-08,"Taiyaun Space Center, China (TSC)",,,,,False
+40137,CHUANG XIN 1-04,2014-051B,2014-09-04,"Jiuquan Satellite Launch Center, China (JSC)",781.0,814.0,98.7,,False
+40136,LING QIAO,2014-051A,2014-09-04,"Jiuquan Satellite Launch Center, China (JSC)",782.0,814.0,98.7,,False
+40119,BRITE-PL 2,2014-049B,2014-08-19,"Taiyaun Space Center, China (TSC)",582.0,602.0,97.9,,False
+40118,GAOFEN 2,2014-049A,2014-08-19,"Taiyaun Space Center, China (TSC)",628.0,640.0,98.0,3.04,False
+40111,YAOGAN 20C,2014-047C,2014-08-09,"Jiuquan Satellite Launch Center, China (JSC)",810.0,,63.4,,False
+40110,YAOGAN 20B,2014-047B,2014-08-09,"Jiuquan Satellite Launch Center, China (JSC)",810.0,,63.4,,False
+40109,YAOGAN 20A,2014-047A,2014-08-09,"Jiuquan Satellite Launch Center, China (JSC)",810.0,,63.4,,False
+39624,SJ-11-06,2014-014A,2014-03-31,"Jiuquan Satellite Launch Center, China (JSC)",686.0,704.0,98.0,,False
+39481,TUPAC KATARI,2013-075A,2013-12-20,"Xichang Space Center, China (XSC)",,,0.1,,False
+39455,SHIYAN-5 (SY-5),2013-068A,2013-11-25,"Jiuquan Satellite Launch Center, China (JSC)",744.0,764.0,98.1,,False
+39410,YAOGAN 19,2013-065A,2013-11-20,"Taiyaun Space Center, China (TSC)",,,100.1,,False
+39358,SHIJIAN-16 (SJ-16),2013-057A,2013-10-25,"Jiuquan Satellite Launch Center, China (JSC)",587.0,608.0,75.0,,False
+39260,FENGYUN 3C,2013-052A,2013-09-23,"Taiyaun Space Center, China (TSC)",837.0,857.0,98.5,2.8765,False
+39241,YAOGAN 17C,2013-046C,2013-09-01,"Jiuquan Satellite Launch Center, China (JSC)",783.0,,63.4,,False
+39240,YAOGAN 17B,2013-046B,2013-09-01,"Jiuquan Satellite Launch Center, China (JSC)",783.0,,63.4,,False
+39239,YAOGAN 17A,2013-046A,2013-09-01,"Jiuquan Satellite Launch Center, China (JSC)",783.0,,63.4,,False
+39210,SHIJIAN-15 (SJ-15),2013-037C,2013-07-19,"Taiyaun Space Center, China (TSC)",659.0,669.0,98.1,,False
+39209,CHUANGXIN-3 (CX-3),2013-037B,2013-07-19,"Taiyaun Space Center, China (TSC)",651.0,658.0,98.1,,False
+39208,SHIYAN-7 (SY-7),2013-037A,2013-07-19,"Taiyaun Space Center, China (TSC)",655.0,668.0,98.1,,False
+39202,SJ-11-05,2013-035A,2013-07-15,"Jiuquan Satellite Launch Center, China (JSC)",677.0,693.0,98.3,,False
+39157,CHINASAT 11,2013-020A,2013-05-01,"Xichang Space Center, China (XSC)",,,0.0,,False
+39153,CUBEBUG 1,2013-018D,2013-04-26,"Jiuquan Satellite Launch Center, China (JSC)",576.0,593.0,98.2,,False
+39152,TURKSAT 3U,2013-018C,2013-04-26,"Jiuquan Satellite Launch Center, China (JSC)",578.0,595.0,97.8,,False
+39151,NEE 01 PEGASUS,2013-018B,2013-04-26,"Jiuquan Satellite Launch Center, China (JSC)",586.0,605.0,98.1,,False
+39150,GAOFEN 1,2013-018A,2013-04-26,"Jiuquan Satellite Launch Center, China (JSC)",635.0,660.0,97.9,,False
+39030,GOKTURK 2,2012-073A,2012-12-18,"Jiuquan Satellite Launch Center, China (JSC)",650.0,652.0,97.7,,False
+39017,CHINASAT 15A,2012-067A,2012-11-27,"Xichang Space Center, China (XSC)",,,0.0,,False
+39013,YAOGAN 16C,2012-066C,2012-11-25,"Jiuquan Satellite Launch Center, China (JSC)",776.0,,63.4,,False
+39012,YAOGAN 16B,2012-066B,2012-11-25,"Jiuquan Satellite Launch Center, China (JSC)",776.0,,63.4,,False
+39011,YAOGAN 16A,2012-066A,2012-11-25,"Jiuquan Satellite Launch Center, China (JSC)",776.0,,63.4,,False
+38998,FENGNIAO 1 (FN-1),2012-064B,2012-11-18,"Taiyaun Space Center, China (TSC)",,,,,False
+38953,BEIDOU G6,2012-059A,2012-10-25,"Xichang Space Center, China (XSC)",,,4.2,,False
+38861,SJ-9B,2012-056B,2012-10-14,"Taiyaun Space Center, China (TSC)",590.0,614.0,97.6,,False
+38860,SJ-9A,2012-056A,2012-10-14,"Taiyaun Space Center, China (TSC)",602.0,638.0,97.7,,False
+38782,VRSS-1,2012-052A,2012-09-29,"Jiuquan Satellite Launch Center, China (JSC)",624.0,650.0,97.6,,False
+38775,BEIDOU M6,2012-050B,2012-09-18,"Xichang Space Center, China (XSC)",,,56.5,,False
+38774,BEIDOU M5,2012-050A,2012-09-18,"Xichang Space Center, China (XSC)",,,56.4,,False
+38730,TIANLIAN 1-03,2012-040A,2012-07-25,"Xichang Space Center, China (XSC)",,,5.6,,False
+38354,YAOGAN 15,2012-029A,2012-05-29,"Taiyaun Space Center, China (TSC)",,,100.7,,False
+38352,CHINASAT 2A,2012-028A,2012-05-26,"Xichang Space Center, China (XSC)",,,1.2,,False
+38256,TIANHUI 1-02,2012-020A,2012-05-06,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+38251,BEIDOU M4,2012-018B,2012-04-29,"Xichang Space Center, China (XSC)",,,55.7,,False
+38250,BEIDOU M3,2012-018A,2012-04-29,"Xichang Space Center, China (XSC)",,,55.8,,False
+38107,APSTAR 7,2012-013A,2012-03-31,"Xichang Space Center, China (XSC)",,,0.0,,False
+38091,BEIDOU G5,2012-008A,2012-02-24,"Xichang Space Center, China (XSC)",,,3.4,,False
+38072,FENGYUN 2F AKM,2012-002C,2012-01-13,"Xichang Space Center, China (XSC)",,,9.0,,False
+38049,FENGYUN 2F,2012-002A,2012-01-13,"Xichang Space Center, China (XSC)",,,7.4,,False
+38046,ZY 3,2012-001A,2012-01-09,"Taiyaun Space Center, China (TSC)",,,,,False
+38038,ZY 1,2011-079A,2011-12-22,"Taiyaun Space Center, China (TSC)",767.0,776.0,98.4,,False
+38014,NIGCOMSAT 1R,2011-077A,2011-12-19,"Xichang Space Center, China (XSC)",,,0.0,,False
+37948,BEIDOU IGSO 5,2011-073A,2011-12-01,"Xichang Space Center, China (XSC)",,,47.8,,False
+37941,YAOGAN 13,2011-072A,2011-11-29,"Taiyaun Space Center, China (TSC)",,,,,False
+37931,SHIYUAN 4,2011-068B,2011-11-20,"Jiuquan Satellite Launch Center, China (JSC)",779.0,812.0,98.7,,False
+37930,CHUANG XIN 1-03,2011-068A,2011-11-20,"Jiuquan Satellite Launch Center, China (JSC)",786.0,808.0,98.7,,False
+37875,YAOGAN 12,2011-066B,2011-11-09,"Taiyaun Space Center, China (TSC)",489.0,504.0,97.1,4.1922,False
+37836,EUTE 16A (EUTE W3C),2011-057A,2011-10-07,"Xichang Space Center, China (XSC)",,,0.1,,False
+37804,CHINASAT 1A,2011-047A,2011-09-17,"Xichang Space Center, China (XSC)",,,3.5,,False
+37781,HAIYANG 2A,2011-043A,2011-08-15,"Taiyaun Space Center, China (TSC)",978.0,983.0,99.3,,False
+37779,PAKSAT 1R,2011-042A,2011-08-11,"Xichang Space Center, China (XSC)",,,0.5,,False
+37765,SJ-11-02,2011-039A,2011-07-29,"Jiuquan Satellite Launch Center, China (JSC)",678.0,694.0,98.3,,False
+37763,BEIDOU IGSO 4,2011-038A,2011-07-26,"Xichang Space Center, China (XSC)",,,54.6,,False
+37737,TIANLIAN 1-02,2011-032A,2011-07-11,"Xichang Space Center, China (XSC)",,,5.3,,False
+37730,SJ-11-03,2011-030A,2011-07-06,"Jiuquan Satellite Launch Center, China (JSC)",682.0,692.0,97.9,,False
+37677,CHINASAT 10,2011-026A,2011-06-20,"Xichang Space Center, China (XSC)",,,0.8,,False
+37384,BEIDOU IGSO 3,2011-013A,2011-04-09,"Xichang Space Center, China (XSC)",,,62.3,,False
+37256,BEIDOU IGSO 2,2010-068A,2010-12-17,"Xichang Space Center, China (XSC)",,,47.7,,False
+37234,CHINASAT 20A,2010-064A,2010-11-24,"Xichang Space Center, China (XSC)",,,7.1,,False
+37214,FENGYUN 3B,2010-059A,2010-11-04,"Taiyaun Space Center, China (TSC)",834.0,867.0,99.0,,False
+37210,BEIDOU G4,2010-057A,2010-10-31,"Xichang Space Center, China (XSC)",,,3.4,,False
+37180,SJ-6H,2010-051B,2010-10-06,"Taiyaun Space Center, China (TSC)",569.0,584.0,97.9,,False
+37179,SJ-6G,2010-051A,2010-10-06,"Taiyaun Space Center, China (TSC)",509.0,536.0,97.8,,False
+37167,ZHEDA PIXING 1C,2010-047C,2010-09-22,"Jiuquan Satellite Launch Center, China (JSC)",590.0,616.0,98.0,,False
+37166,ZHEDA PIXING 1B,2010-047B,2010-09-22,"Jiuquan Satellite Launch Center, China (JSC)",589.0,616.0,97.9,,False
+37165,YAOGAN 11,2010-047A,2010-09-22,"Jiuquan Satellite Launch Center, China (JSC)",605.0,655.0,98.4,,False
+37150,CHINASAT 6A,2010-042A,2010-09-04,"Xichang Space Center, China (XSC)",,,4.0,,False
+36985,TIANHUI 1,2010-040A,2010-08-24,"Jiuquan Satellite Launch Center, China (JSC)",,,,,False
+36834,YAOGAN 10,2010-038A,2010-08-09,"Taiyaun Space Center, China (TSC)",619.0,622.0,97.9,,False
+36828,BEIDOU IGSO 1,2010-036A,2010-07-31,"Xichang Space Center, China (XSC)",,,54.3,,False
+36596,SJ-12,2010-027A,2010-06-15,"Jiuquan Satellite Launch Center, China (JSC)",520.0,530.0,97.8,,False
+36590,BEIDOU G3,2010-024A,2010-06-02,"Xichang Space Center, China (XSC)",,,4.3,,False
+36415,YAOGAN 9C,2010-009C,2010-03-05,"Jiuquan Satellite Launch Center, China (JSC)",698.0,,63.4,,False
+36414,YAOGAN 9B,2010-009B,2010-03-05,"Jiuquan Satellite Launch Center, China (JSC)",699.0,,63.4,,False
+36413,YAOGAN 9A,2010-009A,2010-03-05,"Jiuquan Satellite Launch Center, China (JSC)",699.0,,63.4,,False
+36287,BEIDOU G1,2010-001A,2010-01-16,"Xichang Space Center, China (XSC)",,,4.1,,False
+36122,XIWANG-1 (HOPE-1),2009-072B,2009-12-15,"Taiyaun Space Center, China (TSC)",,,100.4,,False
+36121,YAOGAN 8,2009-072A,2009-12-15,"Taiyaun Space Center, China (TSC)",,,100.2,,False
+36110,YAOGAN 7,2009-069A,2009-12-09,"Jiuquan Satellite Launch Center, China (JSC)",627.0,660.0,98.0,,False
+36088,SJ-11-01,2009-061A,2009-11-12,"Jiuquan Satellite Launch Center, China (JSC)",682.0,695.0,98.0,,False
+35812,PALAPA D,2009-046A,2009-08-31,"Xichang Space Center, China (XSC)",,,5.5,,False
+34839,YAOGAN 6,2009-021A,2009-04-22,"Taiyaun Space Center, China (TSC)",,,,,False
+34779,BEIDOU G2,2009-018A,2009-04-14,"Xichang Space Center, China (XSC)",,,11.3,,False
+33465,FENGYUN 2E AKM,2008-066C,2008-12-23,"Xichang Space Center, China (XSC)",,,9.7,,False
+33463,FENGYUN 2E,2008-066A,2008-12-23,"Xichang Space Center, China (XSC)",,,9.1,,False
+33446,YAOGAN 4,2008-061A,2008-12-01,"Jiuquan Satellite Launch Center, China (JSC)",617.0,637.0,97.9,,False
+33434,CHUANG XIN 1-02(CX-1-02),2008-056B,2008-11-05,"Jiuquan Satellite Launch Center, China (JSC)",788.0,809.0,98.6,,False
+33433,SHIYUAN 3 (SY-3),2008-056A,2008-11-05,"Jiuquan Satellite Launch Center, China (JSC)",786.0,806.0,98.6,,False
+33414,VENESAT-1,2008-055A,2008-10-29,"Xichang Space Center, China (XSC)",,,5.6,,False
+33409,SJ-6F,2008-053B,2008-10-25,"Taiyaun Space Center, China (TSC)",549.0,575.0,97.9,,False
+33408,SJ-6E,2008-053A,2008-10-25,"Taiyaun Space Center, China (TSC)",517.0,531.0,97.9,,False
+33321,HJ-1B,2008-041B,2008-09-06,"Taiyaun Space Center, China (TSC)",600.0,653.0,97.7,,False
+33320,HJ-1A,2008-041A,2008-09-06,"Taiyaun Space Center, China (TSC)",610.0,639.0,97.7,,False
+33051,CHINASAT 9,2008-028A,2008-06-09,"Xichang Space Center, China (XSC)",,,0.6,,False
+32958,FENGYUN 3A,2008-026A,2008-05-27,"Taiyaun Space Center, China (TSC)",828.0,840.0,98.7,,False
+32779,CTDRS,2008-019A,2008-04-25,"Xichang Space Center, China (XSC)",,,10.0,,False
+32289,YAOGAN 3,2007-055A,2007-11-11,"Taiyaun Space Center, China (TSC)",603.0,605.0,97.8,,False
+32062,CBERS 2B,2007-042A,2007-09-19,"Taiyaun Space Center, China (TSC)",739.0,782.0,98.4,,False
+31800,CHINASAT 6B,2007-031A,2007-07-05,"Xichang Space Center, China (XSC)",,,2.2,,False
+31577,EUTE 3A (SINOSAT 3),2007-021A,2007-05-31,"Xichang Space Center, China (XSC)",,,9.4,,False
+31490,YAOGAN 2,2007-019A,2007-05-25,"Jiuquan Satellite Launch Center, China (JSC)",614.0,643.0,98.3,,False
+31395,NIGCOMSAT 1,2007-018A,2007-05-13,"Xichang Space Center, China (XSC)",,,11.7,,False
+31115,BEIDOU M1,2007-011A,2007-04-13,"Xichang Space Center, China (XSC)",,,51.0,,False
+31113,HAIYANG 1B,2007-010A,2007-04-11,"Taiyaun Space Center, China (TSC)",785.0,806.0,98.3,,False
+30323,BEIDOU 1D,2007-003A,2007-02-02,"Xichang Space Center, China (XSC)",,,9.7,,False
+29642,FENGYUN 2D AKM,2006-053C,2006-12-08,"Xichang Space Center, China (XSC)",,,11.7,,False
+29640,FENGYUN 2D,2006-053A,2006-12-08,"Xichang Space Center, China (XSC)",,,10.8,,False
+29516,SINOSAT 2,2006-048A,2006-10-28,"Xichang Space Center, China (XSC)",,,14.2,,False
+29506,SJ-6D,2006-046B,2006-10-23,"Taiyaun Space Center, China (TSC)",562.0,580.0,97.7,,False
+29505,SJ-6C,2006-046A,2006-10-23,"Taiyaun Space Center, China (TSC)",522.0,528.0,97.6,,False
+29398,CHINASAT 22A,2006-038A,2006-09-12,"Xichang Space Center, China (XSC)",,,11.3,,False
+29092,YAOGAN 1,2006-015A,2006-04-26,"Taiyaun Space Center, China (TSC)",611.0,614.0,97.8,,False
+28737,SJ-7,2005-024A,2005-07-05,"Jiuquan Satellite Launch Center, China (JSC)",502.0,522.0,97.7,,False
+28638,APSTAR 6,2005-012A,2005-04-12,"Xichang Space Center, China (XSC)",,,7.2,,False
+28491,FENGYUN 2C AKM,2004-042C,2004-10-19,"Xichang Space Center, China (XSC)",,,12.4,,False
+28479,TANSUO 2,2004-046A,2004-11-18,"Xichang Space Center, China (XSC)",673.0,687.0,98.1,,False
+28470,JB-3 C,2004-044A,2004-11-06,"Taiyaun Space Center, China (TSC)",493.0,541.0,97.3,,False
+28451,FENGYUN 2C,2004-042A,2004-10-19,"Xichang Space Center, China (XSC)",,,12.3,,False
+28414,SJ-6B,2004-035B,2004-09-08,"Taiyaun Space Center, China (TSC)",552.0,561.0,97.6,,False
+28413,SJ-6A,2004-035A,2004-09-08,"Taiyaun Space Center, China (TSC)",517.0,528.0,97.6,,False
+28382,DOUBLESTAR (TC-2),2004-029A,2004-07-25,"Taiyaun Space Center, China (TSC)",247.0,,87.9,,False
+28221,NAXING 1,2004-012B,2004-04-18,"Xichang Space Center, China (XSC)",549.0,565.0,98.0,,False
+28220,TANSUO 1,2004-012A,2004-04-18,"Xichang Space Center, China (XSC)",475.0,481.0,97.9,,False
+28082,CHINASAT 20,2003-052A,2003-11-14,"Xichang Space Center, China (XSC)",,,10.3,,False
+28058,CHUANG XIN 1 (CZ-1),2003-049B,2003-10-21,"Taiyaun Space Center, China (TSC)",728.0,747.0,98.5,,False
+28057,CBERS 2,2003-049A,2003-10-21,"Taiyaun Space Center, China (TSC)",775.0,778.0,98.7,,False
+27813,BEIDOU 1C,2003-021A,2003-05-24,"Xichang Space Center, China (XSC)",,,11.2,,False
+27431,FENGYUN 1D,2002-024B,2002-05-15,"Taiyaun Space Center, China (TSC)",854.0,878.0,99.0,,False
+27430,HAIYANG 1,2002-024A,2002-05-15,"Taiyaun Space Center, China (TSC)",783.0,794.0,98.7,,False
+26643,BEIDOU 1B,2000-082A,2000-12-20,"Xichang Space Center, China (XSC)",,,12.5,,False
+26599,BEIDOU 1,2000-069A,2000-10-30,"Xichang Space Center, China (XSC)",,,12.2,,False
+26460,FENGYUN 2B AKM,2000-032C,2000-06-25,"Xichang Space Center, China (XSC)",,,14.4,,False
+26382,FENGYUN 2B,2000-032A,2000-06-25,"Xichang Space Center, China (XSC)",,,13.2,,False
+26058,CHINASAT 22,2000-003A,2000-01-25,"Xichang Space Center, China (XSC)",,,12.3,,False
+25941,SACI 1,1999-057B,1999-10-14,"Taiyaun Space Center, China (TSC)",711.0,723.0,98.6,,False
+25940,CBERS 1,1999-057A,1999-10-14,"Taiyaun Space Center, China (TSC)",773.0,779.0,98.9,,False
+25731,SJ-5,1999-025B,1999-05-10,"Taiyaun Space Center, China (TSC)",845.0,868.0,98.7,,False
+25730,FENGYUN 1C,1999-025A,1999-05-10,"Taiyaun Space Center, China (TSC)",801.0,819.0,98.9,,False
+25611,FENGYUN 2A AKM,1997-029C,1997-06-10,"Xichang Space Center, China (XSC)",,,13.9,,False
+25404,CHINASAT 5B (SINOSAT 1),1998-044A,1998-07-18,"Xichang Space Center, China (XSC)",,,10.8,,False
+25354,CHINASAT 5A (CHINASTAR1),1998-033A,1998-05-30,"Xichang Space Center, China (XSC)",,,8.8,,False
+25320,IRIDIUM 71,1998-026B,1998-05-02,"Taiyaun Space Center, China (TSC)",760.0,762.0,86.4,,False
+25319,IRIDIUM 69,1998-026A,1998-05-02,"Taiyaun Space Center, China (TSC)",759.0,764.0,86.4,,False
+25262,IRIDIUM 51,1998-018A,1998-03-25,"Taiyaun Space Center, China (TSC)",,,,,False
+25078,IRIDIUM 44,1997-077B,1997-12-08,"Taiyaun Space Center, China (TSC)",762.0,766.0,86.4,,False
+25077,IRIDIUM 42,1997-077A,1997-12-08,"Taiyaun Space Center, China (TSC)",776.0,778.0,86.4,,False
+25010,APSTAR 2R (TELSTAR 10),1997-062A,1997-10-16,"Xichang Space Center, China (XSC)",,,10.6,,False
+24926,DUMMY MASS 2,1997-048B,1997-09-01,"Taiyaun Space Center, China (TSC)",611.0,618.0,86.3,,False
+24925,DUMMY MASS 1,1997-048A,1997-09-01,"Taiyaun Space Center, China (TSC)",610.0,617.0,86.3,,False
+24901,ABS 3,1997-042A,1997-08-19,"Xichang Space Center, China (XSC)",,,11.0,,False
+24834,FENGYUN 2A,1997-029A,1997-06-10,"Xichang Space Center, China (XSC)",,,15.6,,False
+24798,DFH-3 2,1997-021A,1997-05-11,"Xichang Space Center, China (XSC)",,,13.4,,False
+24282,CHINASAT 7,1996-048A,1996-08-18,"Xichang Space Center, China (XSC)",,,16.6,,False
+23943,APSTAR 1A,1996-039A,1996-07-03,"Xichang Space Center, China (XSC)",,,12.6,,False
+23756,ECHOSTAR 1 PKM,1995-073C,1995-12-28,"Xichang Space Center, China (XSC)",220.0,,24.1,,False
+23754,ECHOSTAR 1,1995-073A,1995-12-28,"Xichang Space Center, China (XSC)",,,8.4,,False
+23725,ASIASAT 2 PKM,1995-064C,1995-11-28,"Xichang Space Center, China (XSC)",291.0,,25.8,,False
+23723,AMOS 5I (ASIASAT 2),1995-064A,1995-11-28,"Xichang Space Center, China (XSC)",,,11.1,,False
+23415,DFH-3 1,1994-080A,1994-11-29,"Xichang Space Center, China (XSC)",,,13.7,,False
+23229,OPTUS B3 PKM,1994-055C,1994-08-27,"Xichang Space Center, China (XSC)",422.0,,24.1,,False
+23227,OPTUS B3,1994-055A,1994-08-27,"Xichang Space Center, China (XSC)",,,12.2,,False
+23185,APSTAR 1,1994-043A,1994-07-21,"Xichang Space Center, China (XSC)",,,13.2,,False
+22996,SJ-4,1994-010A,1994-02-08,"Xichang Space Center, China (XSC)",378.0,,29.1,,False
+22161,FREJA,1992-064A,1992-10-06,"Jiuquan Satellite Launch Center, China (JSC)",593.0,,63.0,,False
+22087,OPTUS B1 (AUSSAT B1),1992-054A,1992-08-13,"Xichang Space Center, China (XSC)",,,12.8,,False
+21833,STTW-5,1991-088A,1991-12-28,"Xichang Space Center, China (XSC)",,,31.8,,False
+20788,FENGYUN 1B,1990-081A,1990-09-03,"Taiyaun Space Center, China (TSC)",879.0,901.0,99.0,,False
+20558,ASIASAT 1,1990-030A,1990-04-07,"Xichang Space Center, China (XSC)",,,14.9,,False
+20473,STTW-4,1990-011A,1990-02-04,"Xichang Space Center, China (XSC)",,,14.2,,False
+19710,STTW-3,1988-111A,1988-12-22,"Xichang Space Center, China (XSC)",,,14.1,,False
+19467,FENGYUN 1A,1988-080A,1988-09-06,"Taiyaun Space Center, China (TSC)",879.0,899.0,99.0,,False
+18922,STTW-2,1988-014A,1988-03-07,"Xichang Space Center, China (XSC)",,,13.3,,False
+16526,STTW-1,1986-010A,1986-02-01,"Xichang Space Center, China (XSC)",,,10.7,,False
+14899,STTW-T2,1984-035A,1984-04-08,"Xichang Space Center, China (XSC)",,,9.6,,False
+14670,STTW-T1,1984-008A,1984-01-29,"Xichang Space Center, China (XSC)",474.0,,36.1,,False
+4382,DFH-1,1970-034A,1970-04-24,"Jiuquan Satellite Launch Center, China (JSC)",434.0,,68.4,,False
