@@ -276,6 +276,12 @@ L: dict[str, dict[str, str]] = {
     "storymap_case32_card_desc": {"zh": "從 Orbital Watch 的單向非機密簡報，到 JCO 發布的 NOTSO、邀請制可含機密的 CIC，以及付費會員制的 Space ISAC——比較四者的參與門檻、資訊等級與角色，並說明 TraCSS 與它們的差異、機密共享的制度難題，以及公開 TLE 機動偵測在「非機密早期預警」層的位置與限制。",
                                   "ja": "Orbital Watch の一方向の非機密ブリーフから、JCO が出す NOTSO、招待制で機密を含みうる CIC、有料会員制の Space ISAC まで——4 つの参加条件・情報区分・役割を比べ、TraCSS との違い、機密共有の制度的課題、そして公開 TLE による機動検出が「非機密の早期警戒」層で占める位置と限界を説明する。",
                                   "en": "From Orbital Watch's one-way unclassified briefings to JCO's NOTSOs, the invitation-only and possibly classified CIC, and the paid-membership Space ISAC — comparing entry bars, classification levels and roles, how TraCSS differs, the institutional hurdles of classified sharing, and where public-TLE maneuver detection fits (and falls short) in the unclassified early-warning layer."},
+    "storymap_case36_card_title": {"zh": "案例三十六：PRC TEST SPACECRAFT 4——中國可重複使用試驗航天器、單飛的子物體，與不公開軌道的 OBJECT J",
+                                   "ja": "事例三十六：PRC TEST SPACECRAFT 4——中国の再使用型試験宇宙機、単独飛行する子物体、軌道が公開されない OBJECT J",
+                                   "en": "Case 36: PRC TEST SPACECRAFT 4 — China's Reusable Experimental Spacecraft, a Free-Flying Sub-Object, and an OBJECT J With No Public Orbit"},
+    "storymap_case36_card_desc": {"zh": "中國第四次可重複使用試驗航天器任務 2026-02-07 入軌，停在約 592 km。公開 TLE 顯示同批的 OBJECT H 兩次離開又回到本體旁；9 月還多了一個 OBJECT J，是目前唯一不公開軌道的中國低軌物體。本專案的 10 月全面篩選把它列為路透社太空武器報導最值得追蹤的候選，但 10 月下旬公開資料上看不到它有任何動作。",
+                                  "ja": "中国の再使用型試験宇宙機の4回目の任務は 2026-02-07 に軌道投入され、約592 km にとどまっている。公開 TLE では、同じ打ち上げの OBJECT H が2回離れては本体の横に戻った。9月には OBJECT J が加わり、これは現在唯一軌道が公開されていない中国の低軌道物体である。本プロジェクトの10月の網羅的スクリーニングでは、ロイターの宇宙兵器報道で最も追跡する価値のある候補としたが、10月下旬の公開データにはこの宇宙機の動きは見えない。",
+                                  "en": "China's fourth reusable experimental spacecraft mission reached orbit on 7 Feb 2026 and sits at about 592 km. Public TLEs show OBJECT H from the same launch leaving and returning beside the main vehicle twice; in September an OBJECT J appeared — currently the only Chinese LEO object with no public orbit. This project's full October screening ranks it the candidate most worth tracking for the Reuters space-weapon report, though public data show no activity by it in late October."},
     "storymap_case35_card_title": {"zh": "案例三十五：COSMOS 2612——俄羅斯軍事衛星貼近 ICEYE-X36 雷達衛星，第二次 RPO 要來了嗎？",
                                    "ja": "事例三十五：COSMOS 2612——ロシア軍事衛星が ICEYE-X36 レーダー衛星に接近、2回目の RPO は来るのか？",
                                    "en": "Case 35: COSMOS 2612 — A Russian Military Satellite Shadows the ICEYE-X36 Radar Satellite. Is a Second RPO Coming?"},
@@ -1933,7 +1939,7 @@ def render_storymap_landing():
             st.session_state["storymap_case"] = "case13"
             st.rerun()
 
-    for _n in range(14, 36):
+    for _n in range(14, 37):
         _card = st.container(border=True)
         with _card:
             st.subheader(t(f"storymap_case{_n}_card_title"))
@@ -15247,6 +15253,212 @@ def render_storymap_case35():
     ))
 
 
+# --- render_storymap_case36 ---
+_CASE36_SRC = {
+    "aerotime": "https://www.aerotime.aero/articles/china-steps-up-reusable-spaceflight-efforts-with-fourth-orbital-launch",
+    "scmp": "https://www.scmp.com/news/china/science/article/3342759/china-sends-fourth-shenlong-reusable-spacecraft-mission-orbit",
+    "chinadaily": "https://www.chinadaily.com.cn/a/202602/07/WS6986c62aa310d6866eb38085.html",
+    "wiki": "https://en.wikipedia.org/wiki/Chinese_reusable_experimental_spacecraft",
+    "reuters": "https://www.reuters.com/business/media-telecom/china-tested-new-space-weapon-orbit-october-sources-say-2026-12-01/",
+}
+# 2026-06-22 起 PRC TEST SPACECRAFT 4 與 OBJECT H 的每日最大距離（km；SGP4、每 30 分鐘取樣、各取當時最新 TLE；低於 1 km 以 1.0 表示）
+_CASE36_SEP_T0 = "2026-06-22"
+_CASE36_SEP = [12.9, 21.9, 31.8, 34.8, 35.2, 541.1, 921.3, 1268.4, 1569.9, 1681.3, 1344.9, 1624.0, 1248.5, 1088.3, 1025.2, 884.4, 63.1, 13.1, 8.3, 4.3, 1.0, 163.1, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 228.8, 296.3, 364.6, 434.0, 485.6, 1394.2, 1313.3, 4619.9, 6924.0, 8846.1, 3.5, 5.7, 11.1, 14.6, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+# 每日平均高度中位數（半長軸減地球半徑，km；無 TLE 的日子為 None）；來源：Space-Track 公開 TLE
+_CASE36_ALT_T0 = "2026-02-07"
+_CASE36_ALT_A = [467.9, 467.8, 470.2, 470.1, 470.1, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, None, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.5, 592.5, 592.5, 592.5, 592.5, 592.5, 592.3, 592.3, 592.2, 592.2, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.6, 592.6, 592.6, 592.6, 592.6, 592.7, 592.7, 592.7, 592.6, 592.6, 592.6, 591.5, 591.5, 591.4, 591.4, 591.4, 591.4, 591.4, 591.4, 591.4, 591.4, 591.3, 591.2, 591.2, 591.2, 591.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.1, 592.1, 592.1, 592.1, 592.2, 591.6, 591.7, 591.3, 591.3, 591.3, 591.5, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, None, 591.8, 591.8, 591.8, 591.8]
+_CASE36_ALT_H_T0 = "2026-06-22"
+_CASE36_ALT_H = [592.6, None, 592.6, 592.6, 592.6, 589.0, 589.0, 589.0, 583.7, 592.2, 599.1, 592.3, 592.9, 592.1, 592.5, 593.2, 591.3, 591.3, 591.3, 591.3, 591.3, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.1, 592.1, 592.1, 592.1, 592.2, 591.6, 591.7, 591.3, 591.3, 591.3, 591.3, 591.2, 591.2, 591.2, 591.2, 588.1, 591.7, 573.8, 573.8, 573.8, 591.8, 591.8, None, 591.8, 591.8, 591.8, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, None, 591.8, 591.8, 591.8, 591.8]
+
+
+def render_storymap_case36():
+    if st.button(t("storymap_back"), key="back_from_case36"):
+        st.session_state["storymap_case"] = None
+        st.rerun()
+    S = _CASE36_SRC
+
+    st.title(T3(
+        "案例三十六：PRC TEST SPACECRAFT 4——中國可重複使用試驗航天器、單飛的子物體，與不公開軌道的 OBJECT J",
+        "事例三十六：PRC TEST SPACECRAFT 4——中国の再使用型試験宇宙機、単独飛行する子物体、軌道が公開されない OBJECT J",
+        "Case 36: PRC TEST SPACECRAFT 4 — China's Reusable Experimental Spacecraft, a Free-Flying Sub-Object, and an OBJECT J With No Public Orbit",
+    ))
+    st.subheader(T3(
+        "2026 年 2 月入軌的中國可重複使用試驗航天器，帶著一個會離開又回來的子物體，9 月還多了一個沒有公開軌道的物體。它和路透社報導的 10 月下旬太空武器測試有關嗎？公開 TLE 能回答到哪裡？",
+        "2026年2月に軌道投入された中国の再使用型試験宇宙機は、離れては戻る子物体を伴い、9月には軌道が公開されない物体が加わった。ロイターが報じた10月下旬の宇宙兵器試験と関係があるのか。公開 TLE でどこまで答えられるか。",
+        "China's reusable experimental spacecraft, in orbit since February 2026, has a sub-object that leaves and returns, and in September gained an object with no public orbit. Is it linked to the late-October space-weapon test Reuters reported? How far can public TLEs answer that?",
+    ))
+    st.warning(T3(
+        "**先講結論**：本專案對 10 月中國低軌物體的全面接近篩選，沒有找到符合路透社描述（10 月下旬、數百公里高度、對目標發射投射物）的明確訊號。PRC TEST SPACECRAFT 4 被列為最值得追蹤的候選，原因是它「數個月前入軌」、有會單飛的子物體，還有一個目前唯一不公開軌道的中國低軌物體 OBJECT J；但 10 月下旬，公開 TLE 上看不到它和 OBJECT H 有任何分離或機動。把它和路透社報導連在一起，是本頁的推論。",
+        "**結論から**：10月の中国の低軌道物体を対象にした本プロジェクトの網羅的な接近スクリーニングでは、ロイターの説明（10月下旬、高度数百 km、標的への投射物の発射）に合う明確な兆候は見つからなかった。PRC TEST SPACECRAFT 4 を最も追跡する価値のある候補としたのは、「数か月前に軌道投入」され、単独飛行する子物体を持ち、さらに現在唯一軌道が公開されていない中国の低軌道物体 OBJECT J があるためである。ただし10月下旬、公開 TLE ではこの宇宙機と OBJECT H の分離や機動は見えない。これをロイター報道と結びつけるのは本ページの推論である。",
+        "**Bottom line first**: this project's full proximity screening of Chinese LEO objects in October found no clear signal matching the Reuters description (late October, a few hundred km up, projectiles fired at a target). PRC TEST SPACECRAFT 4 is listed as the candidate most worth tracking because it reached orbit \"months earlier\", has a free-flying sub-object, and has OBJECT J — currently the only Chinese LEO object with no public orbit. But in late October, public TLEs show no separation or maneuver between it and OBJECT H. Linking it to the Reuters report is this page's inference.",
+    ))
+
+    st.info(T3(
+        "**本頁引用來源說明**\n"
+        f"- **發射與任務背景**：新華社（經 [China Daily]({S['chinadaily']}) 刊登）、[AeroTime]({S['aerotime']})（2026-02-08）、[South China Morning Post]({S['scmp']}) 與 [Wikipedia 彙整]({S['wiki']})。①中的發射時間、歷次任務天數、「技術驗證」說法與前兩次任務曾釋放物體，出自這些來源。\n"
+        f"- **路透社**：2026-12-01 報導〈[China tested new space weapon in orbit in October, sources say]({S['reuters']})〉，沒有點名任何衛星（詳見案例三十四）。\n"
+        "- **本專案分析**：②～④的軌道高度、機動、兩物體距離、OBJECT J 的編目時間推估，以及⑤的候選比較，是本專案以 Space-Track 公開 TLE（GP 歷史）與 SATCAT 所做的計算與推論，不是上述來源的說法。",
+        "**本ページの引用元**\n"
+        f"- **打ち上げと任務の背景**：新華社（[China Daily]({S['chinadaily']}) 掲載）、[AeroTime]({S['aerotime']})（2026-02-08）、[South China Morning Post]({S['scmp']})、[Wikipedia のまとめ]({S['wiki']})。①の打ち上げ時刻、各任務の日数、「技術検証」という説明、過去2回の任務での物体放出はこれらによる。\n"
+        f"- **ロイター**：2026-12-01 の報道「[China tested new space weapon in orbit in October, sources say]({S['reuters']})」。衛星名は挙げていない（事例三十四参照）。\n"
+        "- **本プロジェクトの分析**：②〜④の軌道高度、機動、2物体の距離、OBJECT J のカタログ化時期の推定、⑤の候補比較は、Space-Track の公開 TLE（GP 履歴）と SATCAT による本プロジェクトの計算・推論であり、上記の情報源の主張ではない。",
+        "**Sources used on this page**\n"
+        f"- **Launch and mission background**: Xinhua (via [China Daily]({S['chinadaily']})), [AeroTime]({S['aerotime']}) (8 Feb 2026), the [South China Morning Post]({S['scmp']}) and the [Wikipedia summary]({S['wiki']}). The launch time, mission durations, the \"technology verification\" description and object releases on earlier missions in ① come from these.\n"
+        f"- **Reuters**: the 1 Dec 2026 report \"[China tested new space weapon in orbit in October, sources say]({S['reuters']})\", which named no satellite (see Case 34).\n"
+        "- **This project's analysis**: the altitudes, maneuvers, distances between the two objects, the estimated cataloguing time of OBJECT J in ②–④, and the candidate comparison in ⑤ are this project's calculations and inferences from public Space-Track TLEs (GP history) and SATCAT, not claims by the sources above.",
+    ))
+
+    # ── ① 這是什麼 ───────────────────────────────────────────────────────────
+    st.header(T3("① 中國可重複使用試驗航天器", "① 中国の再使用型試験宇宙機", "① China's reusable experimental spacecraft"))
+    _case32_table(
+        [("任務", "任務", "Mission"), ("發射", "打ち上げ", "Launch"), ("在軌天數", "軌道上の日数", "Days in orbit"), ("已知的物體釋放", "知られている物体放出", "Known object releases")],
+        [[("第一次", "1回目", "1st"), ("2020-09-04", "2020-09-04", "4 Sep 2020"), ("約 2 天", "約2日", "about 2"), ("—", "—", "—")],
+         [("第二次", "2回目", "2nd"), ("2022-08-04", "2022-08-04", "4 Aug 2022"), ("276 天", "276日", "276"),
+          ("至少 1 個，可能是小衛星或監測用飛行器", "少なくとも1個、小型衛星か監視用の機体の可能性", "At least one, possibly a small satellite or monitoring craft")],
+         [("第三次", "3回目", "3rd"), ("2023-12-14", "2023-12-14", "14 Dec 2023"), ("約 266–268 天", "約266〜268日", "about 266–268"),
+          ("至少 7 個", "少なくとも7個", "At least seven")],
+         [("第四次（本頁）", "4回目（本ページ）", "4th (this page)"), ("2026-02-07", "2026-02-07", "7 Feb 2026"), ("仍在軌", "軌道上で継続中", "Still in orbit"),
+          ("官方未提；公開編目有 OBJECT H、OBJECT J（見③④）", "公式には言及なし。公開カタログに OBJECT H、OBJECT J（③④参照）", "None announced; the public catalog lists OBJECT H and OBJECT J (see ③ and ④)")]],
+    )
+    st.markdown(T3(
+        "四次都以長征二號 F 自酒泉發射。新華社只說任務是「可重複使用航天器技術驗證」、為和平利用太空提供技術支撐，沒有公布軌道、外形、酬載或預計在軌時間；外界多稱之為「神龍」，但官方未證實。Space-Track 的編目名稱是 PRC TEST SPACECRAFT 4（NORAD 67689，2026-024A）。",
+        "4回とも長征2号Fで酒泉から打ち上げられた。新華社は任務を「再使用型宇宙機の技術検証」とし、宇宙の平和利用に技術的支えを提供すると述べただけで、軌道、外形、ペイロード、予定の滞在期間は公表していない。外部では「神龍」と呼ばれることが多いが、公式には確認されていない。Space-Track のカタログ名は PRC TEST SPACECRAFT 4（NORAD 67689、2026-024A）である。",
+        "All four flew on a Long March 2F from Jiuquan. Xinhua said only that the mission is \"technology verification for reusable spacecraft\", supporting the peaceful use of space, and disclosed no orbit, shape, payload or planned duration; it is widely called \"Shenlong\", but this is unconfirmed. Space-Track catalogs it as PRC TEST SPACECRAFT 4 (NORAD 67689, 2026-024A).",
+    ))
+
+    # ── ② 本體的軌道 ─────────────────────────────────────────────────────────
+    st.header(T3("② 本體：2 月升到約 592 km 後幾乎不動", "② 本体：2月に約592 km へ上昇した後ほぼ動かない", "② The main vehicle: raised to about 592 km in February, then nearly still"))
+    st.markdown(T3(
+        "公開 TLE 顯示：入軌時約 470 km（傾角約 50°），2 月 12 日一次抬升到約 592 km 的近圓軌道；之後 5–8 月只有幾次 0.4–1.1 km 的小調整，**8 月 31 日以後沒有可見機動**。這個高度與第二次任務（約 597–608 km）相近。",
+        "公開 TLE では、投入時は約470 km（傾斜角約50°）で、2月12日に一度で約592 km のほぼ円軌道へ上昇した。その後5〜8月は0.4〜1.1 km の小さな調整が数回あるだけで、**8月31日以降は目に見える機動がない**。この高度は2回目の任務（約597〜608 km）に近い。",
+        "Public TLEs show it entering orbit at about 470 km (about 50° inclination) and climbing in one step on 12 February to a near-circular orbit of about 592 km; after that there are only a few 0.4–1.1 km trims in May–August, and **no visible maneuver after 31 August**. This altitude is close to the second mission's (about 597–608 km).",
+    ))
+    _d = pd.date_range(_CASE36_ALT_T0, periods=len(_CASE36_ALT_A), freq="D")
+    _dh = pd.date_range(_CASE36_ALT_H_T0, periods=len(_CASE36_ALT_H), freq="D")
+    _fig = go.Figure()
+    _fig.add_trace(go.Scatter(x=_d, y=_CASE36_ALT_A, mode="lines", name="PRC TEST SPACECRAFT 4", line=dict(width=2), connectgaps=True))
+    _fig.add_trace(go.Scatter(x=_dh, y=_CASE36_ALT_H, mode="lines", name="OBJECT H", line=dict(width=2), connectgaps=True))
+    _fig.update_yaxes(range=[560, 605])
+    _fig.update_layout(height=340, margin=dict(l=10, r=10, t=40, b=10),
+                       title=T3("平均高度（2026-02-07 至 12-03；縱軸自 560 km 起，2 月入軌時的約 470 km 未顯示）",
+                                "平均高度（2026-02-07〜12-03。縦軸は560 km から、2月投入時の約470 km は非表示）",
+                                "Mean altitude (7 Feb – 3 Dec 2026; axis starts at 560 km, so the ~470 km insertion in February is off-scale)"),
+                       yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"), legend=dict(orientation="h", y=-0.2))
+    st.plotly_chart(_fig, use_container_width=True)
+
+    # ── ③ OBJECT H ──────────────────────────────────────────────────────────
+    st.header(T3("③ OBJECT H：兩次離開、兩次回來", "③ OBJECT H：2回離れ、2回戻る", "③ OBJECT H: leaving twice, returning twice"))
+    _case32_table(
+        [("期間（UTC）", "期間（UTC）", "Period (UTC)"), ("公開 TLE 上看到的", "公開 TLE に見えること", "What public TLEs show")],
+        [[("06-22", "06-22", "22 Jun"),
+          ("OBJECT H（NORAD 69673）出現第一筆公開 TLE，緊鄰本體", "OBJECT H（NORAD 69673）の最初の公開 TLE。本体のすぐ近く", "First public TLE for OBJECT H (NORAD 69673), right beside the main vehicle")],
+         [("06-22 至 07-11", "06-22〜07-11", "22 Jun – 11 Jul"),
+          ("多次升降（±4–14 km、偏心率升到約 0.004），最遠離開本體約 1,700 km，7 月 8–11 日逐步回到 1 km 內", "複数回の上昇・下降（±4〜14 km、離心率は約0.004まで）。本体から最大約1,700 km 離れ、7月8〜11日に段階的に1 km 以内へ戻る", "Repeated climbs and drops (±4–14 km, eccentricity up to about 0.004), up to about 1,700 km from the main vehicle, then back within 1 km in steps on 8–11 July")],
+         [("07-13 至 08-31", "07-13〜08-31", "13 Jul – 31 Aug"),
+          ("Space-Track 給兩者發布同一組根數（同一 epoch、同樣的平均運動與平近點角），表示近到地面追蹤無法分辨", "Space-Track は両者に同じ軌道要素（同じ元期、同じ平均運動と平均近点角）を公開。地上追跡で区別できないほど近いことを示す", "Space-Track publishes identical elements for both (same epoch, mean motion and mean anomaly), meaning they are too close for ground tracking to tell apart")],
+         [("08-31 至 09-12", "08-31〜09-12", "31 Aug – 12 Sep"),
+          ("再度離開：9 月 6 日降到約 574 km，與本體相距數千公里；9 月 9 日的根數卻突然回到本體旁約 4 km，物理上不可能一天內做到", "再び離れる。9月6日に約574 km へ下がり、本体から数千 km 離れた。ところが9月9日の要素は突然本体の約4 km 横に戻っており、1日で行うことは物理的に不可能", "Leaves again: drops to about 574 km on 6 Sep, thousands of km from the main vehicle; yet the 9 Sep elements suddenly put it about 4 km from the main vehicle, physically impossible in one day")],
+         [("09-13 至 12-03", "09-13〜12-03", "13 Sep – 3 Dec"),
+          ("幾乎全程同一組根數；10 月下旬也一樣，看不到分離", "ほぼ全期間で同じ軌道要素。10月下旬も同様で、分離は見えない", "Identical elements almost throughout, including late October; no separation visible")]],
+    )
+    _d2 = pd.date_range(_CASE36_SEP_T0, periods=len(_CASE36_SEP), freq="D")
+    _fig2 = go.Figure()
+    _fig2.add_trace(go.Scatter(x=_d2, y=_CASE36_SEP, mode="lines", name=T3("每日最大距離", "1日ごとの最大距離", "Daily maximum distance"), line=dict(width=2)))
+    _fig2.add_vrect(x0="2026-10-20", x1="2026-11-01", fillcolor="orange", opacity=0.12, line_width=0)
+    _fig2.update_yaxes(type="log", title_text=T3("距離（km，對數尺度）", "距離（km、対数）", "Distance (km, log scale)"))
+    _fig2.update_layout(height=360, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
+                        title=T3("本體與 OBJECT H 的每日最大距離（2026-06-22 至 12-03；低於 1 km 以 1 km 表示；橘色為「10 月下旬」）",
+                                 "本体と OBJECT H の1日ごとの最大距離（2026-06-22〜12-03。1 km 未満は 1 km で表示。橙色は「10月下旬」）",
+                                 "Daily maximum distance between the main vehicle and OBJECT H (22 Jun – 3 Dec 2026; below 1 km shown as 1 km; orange marks \"late October\")"))
+    st.plotly_chart(_fig2, use_container_width=True)
+    st.caption(T3(
+        "計算方式：Space-Track 公開 TLE，以 SGP4 每 30 分鐘取樣、各取當時最新的 TLE。9 月 6–9 日的數千公里距離與隨後的突然歸位，可能是編目把兩個不同物體的觀測混在 OBJECT H 名下（本頁推論，見④）。",
+        "計算方法：Space-Track の公開 TLE を SGP4 で30分ごとに伝播し、各時点で最新の TLE を使用。9月6〜9日の数千 km の距離とその後の突然の復帰は、カタログが異なる2物体の観測を OBJECT H の名で混ぜた可能性がある（本ページの推論、④参照）。",
+        "Method: public Space-Track TLEs propagated with SGP4 every 30 minutes, using the latest TLE at each time. The thousands-of-km distances on 6–9 Sep and the sudden return afterwards may mean the catalog mixed observations of two different objects under the OBJECT H label (this page's inference; see ④).",
+    ))
+
+    # ── ④ OBJECT J ──────────────────────────────────────────────────────────
+    st.header(T3("④ OBJECT J：有編號、沒有軌道", "④ OBJECT J：番号はあるが軌道がない", "④ OBJECT J: a number but no orbit"))
+    st.markdown(T3(
+        "Space-Track 的 SATCAT 列有同一次發射的 OBJECT J（NORAD 100681，2026-024J），類型為酬載，但**沒有公開任何軌道根數**。在本專案存檔的 9,513 個中國物體中，沒有公開軌道、又未再入的只有 18 個，其餘 17 個是探月、探火任務及其火箭末級，以及與高軌衛星 SJ-25 同批的一個物體；**OBJECT J 是唯一的低軌物體**。\n\n"
+        "編號推估編目時間：100681 落在 9 月 10 日發射批次（100651–100657）與 9 月 15 日批次（100692–100711）之間，表示約在 9 月 10–15 日編目，正好緊接 OBJECT H 第二次離開的那段。本頁推論：9 月 6 日降到約 574 km 的那個物體，可能就是後來的 OBJECT J；編目之後不再公開其軌道。",
+        "Space-Track の SATCAT には同じ打ち上げの OBJECT J（NORAD 100681、2026-024J）が種類「ペイロード」で載っているが、**軌道要素は一切公開されていない**。本プロジェクトが保存する中国の9,513物体のうち、軌道が非公開で再突入していないものは18個だけで、残り17個は月・火星探査の任務とそのロケット上段、そして高軌道衛星 SJ-25 と同じ打ち上げの1物体である。**OBJECT J は唯一の低軌道物体である。**\n\n"
+        "番号からカタログ化の時期を推定すると、100681 は9月10日打ち上げの組（100651〜100657）と9月15日の組（100692〜100711）の間にあり、9月10〜15日ごろにカタログ化されたことになる。これは OBJECT H が2回目に離れた期間の直後である。本ページの推論では、9月6日に約574 km へ下がった物体が後の OBJECT J である可能性があり、カタログ化後はその軌道が公開されていない。",
+        "Space-Track's SATCAT lists OBJECT J (NORAD 100681, 2026-024J) from the same launch as a payload, but **with no public orbital elements at all**. Of the 9,513 Chinese objects in this project's archive, only 18 have no public orbit and have not reentered; the other 17 are lunar and Mars missions and their upper stages, plus one object from the same launch as the high-orbit satellite SJ-25, so **OBJECT J is the only LEO object**.\n\n"
+        "Its number suggests when it was catalogued: 100681 falls between the 10 September launch batch (100651–100657) and the 15 September batch (100692–100711), so around 10–15 September — right after OBJECT H's second departure. This page infers that the object that dropped to about 574 km on 6 September may be what became OBJECT J, whose orbit has not been published since.",
+    ))
+
+    # ── ⑤ 與路透社報導 ───────────────────────────────────────────────────────
+    st.header(T3("⑤ 和路透社的「10 月下旬測試」對得上嗎？", "⑤ ロイターの「10月下旬の試験」と合うか", "⑤ Does it fit Reuters' \"late-October test\"?"))
+    _case32_table(
+        [("路透社的描述", "ロイターの説明", "Reuters' description"), ("PRC TEST SPACECRAFT 4", "PRC TEST SPACECRAFT 4", "PRC TEST SPACECRAFT 4"), ("SHIYAN 32-02（案例三十四）", "SHIYAN 32-02（事例三十四）", "SHIYAN 32-02 (Case 34)")],
+        [[("數個月前送入軌道", "数か月前に軌道投入", "Launched months earlier"),
+          ("✅ 2026-02，約 8 個月", "✅ 2026-02、約8か月", "✅ Feb 2026, about 8 months"), ("🟡 2025-11，約 11 個月", "🟡 2025-11、約11か月", "🟡 Nov 2025, about 11 months")],
+         [("距地表數百公里", "地表から数百 km", "A few hundred km up"),
+          ("✅ 約 592 km", "✅ 約592 km", "✅ about 592 km"), ("✅ 約 440 km", "✅ 約440 km", "✅ about 440 km")],
+         [("10 月下旬有動作", "10月下旬に動きがある", "Activity in late October"),
+          ("❌ 公開 TLE 看不到；OBJECT J 無公開軌道，無法判斷", "❌ 公開 TLE では見えない。OBJECT J は軌道非公開で判断不能", "❌ Not visible in public TLEs; OBJECT J has no public orbit, so unknown"), ("✅ 10-29 至 31 接近到約 90 km 後分開", "✅ 10-29〜31 に約90 km まで接近後に分離", "✅ Closed to about 90 km on 29–31 Oct, then separated")],
+         [("可釋放、操控其他物體", "他の物体を放出・操作できる", "Can release and handle other objects"),
+          ("✅ OBJECT H 兩次離開又回來；前兩次任務也曾釋放物體", "✅ OBJECT H が2回離れて戻った。過去2回の任務でも物体を放出", "✅ OBJECT H left and returned twice; earlier missions also released objects"), ("✅ 2025-12 釋放子衛星（LeoLabs）", "✅ 2025-12 に子衛星を放出（LeoLabs）", "✅ Released a sub-satellite in Dec 2025 (LeoLabs)")],
+         [("沒有產生碎片場", "デブリ場なし", "No debris field"),
+          ("✅ 未見新碎片編目", "✅ 新たなデブリのカタログ化なし", "✅ No new debris catalogued"), ("✅ 未見新碎片編目", "✅ 新たなデブリのカタログ化なし", "✅ No new debris catalogued")]],
+    )
+    st.markdown(T3(
+        "其他在 10 月下旬有可見活動的中國物體，本專案判斷較像例行作業：2026-138 這批（6 月發射，約 950 km、55°）10/19–11/1 陸續機動，像星座調相；2026-09-15 那批（約 825 km、89°）10/28–31 同時機動，像新星座升軌；YAOGAN-50 03 在 10/23 才發射，不符合「數個月前入軌」。多日反覆接近的組合，相對速度多在 10–15 km/s，屬交錯通過，不是伴飛（以上皆為本頁推論）。",
+        "10月下旬に目に見える動きがあった他の中国の物体は、本プロジェクトの判断では定例の作業に近い。2026-138 の組（6月打ち上げ、約950 km、55°）は10/19〜11/1 に順次機動しており、コンステレーションの位相調整に見える。2026-09-15 の組（約825 km、89°）は10/28〜31 に同時に機動しており、新しいコンステレーションの軌道上昇に見える。YAOGAN-50 03 は10/23 の打ち上げで、「数か月前に軌道投入」に合わない。何日も繰り返し接近した組の相対速度は多くが10〜15 km/s で、すれ違いであって随伴ではない（いずれも本ページの推論）。",
+        "Other Chinese objects with visible activity in late October look more like routine operations to this project: the 2026-138 group (launched in June, about 950 km, 55°) maneuvered in turn from 19 Oct to 1 Nov, like constellation phasing; the 2026-09-15 group (about 825 km, 89°) maneuvered together on 28–31 Oct, like a new constellation raising its orbits; YAOGAN-50 03 launched only on 23 Oct, which does not fit \"launched months earlier\". Pairs that met repeatedly over several days mostly had relative speeds of 10–15 km/s — crossings, not shadowing (all this page's inferences).",
+    ))
+
+    # ── ⑥ 事實與推論 ─────────────────────────────────────────────────────────
+    st.header(T3("⑥ 已證實的事實 vs 推論", "⑥ 確認された事実と推論", "⑥ Established facts vs inferences"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("目前狀態", "現状", "Status"), ("依據", "根拠", "Basis")],
+        [[("中國第四次可重複使用試驗航天器任務 2026-02-07 入軌", "中国の再使用型試験宇宙機の4回目の任務が 2026-02-07 に軌道投入", "China's fourth reusable experimental spacecraft mission reached orbit on 7 Feb 2026"),
+          ("✅ 官方宣布", "✅ 公式発表", "✅ Officially announced"), ("新華社；Space-Track 編目", "新華社、Space-Track カタログ", "Xinhua; Space-Track catalog")],
+         [("同批的 OBJECT H 會單飛並回到本體旁", "同じ打ち上げの OBJECT H は単独飛行して本体の横に戻る", "OBJECT H from the same launch flies freely and returns beside the main vehicle"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"), ("6/22–7/11、8/31–9/12 兩段離開與回歸", "6/22〜7/11、8/31〜9/12 の2回の離脱と復帰", "Two departures and returns: 22 Jun – 11 Jul and 31 Aug – 12 Sep")],
+         [("OBJECT J 是不公開軌道的低軌物體", "OBJECT J は軌道非公開の低軌道物体", "OBJECT J is a LEO object with no public orbit"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"), ("SATCAT 有編號、無根數；高度屬推論（同批其他物體都在約 590 km）", "SATCAT に番号はあるが要素はない。高度は推論（同じ打ち上げの他の物体は約590 km）", "SATCAT lists a number but no elements; its altitude is inferred (the rest of the launch is at about 590 km)")],
+         [("OBJECT J 就是 9 月 6 日降到約 574 km 的物體", "OBJECT J は9月6日に約574 km へ下がった物体である", "OBJECT J is the object that dropped to about 574 km on 6 Sep"),
+          ("🟡 推論", "🟡 推論", "🟡 Inference"), ("編目時間與 OBJECT H 根數的突然歸位相符，但無法直接核對", "カタログ化の時期と OBJECT H の要素の突然の復帰が合うが、直接は確認できない", "The cataloguing time matches the sudden return of OBJECT H's elements, but this cannot be checked directly")],
+         [("PRC TEST SPACECRAFT 4 就是路透社所說的武器", "PRC TEST SPACECRAFT 4 がロイターの言う兵器である", "PRC TEST SPACECRAFT 4 is the weapon Reuters described"),
+          ("❓ 未證實", "❓ 未確認", "❓ Unconfirmed"), ("沒有任何報導點名；10 月下旬公開 TLE 看不到動作", "どの報道も名指ししていない。10月下旬の公開 TLE に動きは見えない", "No report names it; public TLEs show no late-October activity")]],
+    )
+
+    # ── ⑦ 公開 TLE 的限制 ────────────────────────────────────────────────────
+    st.header(T3("⑦ 公開 TLE 看得到什麼、看不到什麼", "⑦ 公開 TLE で見えるもの、見えないもの", "⑦ What public TLEs can and cannot see"))
+    st.markdown(T3(
+        "- **看得到**：本體的升軌與微調、子物體的離開與回歸、新物體被編目的時間，以及哪些物體沒有公開軌道。\n"
+        "- **看不到**：不公開軌道的物體在做什麼（OBJECT J）、兩物體在公里以內的相對位置（同一組根數時完全無法分辨）、小型投射物，以及任何意圖。\n"
+        "- **編目混淆**：近距離的多個物體可能被暫時混在同一個編號下，9 月 6–9 日的 OBJECT H 根數就是可能的例子；分析時不能把每一筆 TLE 都當成同一個物體。\n"
+        "- **篩選範圍**：本專案的全面篩選只比對中國物體之間 50 km 內的接近（10/15–11/5、每 30 秒），對外國衛星的接近不在範圍內。",
+        "- **見える**：本体の軌道上昇と微調整、子物体の離脱と復帰、新しい物体がカタログ化された時期、どの物体の軌道が公開されていないか。\n"
+        "- **見えない**：軌道非公開の物体が何をしているか（OBJECT J）、1 km 以内での2物体の相対位置（同じ要素なら全く区別できない）、小さな投射物、そしてあらゆる意図。\n"
+        "- **カタログの混同**：近くにある複数の物体が一時的に同じ番号の下で混ざることがあり、9月6〜9日の OBJECT H の要素はその可能性がある例である。分析ではすべての TLE を同じ物体とみなしてはならない。\n"
+        "- **スクリーニングの範囲**：本プロジェクトの網羅的なスクリーニングは中国の物体同士の50 km 以内の接近のみを対象とし（10/15〜11/5、30秒ごと）、外国衛星への接近は含まない。",
+        "- **Visible**: the main vehicle's climbs and trims, the sub-object's departures and returns, when new objects were catalogued, and which objects have no public orbit.\n"
+        "- **Not visible**: what an object with no public orbit is doing (OBJECT J), the relative position of two objects within a kilometer (impossible to tell apart when they share elements), small projectiles, and any intent.\n"
+        "- **Catalog mix-ups**: several nearby objects can be temporarily merged under one number; OBJECT H's elements on 6–9 Sep may be an example, so not every TLE can be assumed to track the same object.\n"
+        "- **Screening scope**: this project's full screening compared only Chinese objects with each other within 50 km (15 Oct – 5 Nov, every 30 s); approaches to foreign satellites were not covered.",
+    ))
+
+    # ── ⑧ 重點 ───────────────────────────────────────────────────────────────
+    st.header(T3("⑧ 重點", "⑧ 要点", "⑧ Takeaways"))
+    st.success(T3(
+        "PRC TEST SPACECRAFT 4 不一定是路透社所說的武器，但它展示的能力值得持續追蹤：長期在軌、帶著會離開又回來的子物體，而且有一個物體在編目後就不再公開軌道。公開資料最後能告訴我們的，往往不是「它做了什麼」，而是「哪裡開始看不見」。\n\n"
+        "對台灣而言，這提醒我們：只靠公開 TLE，會在最關鍵的地方失明。能做的是把「看不見」本身變成訊號，例如追蹤新編目卻無根數的物體、同一編號根數的突然跳動、以及與已知試驗航天器同批的新物體，並把這些和報導、盟友通報交叉比對。",
+        "PRC TEST SPACECRAFT 4 がロイターの言う兵器だとは限らないが、示している能力は継続的に追う価値がある。長期間軌道にとどまり、離れては戻る子物体を伴い、さらにカタログ化後に軌道が公開されなくなった物体がある。公開データが最後に教えてくれるのは、多くの場合「何をしたか」ではなく「どこから見えなくなるか」である。\n\n"
+        "台湾にとってこれは、公開 TLE だけに頼ると最も重要なところで見えなくなるという警告である。できることは「見えないこと」自体を兆候にすることだ。たとえば、新たにカタログ化されたのに要素がない物体、同じ番号の要素の突然の跳び、既知の試験宇宙機と同じ打ち上げの新しい物体を追跡し、報道や同盟国からの通報と照合する。",
+        "PRC TEST SPACECRAFT 4 may not be the weapon Reuters described, but the capabilities it shows are worth tracking: a long stay in orbit, a sub-object that leaves and returns, and an object whose orbit stopped being published once it was catalogued. What public data finally tell us is often not \"what it did\" but \"where we stop being able to see\".\n\n"
+        "For Taiwan, this is a reminder that relying on public TLEs alone goes blind exactly where it matters most. What can be done is to treat \"not visible\" as a signal in itself — tracking newly catalogued objects with no elements, sudden jumps in one number's elements, and new objects from the same launch as a known test vehicle — and cross-checking these against reporting and allied notifications.",
+    ))
+    st.caption(T3(
+        f"外部來源：新華社／China Daily（{S['chinadaily']}）、AeroTime（{S['aerotime']}）、South China Morning Post（{S['scmp']}）、Wikipedia（{S['wiki']}）、Reuters（{S['reuters']}）。軌道資料：Space-Track 公開 TLE（GP 歷史）與 SATCAT（2026-12-04 分析）。",
+        f"外部ソース：新華社／China Daily（{S['chinadaily']}）、AeroTime（{S['aerotime']}）、South China Morning Post（{S['scmp']}）、Wikipedia（{S['wiki']}）、Reuters（{S['reuters']}）。軌道データ：Space-Track 公開 TLE（GP 履歴）と SATCAT（2026-12-04 分析）。",
+        f"External sources: Xinhua/China Daily ({S['chinadaily']}), AeroTime ({S['aerotime']}), South China Morning Post ({S['scmp']}), Wikipedia ({S['wiki']}), Reuters ({S['reuters']}). Orbit data: public Space-Track TLEs (GP history) and SATCAT (analysis of 4 Dec 2026).",
+    ))
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 # StoryMap 獨立進入點（2026-09-10 新增）：網址帶 ?mode=storymap（可選 &case=case3..case7）
@@ -15257,7 +15469,7 @@ if "app_mode_v" not in st.session_state and _qp.get("mode") in ("tool", "storyma
 if "storymap_case" not in st.session_state and _qp.get("case") in (
         "case3", "case4", "case5", "case6", "case7", "case8", "case9", "case10", "case1", "case2",
         "case11", "case12", "case13", "case14", "case15", "case16", "case17", "case18", "case19", "case20",
-        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34", "case35"):
+        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34", "case35", "case36"):
     st.session_state["storymap_case"] = _qp.get("case")
     st.session_state.setdefault("app_mode_v", "storymap")
 
@@ -15377,6 +15589,8 @@ if st.session_state.get("app_mode_v") == "storymap":
         render_storymap_case34()
     elif _case == "case35":
         render_storymap_case35()
+    elif _case == "case36":
+        render_storymap_case36()
     else:
         render_storymap_landing()
     st.stop()
