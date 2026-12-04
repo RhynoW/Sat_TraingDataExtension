@@ -9,8 +9,9 @@
 - 線上專書中文：https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=book&ch=20
 - 線上專書英文：https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=book&lang=en&ch=20
 - StoryMap Case 33：https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case33
+- StoryMap Case 35（延伸案例，2026-12-04 新增）：https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case35
 
-內容依據：全部取自第 20 章 v1.4 正文與本章外部事件來源，未新增事實。
+內容依據：全部取自第 20 章 v1.4 正文與本章外部事件來源，未新增事實；Case 35 延伸案例的說明取自 StoryMap Case 35 頁面。
 
 ---
 
@@ -47,6 +48,10 @@ https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=book&ch=20
 
 🔗 互動案例 Case 33 更新：新增 SupGP 與 Space-Track TLE 公開資料實測（繁中／English／日本語）
 https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case33
+
+🛰️ 延伸案例 Case 35：COSMOS 2612 貼近 ICEYE-X36，第二次 RPO 要來了嗎？
+同樣用公開 TLE，還原俄羅斯軍事衛星花約五個月貼近一顆商用雷達衛星的過程：5 月改到同一軌道面、9 月底調相、10 月 16–18 日共位約兩天，之後停在幾百公里外伴飛。
+https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case35
 
 #太空態勢感知 #SpaceSituationalAwareness #低軌衛星 #Starlink #通訊韌性 #太空碎片 #國家安全 #台灣太空
 
@@ -86,6 +91,10 @@ https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=book&lang=en&
 
 🔗 Interactive Case 33, updated: now with a public-data check against SupGP and Space-Track TLEs (Traditional Chinese / English / Japanese)
 https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case33&lang=en
+
+🛰️ Related Case 35: COSMOS 2612 shadows ICEYE-X36. Is a second RPO coming?
+Also built on public TLEs, it reconstructs how a Russian military satellite spent about five months closing in on a commercial radar satellite: a plane change in May, phasing from late September, about two days co-located on 16–18 October, then shadowing from a few hundred kilometers.
+https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case35&lang=en
 
 The English edition is an AI-assisted translation; the Traditional Chinese original prevails.
 
