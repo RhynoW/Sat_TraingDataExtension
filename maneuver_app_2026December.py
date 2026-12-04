@@ -285,6 +285,12 @@ L: dict[str, dict[str, str]] = {
     "storymap_case32_card_desc": {"zh": "從 Orbital Watch 的單向非機密簡報，到 JCO 發布的 NOTSO、邀請制可含機密的 CIC，以及付費會員制的 Space ISAC——比較四者的參與門檻、資訊等級與角色，並說明 TraCSS 與它們的差異、機密共享的制度難題，以及公開 TLE 機動偵測在「非機密早期預警」層的位置與限制。",
                                   "ja": "Orbital Watch の一方向の非機密ブリーフから、JCO が出す NOTSO、招待制で機密を含みうる CIC、有料会員制の Space ISAC まで——4 つの参加条件・情報区分・役割を比べ、TraCSS との違い、機密共有の制度的課題、そして公開 TLE による機動検出が「非機密の早期警戒」層で占める位置と限界を説明する。",
                                   "en": "From Orbital Watch's one-way unclassified briefings to JCO's NOTSOs, the invitation-only and possibly classified CIC, and the paid-membership Space ISAC — comparing entry bars, classification levels and roles, how TraCSS differs, the institutional hurdles of classified sharing, and where public-TLE maneuver detection fits (and falls short) in the unclassified early-warning layer."},
+    "storymap_case35_card_title": {"zh": "案例三十五：COSMOS 2612——俄羅斯軍事衛星貼近 ICEYE-X36 雷達衛星，第二次 RPO 要來了嗎？",
+                                   "ja": "事例三十五：COSMOS 2612——ロシア軍事衛星が ICEYE-X36 レーダー衛星に接近、2回目の RPO は来るのか？",
+                                   "en": "Case 35: COSMOS 2612 — A Russian Military Satellite Shadows the ICEYE-X36 Radar Satellite. Is a Second RPO Coming?"},
+    "storymap_case35_card_desc": {"zh": "2026 年 10 月 16–18 日，俄羅斯國防部的 COSMOS 2612 在未經同意下與美國註冊的商用雷達衛星 ICEYE-X36 共位約兩天，美方在聯合國稱其行為看起來符合在軌武器操作。公開 TLE 顯示它從 5 月就改到同一軌道面、9 月底調相，ICEYE-X36 全程沒有機動；之後它停在後方約 480–690 km 伴飛，11-11、11-27 又兩次修正。第二次 RPO 要來了嗎？",
+                                  "ja": "2026年10月16〜18日、ロシア国防省の COSMOS 2612 は同意なしに米国登録の商用レーダー衛星 ICEYE-X36 と約2日間共位し、米国は国連でその行動が軌道上兵器の運用と整合的に見えると述べた。公開 TLE では、5月に同じ軌道面へ移り、9月末に位相を調整しており、ICEYE-X36 は一度も機動していない。その後は後方約480〜690 km で随伴し、11-11 と 11-27 に2回修正した。2回目の RPO は来るのか。",
+                                  "en": "On 16–18 October 2026, Russia's Ministry of Defense satellite COSMOS 2612 co-located for about two days with the US-registered commercial radar satellite ICEYE-X36 without consent, and the US told the UN its behavior appeared consistent with an on-orbit weapons operation. Public TLEs show it moved into the same plane in May and phased from late September, while ICEYE-X36 never maneuvered; it has since trailed 480–690 km behind, correcting twice on 11 and 27 November. Is a second RPO coming?"},
     "storymap_case34_card_title": {"zh": "案例三十四：SHIYAN 32-02——曾釋放子衛星的中國實驗衛星，與路透社報導的太空武器測試",
                                    "ja": "事例三十四：SHIYAN 32-02——子衛星を放出した中国の実験衛星と、ロイターが報じた宇宙兵器試験",
                                    "en": "Case 34: SHIYAN 32-02 — A Chinese Experimental Satellite That Released a Sub-Satellite, and Reuters' Space-Weapon Report"},
@@ -1937,7 +1943,7 @@ def render_storymap_landing():
             st.session_state["storymap_case"] = "case13"
             st.rerun()
 
-    for _n in range(14, 35):
+    for _n in range(14, 36):
         _card = st.container(border=True)
         with _card:
             st.subheader(t(f"storymap_case{_n}_card_title"))
@@ -15021,6 +15027,264 @@ def render_storymap_case34():
     ))
 
 
+# --- render_storymap_case35 ---
+_CASE35_SRC = {
+    "prev": "https://lnkd.in/eFgpjFsK",
+    "arxiv": "https://arxiv.org/abs/2611.29531",
+    "milcom": "https://www.military.com/us-says-russian-military-satellites-approach-to-an-american-spacecraft-looked-like-a-weapons-operation-us",
+    "gizmodo": "https://gizmodo.com/russian-military-satellite-plays-risky-cat-and-mouse-game-with-commercial-spacecraft-2000828229",
+    "aerotime": "https://www.aerotime.aero/articles/russian-satellite-cosmos-2612-iceye-x36-close-approach",
+    "twz": "https://www.twz.com/news-features/russias-satellite-unprecedented-shadowing-of-a-very-particular-radar-imaging-satellite-is-a-big-deal",
+}
+# 2026-05-01 起每日最近距離（km；SGP4、每 20 分鐘取樣、各取當時最新 TLE；低於 1 km 以 1.0 表示，TLE 無法分辨）
+_CASE35_DMIN_T0 = "2026-05-01"
+_CASE35_DMIN = [4268.3, 4169.0, 4065.5, 3961.5, 3864.3, 3770.8, 3671.0, 3578.2, 3482.7, 3390.7, 3305.6, 3220.5, 3133.3, 3053.2, 2975.0, 2896.7, 2831.0, 2769.4, 2702.4, 2643.0, 2590.2, 2529.9, 2477.1, 2425.0, 2374.0, 2329.2, 2282.6, 2233.0, 2188.0, 2142.8, 2093.1, 2049.1, 2006.5, 1960.1, 1919.6, 1881.8, 1839.7, 1804.5, 1767.5, 1735.3, 1708.5, 1678.2, 1650.8, 1627.4, 1600.3, 1576.5, 1557.0, 1535.6, 1518.0, 1504.0, 1489.5, 1479.1, 1471.4, 1464.8, 1461.9, 1460.6, 1460.3, 1462.0, 1464.9, 1468.6, 1475.3, 1481.4, 1488.3, 1499.3, 1508.9, 1518.8, 1533.8, 1547.7, 1565.5, 1587.6, 1608.2, 1635.0, 1665.3, 1694.4, 1730.3, 1768.5, 1805.2, 1848.6, 1892.8, 1936.9, 1987.8, 2040.1, 2093.9, 2150.3, 2205.9, 2266.0, 2327.2, 2388.7, 2456.6, 2522.4, 2590.4, 2663.2, 2731.2, 2803.7, 2880.4, 2955.9, 3034.0, 3108.5, 3186.3, 3265.3, 3340.8, 3421.0, 3500.1, 3578.0, 3661.1, 3741.4, 3822.2, 3908.2, 3993.2, 4079.8, 4165.0, 4248.4, 4337.9, 4425.3, 4511.2, 4603.8, 4692.7, 4781.3, 4877.2, 4968.7, 5060.6, 5161.0, 5260.5, 5360.7, 5460.5, 5554.8, 5655.4, 5755.4, 5849.6, 5950.6, 6050.3, 6146.1, 6248.9, 6350.2, 6448.3, 6553.4, 6660.6, 6765.0, 6872.7, 6973.1, 7079.0, 7185.9, 7286.4, 7391.8, 7496.5, 7597.1, 7702.5, 7806.1, 7908.6, 8016.5, 8127.8, 8236.0, 8343.1, 11367.9, 13060.9, 9371.0, 3537.6, 71.4, 3205.6, 9120.4, 12950.1, 11575.4, 6678.8, 251.1, 75.2, 453.9, 426.7, 108.1, 1.0, 1.0, 1.0, 174.3, 477.1, 475.0, 475.1, 475.5, 477.2, 480.5, 484.0, 488.6, 494.2, 500.4, 507.7, 515.5, 524.7, 534.2, 545.4, 557.9, 570.4, 584.4, 599.6, 616.7, 637.1, 658.5, 680.4, 666.0, 654.0, 644.8, 635.1, 628.4, 623.0, 618.9, 616.9, 616.3, 616.2, 617.1, 619.1, 621.7, 625.9, 630.4, 620.1, 594.0, 570.5, 548.6, 526.6, 506.7, 486.3, 476.7]
+# 2026-10-13 起每日距離中位數（km）
+_CASE35_MED_T0 = "2026-10-13"
+_CASE35_MED = [467.6, 439.7, 413.2, 12.5, 1.4, 8.7, 356.5, 481.9, 478.4, 477.5, 478.5, 480.9, 484.3, 488.6, 493.7, 499.8, 506.6, 514.1, 522.5, 531.7, 542.2, 554.3, 566.0, 580.6, 593.9, 610.8, 629.5, 650.2, 674.1, 690.2, 675.9, 664.1, 652.0, 643.0, 635.3, 629.2, 624.9, 621.9, 620.7, 620.9, 622.4, 624.5, 628.0, 632.1, 637.1, 638.0, 610.4, 585.9, 562.3, 540.8, 519.4, 499.5, 483.9]
+# 2026-09-20 起每日平均高度中位數（半長軸減地球半徑，km；無 TLE 的日子為 None）；來源：Space-Track 公開 TLE
+_CASE35_ALT_T0 = "2026-09-20"
+_CASE35_ALT = {
+    "COSMOS 2612": [544.3, 544.3, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 575.2, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.6, 590.6, 590.6, 542.8, 542.8, 542.8, 540.5, 542.8, 542.9, 543.0, 545.3, 542.8, 542.8, 542.8, 542.8, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.5, 542.5, 542.2, 542.2, 542.2, 542.1, 542.1, 542.1, 542.1, 542.1, 542.1, 542.1, 542.0, 542.0, 542.0, 542.0, 542.0, 542.0, 541.8, 541.8, None, 541.7, 541.7, 541.7, 541.7],
+    "ICEYE-X36": [543.4, 543.4, 543.4, 543.4, 543.3, 543.3, 543.3, 543.3, 543.3, 543.2, 543.2, 543.2, 543.2, 543.2, 543.2, 543.2, 543.1, 543.1, 543.1, 543.1, 543.1, 543.0, 543.0, 543.0, 542.9, 542.9, 542.9, 542.9, 542.8, 542.8, 542.8, 542.8, 542.8, 542.7, 542.7, 542.7, 542.7, 542.7, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.5, 542.5, 542.5, 542.5, 542.4, 542.4, 542.4, 542.3, 542.3, 542.3, 542.2, 542.2, 542.2, 542.2, 542.1, 542.1, 542.1, 542.1, 542.0, 542.0, 542.0, 542.0, 542.0, 542.0, 541.9, 541.9, 541.9, 541.9, 541.9, 541.9, 541.8],
+}
+
+
+def render_storymap_case35():
+    if st.button(t("storymap_back"), key="back_from_case35"):
+        st.session_state["storymap_case"] = None
+        st.rerun()
+    S = _CASE35_SRC
+
+    st.title(T3(
+        "案例三十五：COSMOS 2612——俄羅斯軍事衛星貼近 ICEYE-X36 雷達衛星，第二次 RPO 要來了嗎？",
+        "事例三十五：COSMOS 2612——ロシア軍事衛星が ICEYE-X36 レーダー衛星に接近、2回目の RPO は来るのか？",
+        "Case 35: COSMOS 2612 — A Russian Military Satellite Shadows the ICEYE-X36 Radar Satellite. Is a Second RPO Coming?",
+    ))
+    st.subheader(T3(
+        "2026 年 10 月中旬，俄羅斯國防部的 COSMOS 2612 在未經同意下貼近美國註冊的商用雷達衛星 ICEYE-X36，之後一直留在幾百公里外，還做了兩次修正機動。公開 TLE 能把這半年的布局還原到什麼程度？",
+        "2026年10月中旬、ロシア国防省の COSMOS 2612 は同意なしに米国登録の商用レーダー衛星 ICEYE-X36 に接近し、その後も数百 km の距離にとどまり、2回の修正機動を行った。公開 TLE でこの半年の布石をどこまで再現できるか。",
+        "In mid-October 2026, Russia's Ministry of Defense satellite COSMOS 2612 closed in on the US-registered commercial radar satellite ICEYE-X36 without consent, then stayed a few hundred kilometers away and made two corrective maneuvers. How much of this six-month setup can public TLEs reconstruct?",
+    ))
+    st.warning(T3(
+        "**先講結論**：公開 TLE 清楚顯示 COSMOS 2612 從 5 月起就為這次接近做準備：先改軌道面，9 月底再調相位，10 月 16–18 日與 ICEYE-X36 在 TLE 精度內共位約兩天，ICEYE-X36 全程沒有機動。10 月 20 日後它停在後方約 480–690 km 伴飛，11-11、11-27 兩次小機動讓距離不再拉大。目前照軌道推算，比較像維持伴飛而不是第二次 RPO；但這是本頁推論，它隨時可以再機動。它的任務與意圖，公開資料都看不到。",
+        "**結論から**：公開 TLE は、COSMOS 2612 が5月からこの接近に備えていたことをはっきり示している。まず軌道面を変え、9月末に位相を調整し、10月16〜18日には TLE の精度内で ICEYE-X36 と約2日間共位した。ICEYE-X36 は一度も機動していない。10月20日以降は後方約480〜690 km で随伴し、11-11 と 11-27 の小さな機動で距離が開かないようにしている。現在の軌道から推算すると、2回目の RPO というより随伴の維持に近いが、これは本ページの推論で、いつでも再び機動しうる。任務と意図は公開データでは見えない。",
+        "**Bottom line first**: public TLEs clearly show COSMOS 2612 preparing for this approach since May — first a plane change, then phasing from late September — and co-located with ICEYE-X36 within TLE accuracy for about two days on 16–18 October; ICEYE-X36 never maneuvered. Since 20 October it has trailed about 480–690 km behind, with small maneuvers on 11 and 27 November keeping the gap from growing. Extrapolating the current orbits, this looks more like sustained shadowing than a second RPO — but that is this page's inference, and it can maneuver again at any time. Its mission and intent are not visible in public data.",
+    ))
+
+    st.info(T3(
+        "**本頁引用來源說明**\n"
+        f"- **業界 SSA 貼文**：作者提供的一則 LinkedIn 貼文〈COSMOS 2612 is still sticking close to ICEYE X36. Is a second RPO on the way?〉，該貼文所引的前一篇 RPO 報導見[連結]({S['prev']})。本頁的提問（第二次 RPO？）與 10-17、10-19、10-20、11-11、11-27 五個時間點的描述出自這則貼文；作者未提供貼文本身的網址與發文單位，本頁不具名。\n"
+        f"- **新聞與研究**：[Military.com]({S['milcom']})（2026-11-19；美方在聯合國的發言、COMSPOC 與 LeoLabs 的數字、ICEYE 回應）、[Gizmodo]({S['gizmodo']})（2026-10-20）、[AeroTime]({S['aerotime']})（2026-10-19）、[The War Zone]({S['twz']})（2026-10-19），以及 arXiv 預印本 [2611.29531]({S['arxiv']})（2026-11-22，未經同儕審查）。①與④中的距離、引述與各方回應出自這些來源。\n"
+        "- **本專案分析**：②～⑤的機動時刻、高度、軌道面夾角、每日距離、Δv 估算與後續推算，是本專案以 Space-Track 公開 TLE（GP 歷史）與 SATCAT 獨立計算的結果，不是上述來源的說法。",
+        "**本ページの引用元**\n"
+        f"- **業界 SSA の投稿**：著者が提供した LinkedIn の投稿「COSMOS 2612 is still sticking close to ICEYE X36. Is a second RPO on the way?」。同投稿が引用する前回の RPO 報告は[リンク]({S['prev']})。本ページの問い（2回目の RPO？）と、10-17、10-19、10-20、11-11、11-27 の5つの時点の記述はこの投稿による。著者は投稿自体の URL と発信元を示していないため、本ページでは名前を挙げない。\n"
+        f"- **報道と研究**：[Military.com]({S['milcom']})（2026-11-19。国連での米国の発言、COMSPOC と LeoLabs の数値、ICEYE の回答）、[Gizmodo]({S['gizmodo']})（2026-10-20）、[AeroTime]({S['aerotime']})（2026-10-19）、[The War Zone]({S['twz']})（2026-10-19）、arXiv プレプリント [2611.29531]({S['arxiv']})（2026-11-22、査読前）。①と④の距離、引用、各方面の反応はこれらによる。\n"
+        "- **本プロジェクトの分析**：②〜⑤の機動時刻、高度、軌道面の角度差、日ごとの距離、Δv の見積もりと今後の推算は、Space-Track の公開 TLE（GP 履歴）と SATCAT による本プロジェクトの独自計算であり、上記の情報源の主張ではない。",
+        "**Sources used on this page**\n"
+        f"- **Industry SSA post**: a LinkedIn post supplied by the author, \"COSMOS 2612 is still sticking close to ICEYE X36. Is a second RPO on the way?\"; the earlier RPO report it cites is [here]({S['prev']}). This page's question (a second RPO?) and the five dates 17 Oct, 19 Oct, 20 Oct, 11 Nov and 27 Nov come from that post; the author did not supply the post's own URL or publisher, so this page does not name it.\n"
+        f"- **News and research**: [Military.com]({S['milcom']}) (19 Nov 2026; the US statement at the UN, COMSPOC and LeoLabs figures, ICEYE's responses), [Gizmodo]({S['gizmodo']}) (20 Oct 2026), [AeroTime]({S['aerotime']}) (19 Oct 2026), [The War Zone]({S['twz']}) (19 Oct 2026), and the arXiv preprint [2611.29531]({S['arxiv']}) (22 Nov 2026, not peer reviewed). Distances, quotes and responses in ① and ④ come from these.\n"
+        "- **This project's analysis**: the maneuver times, altitudes, plane angles, daily distances, Δv estimates and projections in ②–⑤ were computed independently by this project from public Space-Track TLEs (GP history) and SATCAT; they are not claims by the sources above.",
+    ))
+
+    # ── ① 發生了什麼 ─────────────────────────────────────────────────────────
+    st.header(T3("① 發生了什麼", "① 何が起きたのか", "① What happened"))
+    _case32_table(
+        [("項目", "項目", "Item"), ("內容", "内容", "Details"), ("出處", "出典", "Source")],
+        [[("兩顆衛星", "2機の衛星", "The two satellites"),
+          ("COSMOS 2612（NORAD 68762）：俄羅斯國防部衛星，2026 年 4 月與 COSMOS 2609–2614 同箭自普列謝茨克發射。ICEYE-X36（NORAD 59103）：ICEYE US 營運、美國註冊的約 90 kg 合成孔徑雷達衛星，2024 年發射。兩者都在約 540 km、傾角約 97.86° 的太陽同步軌道。",
+           "COSMOS 2612（NORAD 68762）：ロシア国防省の衛星。2026年4月に COSMOS 2609〜2614 とともにプレセツクから打ち上げ。ICEYE-X36（NORAD 59103）：ICEYE US が運用する米国登録の約90 kg の合成開口レーダー衛星、2024年打ち上げ。両機とも高度約540 km、傾斜角約97.86°の太陽同期軌道。",
+           "COSMOS 2612 (NORAD 68762): a Russian Ministry of Defense satellite launched from Plesetsk in April 2026 with COSMOS 2609–2614. ICEYE-X36 (NORAD 59103): a ~90 kg US-registered synthetic-aperture-radar satellite operated by ICEYE US, launched in 2024. Both fly sun-synchronous orbits at about 540 km and 97.86°."),
+          ("Space-Track SATCAT；AeroTime；Gizmodo", "Space-Track SATCAT、AeroTime、Gizmodo", "Space-Track SATCAT; AeroTime; Gizmodo")],
+         [("最近距離", "最接近距離", "Closest distance"),
+          ("各方估計不一：COMSPOC 模擬約 60 m（最大不確定度約 950 m）；LeoLabs 高信心約 500 m；arXiv 預印本為 10-18 06:33 UTC、95% 信賴下低於 0.79 km；另有網站稱 26 m。",
+           "推定は一致しない。COMSPOC のモデルでは約60 m（最大不確かさ約950 m）、LeoLabs は高い確度で約500 m、arXiv プレプリントは 10-18 06:33 UTC に95%で0.79 km 未満、26 m とするサイトもある。",
+           "Estimates differ: COMSPOC modeled about 60 m (maximum uncertainty about 950 m); LeoLabs, with high confidence, about 500 m; the arXiv preprint, below 0.79 km at 95% on 18 Oct 06:33 UTC; one website claimed 26 m."),
+          ("Military.com；arXiv；TWZ", "Military.com、arXiv、TWZ", "Military.com; arXiv; TWZ")],
+         [("ICEYE-X36 有沒有閃避", "ICEYE-X36 は回避したか", "Did ICEYE-X36 move?"),
+          ("沒有。COMSPOC：「ICEYE-X36 did not maneuver.」LeoLabs 也表示沒有跡象顯示它因此機動；ICEYE 未說明原因。",
+           "していない。COMSPOC は「ICEYE-X36 did not maneuver.」とし、LeoLabs もこの件で機動した兆候はないとした。ICEYE は理由を説明していない。",
+           "No. COMSPOC: \"ICEYE-X36 did not maneuver.\" LeoLabs also saw no sign it maneuvered as a result; ICEYE did not say why."),
+          ("Military.com", "Military.com", "Military.com")],
+         [("美方說法", "米国の発言", "US statement"),
+          ("美國駐裁軍談判會議代表團資深顧問 Brian Hardesty 10-21 在聯大第一委員會說，COSMOS 2612「刻意機動到危險地接近一顆商用衛星」，其行為「appear consistent with an on-orbit weapons operation」；他未點名 ICEYE。俄方稱指控無根據、其太空活動是和平的。",
+           "米国軍縮会議代表団の上級顧問 Brian Hardesty は 10-21 の国連総会第一委員会で、COSMOS 2612 が「意図的に商用衛星へ危険なほど接近した」とし、その行動は「appear consistent with an on-orbit weapons operation」と述べた。ICEYE の名は挙げていない。ロシア側は根拠がなく、自国の宇宙活動は平和的だと反論した。",
+           "Brian Hardesty, senior adviser to the US delegation to the Conference on Disarmament, told the UN First Committee on 21 Oct that COSMOS 2612 was \"intentionally maneuvering dangerously close to a commercial satellite\" and that these behaviors \"appear consistent with an on-orbit weapons operation\"; he did not name ICEYE. Russia called the accusation unfounded and its space activities peaceful."),
+          ("Military.com", "Military.com", "Military.com")],
+         [("與烏克蘭的關係", "ウクライナとの関係", "Link to Ukraine"),
+          ("ICEYE 公司向烏克蘭軍方提供雷達影像；X36 是否用於烏克蘭，ICEYE 未證實，報導多以「據信」描述。",
+           "ICEYE 社はウクライナ軍にレーダー画像を提供している。X36 がウクライナ向けかどうかは ICEYE は認めておらず、報道の多くは「とみられる」と表現している。",
+           "ICEYE supplies radar imagery to Ukraine's military; whether X36 serves Ukraine has not been confirmed by ICEYE, and reports describe it as \"believed\"."),
+          ("Military.com；Gizmodo；AeroTime", "Military.com、Gizmodo、AeroTime", "Military.com; Gizmodo; AeroTime")]],
+    )
+
+    # ── ② 半年的布局 ─────────────────────────────────────────────────────────
+    st.header(T3("② 半年的布局：本專案從公開 TLE 找到的機動", "② 半年の布石：公開 TLE から本プロジェクトが見つけた機動", "② Six months of setup: maneuvers this project found in public TLEs"))
+    _case32_table(
+        [("時間（UTC，介於兩筆 TLE 之間）", "時刻（UTC、2つの TLE の間）", "Time (UTC, between two TLEs)"), ("變化", "変化", "Change"), ("粗估 Δv", "Δv の概算", "Rough Δv")],
+        [[("05-15 17:11 → 05-16 17:05", "05-15 17:11 → 05-16 17:05", "15 May 17:11 → 16 May 17:05"),
+          ("分兩次把傾角從 96.96° 改到 97.85°，與 ICEYE-X36 的軌道面夾角由約 0.9° 降到 0.02°（同批 COSMOS 2610、2613 也在 5 月改到相近的軌道面）",
+           "2回に分けて傾斜角を 96.96° から 97.85° に変更し、ICEYE-X36 との軌道面の角度差は約0.9°から0.02°に（同じ打ち上げの COSMOS 2610、2613 も5月に近い軌道面へ移った）",
+           "Inclination changed from 96.96° to 97.85° in two steps, cutting the plane angle to ICEYE-X36 from about 0.9° to 0.02° (siblings COSMOS 2610 and 2613 also moved to nearby planes in May)"),
+          ("約 118 m/s", "約118 m/s", "about 118 m/s")],
+         [("09-30 05:09 → 09-30 16:22", "09-30 05:09 → 09-30 16:22", "30 Sep 05:09 → 30 Sep 16:22"),
+          ("兩次點火抬升約 47 km（544→591 km），在較高、較慢的軌道上漂移 12 天調整相位", "2回の噴射で約47 km 上昇（544→591 km）し、より高く遅い軌道で12日間漂流して位相を調整", "Two burns raise it about 47 km (544→591 km), drifting 12 days in a higher, slower orbit to adjust phase"),
+          ("約 26 m/s", "約26 m/s", "about 26 m/s")],
+         [("10-07", "10-07", "7 Oct"),
+          ("傾角微調 +0.03°", "傾斜角を +0.03° 微調整", "Inclination trimmed by +0.03°"),
+          ("約 4 m/s", "約4 m/s", "about 4 m/s")],
+         [("10-11 22:43 → 10-12 22:39", "10-11 22:43 → 10-12 22:39", "11 Oct 22:43 → 12 Oct 22:39"),
+          ("降回約 543 km 並修正傾角，停在 ICEYE-X36 後方約 470 km、軌道面夾角 0.00°", "約543 km に下げて傾斜角も修正し、ICEYE-X36 の後方約470 km、軌道面の角度差 0.00° に", "Drops back to about 543 km and corrects inclination, ending about 470 km behind ICEYE-X36 with a 0.00° plane angle"),
+          ("約 26–33 m/s", "約26〜33 m/s", "about 26–33 m/s")],
+         [("10-15、10-16、10-18、10-20", "10-15、10-16、10-18、10-20", "15, 16, 18 and 20 Oct"),
+          ("各升或降約 2.3–2.5 km：追近、煞車、離開、停住（見③）", "それぞれ約2.3〜2.5 km の上昇・下降：接近、制動、離脱、停止（③参照）", "Each a climb or drop of about 2.3–2.5 km: close in, brake, leave, stop (see ③)"),
+          ("合計約 5 m/s", "合計約5 m/s", "about 5 m/s in total")],
+         [("11-11、11-27", "11-11、11-27", "11 and 27 Nov"),
+          ("各降約 0.3、0.23 km，讓距離由變大轉為縮小（見④）", "それぞれ約0.3 km、0.23 km 下げ、距離の拡大を縮小に転じる（④参照）", "Drops of about 0.3 and 0.23 km that turn a widening gap into a closing one (see ④)"),
+          ("各約 0.1–0.2 m/s", "各約0.1〜0.2 m/s", "about 0.1–0.2 m/s each")]],
+    )
+    _d = pd.date_range(_CASE35_ALT_T0, periods=len(_CASE35_ALT["COSMOS 2612"]), freq="D")
+    _fig = go.Figure()
+    for _name, _vals in _CASE35_ALT.items():
+        _fig.add_trace(go.Scatter(x=_d, y=_vals, mode="lines", name=_name, line=dict(width=2), connectgaps=True))
+    _fig.update_layout(height=340, margin=dict(l=10, r=10, t=40, b=10),
+                       title=T3("兩顆的平均高度（2026-09-20 至 12-04）：9-30 至 10-12 的抬升就是調相",
+                                "2機の平均高度（2026-09-20〜12-04）：9-30〜10-12 の上昇が位相調整",
+                                "Mean altitude of the two (20 Sep – 4 Dec 2026): the climb from 30 Sep to 12 Oct is the phasing"),
+                       yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"), legend=dict(orientation="h", y=-0.2))
+    st.plotly_chart(_fig, use_container_width=True)
+    st.markdown(T3(
+        "本專案估計自發射以來累計 Δv 約 185 m/s，與 arXiv 預印本估計到 10 月底「至少 174–180 m/s」相近。5 月的改軌道面占了約三分之二。AeroTime 引述 Integrity ISR 估計 9-30 起兩週的調相約 57 m/s，也與本頁的 26＋4＋26–33 m/s 相符。",
+        "本プロジェクトの推定では、打ち上げ以来の累積 Δv は約185 m/s で、arXiv プレプリントの10月末までの「少なくとも174〜180 m/s」と近い。5月の軌道面変更がその約3分の2を占める。AeroTime が引用した Integrity ISR の推定（9-30 からの2週間の位相調整で約57 m/s）も、本ページの 26＋4＋26〜33 m/s と合う。",
+        "This project estimates a cumulative Δv of about 185 m/s since launch, close to the arXiv preprint's \"at least 174–180 m/s\" through late October; the May plane change accounts for about two-thirds. Integrity ISR's estimate, cited by AeroTime, of about 57 m/s for the two weeks of phasing from 30 Sep also matches this page's 26 + 4 + 26–33 m/s.",
+    ))
+
+    # ── ③ RPO 本身 ───────────────────────────────────────────────────────────
+    st.header(T3("③ 10-15 至 10-20：RPO 本身", "③ 10-15〜10-20：RPO そのもの", "③ 15–20 October: the RPO itself"))
+    _case32_table(
+        [("時間（UTC）", "時刻（UTC）", "Time (UTC)"), ("TLE 上看到的", "TLE に見えること", "What TLEs show"), ("業界貼文的描述", "業界投稿の記述", "Industry post")],
+        [[("10-15 15:56 前", "10-15 15:56 以前", "Before 15 Oct 15:56"),
+          ("降約 2.3 km，從後方約 410 km 開始追近", "約2.3 km 下げ、後方約410 km から接近開始", "Drops about 2.3 km and starts closing from about 410 km behind"),
+          ("—", "—", "—")],
+         [("10-16 14:14 前", "10-16 14:14 以前", "Before 16 Oct 14:14"),
+          ("升回約 2.3 km 煞車，距離剩數公里", "約2.3 km 上げて制動、距離は数 km に", "Climbs back about 2.3 km to brake, a few km apart"),
+          ("17 Oct：第一次 RPO 開始", "17 Oct：最初の RPO が始まる", "17 Oct: the first RPO begins")],
+         [("10-16 至 10-18", "10-16〜10-18", "16–18 Oct"),
+          ("在 TLE 精度內共位約兩天；本專案算出的最近時刻為 10-18 06:33，與 arXiv 預印本一致", "TLE の精度内で約2日間共位。本プロジェクトが求めた最接近時刻は 10-18 06:33 で、arXiv プレプリントと一致", "Co-located within TLE accuracy for about two days; this project's closest time, 18 Oct 06:33, matches the arXiv preprint"),
+          ("—", "—", "—")],
+         [("10-18 23:34 前", "10-18 23:34 以前", "Before 18 Oct 23:34"),
+          ("升約 2.3 km，往後漂離", "約2.3 km 上げて後方へ離れる", "Climbs about 2.3 km and drifts back"),
+          ("19 Oct：開始遠離", "19 Oct：離れ始める", "19 Oct: starts to drift away")],
+         [("10-20 07:26 前", "10-20 07:26 以前", "Before 20 Oct 07:26"),
+          ("降約 2.5 km 停住，停在後方約 477–482 km", "約2.5 km 下げて停止、後方約477〜482 km", "Drops about 2.5 km to stop, about 477–482 km behind"),
+          ("20 Oct：停在約 500 km", "20 Oct：約500 km で落ち着く", "20 Oct: settles about 500 km away")]],
+    )
+    st.caption(T3(
+        "TLE 位置誤差約為公里級；「共位」只表示公開 TLE 無法分辨兩者的距離，不代表本專案能確認幾十或幾百公尺的數字。",
+        "TLE の位置誤差は km 級である。「共位」とは公開 TLE では両者の距離を区別できないという意味で、本プロジェクトが数十〜数百 m の数値を確認できるわけではない。",
+        "TLE position errors are on the order of a kilometer; \"co-located\" only means public TLEs cannot resolve the distance between the two, not that this project can confirm figures of tens or hundreds of meters.",
+    ))
+
+    # ── ④ 10-20 之後：伴飛 ───────────────────────────────────────────────────
+    st.header(T3("④ 10-20 之後：停在幾百公里外伴飛", "④ 10-20 以降：数百 km 先で随伴", "④ After 20 October: shadowing from a few hundred kilometers"))
+    _d2 = pd.date_range(_CASE35_DMIN_T0, periods=len(_CASE35_DMIN), freq="D")
+    _fig2 = go.Figure()
+    _fig2.add_trace(go.Scatter(x=_d2, y=_CASE35_DMIN, mode="lines", name=T3("每日最近距離", "1日ごとの最接近距離", "Daily closest distance"), line=dict(width=2)))
+    for _x, _lab in [("2026-05-16", "05-16"), ("2026-09-30", "09-30"), ("2026-10-18", "10-18"), ("2026-11-11", "11-11"), ("2026-11-27", "11-27")]:
+        _fig2.add_vline(x=pd.Timestamp(_x).timestamp() * 1000, line_dash="dot", line_color="gray", annotation_text=_lab, annotation_position="top")
+    _fig2.update_yaxes(type="log", title_text=T3("距離（km，對數尺度）", "距離（km、対数）", "Distance (km, log scale)"))
+    _fig2.update_layout(height=380, margin=dict(l=10, r=10, t=60, b=10), showlegend=False,
+                        title=T3("COSMOS 2612 與 ICEYE-X36 的每日最近距離（2026-05-01 至 12-04）；虛線為機動日，低於 1 km 以 1 km 表示",
+                                 "COSMOS 2612 と ICEYE-X36 の1日ごとの最接近距離（2026-05-01〜12-04）。点線は機動日、1 km 未満は 1 km で表示",
+                                 "Daily closest distance between COSMOS 2612 and ICEYE-X36 (1 May – 4 Dec 2026); dotted lines mark maneuver days, values below 1 km shown as 1 km"))
+    st.plotly_chart(_fig2, use_container_width=True)
+    _d3 = pd.date_range(_CASE35_MED_T0, periods=len(_CASE35_MED), freq="D")
+    _fig3 = go.Figure()
+    _fig3.add_trace(go.Scatter(x=_d3, y=_CASE35_MED, mode="lines+markers", name=T3("每日距離中位數", "1日ごとの距離の中央値", "Daily median distance"), line=dict(width=2)))
+    _fig3.update_layout(height=320, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
+                        title=T3("10-13 至 12-04 的每日距離中位數（線性尺度）", "10-13〜12-04 の1日ごとの距離の中央値（線形）", "Daily median distance, 13 Oct – 4 Dec (linear scale)"),
+                        yaxis_title=T3("距離（km）", "距離（km）", "Distance (km)"))
+    st.plotly_chart(_fig3, use_container_width=True)
+    st.markdown(T3(
+        "- **10-20 至 11-11**：COSMOS 2612 比 ICEYE-X36 稍高，兩者阻力不同使高度差慢慢變大，距離從約 480 km 拉開到約 690 km。\n"
+        "- **11-11**：降約 0.3 km，距離轉為縮小，11-20 前後最近到約 616 km，之後又慢慢拉開（貼文所說「停在約 650 km 的站位保持」）。\n"
+        "- **11-27**：降約 0.23 km，開始以每天約 20 km 的速度靠近；12-04 距離約 476 km，已回到 10-20 停住時的水準。",
+        "- **10-20〜11-11**：COSMOS 2612 は ICEYE-X36 よりわずかに高く、両者の大気抵抗の違いで高度差が少しずつ広がり、距離は約480 km から約690 km に開いた。\n"
+        "- **11-11**：約0.3 km 下げて距離が縮小に転じ、11-20 ごろに約616 km まで近づいた後、再びゆっくり開いた（投稿のいう「約650 km での位置保持」）。\n"
+        "- **11-27**：約0.23 km 下げ、1日約20 km の速さで接近し始めた。12-04 の距離は約476 km で、10-20 に停止したときの水準に戻っている。",
+        "- **20 Oct – 11 Nov**: COSMOS 2612 sat slightly higher than ICEYE-X36, and differing drag slowly widened the altitude gap, so the distance opened from about 480 km to about 690 km.\n"
+        "- **11 Nov**: a drop of about 0.3 km turned the gap around; it closed to about 616 km around 20 Nov, then slowly widened again (the post's \"station-keeping at about 650 km\").\n"
+        "- **27 Nov**: a drop of about 0.23 km started a closing drift of about 20 km per day; on 4 Dec the distance was about 476 km, back to where it stopped on 20 Oct.",
+    ))
+
+    # ── ⑤ 第二次 RPO？ ───────────────────────────────────────────────────────
+    st.header(T3("⑤ 第二次 RPO 要來了嗎？", "⑤ 2回目の RPO は来るのか", "⑤ Is a second RPO coming?"))
+    st.markdown(T3(
+        "以 12 月初的軌道推算（本頁推論）：COSMOS 2612 目前比 ICEYE-X36 低約 140 m，每天靠近約 20 km；但阻力差讓高度差每天縮小約 6 m。若不再機動，大約 12 月下旬會靠近到約 230–250 km 後再度拉開，與 11-11 之後的模式相同。\n\n"
+        "因此照目前的軌道，比較像在幾百公里外維持伴飛，而不是準備第二次 RPO。若要再做一次近距離接近，事前應會在 TLE 上看到一次更大的下降（像 10-15 那樣約 2 km 等級），再接一次煞車；這是最直接的預警訊號。",
+        "12月初の軌道からの推算（本ページの推論）：COSMOS 2612 は現在 ICEYE-X36 より約140 m 低く、1日約20 km ずつ近づいている。ただし大気抵抗の差で高度差は1日約6 m ずつ縮む。再び機動しなければ、12月下旬ごろに約230〜250 km まで近づいた後に再び離れ、11-11 以降と同じパターンになる。\n\n"
+        "したがって現在の軌道のままなら、2回目の RPO の準備というより、数百 km 先での随伴の維持に近い。もう一度近距離に接近するなら、その前に TLE 上でより大きな降下（10-15 のような約2 km 級）と、それに続く制動が見えるはずで、これが最も直接的な早期警戒の兆候である。",
+        "Extrapolating early-December orbits (this page's inference): COSMOS 2612 is now about 140 m lower than ICEYE-X36 and closing about 20 km a day, but differing drag shrinks the altitude gap by about 6 m a day. Without another maneuver, it would close to about 230–250 km around late December and then drift apart again — the same pattern as after 11 Nov.\n\n"
+        "So on current orbits this looks more like sustained shadowing from a few hundred kilometers than preparation for a second RPO. Another close approach should be preceded in the TLEs by a larger drop (about 2 km, as on 15 Oct) followed by a braking burn — the most direct early-warning sign.",
+    ))
+    st.info(T3(
+        "**同批的其他衛星**：Military.com 引述 LeoLabs 與 COMSPOC（11 月中）指出，COSMOS 2611 與 2613 正朝另一顆 ICEYE 衛星 ICEYE-X37 漂移，但距離仍約一萬公里，LeoLabs 未看到刻意對準。",
+        "**同じ打ち上げの他の衛星**：Military.com は LeoLabs と COMSPOC（11月中旬）を引用し、COSMOS 2611 と 2613 が別の ICEYE 衛星 ICEYE-X37 の方向へ漂流しているが、距離はまだ約1万 km で、LeoLabs は意図的な位置合わせを確認していないと伝えた。",
+        "**The other siblings**: Military.com, citing LeoLabs and COMSPOC (mid-November), reports that COSMOS 2611 and 2613 are drifting toward another ICEYE satellite, ICEYE-X37, though still about 10,000 km away, and LeoLabs saw no deliberate alignment.",
+    ))
+
+    # ── ⑥ 事實與推論 ─────────────────────────────────────────────────────────
+    st.header(T3("⑥ 已證實的事實 vs 推論", "⑥ 確認された事実と推論", "⑥ Established facts vs inferences"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("目前狀態", "現状", "Status"), ("依據", "根拠", "Basis")],
+        [[("COSMOS 2612 在 10 月中旬於極近距離接近 ICEYE-X36", "COSMOS 2612 は10月中旬に ICEYE-X36 へ極めて近く接近した", "COSMOS 2612 came extremely close to ICEYE-X36 in mid-October"),
+          ("✅ 多方證實", "✅ 複数が確認", "✅ Confirmed by several parties"),
+          ("COMSPOC、LeoLabs、arXiv、本專案 TLE；距離數字各方不一", "COMSPOC、LeoLabs、arXiv、本プロジェクトの TLE。距離の数値は一致しない", "COMSPOC, LeoLabs, arXiv, this project's TLEs; distance figures differ")],
+         [("接近是 COSMOS 2612 單方面、長期準備的機動", "接近は COSMOS 2612 による一方的で長期準備の機動", "The approach was a one-sided, long-prepared maneuver by COSMOS 2612"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"),
+          ("5 月改軌道面、9-30 起調相、ICEYE-X36 無機動（本專案與 arXiv、COMSPOC 一致）", "5月の軌道面変更、9-30 からの位相調整、ICEYE-X36 は機動なし（本プロジェクト、arXiv、COMSPOC が一致）", "May plane change, phasing from 30 Sep, no ICEYE-X36 maneuver (this project, arXiv and COMSPOC agree)")],
+         [("10-20 後仍刻意留在 ICEYE-X36 附近", "10-20 以降も意図的に ICEYE-X36 の近くにとどまっている", "It has deliberately stayed near ICEYE-X36 since 20 Oct"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"),
+          ("11-11、11-27 兩次機動都讓距離由變大轉為縮小", "11-11 と 11-27 の2回の機動はいずれも距離の拡大を縮小に転じた", "Both the 11 Nov and 27 Nov maneuvers turned a widening gap into a closing one")],
+         [("這是武器操作或攻擊演練", "これは兵器運用または攻撃の予行演習である", "This was a weapons operation or attack rehearsal"),
+          ("❓ 未證實", "❓ 未確認", "❓ Unconfirmed"),
+          ("美方稱「看起來符合」在軌武器操作；俄方否認；公開資料看不到酬載與意圖", "米国は軌道上兵器の運用と「整合的に見える」とし、ロシアは否定。公開データではペイロードも意図も見えない", "The US says it \"appears consistent with\" an on-orbit weapons operation; Russia denies it; public data show neither payload nor intent")],
+         [("第二次 RPO 即將發生", "2回目の RPO が迫っている", "A second RPO is imminent"),
+          ("🟡 推論（目前軌道不支持）", "🟡 推論（現在の軌道は支持しない）", "🟡 Inference (current orbits do not support it)"),
+          ("照 12 月初軌道推算，最近約 230–250 km 後再拉開；需要新的較大機動才會再接近", "12月初の軌道からの推算では約230〜250 km まで近づいた後に再び離れる。再接近には新たな大きめの機動が必要", "Early-December orbits project a closest approach of about 230–250 km before separating; a new, larger maneuver would be needed to close again")]],
+    )
+
+    # ── ⑦ 公開 TLE 的限制 ────────────────────────────────────────────────────
+    st.header(T3("⑦ 公開 TLE 看得到什麼、看不到什麼", "⑦ 公開 TLE で見えるもの、見えないもの", "⑦ What public TLEs can and cannot see"))
+    st.markdown(T3(
+        "- **看得到**：改軌道面、調相、追近與煞車的時間與幅度，以及接近後的伴飛距離；被接近的一方有沒有機動。\n"
+        "- **看不到**：公里以內的真實距離、是否接觸、酬載（相機、機械臂、干擾或武器）、雙方是否有通訊，以及意圖。\n"
+        "- **時間解析度**：機動時刻只能定在相鄰兩筆 TLE 之間，誤差可能到數小時；Δv 為依高度與傾角變化的粗估。",
+        "- **見える**：軌道面の変更、位相調整、接近と制動の時期と規模、接近後の随伴距離、接近された側が機動したかどうか。\n"
+        "- **見えない**：1 km 以内の実際の距離、接触の有無、ペイロード（カメラ、ロボットアーム、妨害装置や兵器）、双方の通信の有無、そして意図。\n"
+        "- **時間分解能**：機動時刻は隣り合う2つの TLE の間までしか絞れず、誤差は数時間に及ぶことがある。Δv は高度と傾斜角の変化からの概算である。",
+        "- **Visible**: when and how much the plane was changed, the phasing, the close-in and braking burns, the shadowing distance afterwards, and whether the approached satellite maneuvered.\n"
+        "- **Not visible**: the true distance within a kilometer, whether there was contact, the payload (camera, robotic arm, jammer or weapon), whether the two communicated, and intent.\n"
+        "- **Time resolution**: maneuver times can only be pinned between two adjacent TLEs, which can mean hours of error; Δv is a rough estimate from altitude and inclination changes.",
+    ))
+
+    # ── ⑧ 重點 ───────────────────────────────────────────────────────────────
+    st.header(T3("⑧ 重點", "⑧ 要点", "⑧ Takeaways"))
+    st.success(T3(
+        "這次事件的關鍵不只是「靠得多近」，而是準備有多長：COSMOS 2612 花了約五個月、約 185 m/s 的 Δv，才把自己放到一顆商用雷達衛星旁邊，而被接近的一方沒有閃避。這些步驟在公開 TLE 上幾乎都看得到，只是要有人持續看。\n\n"
+        "對台灣而言，福衛系列與未來的低軌通訊衛星同樣可能成為被貼近的對象。可以做的是把這類模式寫成監看規則：另一顆衛星改到我方軌道面、在較高或較低的軌道調相、出現追近與煞車的成對機動。這些訊號往往在真正接近前幾週就出現，足以提早通報與研判。",
+        "この事例の要点は「どれだけ近づいたか」だけでなく、準備の長さにある。COSMOS 2612 は約5か月と約185 m/s の Δv をかけて、商用レーダー衛星の隣に自らを置き、接近された側は回避しなかった。これらの手順は公開 TLE でほぼすべて見えるが、誰かが継続的に見ている必要がある。\n\n"
+        "台湾にとっても、福衛シリーズや将来の低軌道通信衛星が接近の対象になりうる。できることは、こうしたパターンを監視ルールにすることである。他国の衛星が自国衛星の軌道面へ移る、より高い・低い軌道で位相を調整する、接近と制動の対の機動が現れる。これらの兆候は実際の接近の数週間前に現れることが多く、早期の通報と分析に十分である。",
+        "The key here is not just how close it got but how long the preparation took: COSMOS 2612 spent about five months and about 185 m/s of Δv placing itself beside a commercial radar satellite, and the approached satellite did not move. Nearly every step was visible in public TLEs — someone just has to keep watching.\n\n"
+        "For Taiwan, the FORMOSAT series and future LEO communications satellites could equally become targets of such shadowing. What can be done is to turn these patterns into monitoring rules: another satellite moving into our orbital plane, phasing from a higher or lower orbit, and paired close-in and braking maneuvers. These signals often appear weeks before the actual approach — enough time for early warning and assessment.",
+    ))
+    st.caption(T3(
+        f"外部來源：Military.com（{S['milcom']}）、Gizmodo（{S['gizmodo']}）、AeroTime（{S['aerotime']}）、The War Zone（{S['twz']}）、arXiv 2611.29531（{S['arxiv']}）、業界 SSA 貼文（作者提供；前一篇報導 {S['prev']}）。軌道資料：Space-Track 公開 TLE（GP 歷史）與 SATCAT（2026-12-04 分析）。",
+        f"外部ソース：Military.com（{S['milcom']}）、Gizmodo（{S['gizmodo']}）、AeroTime（{S['aerotime']}）、The War Zone（{S['twz']}）、arXiv 2611.29531（{S['arxiv']}）、業界 SSA の投稿（著者提供。前回の報告 {S['prev']}）。軌道データ：Space-Track 公開 TLE（GP 履歴）と SATCAT（2026-12-04 分析）。",
+        f"External sources: Military.com ({S['milcom']}), Gizmodo ({S['gizmodo']}), AeroTime ({S['aerotime']}), The War Zone ({S['twz']}), arXiv 2611.29531 ({S['arxiv']}), industry SSA post (supplied by the author; earlier report {S['prev']}). Orbit data: public Space-Track TLEs (GP history) and SATCAT (analysis of 4 Dec 2026).",
+    ))
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 # StoryMap 獨立進入點（2026-09-10 新增）：網址帶 ?mode=storymap（可選 &case=case3..case7）
@@ -15031,7 +15295,7 @@ if "app_mode_v" not in st.session_state and _qp.get("mode") in ("tool", "storyma
 if "storymap_case" not in st.session_state and _qp.get("case") in (
         "case3", "case4", "case5", "case6", "case7", "case8", "case9", "case10", "case1", "case2",
         "case11", "case12", "case13", "case14", "case15", "case16", "case17", "case18", "case19", "case20",
-        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34"):
+        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34", "case35"):
     st.session_state["storymap_case"] = _qp.get("case")
     st.session_state.setdefault("app_mode_v", "storymap")
 
@@ -15149,6 +15413,8 @@ if st.session_state.get("app_mode_v") == "storymap":
         render_storymap_case33()
     elif _case == "case34":
         render_storymap_case34()
+    elif _case == "case35":
+        render_storymap_case35()
     else:
         render_storymap_landing()
     st.stop()
