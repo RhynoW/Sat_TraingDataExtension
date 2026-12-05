@@ -285,9 +285,9 @@ L: dict[str, dict[str, str]] = {
     "storymap_case36_card_title": {"zh": "案例三十六：PRC TEST SPACECRAFT 4——中國可重複使用試驗航天器、單飛的子物體，與不公開軌道的 OBJECT J",
                                    "ja": "事例三十六：PRC TEST SPACECRAFT 4——中国の再使用型試験宇宙機、単独飛行する子物体、軌道が公開されない OBJECT J",
                                    "en": "Case 36: PRC TEST SPACECRAFT 4 — China's Reusable Experimental Spacecraft, a Free-Flying Sub-Object, and an OBJECT J With No Public Orbit"},
-    "storymap_case36_card_desc": {"zh": "中國第四次可重複使用試驗航天器任務 2026-02-07 入軌，停在約 592 km。公開 TLE 顯示同批的 OBJECT H 兩次離開又回到本體旁；9 月還多了一個 OBJECT J，是目前唯一不公開軌道的中國低軌物體。本專案的 10 月全面篩選把它列為路透社太空武器報導最值得追蹤的候選，但 10 月下旬公開資料上看不到它有任何動作。",
-                                  "ja": "中国の再使用型試験宇宙機の4回目の任務は 2026-02-07 に軌道投入され、約592 km にとどまっている。公開 TLE では、同じ打ち上げの OBJECT H が2回離れては本体の横に戻った。9月には OBJECT J が加わり、これは現在唯一軌道が公開されていない中国の低軌道物体である。本プロジェクトの10月の網羅的スクリーニングでは、ロイターの宇宙兵器報道で最も追跡する価値のある候補としたが、10月下旬の公開データにはこの宇宙機の動きは見えない。",
-                                  "en": "China's fourth reusable experimental spacecraft mission reached orbit on 7 Feb 2026 and sits at about 592 km. Public TLEs show OBJECT H from the same launch leaving and returning beside the main vehicle twice; in September an OBJECT J appeared — currently the only Chinese LEO object with no public orbit. This project's full October screening ranks it the candidate most worth tracking for the Reuters space-weapon report, though public data show no activity by it in late October."},
+    "storymap_case36_card_desc": {"zh": "中國第四次可重複使用試驗航天器任務 2026-02-07 入軌，停在約 592 km。公開 TLE 顯示同批的 OBJECT H 兩次離開又回到本體旁；9 月還多了一個 OBJECT J，是目前唯一不公開軌道的中國低軌物體。本專案的 10 月全面篩選把它列為路透社太空武器報導最值得追蹤的候選，但 10 月下旬公開資料上看不到它有任何動作。（2026-12-05 更正：路透社 12-04 點名的是 Shiyan-33，見案例三十七。）",
+                                  "ja": "中国の再使用型試験宇宙機の4回目の任務は 2026-02-07 に軌道投入され、約592 km にとどまっている。公開 TLE では、同じ打ち上げの OBJECT H が2回離れては本体の横に戻った。9月には OBJECT J が加わり、これは現在唯一軌道が公開されていない中国の低軌道物体である。本プロジェクトの10月の網羅的スクリーニングでは、ロイターの宇宙兵器報道で最も追跡する価値のある候補としたが、10月下旬の公開データにはこの宇宙機の動きは見えない。（2026-12-05 訂正：ロイターが12-04 に名指ししたのは Shiyan-33。事例三十七参照。）",
+                                  "en": "China's fourth reusable experimental spacecraft mission reached orbit on 7 Feb 2026 and sits at about 592 km. Public TLEs show OBJECT H from the same launch leaving and returning beside the main vehicle twice; in September an OBJECT J appeared — currently the only Chinese LEO object with no public orbit. This project's full October screening ranks it the candidate most worth tracking for the Reuters space-weapon report, though public data show no activity by it in late October. (Correction, 5 Dec 2026: Reuters named Shiyan-33 on 4 Dec; see Case 37.)"},
     "storymap_case35_card_title": {"zh": "案例三十五：COSMOS 2612——俄羅斯軍事衛星貼近 ICEYE-X36 雷達衛星，第二次 RPO 要來了嗎？",
                                    "ja": "事例三十五：COSMOS 2612——ロシア軍事衛星が ICEYE-X36 レーダー衛星に接近、2回目の RPO は来るのか？",
                                    "en": "Case 35: COSMOS 2612 — A Russian Military Satellite Shadows the ICEYE-X36 Radar Satellite. Is a Second RPO Coming?"},
@@ -14824,6 +14824,11 @@ def render_storymap_case34():
         "ロイターは中国が10月下旬に低軌道で運動エネルギー型の宇宙兵器を試験したと報じたが、衛星名は明かしていない。公開 TLE でどの軌道が疑わしいと言えるのか。TLE では何が見えないのか。",
         "Reuters says China tested a kinetic space weapon in LEO in late October but named no satellite. Which orbits look suspicious in public TLEs — and what can TLEs not see?",
     ))
+    st.error(T3(
+        "**2026-12-05 更正**：路透社 12-04 已點名 Shiyan-33 為這次試驗的衛星，不是本頁的 SHIYAN 32-02，詳見[案例三十七](?mode=storymap&case=case37)。本頁關於 SHIYAN 32 各星的公開資料事實不受影響。",
+        "**2026-12-05 訂正**：ロイターは12-04 に、この試験の衛星として本ページの SHIYAN 32-02 ではなく Shiyan-33 を名指しした。詳細は[事例三十七](?mode=storymap&case=case37&lang=ja)を参照。SHIYAN 32 各衛星に関する本ページの公開データ上の事実は影響を受けない。",
+        "**Correction, 5 Dec 2026**: on 4 Dec Reuters named Shiyan-33, not this page's SHIYAN 32-02, as the test satellite; see [Case 37](?mode=storymap&case=case37&lang=en). The public-data facts about the SHIYAN 32 satellites on this page are unaffected.",
+    ))
     st.warning(T3(
         "**先講結論**：本頁沒有證據證明 SHIYAN 32-02 就是路透社所說的武器。它被列為候選，是因為兩件可以在公開資料上看到的事：2025 年 12 月曾釋放子衛星，以及 2026 年 10 月下旬與 32-03 的接近與分離。兩者與路透社報導之間的連結，都是本頁的推論。",
         "**結論から**：SHIYAN 32-02 がロイターの言う兵器だという証拠は本ページにはない。候補に挙げたのは、公開データで見える二つの事実——2025年12月の子衛星放出と、2026年10月下旬の 32-03 との接近・離脱——による。それらとロイター報道との関係は、いずれも本ページの推論である。",
@@ -14973,15 +14978,18 @@ def render_storymap_case34():
         "- **看得到**：衛星高度與軌道面的改變、成對衛星的接近與分離、新編目的物體與再入。\n"
         "- **看不到**：公分到數十公分的小型投射物、公里以內的精細交會幾何、未公開編目的物體，以及任何意圖。\n"
         "- **時間解析度**：TLE 約數小時到一天更新一次，短暫的接近或點火可能落在兩筆 TLE 之間。\n"
-        "- **篩選範圍**：本頁只深入檢查了 SHIYAN 32 這一組；本專案對所有中國低軌物體的全面近接篩選在本頁發布時尚未完成，其他候選可能更符合路透社的描述。",
+        "- **篩選範圍**：本頁只深入檢查了 SHIYAN 32 這一組；本專案對所有中國低軌物體的全面近接篩選在本頁發布時尚未完成，其他候選可能更符合路透社的描述。\n"
+        "- **2026-12-05 更新**：全面篩選之後已完成（見案例三十六）；路透社 12-04 點名的衛星是 Shiyan-33，篩選並沒有標出它，原因與分析見[案例三十七](?mode=storymap&case=case37)。",
         "- **見える**：衛星の高度や軌道面の変化、ペア衛星の接近と離脱、新たにカタログ化された物体と再突入。\n"
         "- **見えない**：数 cm〜数十 cm の小さな投射物、1 km 以内の細かな接近の幾何、カタログ非公開の物体、そしてあらゆる意図。\n"
         "- **時間分解能**：TLE の更新は数時間〜1日に1回程度で、短時間の接近や噴射は2つの TLE の間に収まることがある。\n"
-        "- **調査範囲**：本ページが詳しく調べたのは SHIYAN 32 の組だけである。中国の全低軌道物体を対象にした本プロジェクトの網羅的な接近スクリーニングは本ページ公開時点で完了しておらず、ロイターの説明により合う候補が他にある可能性がある。",
+        "- **調査範囲**：本ページが詳しく調べたのは SHIYAN 32 の組だけである。中国の全低軌道物体を対象にした本プロジェクトの網羅的な接近スクリーニングは本ページ公開時点で完了しておらず、ロイターの説明により合う候補が他にある可能性がある。\n"
+        "- **2026-12-05 更新**：網羅的スクリーニングはその後完了した（事例三十六参照）。ロイターが12-04 に名指しした衛星は Shiyan-33 で、スクリーニングはこれを拾えなかった。理由と分析は[事例三十七](?mode=storymap&case=case37&lang=ja)を参照。",
         "- **Visible**: changes in altitude and orbital plane, pairs of satellites closing and separating, newly catalogued objects and reentries.\n"
         "- **Not visible**: small projectiles from centimeters to tens of centimeters, fine approach geometry within a kilometer, objects the public catalog withholds, and any intent.\n"
         "- **Time resolution**: TLEs update every few hours to once a day, so a brief approach or burn can fall between two element sets.\n"
-        "- **Scope**: this page examined only the SHIYAN 32 group in depth; this project's full proximity screening of all Chinese LEO objects was not finished when this page was published, and other candidates may fit the Reuters description better.",
+        "- **Scope**: this page examined only the SHIYAN 32 group in depth; this project's full proximity screening of all Chinese LEO objects was not finished when this page was published, and other candidates may fit the Reuters description better.\n"
+        "- **Update, 5 Dec 2026**: the full screening has since been completed (see Case 36). The satellite Reuters named on 4 Dec is Shiyan-33, which the screening did not flag; see [Case 37](?mode=storymap&case=case37&lang=en) for why and for the analysis.",
     ))
 
     # ── ⑦ 重點 ───────────────────────────────────────────────────────────────
@@ -15292,6 +15300,11 @@ def render_storymap_case36():
         "2026 年 2 月入軌的中國可重複使用試驗航天器，帶著一個會離開又回來的子物體，9 月還多了一個沒有公開軌道的物體。它和路透社報導的 10 月下旬太空武器測試有關嗎？公開 TLE 能回答到哪裡？",
         "2026年2月に軌道投入された中国の再使用型試験宇宙機は、離れては戻る子物体を伴い、9月には軌道が公開されない物体が加わった。ロイターが報じた10月下旬の宇宙兵器試験と関係があるのか。公開 TLE でどこまで答えられるか。",
         "China's reusable experimental spacecraft, in orbit since February 2026, has a sub-object that leaves and returns, and in September gained an object with no public orbit. Is it linked to the late-October space-weapon test Reuters reported? How far can public TLEs answer that?",
+    ))
+    st.error(T3(
+        "**2026-12-05 更正**：路透社 12-04 已點名 Shiyan-33 為這次試驗的衛星，本頁「PRC TEST SPACECRAFT 4 是最值得追蹤的候選」的判斷不成立，詳見[案例三十七](?mode=storymap&case=case37)。本頁關於 OBJECT H、OBJECT J 的公開資料事實不受影響。",
+        "**2026-12-05 訂正**：ロイターは12-04 に Shiyan-33 をこの試験の衛星として名指しした。本ページの「PRC TEST SPACECRAFT 4 が最も追跡する価値のある候補」という判断は成り立たない。詳細は[事例三十七](?mode=storymap&case=case37&lang=ja)を参照。OBJECT H、OBJECT J に関する本ページの公開データ上の事実は影響を受けない。",
+        "**Correction, 5 Dec 2026**: Reuters named Shiyan-33 as the test satellite on 4 Dec, so this page's judgment that PRC TEST SPACECRAFT 4 is the candidate most worth tracking does not hold; see [Case 37](?mode=storymap&case=case37&lang=en). The public-data facts about OBJECT H and OBJECT J on this page are unaffected.",
     ))
     st.warning(T3(
         "**先講結論**：本專案對 10 月中國低軌物體的全面接近篩選，沒有找到符合路透社描述（10 月下旬、數百公里高度、對目標發射投射物）的明確訊號。PRC TEST SPACECRAFT 4 被列為最值得追蹤的候選，原因是它「數個月前入軌」、有會單飛的子物體，還有一個目前唯一不公開軌道的中國低軌物體 OBJECT J；但 10 月下旬，公開 TLE 上看不到它和 OBJECT H 有任何分離或機動。把它和路透社報導連在一起，是本頁的推論。",
