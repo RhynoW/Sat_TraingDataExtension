@@ -1,6 +1,6 @@
 # 第 20 章（v1.4）LinkedIn 貼文（中文／英文）
 
-使用方式：LinkedIn 不支援 Markdown，請複製「貼文內容」區塊內的純文字。
+使用方式：LinkedIn 不支援 Markdown，請複製「貼文內容」區塊內的純文字。中文貼文約 1,825 字元、英文約 2,870 字元，都在 LinkedIn 3,000 字元上限內（英文版為縮寫版，完整說明見線上第 20 章）。
 附件：單章 PDF（第20章_Starlink主動下令約1000顆衛星受控離軌對台灣的啟示_單章.pdf，16 頁：封面、扉頁、版權頁、第 20 章 12 頁（全書第 235–246 頁）、封底；取自全書排版版 v1.4）可用「文件」上傳，文件標題填「第 20 章　Starlink 主動下令約 1,000 顆衛星受控離軌，對台灣的啟示」／"Chapter 20: Starlink's Controlled Deorbit of About 1,000 Satellites — Lessons for Taiwan"。檔案約 18.7 MB，在 LinkedIn 文件 100 MB 上限內。
 
 圖片注意：圖 20-1～20-5 著作權歸屬都未確認。圖 20-1 是 Starfactory 內部照片，取自 X 帳號 XFreeze 的貼文；圖 20-2～20-5 取自 Mobile01 的附圖。圖 20-3（AI1 說明圖）與圖 20-5（Starmind 說明圖）右下角有 AI 影像工具常見的星形標記，可能經過生成或編修，圖上數據也未查證。PDF 公開上傳前，請先確認可否使用；若不確定，可先移除這些圖再上傳。
@@ -10,8 +10,9 @@
 - 線上專書英文：https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=book&lang=en&ch=20
 - StoryMap Case 33：https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case33
 - StoryMap Case 35（延伸案例，2026-12-04 新增）：https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case35
+- StoryMap Case 37（延伸案例，2026-12-05 新增）：https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case37
 
-內容依據：全部取自第 20 章 v1.4 正文與本章外部事件來源，未新增事實；Case 35 延伸案例的說明取自 StoryMap Case 35 頁面。
+內容依據：全部取自第 20 章 v1.4 正文與本章外部事件來源，未新增事實；Case 35、Case 37 延伸案例的說明分別取自 StoryMap Case 35、Case 37 頁面。
 
 ---
 
@@ -53,49 +54,50 @@ https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case
 同樣用公開 TLE，還原俄羅斯軍事衛星花約五個月貼近一顆商用雷達衛星的過程：5 月改到同一軌道面、9 月底調相、10 月 16–18 日共位約兩天，之後停在幾百公里外伴飛。
 https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case35
 
+🛰️ 延伸案例 Case 37：Shiyan-33，路透社點名的天基攔截試驗衛星
+路透社 12 月 4 日引述匿名人士，指中國 10 月從這顆衛星發射投射物，試圖攔截一枚自地面發射的飛彈。公開 TLE 看得到它 8–9 月降低近地點、10 月有三次 0.1–0.5 km 的小幅抬升，卻看不到投射物、目標飛彈與攔截結果。頁面中也修正了我們先前的候選判斷。
+https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case37
+
 #太空態勢感知 #SpaceSituationalAwareness #低軌衛星 #Starlink #通訊韌性 #太空碎片 #國家安全 #台灣太空
 
 ---
 
 ## English post
 
-In early December 2026, Starlink announced a higher safety bar: every satellite must keep continuous contact with the ground, and the roughly 1,000 that cannot will be deorbited under control. They will keep dodging conjunctions on the way down and reenter over open ocean, away from populated islands.
+In early December 2026, Starlink announced that every satellite must keep continuous contact with the ground; the roughly 1,000 that cannot will be deorbited under control over open ocean.
 
-Six or seven days earlier, the US FCC had conditionally approved up to 1 million Starmind satellites for SpaceX. Interpretations followed fast: a response to the FCC, a regulatory moat, making room for the next generation.
+Days earlier, the FCC had conditionally approved up to 1 million Starmind satellites for SpaceX. Theories followed: an FCC response, a regulatory moat, room for the next generation. None has evidence yet. For Taiwan, the better question is: when communications resilience depends on someone else's constellation, what should we require, verify and control ourselves?
 
-Some of these are plausible; none is backed by evidence yet. For Taiwan, the better question is: when communications resilience depends on someone else's constellation, what should we require, what should we verify, and what must we control ourselves?
-
-📘 National Security from Satellite Orbits
-Foundations of Space Situational Awareness: Intelligent Detection of Orbital Anomalies and Space Events for LEO Communication Satellites
-Chapter 20: Starlink's Controlled Deorbit of About 1,000 Satellites — Lessons for Taiwan (new in v1.4)
+📘 National Security from Satellite Orbits — Chapter 20: Starlink's Controlled Deorbit of About 1,000 Satellites — Lessons for Taiwan (new in v1.4)
 
 1️⃣ Separate facts from inferences
-Reported facts: about 1,000 satellites, deorbited because they cannot keep continuous ground contact, in batches, with no published timeline or models. "A response to the FCC" rests only on timing, with no official statement; "a regulatory moat" and "making room for the next generation" are inferences; "1,000 satellites burned up in one afternoon" is wrong.
+Reported: about 1,000 satellites, in batches, because they cannot keep ground contact; no timeline or models published. "A response to the FCC" rests only on timing; "1,000 satellites burned up in one afternoon" is wrong.
 
 2️⃣ A satellite that loses contact is a dead satellite
-It can neither dodge conjunctions nor deorbit itself at end of life. With 1 million satellites and 5-year lives, about 200,000 retire each year: at 90% disposal success, 20,000 dead satellites are left behind every year; at 99%, 2,000; at 99.9%, 200. Each extra "9" of reliability removes an order of magnitude of derelicts.
+With 1 million satellites and 5-year lives, about 200,000 retire each year. At 90% disposal success, 20,000 derelicts are left every year; at 99.9%, 200. Each extra "9" cuts derelicts tenfold.
 
 3️⃣ Opening up is not letting go
-In July 2026, Taiwan's legislature amended the Telecommunications Management Act: with approval from the NCC, satellite operators can be exempted from the chairperson-nationality requirement and the foreign-ownership cap. A supplementary resolution requires ground receiving stations and data to stay in Taiwan, with coordination on cybersecurity, lawful interception and disaster relief. It is a security framework, not simply market opening.
+Taiwan's July 2026 telecom amendment lets NCC-approved satellite operators bypass nationality and foreign-ownership limits, but requires ground stations and data to stay in Taiwan.
 
-4️⃣ Sovereign satellites: from zero to 150
-The first phase of the Taiwan Space Agency's B5G LEO communications satellite program plans 6 satellites, with the first expected to launch in 2026–2027. TASA Director-General Wu Jong-shinn has acknowledged that basic communications resilience would take about 150 LEO satellites, while Taiwan currently has zero sovereign communications satellites.
+4️⃣ From zero to 150
+Taiwan plans 6 B5G LEO satellites in its first phase; TASA says basic resilience needs about 150. Today it has zero sovereign communications satellites.
 
 5️⃣ What public TLEs can do
-They can independently show a foreign constellation lowering orbits, maneuvering in batches and reentering, to cross-check the operator's announcements. They cannot show whether a satellite has lost contact, and they cannot read an operator's motives.
+Cross-check announcements by showing orbit lowering, batch maneuvers and reentries; not lost contact or motives.
 
-The question for Taiwan is not "can we use Starlink?" but whether it can draw on international LEO resources in peacetime and still keep communications resilience that is controllable, verifiable and sustainable in wartime.
+The question is not "can we use Starlink?" but whether Taiwan can keep communications resilience that is controllable, verifiable and sustainable in wartime.
 
-📖 Read Chapter 20 online:
+📖 Chapter 20 online:
 https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=book&lang=en&ch=20
 
-🔗 Interactive Case 33, updated: now with a public-data check against SupGP and Space-Track TLEs (Traditional Chinese / English / Japanese)
+🔗 Interactive cases built on public TLEs (Traditional Chinese / English / Japanese):
+• Case 33, updated: a public-data check against SupGP and Space-Track TLEs
 https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case33&lang=en
-
-🛰️ Related Case 35: COSMOS 2612 shadows ICEYE-X36. Is a second RPO coming?
-Also built on public TLEs, it reconstructs how a Russian military satellite spent about five months closing in on a commercial radar satellite: a plane change in May, phasing from late September, about two days co-located on 16–18 October, then shadowing from a few hundred kilometers.
+• Case 35: COSMOS 2612 spent five months closing in on ICEYE-X36. Is a second RPO coming?
 https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case35&lang=en
+• Case 37: Shiyan-33, named by Reuters in a space-based intercept test; TLEs show small October maneuvers, not the projectile or outcome
+https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case37&lang=en
 
-The English edition is an AI-assisted translation; the Traditional Chinese original prevails.
+English edition AI-assisted; the Traditional Chinese original prevails.
 
 #SpaceSituationalAwareness #SSA #LEO #Starlink #CommunicationsResilience #SpaceDebris #NationalSecurity #Taiwan

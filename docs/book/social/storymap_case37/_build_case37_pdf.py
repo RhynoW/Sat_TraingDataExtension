@@ -41,6 +41,21 @@ def para(txt):
         lines=[re.sub(r"(https://\S+)",r'<a href="\1">\1</a>',l) for l in lines]
         out.append("<p>"+"<br>".join(lines)+"</p>")
     return "\n".join(out)
+VANTOR_POST="https://x.com/vantortech/status/2128916497636724769"
+# Vantor 影像著作權屬 Vantor：放在 _vantor/（以 .git/info/exclude 排除，不進公開 repo）；資料夾不存在時 PDF 略過此頁
+_VD=OUT/"_vantor"
+_VIMG=[("vantor_20260823_48km.png","2026-08-23，報導所稱測試之前；距離 48 km，取樣距離 3.1 cm。標註：每片太陽能板約 2.5 × 3.5 m、可轉向（萬向）推進器、固定天線正面。","23 Aug 2026, before the reported test; from 48 km, 3.1 cm SSD. Labels: each solar panel about 2.5 × 3.5 m, gimballed thrusters, front of the fixed antenna."),
+       ("vantor_20260823_51km.png","2026-08-23，測試之前；距離 51 km，取樣距離 3.3 cm。標註：固定天線背面的隔熱層（對溫度敏感的元件）、可轉向推進器（放大框）。","23 Aug 2026, before the test; from 51 km, 3.3 cm SSD. Labels: insulation on the back of the fixed antenna (a temperature-sensitive component), gimballed thrusters (inset)."),
+       ("vantor_20261110_50km.png","2026-11-10，報導所稱測試之後；距離 50 km，取樣距離 3.2 cm。標註：星追蹤器、發射轉接環、全長約 10 m。","10 Nov 2026, after the reported test; from 50 km, 3.2 cm SSD. Labels: star trackers, launch adapter ring, about 10 m overall length.")]
+def _vblock():
+    if not all((_VD/f).exists() for f,_,_ in _VIMG): return ""
+    out=['<div class="pb"></div><h2>Vantor 在軌影像／Vantor on-orbit imagery</h2>',
+         f'<p class="note">影像：© Vantor（WorldView Legion 衛星拍攝），取自 <a href="{VANTOR_POST}">Vantor 官方 X 貼文</a>，著作權屬 Vantor，此處僅為評論與報導引用。Vantor 沒有指認攔截器或發射裝置；8 月與 11 月影像之間是否有外觀改變，Vantor 未說明。<br>Images © Vantor (WorldView Legion), from <a href="{VANTOR_POST}">Vantor&#39;s X post</a>; reproduced for commentary and reporting. Vantor does not identify an interceptor or launcher, and does not say whether anything changed between the August and November images.</p>']
+    for i,(f,zh,en) in enumerate(_VIMG):
+        if i==2: out.append('<div class="pb"></div>')
+        b=base64.b64encode((_VD/f).read_bytes()).decode()
+        out.append(f'<div class="vimg"><img src="data:image/png;base64,{b}"><p class="cap">{zh}<br><span class="en">{en}</span></p></div>')
+    return chr(10).join(out)
 URL="https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case37"
 q=qrcode.QRCode(box_size=10,border=2,error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data(URL); q.make(fit=True)
 buf=io.BytesIO(); q.make_image(fill_color="black",back_color="white").save(buf,format="PNG"); qr=base64.b64encode(buf.getvalue()).decode()
@@ -56,6 +71,8 @@ p {{ margin:0 0 2.6mm; }} a {{ color:#1f5f8b; word-break:break-all; }}
 .end {{ page-break-inside:avoid; margin-top:8mm; border:1.5px solid #c9d6e0; border-radius:6px; padding:6mm; display:flex; gap:8mm; align-items:center; }}
 .end img {{ width:42mm; height:42mm; }} .end .t {{ font-size:11pt; }}
 .note {{ color:#4a5a68; font-size:9pt; }}
+.vimg {{ page-break-inside:avoid; margin-bottom:3mm; }} .vimg {{ text-align:center; }} .vimg img {{ width:74%; border-radius:4px; }} .vimg .cap {{ text-align:left; width:74%; margin:1.5mm auto 0; }}
+.cap {{ font-size:9pt; color:#33414d; margin-top:1.5mm; }} .cap .en {{ font-family:"Segoe UI",Arial,sans-serif; color:#4a5a68; }}
 </style><body>
 <h1>案例三十七：Shiyan-33——路透社點名的天基攔截試驗衛星，公開 TLE 看得到什麼</h1>
 <div class="sub">StoryMap Case 37 LinkedIn 貼文（中文／English）・2026-12-05 分析・軌道資料：Space-Track 公開 TLE</div>
@@ -63,7 +80,8 @@ p {{ margin:0 0 2.6mm; }} a {{ color:#1f5f8b; word-break:break-all; }}
 <div class="pb"></div><h2>English post</h2><div class="en">{para(en)}</div>
 <div class="pb"></div><h2>附圖：Shiyan-33 平均高度／Figure: Shiyan-33 mean altitude</h2>
 <img class="fig" src="data:image/png;base64,{img}">
-<p class="note">外部來源：Reuters 2026-12-04、2026-12-01；The War Zone；Vantor（在軌影像，著作權屬 Vantor，本文件未收錄）；Adam Cohen（個人分析，不代表美國戰爭部或太空軍）。機動時間、Δv 與過境時間為本專案以 Space-Track 公開 TLE 獨立計算的結果；把軌道變化與試驗連在一起屬推論。</p>
+<p class="note">外部來源：Reuters 2026-12-04、2026-12-01；The War Zone；Vantor（在軌影像，著作權屬 Vantor，收錄於下頁並註明出處）；Adam Cohen（個人分析，不代表美國戰爭部或太空軍）。機動時間、Δv 與過境時間為本專案以 Space-Track 公開 TLE 獨立計算的結果；把軌道變化與試驗連在一起屬推論。</p>
+{_vblock()}
 <div class="end"><img src="data:image/png;base64,{qr}"><div class="t"><b>互動案例 HF Space StoryMap #Case37</b><br>Interactive Case 37（繁中／English／日本語）<br><a href="{URL}">{URL}</a><br><span class="note">掃描二維條碼開啟互動頁面／Scan the QR code to open the interactive page</span></div></div>
 </body></html>"""
 (OUT/"_case37_pdf.html").write_text(H,encoding="utf-8")

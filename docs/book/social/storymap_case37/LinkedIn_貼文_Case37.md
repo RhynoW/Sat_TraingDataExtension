@@ -4,8 +4,8 @@
 
 附件：
 - 附圖（建議）：`附圖_Case37_圖表.png`。上圖是 Shiyan-33 每日平均高度（3/28–12/3），下圖是 10/1–11/15 每組 TLE 的平均高度，三次小幅抬升以虛線標出。圖由本專案依公開 TLE 繪製，沒有第三方著作權問題。
-- PDF：`StoryMap_Case37_LinkedIn貼文.pdf`。內容依序為中文貼文、英文貼文、附圖，文末附 HF Space StoryMap Case 37 連結與二維條碼。可用 LinkedIn 的「文件」功能上傳。
-- 不要附 Vantor 的衛星影像：著作權屬 Vantor。要讓讀者看影像，請引用或轉貼 Vantor 的原始貼文。
+- PDF：`StoryMap_Case37_LinkedIn貼文.pdf`，共 5 頁。依序為中文貼文、英文貼文、附圖、Vantor 在軌影像（3 張，註明 © Vantor 與出處），文末附 HF Space StoryMap Case 37 連結與二維條碼。可用 LinkedIn 的「文件」功能上傳。由 `_build_case37_pdf.py` 產生。
+- Vantor 影像注意：著作權屬 Vantor，取自其官方 X 貼文（https://x.com/vantortech/status/2128916497636724769）。PDF 已註明出處，並說明是評論與報導引用；但這不等於取得授權。公開上傳前請先確認可否使用，若不確定，可改為轉貼 Vantor 原始貼文。影像檔放在 `_vantor/`，以 `.git/info/exclude` 排除，不進公開 repo；資料夾不存在時，PDF 會自動略過影像頁。
 
 連結：
 - StoryMap Case 37 中文：https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n?mode=storymap&case=case37
