@@ -285,6 +285,12 @@ L: dict[str, dict[str, str]] = {
     "storymap_case32_card_desc": {"zh": "從 Orbital Watch 的單向非機密簡報，到 JCO 發布的 NOTSO、邀請制可含機密的 CIC，以及付費會員制的 Space ISAC——比較四者的參與門檻、資訊等級與角色，並說明 TraCSS 與它們的差異、機密共享的制度難題，以及公開 TLE 機動偵測在「非機密早期預警」層的位置與限制。",
                                   "ja": "Orbital Watch の一方向の非機密ブリーフから、JCO が出す NOTSO、招待制で機密を含みうる CIC、有料会員制の Space ISAC まで——4 つの参加条件・情報区分・役割を比べ、TraCSS との違い、機密共有の制度的課題、そして公開 TLE による機動検出が「非機密の早期警戒」層で占める位置と限界を説明する。",
                                   "en": "From Orbital Watch's one-way unclassified briefings to JCO's NOTSOs, the invitation-only and possibly classified CIC, and the paid-membership Space ISAC — comparing entry bars, classification levels and roles, how TraCSS differs, the institutional hurdles of classified sharing, and where public-TLE maneuver detection fits (and falls short) in the unclassified early-warning layer."},
+    "storymap_case37_card_title": {"zh": "案例三十七：Shiyan-33（試驗三十三號）——路透社點名的天基攔截試驗衛星，公開 TLE 看得到什麼",
+                                   "ja": "事例三十七：Shiyan-33（試験33号）——ロイターが名指しした宇宙配備迎撃試験の衛星、公開 TLE で何が見えるか",
+                                   "en": "Case 37: Shiyan-33 — The Satellite Reuters Names in a Space-Based Intercept Test, and What Public TLEs Can See"},
+    "storymap_case37_card_desc": {"zh": "路透社 2026-12-04 引述匿名人士：中國 10 月從 Shiyan-33 發射投射物，試圖攔截自地面發射的飛彈。公開 TLE 看得到它 10 月有三次 0.1–0.5 km 的小幅抬升，與 LeoLabs 的觀測相符，但大小和例行的高度維持相同；投射物、目標飛彈與攔截結果都不在公開編目裡。本頁也修正案例三十六的候選判斷。",
+                                  "ja": "ロイターは 2026-12-04、匿名の関係者の話として、中国が10月に Shiyan-33 から投射物を発射し、地上から発射されたミサイルの迎撃を試みたと報じた。公開 TLE では10月に0.1〜0.5 km の小さな上昇が3回見え、LeoLabs の観測と合うが、大きさは定例の高度維持と同じである。投射物、標的ミサイル、迎撃結果はいずれも公開カタログにない。本ページは事例三十六の候補判断も訂正する。",
+                                  "en": "Reuters reported on 4 Dec 2026, citing anonymous sources, that in October China fired a projectile from Shiyan-33 to try to intercept a ground-launched missile. Public TLEs show three small climbs of 0.1–0.5 km in October, consistent with LeoLabs' observations but the same size as routine altitude keeping; the projectile, target missile and outcome are all absent from the public catalog. This page also corrects Case 36's candidate judgment."},
     "storymap_case36_card_title": {"zh": "案例三十六：PRC TEST SPACECRAFT 4——中國可重複使用試驗航天器、單飛的子物體，與不公開軌道的 OBJECT J",
                                    "ja": "事例三十六：PRC TEST SPACECRAFT 4——中国の再使用型試験宇宙機、単独飛行する子物体、軌道が公開されない OBJECT J",
                                    "en": "Case 36: PRC TEST SPACECRAFT 4 — China's Reusable Experimental Spacecraft, a Free-Flying Sub-Object, and an OBJECT J With No Public Orbit"},
@@ -1949,7 +1955,7 @@ def render_storymap_landing():
             st.session_state["storymap_case"] = "case13"
             st.rerun()
 
-    for _n in range(14, 37):
+    for _n in range(14, 38):
         _card = st.container(border=True)
         with _card:
             st.subheader(t(f"storymap_case{_n}_card_title"))
@@ -15497,6 +15503,243 @@ def render_storymap_case36():
     ))
 
 
+# --- render_storymap_case37 ---
+_CASE37_SRC = {
+    "reuters4": "https://theprint.in/world/exclusive-china-fired-satellite-weapon-at-missile-in-unprecedented-space-test-sources-say/3118131/",
+    "reuters1": "https://www.reuters.com/business/media-telecom/china-tested-new-space-weapon-orbit-october-sources-say-2026-12-01/",
+    "twz": "https://www.twz.com/space/this-chinese-satellite-just-fired-a-space-based-anti-missile-interceptor-report",
+    "vantor": "https://x.com/vantortech/status/2128916497636724769",
+    "cohen": "https://x.com/AdamCohen8/status/2129028411410571569",
+}
+# Shiyan-33 每日平均高度中位數（半長軸減地球半徑，km；無 TLE 的日子為 None）與 10/1–11/15 每組 TLE 的平均高度；來源：Space-Track 公開 TLE
+_CASE37_ALT_T0 = "2026-03-28"
+_CASE37_ALT = [495.07, None, 495.75, 496.31, 496.26, 496.21, 496.15, 496.09, 496.05, 496.0, 495.98, 495.95, 495.91, 495.88, 495.85, 495.84, 495.82, 495.8, 495.79, 495.77, 495.75, 495.74, 495.7, 495.68, 495.65, 495.63, 495.61, 495.58, 495.54, 495.5, 495.47, 495.43, 495.4, 495.37, 495.33, 495.29, 495.26, 495.23, 495.19, 495.16, 495.14, 495.11, 495.09, 495.07, 495.05, 495.03, 495.01, 495.0, 494.98, 494.96, 494.94, 494.91, 494.9, 494.87, 494.85, 494.83, 494.81, 494.77, 494.75, 494.72, 494.68, 494.64, 494.6, 494.56, 494.51, 494.48, 494.44, 494.41, 494.38, 494.34, 494.31, 494.29, 494.25, 494.23, 494.21, 494.18, 494.15, 494.12, 494.09, 494.06, 494.04, 494.02, 494.0, 493.98, 493.96, None, 493.91, 493.89, 493.87, 493.83, 493.8, 493.76, 493.74, 493.71, 493.68, 493.65, 493.62, 493.58, 493.54, 493.52, 493.49, 493.46, 493.44, 493.43, 493.41, 493.39, 493.37, 493.35, 493.34, 493.32, 493.31, 493.29, 493.28, 493.26, 493.24, 493.21, 493.19, 493.16, 493.12, 493.09, 493.06, 493.03, 492.99, 492.96, 492.94, 492.9, 492.87, 492.85, 492.81, 492.79, 492.77, 492.75, 492.74, 492.72, 492.71, 492.68, 492.67, 492.66, 492.64, 492.63, 492.61, 492.59, 492.56, 492.53, 492.5, 492.47, 491.96, 491.94, 491.69, 491.67, 491.54, 491.41, 486.35, 484.07, 484.04, 484.01, 483.98, 483.79, 483.7, 483.58, 483.56, 483.62, 483.61, 487.24, 488.09, 488.08, 488.08, 488.06, 488.04, 488.02, 488.0, 487.97, 488.08, 488.09, 487.93, 487.91, 487.89, 487.91, 487.89, 487.87, 487.84, 487.82, 487.79, 487.77, 487.75, 487.97, 488.13, 488.11, 488.1, 488.08, 488.06, 488.03, 488.01, 487.99, 487.96, 487.93, 487.91, 487.85, 487.82, 487.79, 487.75, 487.72, 488.2, 488.17, 488.14, 488.12, 488.1, 488.07, 488.03, 488.0, 487.98, 488.05, 488.09, 488.1, 488.08, 488.06, 488.04, 488.06, 488.07, 488.05, 488.02, 488.0, 487.95, 487.92, 487.87, 487.82, 487.76, 487.72, 487.68, 487.64, 487.59, 487.55, 487.51, 487.47, 487.44, 487.39, 487.35, 487.31, 487.29, 487.26, 487.24, 487.22, 487.2, 487.18, 487.16, 487.14, 487.11, 487.09, 487.06, 487.04, 487.35]
+_CASE37_OCT_T = ['2026-10-01T03:49', '2026-10-01T14:50', '2026-10-01T17:59', '2026-10-01T22:42', '2026-10-02T06:35', '2026-10-02T12:52', '2026-10-02T20:44', '2026-10-02T22:19', '2026-10-03T06:11', '2026-10-03T14:03', '2026-10-03T18:47', '2026-10-03T23:30', '2026-10-04T07:22', '2026-10-04T13:40', '2026-10-04T21:32', '2026-10-04T23:06', '2026-10-05T06:58', '2026-10-05T14:51', '2026-10-05T17:59', '2026-10-05T22:43', '2026-10-06T06:35', '2026-10-06T14:27', '2026-10-06T17:36', '2026-10-06T22:19', '2026-10-07T06:11', '2026-10-07T15:38', '2026-10-07T18:47', '2026-10-07T21:56', '2026-10-08T07:22', '2026-10-08T15:14', '2026-10-08T23:06', '2026-10-09T06:59', '2026-10-09T16:25', '2026-10-09T22:43', '2026-10-10T06:35', '2026-10-10T14:27', '2026-10-10T17:36', '2026-10-10T22:19', '2026-10-11T06:11', '2026-10-11T14:04', '2026-10-11T17:12', '2026-10-11T23:30', '2026-10-12T07:22', '2026-10-12T19:58', '2026-10-12T23:07', '2026-10-13T06:59', '2026-10-13T14:51', '2026-10-13T18:00', '2026-10-13T22:43', '2026-10-14T06:35', '2026-10-14T14:27', '2026-10-15T06:11', '2026-10-15T15:38', '2026-10-15T17:12', '2026-10-15T23:30', '2026-10-16T01:04', '2026-10-16T13:40', '2026-10-16T18:23', '2026-10-16T23:07', '2026-10-17T06:59', '2026-10-17T18:00', '2026-10-17T22:43', '2026-10-18T06:35', '2026-10-18T14:27', '2026-10-18T17:36', '2026-10-18T22:20', '2026-10-19T06:12', '2026-10-19T23:30', '2026-10-20T07:23', '2026-10-20T23:07', '2026-10-21T06:59', '2026-10-21T14:51', '2026-10-21T22:43', '2026-10-22T06:36', '2026-10-22T14:28', '2026-10-22T22:20', '2026-10-23T06:12', '2026-10-23T21:56', '2026-10-24T07:23', '2026-10-25T14:51', '2026-10-25T22:44', '2026-10-26T06:36', '2026-10-26T17:37', '2026-10-26T22:20', '2026-10-27T06:12', '2026-10-27T17:13', '2026-10-27T23:31', '2026-10-28T13:41', '2026-10-28T23:07', '2026-10-29T07:00', '2026-10-29T22:44', '2026-10-30T06:36', '2026-10-30T12:54', '2026-10-30T22:20', '2026-10-31T04:38', '2026-10-31T21:57', '2026-11-01T05:49', '2026-11-01T18:24', '2026-11-01T23:08', '2026-11-02T14:52', '2026-11-02T22:44', '2026-11-03T22:21', '2026-11-04T06:13', '2026-11-04T21:57', '2026-11-05T23:08', '2026-11-06T14:52', '2026-11-06T22:44', '2026-11-07T06:37', '2026-11-07T22:21', '2026-11-08T07:47', '2026-11-08T21:57', '2026-11-09T05:49', '2026-11-09T15:16', '2026-11-09T16:50', '2026-11-09T23:08', '2026-11-10T07:00', '2026-11-10T14:52', '2026-11-10T22:44', '2026-11-11T06:37', '2026-11-11T14:29', '2026-11-11T22:21', '2026-11-12T06:13', '2026-11-12T21:57', '2026-11-13T07:24', '2026-11-13T15:16', '2026-11-13T16:50', '2026-11-13T23:08', '2026-11-14T07:00', '2026-11-14T18:01', '2026-11-14T22:44', '2026-11-15T06:36', '2026-11-15T17:37', '2026-11-15T22:20']
+_CASE37_OCT_A = [488.123, 488.115, 488.113, 488.109, 488.105, 488.102, 488.095, 488.094, 488.09, 488.082, 488.079, 488.076, 488.071, 488.062, 488.05, 488.048, 488.039, 488.036, 488.032, 488.027, 488.018, 488.012, 488.009, 488.004, 487.997, 487.989, 487.986, 487.982, 487.974, 487.962, 487.953, 487.948, 487.933, 487.927, 487.916, 487.91, 487.906, 487.885, 487.878, 487.857, 487.852, 487.85, 487.84, 487.822, 487.818, 487.807, 487.795, 487.791, 487.785, 487.777, 487.72, 487.7, 487.724, 487.724, 487.713, 487.712, 488.204, 488.201, 488.192, 488.179, 488.166, 488.158, 488.149, 488.138, 488.133, 488.129, 488.121, 488.113, 488.105, 488.086, 488.073, 488.067, 488.056, 488.04, 488.033, 488.02, 488.01, 487.991, 487.98, 487.992, 488.105, 488.102, 488.089, 488.085, 488.079, 488.1, 488.095, 488.083, 488.076, 488.068, 488.054, 488.047, 488.04, 488.032, 488.025, 488.104, 488.088, 488.075, 488.07, 488.052, 488.045, 488.019, 488.009, 487.988, 487.955, 487.925, 487.912, 487.891, 487.856, 487.829, 487.806, 487.787, 487.767, 487.763, 487.753, 487.736, 487.72, 487.706, 487.692, 487.678, 487.665, 487.651, 487.626, 487.607, 487.594, 487.591, 487.583, 487.567, 487.546, 487.539, 487.524, 487.507, 487.501]
+
+
+def render_storymap_case37():
+    if st.button(t("storymap_back"), key="back_from_case37"):
+        st.session_state["storymap_case"] = None
+        st.rerun()
+    S = _CASE37_SRC
+
+    st.title(T3(
+        "案例三十七：Shiyan-33（試驗三十三號）——路透社點名的天基攔截試驗衛星，公開 TLE 看得到什麼",
+        "事例三十七：Shiyan-33（試験33号）——ロイターが名指しした宇宙配備迎撃試験の衛星、公開 TLE で何が見えるか",
+        "Case 37: Shiyan-33 — The Satellite Reuters Names in a Space-Based Intercept Test, and What Public TLEs Can See",
+    ))
+    st.subheader(T3(
+        "路透社 12 月 4 日報導：中國 10 月從軌道衛星 Shiyan-33 發射投射物，試圖在飛行途中攔截一枚自地面發射的飛彈。公開軌道資料能佐證到哪裡？",
+        "ロイターは12月4日、中国が10月に軌道上の衛星 Shiyan-33 から投射物を発射し、地上から発射されたミサイルを飛行途中で迎撃しようとしたと報じた。公開軌道データでどこまで裏付けられるか。",
+        "Reuters reported on 4 December that in October China fired a projectile from the orbiting satellite Shiyan-33 to try to intercept a ground-launched missile in mid-flight. How far can public orbit data back that up?",
+    ))
+    st.warning(T3(
+        "**先講結論**：公開 TLE 確實看得到 Shiyan-33 在 10 月有三次小幅抬升（10/16、10/25、10/31，各約 0.1–0.5 km，Δv 都不到 0.3 m/s），和路透社引述 LeoLabs 的「一系列小幅高度變化」相符；但這三次與 9/29、12/3 的調整同樣大小，看起來也像例行的高度維持。**公開 TLE 無法區分這是試驗動作還是例行作業，更看不到投射物、目標飛彈與攔截結果。** 另外，本專案在案例三十六把 PRC TEST SPACECRAFT 4 列為最值得追蹤的候選，10 月的全面篩選也沒有標出 Shiyan-33；以路透社 12-04 的報導來看，這個候選判斷不成立，原因見⑥。",
+        "**結論から**：公開 TLE では、Shiyan-33 が10月に3回の小さな上昇（10/16、10/25、10/31、各約0.1〜0.5 km、Δv はいずれも0.3 m/s 未満）を行ったことが確かに見え、ロイターが LeoLabs を引用した「一連の小さな高度変化」と合う。ただしこの3回は9/29、12/3 の調整と同じ大きさで、定例の高度維持にも見える。**公開 TLE では試験の動作か定例作業かを区別できず、投射物、標的ミサイル、迎撃結果はなおさら見えない。** また本プロジェクトは事例三十六で PRC TEST SPACECRAFT 4 を最も追跡する価値のある候補とし、10月の網羅的スクリーニングでも Shiyan-33 を拾えなかった。ロイターの12-04 報道に照らすと、この候補判断は成り立たない。理由は⑥参照。",
+        "**Bottom line first**: public TLEs do show three small climbs by Shiyan-33 in October (16, 25 and 31 Oct, about 0.1–0.5 km each, each under 0.3 m/s of Δv), matching the \"series of minor altitude changes\" Reuters cites from LeoLabs. But they are the same size as the trims on 29 Sep and 3 Dec, so they also look like routine altitude maintenance. **Public TLEs cannot tell a test move from routine work, let alone show the projectile, the target missile or the outcome.** Also, in Case 36 this project ranked PRC TEST SPACECRAFT 4 as the candidate most worth tracking, and its full October screening did not flag Shiyan-33; in light of Reuters' 4 Dec report, that candidate judgment does not hold (see ⑥ for why).",
+    ))
+
+    st.info(T3(
+        "**本頁引用來源說明**\n"
+        f"- **路透社 12-04**：〈[China fired satellite weapon at missile in unprecedented space test, sources say]({S['reuters4']})〉（經 ThePrint 轉載）。試驗內容、衛星名稱、發射資訊、大小、Vantor 影像、LeoLabs 雷達觀測、美方反應，出自這篇；試驗本身與衛星身分來自 3 名匿名知情人士。\n"
+        f"- **路透社 12-01**：〈[China tested new space weapon in orbit in October, sources say]({S['reuters1']})〉，當時沒有點名衛星（見案例三十四）。\n"
+        f"- **The War Zone**（[2026-12-04]({S['twz']})）：發射日期 3 月 27 日、太陽能板尺寸、「看不到明顯的攔截器發射裝置」，以及「有獨立觀察者認為軌跡與 10/31 太原的飛彈試射吻合」（TWZ 自註未經證實）。\n"
+        f"- **Vantor**（[X 貼文]({S['vantor']})）：8 月 23 日與 11 月 10 日的在軌影像與標註、執行長 Dan Smoot 的發言，以及對推進器、天線隔熱層等外觀的解讀（見①）。\n"
+        f"- **Adam Cohen**（[X 貼文]({S['cohen']})）：以公開 TLE 指出 9 月機動降低近地點、近地點漂移，以及「4 天 61 圈」重複地面軌跡，並推算 05:17 UTC 在中國西部過近地點（見③⑤）。他註明這是個人分析，不代表美國戰爭部（DoW）或太空軍，也未使用非公開資訊。\n"
+        "- **本專案分析**：③～⑤的軌道高度、機動時間與 Δv、雜訊估計、過境時間，是本專案以 Space-Track 公開 TLE（GP 歷史）與 SATCAT 所做的計算與推論，不是上述來源的說法。",
+        "**本ページの引用元**\n"
+        f"- **ロイター 12-04**：「[China fired satellite weapon at missile in unprecedented space test, sources say]({S['reuters4']})」（ThePrint 転載）。試験の内容、衛星名、打ち上げ情報、大きさ、Vantor の画像、LeoLabs のレーダー観測、米側の反応はこれによる。試験そのものと衛星の特定は3人の匿名の関係者による。\n"
+        f"- **ロイター 12-01**：「[China tested new space weapon in orbit in October, sources say]({S['reuters1']})」。このときは衛星名を挙げていない（事例三十四参照）。\n"
+        f"- **The War Zone**（[2026-12-04]({S['twz']})）：打ち上げ日の3月27日、太陽電池パネルの寸法、「迎撃体の発射装置ははっきり見えない」こと、「独立した観測者が軌道は10/31 の太原でのミサイル発射と合うとみている」こと（TWZ 自身が未確認と注記）。\n"
+        f"- **Vantor**（[X の投稿]({S['vantor']})）：8月23日と11月10日の軌道上画像と注記、Dan Smoot CEO の発言、スラスターやアンテナ断熱材などの外観の解釈（①参照）。\n"
+        f"- **Adam Cohen**（[X の投稿]({S['cohen']})）：公開 TLE から、9月の機動による近地点の低下、近地点の移動、「4日で61周」の回帰地上軌跡を指摘し、05:17 UTC に中国西部上空で近地点を通過したと推算（③⑤参照）。個人の分析であり、米戦争省（DoW）や宇宙軍の見解ではなく、非公開情報も使っていないと明記している。\n"
+        "- **本プロジェクトの分析**：③〜⑤の軌道高度、機動の時刻と Δv、雑音の見積もり、上空通過の時刻は、Space-Track の公開 TLE（GP 履歴）と SATCAT による本プロジェクトの計算・推論であり、上記の情報源の主張ではない。",
+        "**Sources used on this page**\n"
+        f"- **Reuters, 4 Dec**: \"[China fired satellite weapon at missile in unprecedented space test, sources say]({S['reuters4']})\" (via ThePrint). The test, the satellite's name, launch details, size, Vantor imagery, LeoLabs radar observations and the US reaction come from it; the test itself and the satellite's identity come from three anonymous people familiar with it.\n"
+        f"- **Reuters, 1 Dec**: \"[China tested new space weapon in orbit in October, sources say]({S['reuters1']})\", which named no satellite (see Case 34).\n"
+        f"- **The War Zone** ([4 Dec 2026]({S['twz']})): the 27 March launch date, solar-panel dimensions, \"no clear evidence of a launch system for an interceptor\", and that independent observers say the satellite's path aligns with a reported 31 Oct missile launch from Taiyuan (TWZ notes this is unconfirmed).\n"
+        f"- **Vantor** ([X post]({S['vantor']})): the 23 August and 10 November on-orbit images and annotations, CEO Dan Smoot's statement, and its reading of the thrusters, antenna insulation and other features (see ①).\n"
+        f"- **Adam Cohen** ([X post]({S['cohen']})): using public TLEs, he points out that the September burns lowered perigee, that perigee drifts, and the \"61 orbits in 4 days\" repeating ground track, and computes a perigee pass over western China at 05:17 UTC (see ③ and ⑤). He states this is his personal analysis, not the views of the DoW or USSF, and uses no non-public information.\n"
+        "- **This project's analysis**: the altitudes, maneuver times and Δv, noise estimate and pass times in ③–⑤ are this project's calculations and inferences from public Space-Track TLEs (GP history) and SATCAT, not claims by the sources above.",
+    ))
+
+    # ── ① 衛星 ───────────────────────────────────────────────────────────────
+    st.header(T3("① Shiyan-33 是什麼衛星", "① Shiyan-33 はどんな衛星か", "① What Shiyan-33 is"))
+    _case32_table(
+        [("項目", "項目", "Item"), ("內容", "内容", "Detail"), ("出處", "出典", "Source")],
+        [[("編目", "カタログ", "Catalog"), ("SHIYAN-33，NORAD 68405，2026-064A；同一次發射只編目這 1 個物體", "SHIYAN-33、NORAD 68405、2026-064A。同じ打ち上げでカタログ化されたのはこの1物体のみ", "SHIYAN-33, NORAD 68405, 2026-064A; the only object catalogued from its launch"), ("Space-Track SATCAT", "Space-Track SATCAT", "Space-Track SATCAT")],
+         [("發射", "打ち上げ", "Launch"), ("2026-03-27，酒泉，長征二號丙", "2026-03-27、酒泉、長征2号丙", "27 Mar 2026, Jiuquan, Long March 2C"), ("路透社、TWZ、SATCAT", "ロイター、TWZ、SATCAT", "Reuters, TWZ, SATCAT")],
+         [("軌道", "軌道", "Orbit"), ("太陽同步，傾角 97.45°，約 471 × 504 km（平均約 488 km）", "太陽同期、傾斜角97.45°、約471 × 504 km（平均約488 km）", "Sun-synchronous, 97.45°, about 471 × 504 km (mean about 488 km)"), ("本專案（公開 TLE）", "本プロジェクト（公開 TLE）", "This project (public TLEs)")],
+         [("官方說法", "公式の説明", "Official description"), ("「空間環境探測相關科學試驗」", "「宇宙環境探査に関する科学実験」", "\"Scientific experiments related to space environment exploration\""), ("中國官方媒體（路透社引述）", "中国国営メディア（ロイター引用）", "Chinese state media (cited by Reuters)")],
+         [("外觀", "外観", "Appearance"), ("約一輛 SUV 大小；兩翼太陽能板每片約 2.5 × 3.5 m，展開總長約 10 m；可轉向的推進器、星追蹤器、發射轉接環；8 月影像看不到外掛酬載", "SUV ほどの大きさ。太陽電池パネルは1枚約2.5 × 3.5 m、展開時の全長約10 m。向きを変えられるスラスター、スタートラッカー、打ち上げアダプターリング。8月の画像では外部ペイロードは見えない", "About the size of an SUV; each solar panel about 2.5 × 3.5 m, about 10 m tip to tip; steerable thrusters, star trackers, a launch adapter ring; no external payload visible in August images"), ("Vantor 影像（8/23、11/10，約 50 km 外拍攝），路透社、TWZ", "Vantor の画像（8/23、11/10、約50 km から撮影）、ロイター、TWZ", "Vantor imagery (23 Aug and 10 Nov, from about 50 km), Reuters, TWZ")]],
+    )
+
+    st.markdown(T3(
+        "**Vantor 的商業在軌影像**：Vantor 以 WorldView Legion 衛星在報導所稱的測試前後拍到 Shiyan-33——8 月 23 日兩張（距離 48 km 與 51 km，取樣距離約 3.1、3.3 cm），11 月 10 日一張（距離 50 km，約 3.2 cm）。影像與標註請見 [Vantor 的 X 貼文]({vantor})。\n\n"
+        "- **可轉向（萬向）推進器**：Vantor 認為這讓 Shiyan-33「高度可機動」，是評估其能力與在軌行為的重要因素。\n"
+        "- **固定天線背面的隔熱層**：顯示這是對溫度敏感的元件。\n"
+        "- **太陽能板與星追蹤器**：可用來估計發電能力，並了解衛星如何判定自身姿態。\n"
+        "- **發射轉接環**：11 月影像可見。\n\n"
+        "Vantor 執行長 Dan Smoot：「中國在太空的動作很快，我們必須更快。只知道衛星在軌道上的位置已經不夠，我們需要了解它的能力，並及早辨識其行為變化，才來得及因應。」Vantor 的立場是：商業太空情報可與政府能力互補，補上軌道上的盲點。\n\n"
+        "本頁註記：影像看得到外部結構，但 Vantor 沒有指認攔截器或發射裝置，TWZ 也說「看不到明顯的攔截器發射裝置」；8 月與 11 月影像之間是否有外觀改變，Vantor 未說明。8 月 23 日的影像正好拍在 8 月下降機動的期間（見③）。",
+        "**Vantor の商用軌道上画像**：Vantor は WorldView Legion 衛星で、報じられた試験の前後に Shiyan-33 を撮影した。8月23日に2枚（距離48 km と51 km、サンプリング距離約3.1 cm、3.3 cm）、11月10日に1枚（距離50 km、約3.2 cm）。画像と注記は [Vantor の X の投稿]({vantor}) を参照。\n\n"
+        "- **向きを変えられる（ジンバル式）スラスター**：Vantor は、これにより Shiyan-33 は「高い機動性」を持ち、能力と軌道上の行動を評価するうえで重要な要素だとしている。\n"
+        "- **固定アンテナ背面の断熱材**：温度に敏感な部品であることを示す。\n"
+        "- **太陽電池パネルとスタートラッカー**：発電能力の推定や、衛星が自らの姿勢をどう決めているかの理解に役立つ。\n"
+        "- **打ち上げアダプターリング**：11月の画像で見える。\n\n"
+        "Vantor の Dan Smoot CEO：「中国は宇宙で速く動いており、我々はもっと速く動かなければならない。衛星が軌道上のどこにいるかを知るだけではもはや不十分だ。その能力を理解し、行動の変化を早く見抜いて対応できるようにする必要がある。」Vantor は、商用宇宙インテリジェンスが政府の能力を補い、軌道上の死角を埋めるとの立場である。\n\n"
+        "本ページの注記：画像では外部の構造は見えるが、Vantor は迎撃体や発射装置を指摘しておらず、TWZ も「迎撃体の発射装置ははっきり見えない」としている。8月と11月の画像の間で外観が変わったかどうかについて、Vantor は説明していない。8月23日の画像はちょうど8月の下降機動の期間中に撮られている（③参照）。",
+        "**Vantor's commercial on-orbit imagery**: Vantor imaged Shiyan-33 with its WorldView Legion satellites before and after the reported test — two images on 23 August (from 48 km and 51 km, about 3.1 and 3.3 cm sampling distance) and one on 10 November (from 50 km, about 3.2 cm). See [Vantor's X post]({vantor}) for the images and annotations.\n\n"
+        "- **Gimballed (steerable) thrusters**: Vantor says these make Shiyan-33 \"highly maneuverable\", an important factor in assessing its capabilities and behavior in orbit.\n"
+        "- **Insulation on the back of a fixed antenna**: indicates a temperature-sensitive component.\n"
+        "- **Solar panels and star trackers**: help estimate power-generating capacity and how the spacecraft determines its orientation.\n"
+        "- **Launch adapter ring**: visible in the November image.\n\n"
+        "Vantor CEO Dan Smoot: \"China is moving fast in space, and we need to move faster. Knowing where a satellite is in orbit is no longer enough. We need to understand what it's capable of and recognize changes in its behavior early enough to act.\" Vantor's position is that commercial space intelligence complements government capabilities and helps close blind spots in orbit.\n\n"
+        "This page's note: the images show external structure, but Vantor does not identify an interceptor or launcher, and TWZ says there is \"no clear evidence of a launch system for an interceptor\"; Vantor does not say whether anything changed between the August and November images. The 23 August images were taken during the August descent (see ③).",
+    ).format(vantor=S["vantor"]))
+
+    # ── ② 報導 ───────────────────────────────────────────────────────────────
+    st.header(T3("② 報導說了什麼、誰說的", "② 報道の内容と発言者", "② What the reports say, and who says it"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("說的人", "発言者", "Who says it")],
+        [[("中國 10 月從 Shiyan-33 發射投射物，試圖攔截一枚自地面發射的飛彈", "中国は10月に Shiyan-33 から投射物を発射し、地上から発射されたミサイルの迎撃を試みた", "In October China fired a projectile from Shiyan-33 to try to intercept a ground-launched missile"), ("3 名匿名知情人士（路透社）", "3人の匿名の関係者（ロイター）", "Three anonymous people familiar with the test (Reuters)")],
+         [("是否命中、飛彈從哪裡發射、落在哪裡，都不清楚", "命中したか、ミサイルの発射地点、落下地点はいずれも不明", "Whether it hit, where the missile was launched from and where it ended up are all unknown"), ("路透社", "ロイター", "Reuters")],
+         [("測試前後有一系列小幅高度變化", "試験の前後に一連の小さな高度変化", "A series of minor altitude changes around the time of the test"), ("LeoLabs 雷達資料（路透社）", "LeoLabs のレーダーデータ（ロイター）", "LeoLabs radar data (Reuters)")],
+         [("軌跡與 10/31 太原的飛彈試射吻合", "軌道は10/31 の太原でのミサイル発射と合う", "Its path aligns with a reported 31 Oct missile launch from Taiyuan"), ("未具名的獨立觀察者（TWZ，自註未經證實）", "名前のない独立した観測者（TWZ、未確認と注記）", "Unnamed independent observers (TWZ, flagged as unconfirmed)")],
+         [("美方也擔心這種技術可用來攻擊衛星", "米側はこの技術が衛星攻撃にも使えると懸念", "US officials worry the technology could also target satellites"), ("匿名人士（路透社）", "匿名の関係者（ロイター）", "Anonymous sources (Reuters)")],
+         [("五角大廈不評論；川普：「我們也在太空測試武器」；中國國防部與駐美使館未回應", "国防総省はコメントせず。トランプ氏「我々も宇宙で兵器を試験している」。中国国防省と駐米大使館は回答せず", "The Pentagon declined to comment; Trump: \"We test weapons in space\"; China's Defense Ministry and embassy did not respond"), ("路透社", "ロイター", "Reuters")]],
+    )
+
+    # ── ③ 軌道歷史 ───────────────────────────────────────────────────────────
+    st.header(T3("③ 軌道歷史：五個月不動，8 月底開始調整", "③ 軌道履歴：5か月動かず、8月末から調整", "③ Orbit history: five quiet months, then adjustments from late August"))
+    st.markdown(T3(
+        "公開 TLE 顯示：4 月到 8 月中旬約五個月沒有可見機動，平均高度隨大氣阻力從約 496 km 緩降到約 492 km。**8 月 20–28 日分幾次共下降約 8 km**（粗估 Δv 約 4.6 m/s），**9 月 6–8 日再回升約 4.5 km**（約 2.5 m/s）。此後每隔兩三週出現一次 0.1–0.5 km 的小幅抬升，把高度維持在約 488 km。Vantor 8 月 23 日的影像，正好拍在 8 月下降的期間。\n\n"
+        "**這兩次機動也改變了軌道形狀**：偏心率從約 0.0016 增為約 0.0025，**近地點從約 481 km 降到約 471 km**，遠地點升到約 505 km。機動後的交點週期約 94.43 分鐘，恰好 **4 天繞 61.00 圈**，形成重複地面軌跡；機動前是 4 天 60.94 圈。這兩點由 Adam Cohen 以公開 TLE 指出，本專案以同一批資料驗算相符。重複地面軌跡讓衛星每 4 天以相同幾何經過同一地區，可能便於反覆觀測或試驗，但用途無法從軌道判斷（推論）。",
+        "公開 TLE では、4月から8月中旬まで約5か月間目に見える機動がなく、平均高度は大気抵抗で約496 km から約492 km へ緩やかに下がった。**8月20〜28日に数回に分けて計約8 km 下降**（Δv の概算約4.6 m/s）し、**9月6〜8日に約4.5 km 上昇**（約2.5 m/s）した。その後は2〜3週間ごとに0.1〜0.5 km の小さな上昇があり、高度を約488 km に保っている。Vantor の8月23日の画像は、ちょうど8月の下降期間中に撮られている。\n\n"
+        "**この2回の機動は軌道の形も変えた**：離心率は約0.0016 から約0.0025 に増え、**近地点は約481 km から約471 km へ下がり**、遠地点は約505 km に上がった。機動後の交点周期は約94.43分で、ちょうど **4日で61.00周** となり、回帰地上軌跡を描く。機動前は4日で60.94周だった。この2点は Adam Cohen が公開 TLE から指摘し、本プロジェクトが同じデータで検算して一致した。回帰地上軌跡では4日ごとに同じ幾何で同じ地域の上空を通るため、繰り返しの観測や試験に都合がよい可能性があるが、用途は軌道からは判断できない（推論）。",
+        "Public TLEs show no visible maneuver for about five months from April to mid-August, with the mean altitude decaying from about 496 km to about 492 km. **On 20–28 August it dropped about 8 km in several steps** (roughly 4.6 m/s of Δv), **then climbed back about 4.5 km on 6–8 September** (about 2.5 m/s). After that, small climbs of 0.1–0.5 km every two to three weeks held it at about 488 km. Vantor's 23 August images were taken right in the middle of the August descent.\n\n"
+        "**The two burns also changed the orbit's shape**: eccentricity rose from about 0.0016 to about 0.0025, **perigee dropped from about 481 km to about 471 km**, and apogee rose to about 505 km. After the burns the nodal period is about 94.43 minutes — exactly **61.00 orbits in 4 days**, a repeating ground track; before them it was 60.94. Adam Cohen pointed out both from public TLEs, and this project's check on the same data agrees. A repeating ground track brings the satellite over the same region with the same geometry every 4 days, which may suit repeated observation or testing, but its purpose cannot be read from the orbit (inference).",
+    ))
+    _d = pd.date_range(_CASE37_ALT_T0, periods=len(_CASE37_ALT), freq="D")
+    _fig = go.Figure()
+    _fig.add_trace(go.Scatter(x=_d, y=_CASE37_ALT, mode="lines", name="SHIYAN-33", line=dict(width=2), connectgaps=True))
+    _fig.add_vrect(x0="2026-10-01", x1="2026-11-01", fillcolor="orange", opacity=0.12, line_width=0)
+    _fig.update_layout(height=340, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
+                       title=T3("Shiyan-33 每日平均高度（2026-03-28 至 12-03；橘色為 10 月）",
+                                "Shiyan-33 の1日ごとの平均高度（2026-03-28〜12-03。橙色は10月）",
+                                "Shiyan-33 daily mean altitude (28 Mar – 3 Dec 2026; orange marks October)"),
+                       yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"))
+    st.plotly_chart(_fig, use_container_width=True)
+
+    # ── ④ 10 月 ──────────────────────────────────────────────────────────────
+    st.header(T3("④ 10 月的三次小幅抬升", "④ 10月の3回の小さな上昇", "④ Three small climbs in October"))
+    _t = pd.to_datetime(_CASE37_OCT_T)
+    _fig2 = go.Figure()
+    _fig2.add_trace(go.Scatter(x=_t, y=_CASE37_OCT_A, mode="lines+markers", name="SHIYAN-33", line=dict(width=2), marker=dict(size=8)))
+    for _x in ["2026-10-16T07:00", "2026-10-25T18:00", "2026-10-31T13:00"]:
+        _fig2.add_vline(x=_x, line_width=1, line_dash="dot", line_color="gray")
+    _fig2.update_layout(height=360, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
+                        title=T3("每一組 TLE 的平均高度（2026-10-01 至 11-15；虛線為三次抬升）",
+                                 "TLE ごとの平均高度（2026-10-01〜11-15。点線は3回の上昇）",
+                                 "Mean altitude of each TLE (1 Oct – 15 Nov 2026; dotted lines mark the three climbs)"),
+                        yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"))
+    st.plotly_chart(_fig2, use_container_width=True)
+    _case32_table(
+        [("TLE 之間（UTC）", "TLE の間（UTC）", "Between TLEs (UTC)"), ("扣除衰減後的高度變化", "減衰を除いた高度変化", "Altitude change after removing decay"), ("粗估 Δv", "Δv の概算", "Rough Δv"), ("備註", "備考", "Note")],
+        [[("09-16", "09-16", "16 Sep"), ("+0.13 km", "+0.13 km", "+0.13 km"), ("約 0.07 m/s", "約0.07 m/s", "about 0.07 m/s"), ("—", "—", "—")],
+         [("09-29 12:28 → 18:46", "09-29 12:28 → 18:46", "29 Sep 12:28 → 18:46"), ("+0.36 km", "+0.36 km", "+0.36 km"), ("約 0.20 m/s", "約0.20 m/s", "about 0.20 m/s"), ("—", "—", "—")],
+         [("**10-16 01:04 → 13:40**", "**10-16 01:04 → 13:40**", "**16 Oct 01:04 → 13:40**"), ("**+0.51 km**", "**+0.51 km**", "**+0.51 km**"), ("約 0.28 m/s", "約0.28 m/s", "about 0.28 m/s"), ("10 月最大的一次", "10月で最大", "Largest in October")],
+         [("**10-25 14:51 → 22:44**", "**10-25 14:51 → 22:44**", "**25 Oct 14:51 → 22:44**"), ("**+0.12 km**", "**+0.12 km**", "**+0.12 km**"), ("約 0.07 m/s", "約0.07 m/s", "about 0.07 m/s"),
+          ("前一天有 31 小時沒有 TLE，阻力項也突然變小，時間不確定", "前日に31時間 TLE がなく、抵抗項も急に小さくなっており、時刻は不確か", "A 31-hour TLE gap the day before and a sudden drop in the drag term make the timing uncertain")],
+         [("**10-31 04:38 → 21:57**", "**10-31 04:38 → 21:57**", "**31 Oct 04:38 → 21:57**"), ("**+0.10 km**", "**+0.10 km**", "**+0.10 km**"), ("約 0.06 m/s", "約0.06 m/s", "about 0.06 m/s"), ("見⑤", "⑤参照", "See ⑤")],
+         [("12-03 04:11 → 12:03", "12-03 04:11 → 12:03", "3 Dec 04:11 → 12:03"), ("+0.34 km", "+0.34 km", "+0.34 km"), ("約 0.19 m/s", "約0.19 m/s", "about 0.19 m/s"), ("—", "—", "—")]],
+    )
+    st.markdown(T3(
+        "10 月 1 日到 11 月 15 日，相鄰兩組 TLE 扣除衰減趨勢（每天約 −0.03 km）後，平常的跳動標準差約 0.008 km、最大約 0.05 km；三次抬升都明顯超出這個範圍，應是真實的機動。但它們和 9/29、12/3 的調整一樣大，間隔也相近，**單看 TLE 像是在對抗大氣阻力、維持約 488 km 的高度**（本頁推論）。11 月沒有可見機動。",
+        "10月1日〜11月15日について、隣り合う TLE の差から減衰傾向（1日約−0.03 km）を除くと、通常のばらつきは標準偏差約0.008 km、最大約0.05 km である。3回の上昇はいずれもこれを明らかに超えており、実際の機動とみられる。ただし9/29、12/3 の調整と同じ大きさで間隔も近く、**TLE だけを見れば大気抵抗に抗して約488 km の高度を保っているように見える**（本ページの推論）。11月には目に見える機動はない。",
+        "From 1 October to 15 November, after removing the decay trend (about −0.03 km per day), the usual scatter between consecutive TLEs has a standard deviation of about 0.008 km and a maximum of about 0.05 km. All three climbs are well outside that range, so they should be real maneuvers. But they are the same size as the 29 Sep and 3 Dec trims, at similar intervals, so **from TLEs alone they look like countering drag to hold about 488 km** (this page's inference). There is no visible maneuver in November.",
+    ))
+    st.caption(T3(
+        "計算方式：平均高度＝由平均運動換算的半長軸減地球赤道半徑；Δv 以近圓軌道 Δv ≈ v·Δa／(2a) 粗估。TLE 只標出機動落在哪兩組根數之間，實際點火時間可能在區間內任何時刻。",
+        "計算方法：平均高度＝平均運動から換算した軌道長半径から地球の赤道半径を引いた値。Δv はほぼ円軌道として Δv ≈ v·Δa／(2a) で概算。TLE は機動がどの2つの要素の間にあるかを示すだけで、実際の噴射時刻はその区間内のどこでもありうる。",
+        "Method: mean altitude = semi-major axis from mean motion minus Earth's equatorial radius; Δv is estimated for a near-circular orbit as Δv ≈ v·Δa/(2a). TLEs only show which two element sets a maneuver falls between; the actual burn could be anywhere in that interval.",
+    ))
+
+    # ── ⑤ 10/31 太原 ─────────────────────────────────────────────────────────
+    st.header(T3("⑤ 10 月 31 日經過太原", "⑤ 10月31日の太原上空通過", "⑤ Passing Taiyuan on 31 October"))
+    _case32_table(
+        [("時間（UTC）", "時刻（UTC）", "Time (UTC)"), ("北京時間", "北京時間", "Beijing time"), ("與太原衛星發射中心的最近距離（地面距離）", "太原衛星発射センターとの最接近距離（地上距離）", "Closest ground distance to Taiyuan launch center")],
+        [[("10-30 14:39", "10-30 14:39", "30 Oct 14:39"), ("22:39", "22:39", "22:39"), ("約 200 km", "約200 km", "about 200 km")],
+         [("**10-31 03:41**", "**10-31 03:41**", "**31 Oct 03:41**"), ("**11:41**", "**11:41**", "**11:41**"), ("**約 100 km**", "**約100 km**", "**about 100 km**")],
+         [("10-31 14:16", "10-31 14:16", "31 Oct 14:16"), ("22:16", "22:16", "22:16"), ("約 680 km", "約680 km", "about 680 km")],
+         [("11-01 03:17", "11-01 03:17", "1 Nov 03:17"), ("11:17", "11:17", "11:17"), ("約 410 km", "約410 km", "about 410 km")]],
+    )
+    st.markdown(T3(
+        "10 月 31 日 03:41 UTC，Shiyan-33 從太原衛星發射中心約 100 km 處經過，而且**這次過境就是一次近地點**（03:43，北緯 31.7°、東經 108.6°，約 472 km）；下一圈 05:17 又在中國西部上空過近地點（北緯 32.4°、東經 85.2°）。後者與 Adam Cohen 的推算一致；他以「約 05:00 UTC」作為測試時間，但**這個時刻的來源不明**，路透社與 TWZ 都只說「10 月」。當天那次小幅抬升，出現在 04:38 之後的下一組 TLE。\n\n"
+        "這些吻合的證據力都很弱：近地點每天漂移約 3.5°（10/20–31 由 220.9° 移到 182.0°），那一週每天有 2–3 次在中國上空過近地點；太陽同步衛星也每天大約兩次經過同一地區附近（北京時間約 11–12 時與 22–23 時）。換句話說，**不需要機動，近地點也會落在中國上空**，看不出 9 月的機動是為了把近地點擺到那裡。公開資料也看不到飛彈的發射時間、彈道與攔截地點。把兩者連在一起，是推論。",
+        "10月31日03:41 UTC、Shiyan-33 は太原衛星発射センターの約100 km のところを通過し、**この通過はちょうど近地点にあたる**（03:43、北緯31.7°、東経108.6°、約472 km）。次の周回の05:17 にも中国西部上空で近地点を通過した（北緯32.4°、東経85.2°）。後者は Adam Cohen の推算と一致する。彼は「約05:00 UTC」を試験時刻としているが、**この時刻の出典は不明**で、ロイターも TWZ も「10月」としか言っていない。同日の小さな上昇は04:38 の次の TLE に現れている。\n\n"
+        "これらの一致は証拠としてはどれも弱い。近地点は1日約3.5°移動し（10/20〜31 に220.9°から182.0°へ）、その週は毎日2〜3回中国上空で近地点を通過していた。太陽同期衛星は毎日ほぼ2回同じ地域の近くを通る（北京時間で約11〜12時と22〜23時）。つまり **機動しなくても近地点は中国上空に来る** ため、9月の機動が近地点をそこに置くためだったとは見えない。公開データではミサイルの発射時刻、弾道、迎撃地点も見えない。両者を結びつけるのは推論である。",
+        "At 03:41 UTC on 31 October, Shiyan-33 passed about 100 km from the Taiyuan launch center, and **that pass was a perigee pass** (03:43, 31.7°N 108.6°E, about 472 km); on the next orbit, at 05:17, it passed perigee again over western China (32.4°N 85.2°E). The latter matches Adam Cohen's calculation; he takes \"about 05:00 UTC\" as the test time, but **the source of that time is unclear** — Reuters and TWZ say only \"October\". That day's small climb shows up in the TLE after 04:38.\n\n"
+        "All of these matches are weak evidence: perigee drifts about 3.5° a day (from 220.9° to 182.0° over 20–31 Oct), so that week it passed perigee over China two or three times a day, and a sun-synchronous satellite passes near the same region roughly twice a day (around 11:00–12:00 and 22:00–23:00 Beijing time). In other words, **perigee would have fallen over China without any maneuver**, and nothing shows the September burns were aimed at putting it there. Public data also show neither the missile's launch time and trajectory nor the intercept point. Linking the two is inference.",
+    ))
+
+    # ── ⑥ 為什麼前面沒抓到 ───────────────────────────────────────────────────
+    st.header(T3("⑥ 本專案之前為什麼沒標出它", "⑥ 本プロジェクトがなぜ以前に拾えなかったか", "⑥ Why this project did not flag it earlier"))
+    st.markdown(T3(
+        "- **篩選方法對不上**：10 月的全面篩選只找「中國物體之間 50 km 內的接近」，針對的是伴飛、釋放子衛星這類兩物體互動（案例三十四、三十六）。Shiyan-33 沒有伴飛對象，同批也只編目它一個物體，所以篩選不會出現它。\n"
+        "- **機動太小**：10 月三次抬升都只有 0.1–0.5 km、Δv 不到 0.3 m/s，遠低於本專案能可靠偵測的約 2 km 等級機動；就算納入單顆衛星的機動偵測，也很難和例行的高度維持區分。\n"
+        "- **主角不在 TLE 裡**：路透社描述的是衛星發射投射物去攔截飛彈。目標飛彈是次軌道飛行，不會被編目；投射物若沒進入穩定軌道或很快墜落，也不會有公開 TLE。衛星本身則不一定需要大動作。\n"
+        "- **修正**：案例三十六的「PRC TEST SPACECRAFT 4 是最值得追蹤的候選」，是在路透社 12-01 沒有點名衛星時做的推論；12-04 的報導點名 Shiyan-33 後，這個判斷不成立。案例三十六中 OBJECT H、OBJECT J 的公開資料事實不受影響。",
+        "- **スクリーニング方法が合わなかった**：10月の網羅的スクリーニングは「中国の物体同士の50 km 以内の接近」だけを探し、随伴や子衛星の放出といった2物体の相互作用（事例三十四、三十六）を狙っていた。Shiyan-33 には随伴相手がなく、同じ打ち上げでカタログ化されたのもこの1物体だけなので、スクリーニングには現れない。\n"
+        "- **機動が小さすぎる**：10月の3回の上昇はいずれも0.1〜0.5 km、Δv は0.3 m/s 未満で、本プロジェクトが確実に検出できる約2 km 級の機動を大きく下回る。単独衛星の機動検出に含めても、定例の高度維持と区別するのは難しい。\n"
+        "- **主役は TLE に載らない**：ロイターが描いたのは、衛星が投射物を発射してミサイルを迎撃する試験である。標的ミサイルはサブオービタル飛行でカタログ化されない。投射物も安定した軌道に入らないかすぐに落下すれば、公開 TLE はない。衛星自身が大きく動く必要もない。\n"
+        "- **訂正**：事例三十六の「PRC TEST SPACECRAFT 4 が最も追跡する価値のある候補」は、ロイター12-01 が衛星を名指ししていなかった時点での推論である。12-04 の報道が Shiyan-33 を名指ししたことで、この判断は成り立たない。事例三十六の OBJECT H、OBJECT J に関する公開データ上の事実は影響を受けない。",
+        "- **The screening was built for something else**: the full October screening looked only for approaches within 50 km between Chinese objects, aimed at two-object interactions such as shadowing or releasing a sub-satellite (Cases 34 and 36). Shiyan-33 has no partner and is the only object catalogued from its launch, so it could not show up.\n"
+        "- **The maneuvers are too small**: the three October climbs were 0.1–0.5 km each, under 0.3 m/s of Δv, far below the roughly 2 km class of maneuver this project can detect reliably; even single-satellite maneuver detection would struggle to separate them from routine altitude keeping.\n"
+        "- **The main actors are not in the TLEs**: Reuters describes a satellite firing a projectile at a missile. The target missile flies suborbitally and is never catalogued; a projectile that never reaches a stable orbit, or falls quickly, gets no public TLE either. The satellite itself need not make a large move.\n"
+        "- **Correction**: Case 36's \"PRC TEST SPACECRAFT 4 is the candidate most worth tracking\" was an inference made when Reuters' 1 Dec report named no satellite; after the 4 Dec report named Shiyan-33, that judgment does not hold. The public-data facts about OBJECT H and OBJECT J in Case 36 are unaffected.",
+    ))
+
+    # ── ⑦ 事實與推論 ─────────────────────────────────────────────────────────
+    st.header(T3("⑦ 已證實的事實 vs 推論", "⑦ 確認された事実と推論", "⑦ Established facts vs inferences"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("目前狀態", "現状", "Status"), ("依據", "根拠", "Basis")],
+        [[("Shiyan-33 於 2026-03-27 發射，在約 488 km 的太陽同步軌道", "Shiyan-33 は 2026-03-27 に打ち上げられ、約488 km の太陽同期軌道にある", "Shiyan-33 launched on 27 Mar 2026 and is in a sun-synchronous orbit at about 488 km"),
+          ("✅ 公開資料", "✅ 公開データ", "✅ Public data"), ("SATCAT、公開 TLE", "SATCAT、公開 TLE", "SATCAT, public TLEs")],
+         [("10 月有三次小幅抬升（10/16、10/25、10/31）", "10月に3回の小さな上昇（10/16、10/25、10/31）", "Three small climbs in October (16, 25 and 31 Oct)"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"), ("超出 TLE 雜訊範圍；與 LeoLabs 的描述相符", "TLE の雑音の範囲を超える。LeoLabs の説明と合う", "Beyond TLE noise; consistent with LeoLabs' description")],
+         [("8–9 月的機動把近地點從約 481 km 降到約 471 km，並形成 4 天 61 圈的重複地面軌跡", "8〜9月の機動で近地点は約481 km から約471 km へ下がり、4日で61周の回帰地上軌跡になった", "The August–September burns lowered perigee from about 481 km to about 471 km and set up a 61-orbits-in-4-days repeating ground track"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"), ("公開 TLE；Adam Cohen 與本專案分別計算，結果相符", "公開 TLE。Adam Cohen と本プロジェクトがそれぞれ計算し、結果は一致", "Public TLEs; computed separately by Adam Cohen and this project, with matching results")],
+         [("降低近地點是為了這次測試", "近地点を下げたのはこの試験のためである", "Perigee was lowered for this test"),
+          ("🟡 推論，無法判斷", "🟡 推論、判断できない", "🟡 Inference; cannot tell"), ("測試若在近地點附近進行，時間上吻合；但近地點本來每天就會多次經過中國上空，意圖無法從軌道判斷", "試験が近地点付近で行われたなら時期は合う。ただし近地点はもともと毎日何度も中国上空を通り、意図は軌道からは判断できない", "If the test happened near perigee, the timing fits; but perigee passed over China several times a day anyway, and intent cannot be read from orbits")],
+         [("中國 10 月以 Shiyan-33 試射天基攔截器", "中国は10月に Shiyan-33 で宇宙配備迎撃体を試射した", "China test-fired a space-based interceptor from Shiyan-33 in October"),
+          ("❓ 匿名來源，未證實", "❓ 匿名の情報源、未確認", "❓ Anonymous sources, unconfirmed"), ("路透社 3 名匿名人士；中國未回應、五角大廈不評論", "ロイターの3人の匿名関係者。中国は回答せず、国防総省はコメントせず", "Three anonymous Reuters sources; China did not respond, the Pentagon declined to comment")],
+         [("10 月的抬升與試驗有關", "10月の上昇は試験と関係がある", "The October climbs are linked to the test"),
+          ("🟡 無法判斷", "🟡 判断できない", "🟡 Cannot tell"), ("大小與 9/29、12/3 的例行調整相同", "大きさは9/29、12/3 の定例調整と同じ", "Same size as the routine trims on 29 Sep and 3 Dec")],
+         [("目標飛彈自太原發射（10/31）", "標的ミサイルは太原から発射された（10/31）", "The target missile launched from Taiyuan (31 Oct)"),
+          ("🟡 推論", "🟡 推論", "🟡 Inference"), ("TWZ 引述未具名觀察者；本專案只能確認當天有一次經過太原附近", "TWZ が名前のない観測者を引用。本プロジェクトが確認できるのは当日に太原付近を通過したことだけ", "TWZ cites unnamed observers; this project can only confirm a pass near Taiyuan that day")],
+         [("攔截成功", "迎撃に成功した", "The intercept succeeded"),
+          ("❓ 不明", "❓ 不明", "❓ Unknown"), ("路透社也無法確認", "ロイターも確認できていない", "Reuters could not determine it either")]],
+    )
+
+    # ── ⑧ 重點 ───────────────────────────────────────────────────────────────
+    st.header(T3("⑧ 重點", "⑧ 要点", "⑧ Takeaways"))
+    st.success(T3(
+        "Shiyan-33 是公開 TLE 的極限案例：衛星本身清楚可見，10 月的小幅機動也量得出來，但真正關鍵的投射物、目標與攔截結果，全都不在公開編目裡。只看 TLE，它就是一顆偶爾微調高度的「科學試驗衛星」。本專案在報導點名前沒有標出它，原因是篩選方法和偵測門檻都不是為這種情境設計的。\n\n"
+        "對台灣而言，這提醒我們：天基攔截、反衛星這類能力，可能只在軌道上留下比例行維持還小的痕跡。要補這個盲點，需要把公開 TLE 與雷達、光學影像、飛彈試射通告（航行警告）和盟友情資交叉比對，並對「長期不動、近期開始調整」的試驗衛星建立個別監看，而不是只篩選兩物體接近。",
+        "Shiyan-33 は公開 TLE の限界を示す事例である。衛星そのものははっきり見え、10月の小さな機動も測れるが、本当に重要な投射物、標的、迎撃結果はすべて公開カタログの外にある。TLE だけを見れば、ときどき高度を微調整する「科学実験衛星」にすぎない。本プロジェクトが報道の名指し前にこれを拾えなかったのは、スクリーニング方法も検出しきい値もこの状況を想定していなかったからである。\n\n"
+        "台湾にとってこれは、宇宙配備迎撃や対衛星のような能力が、軌道上には定例の維持よりも小さな痕跡しか残さないかもしれないという警告である。この盲点を補うには、公開 TLE をレーダー、光学画像、ミサイル試射の通告（航行警報）、同盟国の情報と照合し、「長く動かず、最近調整を始めた」試験衛星を個別に監視する必要がある。2物体の接近だけをスクリーニングするのでは足りない。",
+        "Shiyan-33 is a limiting case for public TLEs: the satellite itself is plainly visible and its small October maneuvers can be measured, but what really matters — the projectile, the target and the outcome — lies entirely outside the public catalog. From TLEs alone it is a \"science satellite\" that occasionally trims its altitude. This project did not flag it before the report named it because neither its screening method nor its detection threshold was built for this scenario.\n\n"
+        "For Taiwan, this is a reminder that capabilities such as space-based interception or anti-satellite weapons may leave orbital traces smaller than routine station-keeping. Closing that blind spot means cross-checking public TLEs with radar, optical imagery, missile-test notices (navigation warnings) and allied intelligence, and watching individual test satellites that sat still for months and then began adjusting — not only screening for two objects coming close.",
+    ))
+    st.caption(T3(
+        f"外部來源：Reuters 2026-12-04（ThePrint 轉載，{S['reuters4']}）、Reuters 2026-12-01（{S['reuters1']}）、The War Zone（{S['twz']}）、Vantor（{S['vantor']}）、Adam Cohen（{S['cohen']}）。軌道資料：Space-Track 公開 TLE（GP 歷史）與 SATCAT（2026-12-05 分析）。",
+        f"外部ソース：Reuters 2026-12-04（ThePrint 転載、{S['reuters4']}）、Reuters 2026-12-01（{S['reuters1']}）、The War Zone（{S['twz']}）、Vantor（{S['vantor']}）、Adam Cohen（{S['cohen']}）。軌道データ：Space-Track 公開 TLE（GP 履歴）と SATCAT（2026-12-05 分析）。",
+        f"External sources: Reuters, 4 Dec 2026 (via ThePrint, {S['reuters4']}); Reuters, 1 Dec 2026 ({S['reuters1']}); The War Zone ({S['twz']}); Vantor ({S['vantor']}); Adam Cohen ({S['cohen']}). Orbit data: public Space-Track TLEs (GP history) and SATCAT (analysis of 5 Dec 2026).",
+    ))
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 # StoryMap 獨立進入點（2026-09-10 新增）：網址帶 ?mode=storymap（可選 &case=case3..case7）
@@ -15507,7 +15750,7 @@ if "app_mode_v" not in st.session_state and _qp.get("mode") in ("tool", "storyma
 if "storymap_case" not in st.session_state and _qp.get("case") in (
         "case3", "case4", "case5", "case6", "case7", "case8", "case9", "case10", "case1", "case2",
         "case11", "case12", "case13", "case14", "case15", "case16", "case17", "case18", "case19", "case20",
-        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34", "case35", "case36"):
+        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34", "case35", "case36", "case37"):
     st.session_state["storymap_case"] = _qp.get("case")
     st.session_state.setdefault("app_mode_v", "storymap")
 
@@ -15629,6 +15872,8 @@ if st.session_state.get("app_mode_v") == "storymap":
         render_storymap_case35()
     elif _case == "case36":
         render_storymap_case36()
+    elif _case == "case37":
+        render_storymap_case37()
     else:
         render_storymap_landing()
     st.stop()
