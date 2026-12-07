@@ -285,6 +285,12 @@ L: dict[str, dict[str, str]] = {
     "storymap_case32_card_desc": {"zh": "從 Orbital Watch 的單向非機密簡報，到 JCO 發布的 NOTSO、邀請制可含機密的 CIC，以及付費會員制的 Space ISAC——比較四者的參與門檻、資訊等級與角色，並說明 TraCSS 與它們的差異、機密共享的制度難題，以及公開 TLE 機動偵測在「非機密早期預警」層的位置與限制。",
                                   "ja": "Orbital Watch の一方向の非機密ブリーフから、JCO が出す NOTSO、招待制で機密を含みうる CIC、有料会員制の Space ISAC まで——4 つの参加条件・情報区分・役割を比べ、TraCSS との違い、機密共有の制度的課題、そして公開 TLE による機動検出が「非機密の早期警戒」層で占める位置と限界を説明する。",
                                   "en": "From Orbital Watch's one-way unclassified briefings to JCO's NOTSOs, the invitation-only and possibly classified CIC, and the paid-membership Space ISAC — comparing entry bars, classification levels and roles, how TraCSS differs, the institutional hurdles of classified sharing, and where public-TLE maneuver detection fits (and falls short) in the unclassified early-warning layer."},
+    "storymap_case38_card_title": {"zh": "案例三十八：星眼太空感知星座——中國商業太空態勢感知的首發星，公開 TLE 看得到什麼",
+                                   "ja": "事例三十八：星眼宇宙感知コンステレーション——中国の商業宇宙状況把握の初号機、公開 TLE で何が見えるか",
+                                   "en": "Case 38: The EyeSat Space-Sensing Constellation — China's First Commercial SSA Satellite, and What Public TLEs Can See"},
+    "storymap_case38_card_desc": {"zh": "星圖測控規劃 2030 年前後部署 156 顆衛星，從太空編目低軌目標、識別衛星機動，並以訂閱方式出售碰撞預警；首發星眼 01 星 2026-11-07 入軌，暫定對應 NORAD 101294。業者稱它拍到德國 5 公分級口袋衛星 ERMINAZ-2U；本頁以公開 TLE 推算兩者曾接近到約 38–52 km，並對照星眼「30 分鐘更新、90 分鐘重新定軌」的規劃目標與公開 TLE 約半天一次的更新。",
+                                  "ja": "星図測控は2030年ごろまでに156機を配備し、宇宙から低軌道の物体をカタログ化して衛星の機動を識別し、衝突警報をサブスクリプションで販売する計画である。初号機の星眼01星は2026-11-07 に軌道に入り、暫定的に NORAD 101294 に対応する。事業者はドイツの5 cm 級ポケット衛星 ERMINAZ-2U を捉えたとしており、本ページは公開 TLE で両者が約38〜52 km まで接近したことを推算し、星眼の「30分更新、90分で軌道再決定」という計画目標と、約半日に1回という公開 TLE の更新を比べる。",
+                                  "en": "Geovis Insighter plans 156 satellites by around 2030 to catalogue low-orbit objects from space, identify satellite maneuvers and sell collision warnings by subscription. The first, EyeSat-01, reached orbit on 7 Nov 2026 and is provisionally NORAD 101294. The operator says it captured the German 5 cm-class pocket satellite ERMINAZ-2U; this page uses public TLEs to show the two came within about 38–52 km, and sets EyeSat's planned 30-minute updates and 90-minute re-determination against public TLEs that update about twice a day."},
     "storymap_case37_card_title": {"zh": "案例三十七：Shiyan-33（試驗三十三號）——路透社點名的天基攔截試驗衛星，公開 TLE 看得到什麼",
                                    "ja": "事例三十七：Shiyan-33（試験33号）——ロイターが名指しした宇宙配備迎撃試験の衛星、公開 TLE で何が見えるか",
                                    "en": "Case 37: Shiyan-33 — The Satellite Reuters Names in a Space-Based Intercept Test, and What Public TLEs Can See"},
@@ -1955,7 +1961,7 @@ def render_storymap_landing():
             st.session_state["storymap_case"] = "case13"
             st.rerun()
 
-    for _n in range(14, 38):
+    for _n in range(14, 39):
         _card = st.container(border=True)
         with _card:
             st.subheader(t(f"storymap_case{_n}_card_title"))
@@ -15753,6 +15759,347 @@ def render_storymap_case37():
     ))
 
 
+# --- render_storymap_case38 ---
+_CASE38_SRC = {
+    "eyesat_si": "https://www.spaceinsighter.com/eyesat_1218_384",
+    "eyesat_gv": "https://www.geovis.com.cn/products/detail/42",
+    "launch21": "https://m.21jingji.com/article/20261107/herald/2ea01568625dd738cdfdb23bca89b389.html",
+    "ifeng": "https://news.ifeng.com/c/8xundZ9ctIk",
+    "sina": "https://finance.sina.com.cn/tech/roll/2025-11-28/doc-infyxmrf9340053.shtml",
+    "cas": "https://www.cas.cn/cm/202512/t20251204_5091489.shtml",
+    "annual": "https://stock.stockstar.com/notice/SN2026032000041855.shtml",
+    "eastmoney": "https://finance.eastmoney.com/a/202609103870847768.html",
+    "nk": "https://novosti-kosmonavtiki.ru/articles/213617/",
+    "jsr": "https://planet4589.org/space/jsr/late.html",
+    "cis": "https://www.china-in-space.com/p/ceres-2-returns-to-launch-customer",
+    "pocket_if": "https://feng.ifeng.com/c/8yaJxUFLcl6",
+    "pocket_em": "https://caifuhao.eastmoney.com/news/20261202165005499515720",
+}
+# 101294（暫定為星眼 01 星）與 ERMINAZ-2U、Reason-1 的最近距離；本專案以 Space-Track 公開 TLE 與 SGP4 推算（10 秒步長）
+_CASE38_CA = [
+    ("ERMINAZ-2U（101098）", "2026-11-19 06:33", 38),
+    ("ERMINAZ-2U（101098）", "2026-12-01 15:13", 52),
+    ("Reason-1（100903）", "2026-11-18 20:13", 42),
+    ("Reason-1（100903）", "2026-12-01 16:01", 46),
+]
+# 2026-250A–D 每組 TLE 的平均高度（半長軸減地球赤道半徑，km）；來源：Space-Track 公開 TLE（GP 歷史，至 2026-12-06）
+_CASE38_SER = {
+    "OBJECT A": (['2026-11-07T07:03', '2026-11-08T22:49', '2026-11-09T06:47', '2026-11-09T14:44', '2026-11-09T17:56', '2026-11-10T22:36', '2026-11-11T06:34', '2026-11-11T12:56', '2026-11-11T17:43', '2026-11-12T06:28', '2026-11-12T23:59', '2026-11-13T06:21', '2026-11-13T14:19', '2026-11-14T14:13', '2026-11-15T06:08', '2026-11-15T22:04', '2026-11-16T06:02', '2026-11-16T10:49', '2026-11-17T23:27', '2026-11-18T12:11', '2026-11-18T23:20', '2026-11-19T23:14', '2026-11-20T07:12', '2026-11-20T10:23', '2026-11-20T23:07', '2026-11-21T00:43', '2026-11-21T11:52', '2026-11-21T23:01', '2026-11-22T22:55', '2026-11-23T19:40', '2026-11-24T00:27', '2026-11-27T18:02', '2026-11-30T00:26', '2026-11-30T06:50', '2026-11-30T18:02', '2026-12-01T06:50', '2026-12-01T18:02', '2026-12-02T06:50', '2026-12-02T22:50', '2026-12-03T02:02', '2026-12-03T11:38', '2026-12-03T22:50', '2026-12-04T00:26', '2026-12-04T22:50', '2026-12-05T00:26', '2026-12-05T13:14', '2026-12-05T22:50', '2026-12-06T13:14', '2026-12-06T22:50'], [538.6, 539.04, 539.04, 539.03, 543.4, 543.38, 543.38, 543.38, 543.38, 543.37, 543.37, 543.36, 543.36, 543.35, 543.34, 543.34, 543.34, 543.34, 543.31, 543.3, 543.3, 543.29, 543.28, 543.28, 543.37, 543.37, 543.37, 543.37, 543.36, 555.84, 555.84, 563.95, 563.94, 563.94, 563.94, 563.93, 563.93, 563.93, 563.92, 563.92, 563.92, 563.92, 563.92, 563.91, 563.91, 563.9, 563.9, 563.89, 563.89]),
+    "OBJECT B": (['2026-11-07T07:03', '2026-11-08T21:14', '2026-11-09T06:47', '2026-11-09T11:33', '2026-11-09T22:41', '2026-11-11T00:09', '2026-11-11T06:31', '2026-11-11T14:28', '2026-11-11T22:25', '2026-11-12T06:23', '2026-11-12T19:07', '2026-11-13T07:50', '2026-11-13T14:12', '2026-11-14T06:07', '2026-11-14T14:04', '2026-11-15T01:12', '2026-11-15T21:54', '2026-11-16T02:40', '2026-11-16T10:37', '2026-11-16T23:21', '2026-11-17T12:05', '2026-11-17T23:13', '2026-11-18T11:57', '2026-11-18T23:05', '2026-11-19T11:49', '2026-11-19T22:57', '2026-11-20T06:54', '2026-11-20T11:41', '2026-11-20T22:49', '2026-11-21T06:46', '2026-11-21T11:33', '2026-11-21T22:41', '2026-11-22T00:16', '2026-11-22T11:25', '2026-11-23T00:08', '2026-11-23T22:25', '2026-11-24T09:33', '2026-11-26T06:06', '2026-11-26T10:53', '2026-11-26T23:36', '2026-11-27T10:45', '2026-11-27T23:28', '2026-11-28T07:26', '2026-11-28T18:34', '2026-11-29T10:29', '2026-11-30T07:10', '2026-11-30T11:56', '2026-12-01T07:02', '2026-12-01T22:56', '2026-12-02T06:54', '2026-12-02T22:48', '2026-12-03T11:32', '2026-12-03T22:40', '2026-12-04T00:16', '2026-12-04T22:32', '2026-12-05T14:27', '2026-12-05T22:24', '2026-12-06T11:08'], [538.48, 538.42, 538.41, 538.41, 538.41, 538.39, 538.38, 538.38, 538.37, 538.37, 538.36, 538.35, 538.34, 538.33, 538.33, 538.32, 538.3, 538.3, 538.3, 538.29, 538.27, 538.27, 538.25, 538.24, 538.23, 538.22, 538.22, 538.22, 538.21, 538.2, 538.2, 538.2, 538.2, 538.19, 538.19, 538.18, 538.18, 538.17, 538.16, 538.16, 538.15, 538.15, 538.14, 538.14, 538.13, 538.12, 538.12, 538.11, 538.1, 538.1, 538.09, 538.08, 538.07, 538.07, 538.05, 538.08, 538.07, 538.07]),
+    "OBJECT C": (['2026-11-07T07:02', '2026-11-08T18:02', '2026-11-09T06:46', '2026-11-09T08:21', '2026-11-09T19:30', '2026-11-10T22:32', '2026-11-11T06:30', '2026-11-11T14:27', '2026-11-12T00:00', '2026-11-12T06:21', '2026-11-12T22:16', '2026-11-13T01:27', '2026-11-13T14:10', '2026-11-13T23:43', '2026-11-14T06:05', '2026-11-14T23:35', '2026-11-15T01:10', '2026-11-15T23:27', '2026-11-16T13:46', '2026-11-16T23:18', '2026-11-17T07:16', '2026-11-17T23:10', '2026-11-18T11:54', '2026-11-18T23:02', '2026-11-19T11:45', '2026-11-19T22:53', '2026-11-20T06:51', '2026-11-20T11:37', '2026-11-20T21:10', '2026-11-21T06:42', '2026-11-21T14:40', '2026-11-21T22:37', '2026-11-22T06:34', '2026-11-22T11:20', '2026-11-23T00:04', '2026-11-23T22:20', '2026-11-24T23:47', '2026-11-25T01:23', '2026-11-25T14:06', '2026-11-25T23:39', '2026-11-26T13:58', '2026-11-27T05:53', '2026-11-27T20:12', '2026-11-28T05:44', '2026-11-28T23:14', '2026-11-29T23:06', '2026-11-30T07:03', '2026-11-30T11:49', '2026-11-30T22:58', '2026-12-01T06:55', '2026-12-01T22:49', '2026-12-02T06:46', '2026-12-02T19:30', '2026-12-03T11:24', '2026-12-04T00:08', '2026-12-05T00:00', '2026-12-05T14:19', '2026-12-05T23:51', '2026-12-06T12:35', '2026-12-06T14:10'], [538.43, 537.58, 537.56, 537.56, 537.55, 537.52, 537.52, 537.51, 537.5, 537.5, 537.48, 537.48, 537.47, 537.46, 537.46, 537.44, 537.44, 537.41, 537.4, 537.39, 537.38, 537.37, 537.35, 537.34, 537.32, 537.31, 537.3, 537.3, 537.29, 537.29, 537.28, 537.28, 537.27, 537.27, 537.27, 537.26, 537.25, 537.25, 537.24, 537.24, 537.23, 537.23, 537.22, 537.22, 537.2, 537.18, 537.18, 537.18, 537.17, 537.16, 537.15, 537.14, 537.14, 537.12, 537.12, 537.09, 537.08, 537.07, 537.06, 537.06]),
+    "OBJECT D": (['2026-11-07T22:57', '2026-11-08T06:54', '2026-11-08T10:05', '2026-11-09T22:40', '2026-11-10T06:37', '2026-11-10T22:32', '2026-11-11T06:29', '2026-11-11T22:24', '2026-11-12T06:21', '2026-11-12T22:15', '2026-11-13T07:48', '2026-11-13T10:59', '2026-11-14T06:04', '2026-11-14T10:51', '2026-11-15T21:50', '2026-11-15T23:26', '2026-11-16T10:34', '2026-11-16T23:17', '2026-11-17T07:15', '2026-11-17T12:01', '2026-11-17T23:09', '2026-11-18T11:53', '2026-11-18T23:01', '2026-11-19T11:44', '2026-11-19T22:52', '2026-11-20T02:03', '2026-11-20T13:11', '2026-11-20T22:44', '2026-11-21T06:41', '2026-11-21T11:28', '2026-11-21T22:36', '2026-11-22T06:33', '2026-11-22T11:19', '2026-11-22T22:27', '2026-11-23T14:22', '2026-11-24T23:46', '2026-11-25T06:08', '2026-11-25T23:38', '2026-11-26T10:46', '2026-11-26T23:29', '2026-11-27T05:51', '2026-11-27T10:37', '2026-11-27T23:21', '2026-11-28T10:29', '2026-11-29T18:18', '2026-11-30T11:48', '2026-11-30T22:56', '2026-12-01T06:53', '2026-12-01T22:47', '2026-12-02T06:45', '2026-12-02T19:28', '2026-12-03T11:23', '2026-12-04T00:06', '2026-12-04T06:28', '2026-12-05T14:17', '2026-12-05T23:49', '2026-12-06T12:33', '2026-12-06T23:41'], [537.3, 537.29, 537.29, 537.26, 537.26, 537.25, 537.24, 537.23, 537.23, 537.22, 537.21, 537.21, 537.2, 537.2, 537.17, 537.17, 537.16, 537.16, 537.15, 537.15, 537.14, 537.13, 537.12, 537.11, 537.1, 537.1, 537.09, 537.09, 537.09, 537.08, 537.08, 537.08, 537.07, 537.07, 537.07, 537.06, 537.06, 537.05, 537.05, 537.05, 537.04, 537.04, 537.04, 537.03, 537.02, 537.01, 537.01, 537.0, 537.0, 536.99, 536.98, 536.97, 536.97, 536.96, 536.94, 536.94, 536.93, 536.93]),
+}
+
+
+def render_storymap_case38():
+    if st.button(t("storymap_back"), key="back_from_case38"):
+        st.session_state["storymap_case"] = None
+        st.rerun()
+    S = _CASE38_SRC
+
+    st.title(T3(
+        "案例三十八：星眼太空感知星座——中國商業太空態勢感知的首發星，公開 TLE 看得到什麼",
+        "事例三十八：星眼宇宙感知コンステレーション——中国の商業宇宙状況把握の初号機、公開 TLE で何が見えるか",
+        "Case 38: The EyeSat Space-Sensing Constellation — China's First Commercial SSA Satellite, and What Public TLEs Can See",
+    ))
+    st.subheader(T3(
+        "星圖測控計畫在 2030 年前後部署 156 顆衛星，從太空監視低軌目標、識別衛星機動，並以訂閱方式出售碰撞預警。首發的星眼 01 星已在 11 月 7 日入軌。",
+        "星図測控は2030年ごろまでに156機の衛星を配備し、宇宙から低軌道の物体を監視して衛星の機動を識別し、衝突警報をサブスクリプションで販売する計画である。初号機の星眼01星は11月7日に軌道に入った。",
+        "Geovis Insighter plans to field 156 satellites by around 2030 to watch low-orbit objects from space, identify satellite maneuvers and sell collision warnings by subscription. The first one, EyeSat-01, reached orbit on 7 November.",
+    ))
+    st.warning(T3(
+        "**先講結論**：星眼要做的事——空間目標編目、短弧快速定軌、衛星「異動」（機動）識別——正是本專案以公開 TLE 在做的事，只是它用自己的衛星觀測，不依賴美國的公開編目。官方指標是「每 30 分鐘更新一次、變軌後 90 分鐘內重新定軌」，但這是 156 顆全部組網後的**規劃目標**，不是首發星現在的能力。公開資料方面：Space-Track 仍只把這次發射編為 OBJECT A–D；俄羅斯《航天新聞》把**星眼 01 星暫定對應到 NORAD 101294（2026-250D）**，原文註明「有待確認」，與 TLE 行為相符。12 月初業者稱星眼 01 星拍到德國 5 公分級「口袋衛星」ERMINAZ-2U；**本專案以公開 TLE 推算，兩者 11/19 與 12/1 曾接近到約 38–52 km**，這個距離下目標應只是一個光點，屬於偵測而非成像（推論）。公開 TLE 中位數約 10–11 小時才更新一次。價格與具名客戶都沒有公開。",
+        "**結論から**：星眼が行おうとしていること——宇宙物体のカタログ化、短弧からの迅速な軌道決定、衛星の「異動」（機動）の識別——は、本プロジェクトが公開 TLE で行っていることそのものである。違いは、自前の衛星で観測し、米国の公開カタログに頼らない点にある。公式の指標は「30分ごとに更新、軌道変更後90分以内に軌道を再決定」だが、これは156機すべての配備後の**計画目標**であり、初号機の現在の能力ではない。公開データでは、Space-Track はこの打ち上げをなお OBJECT A〜D としか登録していない。ロシアの『宇宙ニュース』は**星眼01星を NORAD 101294（2026-250D）に暫定的に対応づけ**ており、原文は「要確認」と注記しているが、TLE の挙動とは整合する。12月初め、事業者は星眼01星がドイツの5 cm 級「ポケット衛星」ERMINAZ-2U を捉えたと発表した。**本プロジェクトが公開 TLE で推算すると、両者は11/19 と12/1 に約38〜52 km まで接近しており**、この距離では目標は光点にしかならず、撮像ではなく検出にあたる（推論）。公開 TLE の更新は中央値で約10〜11時間に1回である。価格も名指しの顧客も公開されていない。",
+        "**Bottom line first**: what EyeSat sets out to do — cataloguing space objects, fast orbit determination from short arcs, and identifying satellite \"anomalous movements\" (maneuvers) — is exactly what this project does with public TLEs, except that EyeSat observes with its own satellites and does not rely on the US public catalog. The official figures, \"updates every 30 minutes, a new orbit within 90 minutes of a maneuver\", are **planned targets** for the full 156-satellite constellation, not what the first satellite can do now. In public data, Space-Track still lists the launch only as OBJECT A–D; Russia's Novosti Kosmonavtiki **provisionally matches EyeSat-01 to NORAD 101294 (2026-250D)**, explicitly \"subject to refinement\", which fits the TLE behaviour. In early December the operator said EyeSat-01 had captured the German 5 cm-class \"pocket satellite\" ERMINAZ-2U; **this project's propagation of public TLEs puts the two within about 38–52 km of each other on 19 Nov and 1 Dec**, a range at which the target would be a single point of light — detection rather than imaging (inference). Public TLEs update only about every 10–11 hours (median). Neither prices nor named customers have been published.",
+    ))
+
+    st.info(T3(
+        "**本頁引用來源說明**\n"
+        f"- **星圖測控、中科星圖官方產品頁**（[星圖測控]({S['eyesat_si']})、[中科星圖]({S['eyesat_gv']})）：星座定位、兩期部署、30 分鐘與 90 分鐘指標、載荷與地面平台、三大應用。\n"
+        f"- **21 世紀經濟報道**（[2026-11-07]({S['launch21']})）：發射時間地點、谷神星二號遙三、同一次發射的 4 顆衛星、535 km 太陽同步軌道；「鈞天一號 06A 衛星（星眼 01 星）」由星圖測控設計、鈞天航宇研製，主要驗證空間目標監測、AI 智能計算、星地鏈路與新一代衛星平台。本專案已讀過原文。\n"
+        f"- **鳳凰網／央廣網**（[報導]({S['ifeng']})）：首批資料識別 109 個有效目標。\n"
+        f"- **俄羅斯《航天新聞》**（[2026-11-10]({S['nk']})）：4 顆衛星與 NORAD 101291–101294 的暫定對應（原文：「對應關係為暫定，有待確認」）、別名（無為號、桂航一號）、觀瀾試驗星的工作高度 590 km。本專案已讀過原文。\n"
+        f"- **Jonathan McDowell《JSR》**（[2026-12-01]({S['jsr']})）、**China in Space**（[2026-11-07]({S['cis']})）：發射時間與 4 顆衛星名稱；兩者都沒有逐一對應 NORAD 編號。本專案已讀過原文。\n"
+        f"- **鳳凰網（大風號）**（[2026-12-04]({S['pocket_if']})）、**東方財富財富號**（[2026-12-02]({S['pocket_em']})）：星眼 01 星以「普掃模式」拍到 ERMINAZ-2U；兩篇都沒有寫觀測時間、距離或解析度。本專案已讀過原文。\n"
+        f"- **快科技／新浪財經**（[2025-11-28]({S['sina']})）、**科技日報／中科院**（[2025-12-04]({S['cas']})）：星座計畫發布。\n"
+        f"- **星圖測控 2025 年年報摘要**（[連結]({S['annual']})）、**東方財富**（[2026-09-10]({S['eastmoney']})）：商業模式、既有客戶、從項目制轉向訂閱制。\n"
+        "- 未註明「已讀過原文」的說法取自使用者提供的整理（2026-12-07），**本專案未逐一回查原文**；它們都是官方或中國媒體的自述，不是獨立驗證。\n"
+        "- **本專案分析**：③④⑤的編目狀態、高度變化、Δv、最近距離與 TLE 更新間隔，是本專案以 Space-Track 公開 SATCAT 與 TLE（GP 歷史，至 2026-12-06）所做的計算。",
+        "**本ページの引用元**\n"
+        f"- **星図測控・中科星図の公式製品ページ**（[星図測控]({S['eyesat_si']})、[中科星図]({S['eyesat_gv']})）：コンステレーションの位置づけ、2期の配備、30分と90分の指標、ペイロードと地上プラットフォーム、3つの用途。\n"
+        f"- **21世紀経済報道**（[2026-11-07]({S['launch21']})）：打ち上げ日時と場所、穀神星2号遥3、同じ打ち上げの4機の衛星、535 km の太陽同期軌道。「鈞天1号06A 衛星（星眼01星）」は星図測控が設計し鈞天航宇が製造し、主に宇宙物体の監視、AI 計算、衛星・地上間リンク、新世代衛星プラットフォームを検証する。本プロジェクトは原文を確認済み。\n"
+        f"- **鳳凰網／央広網**（[報道]({S['ifeng']})）：最初のデータで有効な目標109個を識別。\n"
+        f"- **ロシア『宇宙ニュース』**（[2026-11-10]({S['nk']})）：4機と NORAD 101291〜101294 の暫定的な対応（原文：「対応は暫定的で、要確認」）、別名（無為号、桂航1号）、観瀾試験星の運用高度590 km。本プロジェクトは原文を確認済み。\n"
+        f"- **Jonathan McDowell『JSR』**（[2026-12-01]({S['jsr']})）、**China in Space**（[2026-11-07]({S['cis']})）：打ち上げ時刻と4機の名称。いずれも NORAD 番号との個別対応は示していない。本プロジェクトは原文を確認済み。\n"
+        f"- **鳳凰網（大風号）**（[2026-12-04]({S['pocket_if']})）、**東方財富 財富号**（[2026-12-02]({S['pocket_em']})）：星眼01星が「スキャンモード」で ERMINAZ-2U を捉えた。どちらも観測時刻、距離、分解能は書いていない。本プロジェクトは原文を確認済み。\n"
+        f"- **快科技／新浪財経**（[2025-11-28]({S['sina']})）、**科技日報／中国科学院**（[2025-12-04]({S['cas']})）：コンステレーション計画の発表。\n"
+        f"- **星図測控 2025年年次報告の要約**（[リンク]({S['annual']})）、**東方財富**（[2026-09-10]({S['eastmoney']})）：ビジネスモデル、既存顧客、プロジェクト型からサブスクリプション型への転換。\n"
+        "- 「原文を確認済み」と記していないものは、利用者が提供したまとめ（2026-12-07）によるもので、**本プロジェクトは原文を個別に確認していない**。いずれも公式または中国メディアの自己説明であり、独立した検証ではない。\n"
+        "- **本プロジェクトの分析**：③④⑤のカタログ状況、高度変化、Δv、最接近距離、TLE の更新間隔は、Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-06 まで）による本プロジェクトの計算である。",
+        "**Sources used on this page**\n"
+        f"- **Official product pages of Geovis Insighter and Geovis** ([Geovis Insighter]({S['eyesat_si']}), [Geovis]({S['eyesat_gv']})): the constellation's purpose, two-phase deployment, the 30-minute and 90-minute figures, payloads and ground platforms, and the three applications.\n"
+        f"- **21st Century Business Herald** ([7 Nov 2026]({S['launch21']})): launch time and site, the Ceres-2 Y3 rocket, the four satellites on the launch, the 535 km sun-synchronous orbit, and that \"Juntian-1 06A (EyeSat-01)\" was designed by Geovis Insighter and built by Juntian Hangyu, mainly to verify space-object monitoring, AI computing, space-ground links and a new satellite platform. This project has read the original.\n"
+        f"- **ifeng / CNR** ([report]({S['ifeng']})): 109 valid targets identified in the first batch of data.\n"
+        f"- **Novosti Kosmonavtiki** (Russia, [10 Nov 2026]({S['nk']})): a provisional match of the four satellites to NORAD 101291–101294 (in its words, \"provisional and subject to refinement\"), the aliases Wuwei and Guihang-1, and Guanlan's 590 km operating altitude. This project has read the original.\n"
+        f"- **Jonathan McDowell, JSR** ([1 Dec 2026]({S['jsr']})) and **China in Space** ([7 Nov 2026]({S['cis']})): launch time and the four satellite names; neither gives a per-object NORAD mapping. This project has read the originals.\n"
+        f"- **ifeng (Dafeng)** ([4 Dec 2026]({S['pocket_if']})) and **East Money Caifuhao** ([2 Dec 2026]({S['pocket_em']})): EyeSat-01 captured ERMINAZ-2U in \"sweep mode\"; neither gives the observation time, range or resolution. This project has read the originals.\n"
+        f"- **Mydrivers / Sina Finance** ([28 Nov 2025]({S['sina']})) and **Science and Technology Daily / CAS** ([4 Dec 2025]({S['cas']})): announcement of the constellation plan.\n"
+        f"- **Geovis Insighter 2025 annual report summary** ([link]({S['annual']})) and **East Money** ([10 Sep 2026]({S['eastmoney']})): business model, existing customers, and the shift from project contracts to subscriptions.\n"
+        "- Claims not marked as read in the original come from a compilation supplied by the user (7 Dec 2026); **this project has not re-checked each original**. All are official or Chinese-media self-descriptions, not independent verification.\n"
+        "- **This project's analysis**: the catalog status, altitude changes, Δv, closest-approach distances and TLE update intervals in ③–⑤ are this project's calculations from public Space-Track SATCAT and TLEs (GP history, through 6 Dec 2026).",
+    ))
+
+    # ── ① 星座 ───────────────────────────────────────────────────────────────
+    st.header(T3("① 星眼星座要做什麼", "① 星眼コンステレーションは何をするのか", "① What the EyeSat constellation is meant to do"))
+    _case32_table(
+        [("項目", "項目", "Item"), ("官方說法", "公式の説明", "Official description")],
+        [[("業者", "事業者", "Operator"), ("中科星圖測控技術股份有限公司（星圖測控，Geovis Insighter）", "中科星図測控技術股份有限公司（星図測控、Geovis Insighter）", "Zhongke Xingtu Measurement and Control Technology (Geovis Insighter)")],
+         [("定位", "位置づけ", "Purpose"), ("低軌太空態勢感知、太空交通管理、碎片監測、碰撞預警與避碰決策支援；兼顧高軌重點區域按需觀測", "低軌道の宇宙状況把握、宇宙交通管理、デブリ監視、衝突警報と回避判断の支援。静止軌道など高軌道の重点区域もオンデマンドで観測", "Low-orbit space situational awareness, space traffic management, debris monitoring, collision warning and avoidance support; on-demand observation of key high-orbit regions")],
+         [("一期", "第1期", "Phase 1"), ("12 顆「高性能感知骨幹星座」：短弧快速定軌、衛星異動識別", "12機の「高性能感知基幹コンステレーション」：短弧からの迅速な軌道決定、衛星の異動識別", "12 \"high-performance backbone\" satellites: fast short-arc orbit determination, identifying anomalous satellite movements")],
+         [("二期", "第2期", "Phase 2"), ("144 顆「低成本感知增強星座」：載荷與平台一體化降本，聚焦機動變軌目標與剛入軌目標的快速編目", "144機の「低コスト感知増強コンステレーション」：ペイロードとバスの一体化でコストを下げ、機動・軌道変更した物体と軌道投入直後の物体の迅速なカタログ化に重点", "144 \"low-cost augmentation\" satellites: cheaper integrated payload-and-bus design, focused on quickly cataloguing maneuvering and newly launched objects")],
+         [("完成時間", "完成時期", "Completion"), ("2030 年前後完成 156 顆全球組網", "2030年ごろに156機で全球ネットワークを完成", "156 satellites in a global network by around 2030")],
+         [("性能指標（規劃）", "性能指標（計画）", "Performance (planned)"), ("空間目標資料每 30 分鐘更新一次；目標變軌後 90 分鐘內完成重新定軌", "宇宙物体データを30分ごとに更新。物体が軌道を変えてから90分以内に軌道を再決定", "Space-object data updated every 30 minutes; a new orbit within 90 minutes after a target maneuvers")],
+         [("星上載荷", "搭載機器", "Payloads"), ("寬視場、紅外、成像、多光譜相機；電磁監視設備；算力單元與智慧處理軟體", "広視野・赤外・撮像・マルチスペクトルのカメラ、電磁監視装置、計算ユニットと知能処理ソフトウェア", "Wide-field, infrared, imaging and multispectral cameras; electromagnetic monitoring equipment; computing units and onboard processing software")],
+         [("地面", "地上", "Ground"), ("「洞察者」空間資訊分析平台、「太空雲」太空管理服務平台、AI 預警與自動化避碰", "「洞察者」空間情報分析基盤、「太空雲」宇宙管理サービス基盤、AI 警報と自動衝突回避", "The \"Insighter\" spatial-information platform, the \"Space Cloud\" space-management service platform, AI warning and automated collision avoidance")]],
+    )
+    st.caption(T3(
+        "官方把星眼比喻為「太空交警」或「太空交通信號燈」；實際指的是目標編目與碰撞預警能力，不是實體交通管制設施，也沒有對其他衛星的管制權。",
+        "公式は星眼を「宇宙の交通警察」「宇宙の信号機」にたとえているが、実際にはカタログ化と衝突警報の能力を指し、物理的な交通管制設備でも、他の衛星に対する管制権限でもない。",
+        "Officially EyeSat is likened to a \"space traffic cop\" or \"space traffic light\"; in practice that means cataloguing and collision-warning capability, not a physical control facility or any authority over other satellites.",
+    ))
+
+    # ── ② 首發星 ─────────────────────────────────────────────────────────────
+    st.header(T3("② 首發星：星眼 01 星與同一次發射", "② 初号機：星眼01星と同じ打ち上げ", "② The first satellite: EyeSat-01 and its launch"))
+    _case32_table(
+        [("項目", "項目", "Item"), ("內容", "内容", "Detail"), ("出處", "出典", "Source")],
+        [[("發射", "打ち上げ", "Launch"), ("2026-11-07 07:37 北京時間（11-06 23:37 UTC），酒泉，谷神星二號遙三（星河動力）", "2026-11-07 07:37 北京時間（11-06 23:37 UTC）、酒泉、穀神星2号遥3（星河動力）", "07:37 Beijing time on 7 Nov 2026 (23:37 UTC on 6 Nov), Jiuquan, Ceres-2 Y3 (Galactic Energy)"), ("21 世紀經濟報道", "21世紀経済報道", "21st Century Business Herald")],
+         [("同一次發射", "同じ打ち上げ", "Launch manifest"), ("一箭四星：觀瀾試驗星、雲遙一號 28 星、中北大學一號、鈞天一號 06A（星眼 01 星）", "1機で4衛星：観瀾試験星、雲遥1号28星、中北大学1号、鈞天1号06A（星眼01星）", "Four satellites: Guanlan test satellite, Yunyao-1 28, Zhongbei University-1, and Juntian-1 06A (EyeSat-01)"), ("21 世紀經濟報道", "21世紀経済報道", "21st Century Business Herald")],
+         [("軌道", "軌道", "Orbit"), ("公布為 535 km 太陽同步軌道（另有整理寫「約 500 km」）", "535 km の太陽同期軌道と発表（別のまとめでは「約500 km」）", "Announced as a 535 km sun-synchronous orbit (one compilation says \"about 500 km\")"), ("21 世紀經濟報道", "21世紀経済報道", "21st Century Business Herald")],
+         [("製造", "製造", "Builder"), ("星圖測控設計、鈞天航宇研製", "星図測控が設計、鈞天航宇が製造", "Designed by Geovis Insighter, built by Juntian Hangyu"), ("21 世紀經濟報道", "21世紀経済報道", "21st Century Business Herald")],
+         [("別名", "別名", "Other names"), ("鈞天一號 06A、無為號、桂航一號；英文常作 Xingyan-01", "鈞天1号06A、無為号、桂航1号。英語では Xingyan-01 とも", "Juntian-1 06A, Wuwei, Guihang-1; often Xingyan-01 in English"), ("《航天新聞》、China in Space", "『宇宙ニュース』、China in Space", "Novosti Kosmonavtiki, China in Space")],
+         [("類別", "分類", "Category"), ("中國報導稱搭載「高精度光學感測器」；McDowell《JSR》把鈞天一號 06A 列為「Radar」（雷達）衛星，兩者不一致，原因不明", "中国の報道は「高精度光学センサー」を搭載とする。McDowell『JSR』は鈞天1号06A を「Radar」（レーダー）衛星としており、食い違う。理由は不明", "Chinese reports credit a \"high-precision optical sensor\"; McDowell's JSR lists Juntian-1 06A as a \"Radar\" satellite. The two disagree, for unknown reasons"), ("鳳凰網、東方財富；JSR", "鳳凰網、東方財富、JSR", "ifeng, East Money; JSR")],
+         [("任務", "任務", "Mission"), ("驗證空間目標監測、AI 智能計算、星地鏈路與新一代衛星平台；平台、載荷與地面系統協同", "宇宙物体の監視、AI 計算、衛星・地上間リンク、新世代バスの検証。バス、ペイロード、地上系の連携", "Verify space-object monitoring, AI computing, space-ground links and a new satellite platform, and how bus, payload and ground system work together"), ("21 世紀經濟報道；官方", "21世紀経済報道、公式", "21st Century Business Herald; official")],
+         [("首批成果", "最初の成果", "First results"), ("首批資料識別 109 個有效目標：碎片 55、在軌衛星 43、火箭箭體 11", "最初のデータで有効な目標109個を識別：デブリ55、運用中などの衛星43、ロケット機体11", "109 valid targets in the first batch of data: 55 debris, 43 satellites, 11 rocket bodies"), ("鳳凰網／央廣網（業者自述，未獨立查證）", "鳳凰網／央広網（事業者の自己申告、未検証）", "ifeng / CNR (operator's claim, not independently verified)")]],
+    )
+    st.markdown(T3(
+        "「109 個目標」是業者自述，沒有公布觀測時間、目標清單或與公開編目的比對，本專案無法驗證。作為對照：低軌已編目物體以萬計，109 個比較像是驗證「看得到、認得出」，還不是編目規模（推論）。",
+        "「109個の目標」は事業者の自己申告で、観測時刻、目標リスト、公開カタログとの照合は公表されておらず、本プロジェクトは検証できない。比較すると、低軌道のカタログ化済み物体は万単位であり、109個は「見えて識別できる」ことの検証に近く、まだカタログ化の規模ではない（推論）。",
+        "The \"109 targets\" figure is the operator's own claim, with no observation times, target list or comparison against the public catalog, so this project cannot verify it. For scale, catalogued objects in low orbit number in the tens of thousands; 109 looks more like a demonstration that the satellite can see and recognise objects than a catalog (inference).",
+    ))
+
+    # ── ③ 公開編目 ───────────────────────────────────────────────────────────
+    st.header(T3("③ 公開編目裡的星眼 01 星：暫定為 101294（OBJECT D）", "③ 公開カタログの星眼01星：暫定的に 101294（OBJECT D）", "③ EyeSat-01 in the public catalog: provisionally 101294 (OBJECT D)"))
+    st.markdown(T3(
+        "Space-Track 把這次發射編為 **2026-250**，4 個物體都列為酬載、雷達截面「中」，到 12 月 6 日仍只叫 **OBJECT A–D**，也沒有編目火箭箭體。俄羅斯《航天新聞》依序對應為：101291 觀瀾試驗星、101292 雲遙一號 28 星、101293 中北大學一號、**101294 鈞天一號 06A（星眼 01 星）**，並註明「對應關係為暫定，有待確認」。McDowell《JSR》與 China in Space 沒有逐一對應，但也沒有矛盾。其他追蹤網站列出的 101294，可能沿用同一來源，不能算作獨立確認。\n\n"
+        "**公開 TLE 和這個對應相符**：《航天新聞》說觀瀾試驗星在 590 km 工作，而 4 個物體中只有 101291（OBJECT A）在往上爬，已到約 564 km。依此對應，**星眼 01 星（101294）入軌後沒有可見機動**，一直留在約 527 × 547 km。以下表格的衛星名稱都是暫定。",
+        "Space-Track はこの打ち上げを **2026-250** とし、4物体はいずれもペイロード、レーダー断面積「中」とされ、12月6日時点でもなお **OBJECT A〜D** という名前のままで、ロケット機体もカタログ化されていない。ロシアの『宇宙ニュース』は順に、101291 観瀾試験星、101292 雲遥1号28星、101293 中北大学1号、**101294 鈞天1号06A（星眼01星）** と対応づけ、「対応は暫定的で、要確認」と注記している。McDowell『JSR』と China in Space は個別の対応を示していないが、矛盾もしない。ほかの追跡サイトが挙げる101294 は同じ情報源を引き継いでいる可能性があり、独立した確認とはいえない。\n\n"
+        "**公開 TLE はこの対応と整合する**：『宇宙ニュース』は観瀾試験星が590 km で運用されるとしており、4物体のうち上昇しているのは101291（OBJECT A）だけで、すでに約564 km に達している。この対応に従えば、**星眼01星（101294）は投入後に目に見える機動をしておらず**、約527 × 547 km にとどまっている。以下の表の衛星名はすべて暫定である。",
+        "Space-Track catalogues this launch as **2026-250**: four objects, all payloads with a \"medium\" radar cross-section, still named only **OBJECT A–D** as of 6 December, with no rocket body catalogued. Russia's Novosti Kosmonavtiki matches them in order as 101291 Guanlan, 101292 Yunyao-1 28, 101293 Zhongbei Daxue-1 and **101294 Juntian-1 06A (EyeSat-01)**, noting that the match is \"provisional and subject to refinement\". McDowell's JSR and China in Space give no per-object mapping, but nothing that contradicts it. Other tracking sites listing 101294 may be repeating the same source, so they do not count as independent confirmation.\n\n"
+        "**Public TLEs fit this mapping**: Novosti says Guanlan operates at 590 km, and of the four objects only 101291 (OBJECT A) is climbing, now at about 564 km. On this mapping, **EyeSat-01 (101294) has made no visible maneuver since insertion** and remains at about 527 × 547 km. Satellite names in the tables below are provisional.",
+    ))
+    _case32_table(
+        [("物體（暫定衛星）", "物体（暫定の衛星）", "Object (provisional satellite)"), ("NORAD", "NORAD", "NORAD"), ("首組 TLE 的近地點 × 遠地點", "最初の TLE の近地点 × 遠地点", "Perigee × apogee, first TLE"), ("12-06 的近地點 × 遠地點", "12-06 の近地点 × 遠地点", "Perigee × apogee, 6 Dec"), ("變化", "変化", "Change")],
+        [[("OBJECT A（觀瀾試驗星）", "OBJECT A（観瀾試験星）", "OBJECT A (Guanlan)"), ("101291", "101291", "101291"), ("約 530 × 548 km", "約530 × 548 km", "about 530 × 548 km"), ("**約 562 × 566 km**", "**約562 × 566 km**", "**about 562 × 566 km**"), ("**分三段爬升約 25 km 並接近圓軌道**", "**3段階で約25 km 上昇し、ほぼ円軌道に**", "**Climbed about 25 km in three steps, nearly circular**")],
+         [("OBJECT B（雲遙一號 28 星）", "OBJECT B（雲遥1号28星）", "OBJECT B (Yunyao-1 28)"), ("101292", "101292", "101292"), ("約 530 × 547 km", "約530 × 547 km", "about 530 × 547 km"), ("約 529 × 548 km", "約529 × 548 km", "about 529 × 548 km"), ("沒有可見機動", "目に見える機動なし", "No visible maneuver")],
+         [("OBJECT C（中北大學一號）", "OBJECT C（中北大学1号）", "OBJECT C (Zhongbei Daxue-1)"), ("101293", "101293", "101293"), ("約 529 × 548 km", "約529 × 548 km", "about 529 × 548 km"), ("約 527 × 547 km", "約527 × 547 km", "about 527 × 547 km"), ("沒有可見機動（首日的跳動是初期定軌誤差）", "目に見える機動なし（初日の変動は初期の軌道決定誤差）", "No visible maneuver (the first-day jump is early orbit-determination error)")],
+         [("**OBJECT D（星眼 01 星）**", "**OBJECT D（星眼01星）**", "**OBJECT D (EyeSat-01)**"), ("101294", "101294", "101294"), ("約 528 × 546 km", "約528 × 546 km", "about 528 × 546 km"), ("約 527 × 547 km", "約527 × 547 km", "about 527 × 547 km"), ("沒有可見機動", "目に見える機動なし", "No visible maneuver")]],
+    )
+    _lbl = {"OBJECT A": T3("OBJECT A（觀瀾）", "OBJECT A（観瀾）", "OBJECT A (Guanlan)"),
+            "OBJECT B": T3("OBJECT B（雲遙 28）", "OBJECT B（雲遥28）", "OBJECT B (Yunyao-1 28)"),
+            "OBJECT C": T3("OBJECT C（中北一號）", "OBJECT C（中北1号）", "OBJECT C (Zhongbei-1)"),
+            "OBJECT D": T3("OBJECT D（星眼 01）", "OBJECT D（星眼01）", "OBJECT D (EyeSat-01)")}
+    _fig = go.Figure()
+    for _nm, (_tt, _aa) in _CASE38_SER.items():
+        _fig.add_trace(go.Scatter(x=pd.to_datetime(_tt), y=_aa, mode="lines+markers", name=_lbl[_nm], line=dict(width=2), marker=dict(size=6)))
+    _fig.update_layout(height=380, margin=dict(l=10, r=10, t=40, b=10),
+                       legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+                       title=T3("2026-250A–D 每一組 TLE 的平均高度（2026-11-07 至 12-06；括號內為暫定衛星名稱）",
+                                "2026-250A〜D の TLE ごとの平均高度（2026-11-07〜12-06。括弧内は暫定の衛星名）",
+                                "Mean altitude of each TLE for 2026-250A–D (7 Nov – 6 Dec 2026; satellite names provisional)"),
+                       yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"))
+    st.plotly_chart(_fig, use_container_width=True)
+    _case32_table(
+        [("OBJECT A：TLE 之間（UTC）", "OBJECT A：TLE の間（UTC）", "OBJECT A: between TLEs (UTC)"), ("平均高度變化", "平均高度の変化", "Mean-altitude change"), ("近地點 × 遠地點（之後）", "近地点 × 遠地点（後）", "Perigee × apogee (after)"), ("粗估 Δv", "Δv の概算", "Rough Δv")],
+        [[("11-09 14:45 → 17:56", "11-09 14:45 → 17:56", "9 Nov 14:45 → 17:56"), ("+4.4 km", "+4.4 km", "+4.4 km"), ("約 539 × 548 km（抬高近地點）", "約539 × 548 km（近地点を上げる）", "about 539 × 548 km (perigee raised)"), ("約 2.4 m/s", "約2.4 m/s", "about 2.4 m/s")],
+         [("11-22 22:55 → 11-23 19:40", "11-22 22:55 → 11-23 19:40", "22 Nov 22:55 → 23 Nov 19:40"), ("+12.5 km", "+12.5 km", "+12.5 km"), ("約 555 × 557 km", "約555 × 557 km", "about 555 × 557 km"), ("約 6.8 m/s", "約6.8 m/s", "about 6.8 m/s")],
+         [("11-24 00:28 → 11-27 18:02", "11-24 00:28 → 11-27 18:02", "24 Nov 00:28 → 27 Nov 18:02"), ("+8.1 km", "+8.1 km", "+8.1 km"), ("約 562 × 566 km", "約562 × 566 km", "about 562 × 566 km"), ("約 4.5 m/s（前後 TLE 相隔約 90 小時）", "約4.5 m/s（前後の TLE の間隔は約90時間）", "about 4.5 m/s (the TLEs either side are about 90 hours apart)")]],
+    )
+    st.markdown(T3(
+        "OBJECT A 共爬升約 25 km、合計約 14 m/s，之後停在約 564 km；另外 3 個物體一直留在約 537 km 的入軌高度。依暫定對應，OBJECT A 是觀瀾試驗星，若要到報導的 590 km 還差約 26 km（推論）。星眼 01 星（101294）則沒有可見機動：截至 12 月 6 日，公開 TLE 看不出它帶推進或使用過推進。",
+        "OBJECT A は合計約25 km、約14 m/s 上昇し、その後は約564 km にとどまっている。ほかの3物体は投入高度の約537 km のままである。暫定的な対応では OBJECT A は観瀾試験星で、報道の590 km まではあと約26 km ある（推論）。星眼01星（101294）には目に見える機動がなく、12月6日時点の公開 TLE からは、推進系を持つか、使ったかは分からない。",
+        "OBJECT A climbed about 25 km in total, about 14 m/s, and has stayed at about 564 km since; the other three objects have remained at the insertion altitude of about 537 km. On the provisional mapping OBJECT A is Guanlan, still about 26 km short of its reported 590 km (inference). EyeSat-01 (101294) shows no visible maneuver: as of 6 December, public TLEs give no sign that it has, or has used, propulsion.",
+    ))
+    st.caption(T3(
+        "計算方式：平均高度＝由平均運動換算的半長軸減地球赤道半徑；Δv 以近圓軌道 Δv ≈ v·Δa／(2a) 粗估，三段合計與霍曼轉移估算（約 13.8 m/s）相近。TLE 只標出機動落在哪兩組根數之間。",
+        "計算方法：平均高度＝平均運動から換算した軌道長半径から地球の赤道半径を引いた値。Δv はほぼ円軌道として Δv ≈ v·Δa／(2a) で概算し、3段階の合計はホーマン遷移の見積もり（約13.8 m/s）に近い。TLE は機動がどの2つの要素の間にあるかを示すだけである。",
+        "Method: mean altitude = semi-major axis from mean motion minus Earth's equatorial radius; Δv is estimated for a near-circular orbit as Δv ≈ v·Δa/(2a), and the three steps together are close to a Hohmann-transfer estimate (about 13.8 m/s). TLEs only show which two element sets a maneuver falls between.",
+    ))
+
+    # ── ④ 口袋衛星 ───────────────────────────────────────────────────────────
+    st.header(T3("④ 抓拍 5 公分「口袋衛星」：公開 TLE 推算的距離", "④ 5 cm の「ポケット衛星」の捕捉：公開 TLE で推算した距離", "④ Catching a 5 cm \"pocket satellite\": the range from public TLEs"))
+    st.markdown(T3(
+        "**業者說法**（東方財富財富號 12-02、鳳凰網 12-04）：星眼 01 星以「普掃模式」、靠「高精度光學感測器」觀測到德國業餘無線電組織 AMSAT-DL 的 **ERMINAZ-2U**，並稱其軌道與 SpaceX Stargaze 公布的追蹤結果吻合。ERMINAZ-2U 是 1P 口袋衛星（5 × 5 × 5 cm、約 250 g），2026-10-01 隨 Transporter-18 發射，在約 510 km 太陽同步軌道；同一組畫面還提到同次發射的 Reason-1。**兩篇都沒有寫觀測時間、距離或解析度**。\n\n"
+        "本專案用公開 TLE 推算 101294（暫定為星眼 01 星）與這兩顆衛星在 11/7–12/6 間的最近距離：",
+        "**事業者の説明**（東方財富 財富号 12-02、鳳凰網 12-04）：星眼01星は「スキャンモード」と「高精度光学センサー」で、ドイツのアマチュア無線団体 AMSAT-DL の **ERMINAZ-2U** を観測し、その軌道は SpaceX の Stargaze が公表した追跡結果と一致したという。ERMINAZ-2U は1P のポケット衛星（5 × 5 × 5 cm、約250 g）で、2026-10-01 に Transporter-18 で打ち上げられ、約510 km の太陽同期軌道にある。同じ一連の画像では、同じ打ち上げの Reason-1 にも触れている。**どちらの記事も観測時刻、距離、分解能を書いていない**。\n\n"
+        "本プロジェクトは公開 TLE で、101294（暫定的に星眼01星）とこの2機の11/7〜12/6 の最接近距離を推算した。",
+        "**The operator's account** (East Money Caifuhao, 2 Dec; ifeng, 4 Dec): EyeSat-01, in \"sweep mode\" and using a \"high-precision optical sensor\", observed **ERMINAZ-2U**, a satellite of the German amateur-radio group AMSAT-DL, and its orbit matched tracking published by SpaceX's Stargaze. ERMINAZ-2U is a 1P pocket satellite (5 × 5 × 5 cm, about 250 g) launched on Transporter-18 on 1 Oct 2026 into a sun-synchronous orbit at about 510 km; the same set of images also mentions Reason-1 from the same launch. **Neither article gives the observation time, range or resolution**.\n\n"
+        "Using public TLEs, this project computed the closest approaches between 101294 (provisionally EyeSat-01) and these two satellites from 7 Nov to 6 Dec:",
+    ))
+    _case32_table(
+        [("目標", "目標", "Target"), ("最近距離時刻（UTC）", "最接近時刻（UTC）", "Closest approach (UTC)"), ("距離", "距離", "Distance")],
+        [[(_n, _n, _n.replace("（", " (").replace("）", ")")), (_t, _t, _t), (f"約 {_d} km", f"約{_d} km", f"about {_d} km")] for _n, _t, _d in _CASE38_CA],
+    )
+    st.markdown(T3(
+        "- **距離約 40–50 km**：11/7–12/6 間，兩顆目標各只有兩天進到 60 km 內，都在 11/18–19 與 12/1；12/1 是財富號 12/2 發文的前一天。把觀測時間定在 12/1 前後是推論，業者沒有公布。這個距離和 Vantor 從約 50 km 外拍攝 Shiyan-33（[案例三十七](?mode=storymap&case=case37)）屬同一等級。\n"
+        "- **不是靠機動靠近**：101294 沒有可見機動，兩次接近相隔約 12 天，是兩條相近的太陽同步軌道自然的週期性交會。\n"
+        "- **偵測，不是成像**：5 cm 的物體在 40 km 外的張角約 1.3 微弧度（約 0.27 角秒），遠小於寬視場相機的單一像素，畫面上應只是一個反光的光點；能做的是偵測、量測位置並與編目比對，看不到外形（推論）。業者用「抓拍」與「5 厘米級」，容易讓人以為拍到了外形。\n"
+        "- **一個小疑點**：SATCAT 把 ERMINAZ-2U 的雷達截面列為「中」（0.1–1 m²），比 5 cm 立方體預期的大；原因不明，可能與天線或分類方式有關。\n"
+        "- **意義**：業者展示的是「能從太空發現並認出很小的目標」。這需要目標被照亮、背景夠暗、相對距離近，一次成功不代表能穩定編目小目標（推論）。",
+        "- **距離は約40〜50 km**：11/7〜12/6 の間に、2つの目標がそれぞれ60 km 以内に入ったのは2日だけで、いずれも11/18〜19 と12/1 である。12/1 は財富号の12/2 の記事の前日にあたる。観測時刻を12/1 前後とみるのは推論で、事業者は公表していない。この距離は、Vantor が約50 km から Shiyan-33 を撮影した例（[事例三十七](?mode=storymap&case=case37&lang=ja)）と同程度である。\n"
+        "- **機動して近づいたのではない**：101294 には目に見える機動がなく、2回の接近は約12日間隔で、近い2つの太陽同期軌道が周期的に自然に近づいたものである。\n"
+        "- **撮像ではなく検出**：5 cm の物体を40 km 先から見ると張角は約1.3マイクロラジアン（約0.27秒角）で、広視野カメラの1画素よりはるかに小さい。画像上では反射光の1点にすぎず、できるのは検出、位置の測定、カタログとの照合で、形は見えない（推論）。事業者の「撮影」「5 cm 級」という表現は、形まで写ったような印象を与えやすい。\n"
+        "- **小さな疑問点**：SATCAT は ERMINAZ-2U のレーダー断面積を「中」（0.1〜1 m²）としており、5 cm の立方体から予想されるより大きい。理由は不明で、アンテナや分類方法と関係する可能性がある。\n"
+        "- **意味**：事業者が示したのは「宇宙からごく小さな目標を見つけて識別できる」ことである。それには目標が太陽に照らされ、背景が十分に暗く、相対距離が近いことが必要で、1回の成功は小さな目標を安定してカタログ化できることを意味しない（推論）。",
+        "- **A range of about 40–50 km**: between 7 Nov and 6 Dec, each target came within 60 km on only two days, both times on 18–19 Nov and 1 Dec; 1 Dec is the day before the 2 Dec Caifuhao post. Placing the observation around 1 Dec is inference; the operator has not said when it was. That range is in the same class as Vantor imaging Shiyan-33 from about 50 km ([Case 37](?mode=storymap&case=case37&lang=en)).\n"
+        "- **Not a maneuver to get close**: 101294 shows no visible maneuver, and the two approaches, about 12 days apart, are the natural periodic meetings of two similar sun-synchronous orbits.\n"
+        "- **Detection, not imaging**: a 5 cm object at 40 km subtends about 1.3 microradians (about 0.27 arcseconds), far smaller than one pixel of a wide-field camera, so it would appear as a single point of reflected light. What can be done is detect it, measure its position and match it to the catalog, not see its shape (inference). The operator's wording — a \"snapshot\" of a \"5 cm-class\" satellite — invites the impression that its shape was captured.\n"
+        "- **One oddity**: SATCAT lists ERMINAZ-2U's radar cross-section as \"medium\" (0.1–1 m²), larger than a 5 cm cube would suggest; the reason is unknown and may involve antennas or how the category is assigned.\n"
+        "- **What it shows**: the operator is demonstrating that it can find and recognise a very small object from space. That needs a sunlit target, a dark enough background and a short range; one success does not mean small objects can be catalogued reliably (inference).",
+    ))
+    st.caption(T3(
+        "計算方式：以 Space-Track 公開 TLE（每個時刻用最近一組前序 TLE）與 SGP4 傳播，10 秒步長求兩物體距離的極小值；TLE 本身有公里級誤差，距離為近似值。",
+        "計算方法：Space-Track の公開 TLE（各時刻に直前の最新の TLE を使用）を SGP4 で伝播し、10秒刻みで2物体間の距離の極小値を求めた。TLE 自体に km 級の誤差があり、距離は近似値である。",
+        "Method: public Space-Track TLEs (the latest preceding set at each time) propagated with SGP4 at 10-second steps to find minima of the distance between the two objects; TLEs carry kilometre-level errors, so distances are approximate.",
+    ))
+
+    # ── ⑤ 指標對照 ───────────────────────────────────────────────────────────
+    st.header(T3("⑤ 30 分鐘與 90 分鐘：和公開 TLE 對照", "⑤ 30分と90分：公開 TLE との比較", "⑤ 30 minutes and 90 minutes, set against public TLEs"))
+    _case32_table(
+        [("項目", "項目", "Item"), ("星眼規劃目標（156 顆組網後）", "星眼の計画目標（156機配備後）", "EyeSat planned target (full 156)"), ("公開 TLE 的實際情況（2026-250A–D）", "公開 TLE の実態（2026-250A〜D）", "Public TLEs in practice (2026-250A–D)")],
+        [[("資料更新", "データ更新", "Data updates"), ("每 30 分鐘", "30分ごと", "Every 30 minutes"), ("相鄰兩組 TLE 的間隔中位數約 9.5–11.2 小時，最長 35–90 小時", "隣り合う TLE の間隔は中央値約9.5〜11.2時間、最長35〜90時間", "Median gap between TLEs about 9.5–11.2 hours; longest 35–90 hours")],
+         [("發布延遲", "公開の遅れ", "Publication lag"), ("—", "—", "—"), ("TLE 的建立時間比其曆元晚約 5–6 小時（中位數）", "TLE の作成時刻はエポックより約5〜6時間遅い（中央値）", "A TLE is created about 5–6 hours after its epoch (median)")],
+         [("變軌後重新定軌", "軌道変更後の再決定", "New orbit after a maneuver"), ("90 分鐘內", "90分以内", "Within 90 minutes"), ("OBJECT A 11-23 的變軌在下一組 TLE 就反映；但 11-24 到 11-27 之間約 90 小時沒有新 TLE，第三段變軌在那段空窗內", "OBJECT A の11-23 の軌道変更は次の TLE に反映された。ただし11-24〜11-27 は約90時間新しい TLE がなく、3段目の変更はその空白の中にある", "OBJECT A's 23 Nov maneuver showed up in the next TLE, but there was no new TLE for about 90 hours from 24 to 27 Nov, and the third step fell inside that gap")],
+         [("可偵測的機動大小", "検出できる機動の大きさ", "Smallest detectable maneuver"), ("未公布", "未公表", "Not published"), ("本專案以公開 TLE 可靠偵測約 2 km 等級；案例三十七的 0.1–0.5 km 抬升須靠逐組比對才看得出", "本プロジェクトが公開 TLE で確実に検出できるのは約2 km 級。事例三十七の0.1〜0.5 km の上昇は TLE ごとに比べてようやく見える", "This project detects about 2 km-class maneuvers reliably from public TLEs; the 0.1–0.5 km climbs in Case 37 only show up by comparing each TLE")]],
+    )
+    st.markdown(T3(
+        f"30 分鐘與 90 分鐘是整個星座完成後的目標，一顆驗證星做不到，也不應拿來和現有公開資料直接比較能力高低。這張表的意義在於：**公開 TLE 的時間解析度是「半天」等級**，如果星眼真的達到規劃指標，中國將擁有比美國公開編目快一個數量級、而且不受美方發布政策左右的低軌目錄。2030 年能否達成，要看⑨列出的指標。商業太空情報反方向的例子，見[案例三十七](?mode=storymap&case=case37)：美國的 Vantor 從約 50 km 外拍攝中國的 Shiyan-33。",
+        f"30分と90分はコンステレーション完成後の目標であり、実証機1機では達成できず、既存の公開データと能力を直接比べるべきものでもない。この表の意味は、**公開 TLE の時間分解能が「半日」単位である**という点にある。星眼が計画どおりの指標を達成すれば、中国は米国の公開カタログより1桁速く、しかも米国の公開方針に左右されない低軌道カタログを持つことになる。2030年に達成できるかは⑨の指標で見る。逆方向の商業宇宙情報の例は[事例三十七](?mode=storymap&case=case37&lang=ja)を参照：米国の Vantor が約50 km から中国の Shiyan-33 を撮影した。",
+        f"The 30-minute and 90-minute figures are goals for the finished constellation; one demonstration satellite cannot meet them, and they should not be compared head-to-head with today's public data. What the table shows is that **public TLEs have a time resolution of about half a day**. If EyeSat does reach its planned figures, China would have a low-orbit catalog an order of magnitude faster than the US public catalog, and independent of US release policy. Whether that happens by 2030 is what the indicators in ⑨ track. For commercial space intelligence running the other way, see [Case 37](?mode=storymap&case=case37&lang=en): the US company Vantor imaging China's Shiyan-33 from about 50 km.",
+    ))
+    st.caption(T3(
+        "計算方式：更新間隔取每個物體相鄰 TLE 曆元的差；發布延遲取 Space-Track 的 CREATION_DATE 減 EPOCH。資料期間 2026-11-07 至 12-06，4 個物體共 240 組 TLE。",
+        "計算方法：更新間隔は各物体の隣り合う TLE エポックの差、公開の遅れは Space-Track の CREATION_DATE から EPOCH を引いた値。対象期間は2026-11-07〜12-06、4物体で計240組の TLE。",
+        "Method: update interval = difference between consecutive TLE epochs for each object; publication lag = Space-Track CREATION_DATE minus EPOCH. Period 7 Nov – 6 Dec 2026, 240 TLEs across the four objects.",
+    ))
+
+    # ── ⑥ 商業模式 ───────────────────────────────────────────────────────────
+    st.header(T3("⑥ 怎麼賺錢、賣給誰", "⑥ どう稼ぎ、誰に売るのか", "⑥ How it makes money, and who buys"))
+    _case32_table(
+        [("類型", "種類", "Type"), ("交付內容", "提供内容", "What is delivered"), ("公開價格", "公開価格", "Published price")],
+        [[("直接資料服務", "直接データサービス", "Direct data"), ("軌道、碎片、在軌衛星資訊與觀測編目資料", "軌道、デブリ、運用中衛星の情報と観測・カタログデータ", "Orbit, debris and satellite information; observation and catalog data"), ("未公開", "未公開", "Not published")],
+         [("增值服務", "付加価値サービス", "Value-added services"), ("碰撞預警、定軌、軌控支援、態勢分析、AI 安全分析；太空交通管理以訂閱方式提供", "衝突警報、軌道決定、軌道制御の支援、状況分析、AI 安全分析。宇宙交通管理はサブスクリプションで提供", "Collision warning, orbit determination, maneuver support, situational analysis, AI safety analysis; space traffic management sold as a subscription"), ("未公開", "未公開", "Not published")],
+         [("客製化開發", "カスタム開発", "Custom development"), ("特定觀測需求、專用分析模型、系統整合", "特定の観測要求、専用の分析モデル、システム統合", "Specific observation needs, dedicated models, system integration"), ("未公開", "未公開", "Not published")]],
+    )
+    st.markdown(T3(
+        "- **三大應用**（官網）：發射窗口優化（發射彈道碰撞安全分析）、資料服務（太空交通管理訂閱）、保險與風險評估（量化碰撞機率）。\n"
+        "- **價格**：沒有公布價目表、訂閱年費或 API 報價。網路流傳的「在軌管理年費 50–100 萬元人民幣／顆」「火箭測控單次 1,500–3,000 萬元」不是星眼的官方報價，來源不足，不宜引用。官方只說公司正從特種航天的項目制，轉向商業航天的標準化產品與訂閱制。\n"
+        "- **客戶**：星眼尚未公布具名客戶。整理資料把雲遙一號 28 星、中北大學一號（測控服務）與谷神星二號遙三（全程資料保障）列為星圖測控的既有客戶——**這三者正是星眼 01 星同一次發射的火箭與共乘衛星**，所以它們反映的是同一個任務的合作關係，不是三個獨立的星眼客戶（推論）。中國星網與星圖測控在衛星仿真、健康管理上有合作，是高關聯的潛在客戶，但沒有採購星眼服務的公開紀錄。\n"
+        "- **特種航天**：星圖測控既有軍事航天部隊及其下屬單位等特種航天客戶，以客製化系統開發為主；官方沒有把它們列為星眼客戶。",
+        "- **3つの用途**（公式サイト）：打ち上げウィンドウの最適化（打ち上げ弾道の衝突安全性分析）、データサービス（宇宙交通管理のサブスクリプション）、保険とリスク評価（衝突確率の定量化）。\n"
+        "- **価格**：価格表、年間サブスクリプション料、API の見積もりは公表されていない。ネットで出回る「軌道上管理の年間料金1機あたり50万〜100万人民元」「ロケット追跡管制1回1,500万〜3,000万元」は星眼の公式価格ではなく、出典が不十分で引用すべきでない。公式には、特殊宇宙分野のプロジェクト型から、商業宇宙の標準化製品とサブスクリプション型へ移行中とだけ述べている。\n"
+        "- **顧客**：星眼は名指しの顧客をまだ公表していない。まとめ資料は雲遥1号28星、中北大学1号（追跡管制サービス）と穀神星2号遥3（全行程のデータ支援）を星図測控の既存顧客として挙げているが、**この3者は星眼01星と同じ打ち上げのロケットと相乗り衛星そのもの**である。したがって同じ任務での協力関係を示すもので、3つの独立した星眼の顧客ではない（推論）。中国星網は衛星シミュレーションやヘルス管理で星図測控と協力しており、関連の深い潜在顧客だが、星眼サービスを購入した公開記録はない。\n"
+        "- **特殊宇宙分野**：星図測控には軍の宇宙部隊とその下部組織などの特殊宇宙分野の顧客があり、主にカスタムのシステム開発を行っている。公式はこれらを星眼の顧客としては挙げていない。",
+        "- **Three applications** (official site): launch-window optimisation (collision-safety analysis of launch trajectories), data services (space-traffic-management subscriptions), and insurance and risk assessment (quantifying collision probability).\n"
+        "- **Prices**: no price list, annual subscription fee or API quote has been published. Figures circulating online — \"CNY 0.5–1 million a year per satellite for on-orbit management\" and \"CNY 15–30 million per rocket TT&C campaign\" — are not official EyeSat prices and are too poorly sourced to cite. Officially, the company says only that it is moving from project contracts in military space to standardised products and subscriptions in commercial space.\n"
+        "- **Customers**: EyeSat has not named any customers. The compilation lists Yunyao-1 28 and Zhongbei University-1 (TT&C services) and Ceres-2 Y3 (full data support) as existing Geovis Insighter customers — **but these are the very rocket and co-passengers of EyeSat-01's launch**, so they reflect working relationships on a single mission, not three independent EyeSat customers (inference). China SatNet works with Geovis Insighter on satellite simulation and health management and is a closely related prospect, but there is no public record of it buying EyeSat services.\n"
+        "- **Military space**: Geovis Insighter already serves military space units and their subordinate organisations, mainly with custom systems; the company does not list them as EyeSat customers.",
+    ))
+
+    # ── ⑦ 對台灣 ─────────────────────────────────────────────────────────────
+    st.header(T3("⑦ 對台灣的意涵", "⑦ 台湾にとっての意味", "⑦ What it means for Taiwan"))
+    st.markdown(T3(
+        "- **中國將有自己的低軌目錄**：目前全世界最常用的公開低軌編目來自美國 Space-Track。星眼若照規劃組網，中國的商業業者就能獨立編目、追蹤包括台灣衛星在內的低軌目標，不必依賴美方公開資料（推論）。\n"
+        "- **「異動識別」就是機動偵測**：星眼把「衛星異動識別」和「變軌目標快速編目」列為核心能力。這和本專案以公開 TLE 偵測機動是同一件事，只是時間解析度可能差一個數量級以上。台灣衛星的軌道調整，未來可能在數小時內就被對方重新定軌（推論，取決於⑨的指標是否達成）。\n"
+        "- **軍民兩用**：業者既有特種航天客戶，載荷清單也包含「電磁監視設備」；商業太空態勢感知資料可以直接服務軍事需求。官方沒有說明星眼資料是否提供給軍方，這點無法從公開資料判斷。\n"
+        "- **公開 TLE 的時間解析度不夠**：本頁 2026-250 的例子顯示，公開編目半天才更新一次，新發射物體一個月後仍未命名，變軌期間也可能出現數天空窗。台灣若要掌握中國衛星的即時動態，需要自有或盟友的觀測資料，不能只靠公開 TLE。",
+        "- **中国が独自の低軌道カタログを持つ**：現在、世界で最もよく使われる公開の低軌道カタログは米国の Space-Track である。星眼が計画どおり配備されれば、中国の商業事業者が台湾の衛星を含む低軌道物体を独自にカタログ化・追跡でき、米国の公開データに頼る必要がなくなる（推論）。\n"
+        "- **「異動識別」は機動検出である**：星眼は「衛星の異動識別」と「軌道変更した物体の迅速なカタログ化」を中核能力に挙げている。これは本プロジェクトが公開 TLE で機動を検出しているのと同じことだが、時間分解能は1桁以上違う可能性がある。台湾の衛星の軌道調整は、将来は数時間以内に相手側で軌道を再決定されうる（推論、⑨の指標が達成されるかによる）。\n"
+        "- **軍民両用**：事業者には特殊宇宙分野の顧客があり、ペイロードには「電磁監視装置」も含まれる。商業の宇宙状況把握データは軍事需要にもそのまま使える。星眼のデータが軍に提供されるかは公式に説明されておらず、公開データからは判断できない。\n"
+        "- **公開 TLE の時間分解能は足りない**：本ページの2026-250 の例のように、公開カタログは半日に1回しか更新されず、新しい打ち上げ物体は1か月後も名前がなく、軌道変更の最中に数日の空白が生じることもある。台湾が中国の衛星の動きをリアルタイムで把握するには、自前または同盟国の観測データが必要で、公開 TLE だけでは足りない。",
+        "- **China gets its own low-orbit catalog**: today the most widely used public low-orbit catalog comes from the US Space-Track. If EyeSat is fielded as planned, a Chinese commercial operator could independently catalogue and track low-orbit objects, Taiwan's satellites included, without depending on US public data (inference).\n"
+        "- **\"Anomalous-movement identification\" is maneuver detection**: EyeSat lists identifying anomalous satellite movements and quickly cataloguing maneuvering objects as core capabilities. That is the same job this project does with public TLEs, possibly at a time resolution more than an order of magnitude finer. Orbit adjustments by Taiwan's satellites could in future be re-tracked by the other side within hours (inference, depending on whether the targets in ⑨ are met).\n"
+        "- **Dual use**: the operator already has military space customers, and its payload list includes \"electromagnetic monitoring equipment\"; commercial space-situational-awareness data can serve military needs directly. Whether EyeSat data goes to the military is not stated officially and cannot be determined from public data.\n"
+        "- **Public TLEs are too coarse in time**: as the 2026-250 example on this page shows, the public catalog updates about twice a day, new objects can go unnamed for a month, and multi-day gaps can open during maneuvers. To follow Chinese satellites in near real time, Taiwan needs its own or allied observations, not public TLEs alone.",
+    ))
+
+    # ── ⑧ 事實與推論 ─────────────────────────────────────────────────────────
+    st.header(T3("⑧ 已證實的事實 vs 推論", "⑧ 確認された事実と推論", "⑧ Established facts vs inferences"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("目前狀態", "現状", "Status"), ("依據", "根拠", "Basis")],
+        [[("2026-11-06 23:37 UTC 酒泉發射，4 個物體在約 527–566 km 的太陽同步軌道", "2026-11-06 23:37 UTC に酒泉から打ち上げ、4物体が約527〜566 km の太陽同期軌道にある", "Launched from Jiuquan at 23:37 UTC on 6 Nov 2026; four objects in sun-synchronous orbits at about 527–566 km"),
+          ("✅ 公開資料", "✅ 公開データ", "✅ Public data"), ("SATCAT、公開 TLE；與報導的發射時間相符", "SATCAT、公開 TLE。報道の打ち上げ時刻と一致", "SATCAT, public TLEs; matches the reported launch time")],
+         [("星眼 01 星是鈞天一號 06A，由星圖測控設計", "星眼01星は鈞天1号06A で、星図測控が設計", "EyeSat-01 is Juntian-1 06A, designed by Geovis Insighter"),
+          ("✅ 媒體報導", "✅ メディア報道", "✅ Media report"), ("21 世紀經濟報道", "21世紀経済報道", "21st Century Business Herald")],
+         [("OBJECT A 在 11 月爬升約 25 km（約 14 m/s）", "OBJECT A は11月に約25 km 上昇（約14 m/s）", "OBJECT A climbed about 25 km in November (about 14 m/s)"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"), ("公開 TLE；本專案計算", "公開 TLE、本プロジェクトの計算", "Public TLEs; this project's calculation")],
+         [("星眼 01 星是 NORAD 101294（2026-250D）", "星眼01星は NORAD 101294（2026-250D）である", "EyeSat-01 is NORAD 101294 (2026-250D)"),
+          ("🟡 暫定，與 TLE 相符", "🟡 暫定、TLE と整合", "🟡 Provisional; fits the TLEs"), ("只有《航天新聞》給出對應且自註暫定；Space-Track 仍未命名；觀瀾試驗星的 590 km 目標與 OBJECT A 的爬升相符", "対応を示すのは『宇宙ニュース』だけで、自ら暫定と注記。Space-Track はまだ命名していない。観瀾試験星の590 km という目標は OBJECT A の上昇と合う", "Only Novosti gives a mapping, and calls it provisional; Space-Track has not named the objects; Guanlan's 590 km target fits OBJECT A's climb")],
+         [("星眼 01 星拍到 5 cm 的 ERMINAZ-2U", "星眼01星が5 cm の ERMINAZ-2U を捉えた", "EyeSat-01 captured the 5 cm ERMINAZ-2U"),
+          ("🟡 業者自述", "🟡 事業者の自己申告", "🟡 Operator's claim"), ("沒有公布時間、距離與原始資料", "時刻、距離、生データは公表されていない", "No time, range or raw data published")],
+         [("兩者 11/19 與 12/1 曾接近到約 38–52 km", "両者は11/19 と12/1 に約38〜52 km まで接近した", "The two came within about 38–52 km on 19 Nov and 1 Dec"),
+          ("📈 公開資料推算", "📈 公開データで推算", "📈 Computed from public data"), ("公開 TLE＋SGP4；依 101294 的暫定對應", "公開 TLE＋SGP4。101294 の暫定的な対応による", "Public TLEs + SGP4; relies on the provisional 101294 mapping")],
+         [("觀測發生在 12/1 前後，且只是點狀偵測", "観測は12/1 前後で、点としての検出にとどまる", "The observation was around 1 Dec and was a point detection only"),
+          ("🟡 推論", "🟡 推論", "🟡 Inference"), ("接近時間與發文日期、5 cm 在 40 km 外約 0.27 角秒", "接近時刻と記事の日付、40 km 先の5 cm は約0.27秒角", "Approach timing vs post date; 5 cm at 40 km is about 0.27 arcsec")],
+         [("首批資料識別 109 個目標", "最初のデータで目標109個を識別", "109 targets identified in the first data"),
+          ("🟡 業者自述", "🟡 事業者の自己申告", "🟡 Operator's claim"), ("沒有公布清單或比對方法", "リストも照合方法も公表されていない", "No list or method published")],
+         [("組網後每 30 分鐘更新、變軌後 90 分鐘重新定軌", "配備後は30分ごとに更新、軌道変更後90分で再決定", "Updates every 30 minutes and new orbits within 90 minutes once fielded"),
+          ("🟡 規劃目標", "🟡 計画目標", "🟡 Planned target"), ("2030 年前後才可能檢驗", "検証できるのは2030年ごろ", "Testable only around 2030")],
+         [("年費 50–100 萬元人民幣／顆等價格", "1機あたり年50万〜100万人民元などの価格", "Prices such as CNY 0.5–1 million a year per satellite"),
+          ("❌ 非官方，來源不足", "❌ 非公式、出典不十分", "❌ Unofficial, poorly sourced"), ("官方未公布價格", "公式は価格を公表していない", "No official prices published")],
+         [("星眼資料會提供給軍方", "星眼のデータは軍に提供される", "EyeSat data will go to the military"),
+          ("🟡 推論，無法判斷", "🟡 推論、判断できない", "🟡 Inference; cannot tell"), ("業者有特種航天客戶，但官方未說明星眼的資料流向", "事業者には特殊宇宙分野の顧客があるが、星眼のデータの行き先は公式に説明されていない", "The operator has military space customers, but EyeSat's data flows are not stated")]],
+    )
+
+    # ── ⑨ 重點 ───────────────────────────────────────────────────────────────
+    st.header(T3("⑨ 重點與後續追蹤", "⑨ 要点と今後の追跡", "⑨ Takeaways and what to watch"))
+    st.success(T3(
+        "星眼是中國第一個以「太空態勢感知」為主業、規劃上百顆衛星的商業星座。它要賣的東西——編目、快速定軌、機動識別、碰撞預警——和本專案以公開 TLE 做的事相同，差別在於自有感測器與時間解析度。目前能證實的只有首發星已經入軌；性能、客戶與價格都還停在官方規劃或自述。Space-Track 至今沒有命名，星眼 01 星是 101294 只是暫定對應。業者展示的「5 公分口袋衛星」，以公開 TLE 推算是在約 40–50 km 的近距離交會時的點狀偵測，證明能「看見」小目標，還不能證明能穩定編目。\n\n"
+        "對台灣而言，值得注意的不是「太空交警」的比喻，而是中國正在建立一份不依賴美國公開資料、可快速發現衛星機動的低軌目錄。台灣衛星的軌道行為，未來可能被更快、更完整地看見。",
+        "星眼は、「宇宙状況把握」を本業とし、100機超を計画する中国初の商業コンステレーションである。売ろうとしているもの——カタログ化、迅速な軌道決定、機動の識別、衝突警報——は、本プロジェクトが公開 TLE で行っていることと同じで、違いは自前のセンサーと時間分解能にある。現時点で確認できるのは初号機が軌道に入ったことだけで、性能、顧客、価格は公式の計画や自己申告にとどまる。Space-Track はまだ命名しておらず、星眼01星を101294 とするのは暫定的な対応にすぎない。事業者が示した「5 cm のポケット衛星」は、公開 TLE で推算すると約40〜50 km の近距離での会合時の点としての検出であり、小さな目標を「見られる」ことは示しても、安定してカタログ化できることまでは示していない。\n\n"
+        "台湾にとって注目すべきは「宇宙の交通警察」というたとえではなく、中国が米国の公開データに頼らず、衛星の機動を素早く見つけられる低軌道カタログを築きつつあることである。台湾の衛星の軌道上の行動は、将来より速く、より完全に見られるようになるかもしれない。",
+        "EyeSat is China's first commercial constellation built around space situational awareness and planned at more than a hundred satellites. What it means to sell — cataloguing, fast orbit determination, maneuver identification, collision warning — is what this project does with public TLEs; the difference is its own sensors and its time resolution. All that can be confirmed now is that the first satellite is in orbit; performance, customers and prices remain official plans or claims. Space-Track has not named the objects, and EyeSat-01 = 101294 is only a provisional match. The \"5 cm pocket satellite\" the operator showed was, by public-TLE propagation, a point detection during a close pass at about 40–50 km: it shows the satellite can see small objects, not that it can catalogue them reliably.\n\n"
+        "For Taiwan, the point is not the \"space traffic cop\" metaphor but that China is building a low-orbit catalog that does not depend on US public data and can spot satellite maneuvers quickly. Taiwan's satellites may in future be watched faster and more completely.",
+    ))
+    st.markdown(T3(
+        "**後續追蹤指標**\n"
+        "- Space-Track 何時為 2026-250A–D 命名，能否證實星眼 01 星是 101294；OBJECT A（暫定觀瀾試驗星）是否續升到 590 km；101294 日後是否出現機動。\n"
+        "- 業者是否公布 ERMINAZ-2U 觀測的時間、距離與原始影像，以及更多小目標的偵測紀錄。\n"
+        "- 星眼 02 星與一期 12 顆的實際發射進度。\n"
+        "- 短弧定軌、異動識別的偵測門檻、虛警率與反應時間是否公開，以及能否穩定達到 30 分鐘更新、90 分鐘重新定軌。\n"
+        "- 碰撞預警的誤報、漏報與提前時間；訂閱、API 與保險業務的實際價格與具名客戶。\n"
+        "- 星眼資料是否與官方或軍方共享。",
+        "**今後の追跡指標**\n"
+        "- Space-Track がいつ2026-250A〜D に名前を付けるか、星眼01星が101294 だと確認できるか。OBJECT A（暫定的に観瀾試験星）が590 km まで上がり続けるか。101294 に今後機動が現れるか。\n"
+        "- 事業者が ERMINAZ-2U 観測の時刻、距離、生画像を公表するか、ほかの小さな目標の検出記録が出るか。\n"
+        "- 星眼02星と第1期12機の実際の打ち上げの進み具合。\n"
+        "- 短弧軌道決定と異動識別の検出しきい値、誤警報率、応答時間が公表されるか。30分更新・90分再決定を安定して達成できるか。\n"
+        "- 衝突警報の誤報・見逃しと警報の早さ。サブスクリプション、API、保険事業の実際の価格と名指しの顧客。\n"
+        "- 星眼のデータが政府や軍と共有されるか。",
+        "**What to watch**\n"
+        "- When Space-Track names 2026-250A–D, and whether EyeSat-01 = 101294 is confirmed; whether OBJECT A (provisionally Guanlan) keeps climbing to 590 km; whether 101294 ever maneuvers.\n"
+        "- Whether the operator publishes the time, range and raw imagery of the ERMINAZ-2U observation, and further detections of small objects.\n"
+        "- The actual launch pace of EyeSat-02 and the twelve Phase 1 satellites.\n"
+        "- Whether detection thresholds, false-alarm rates and response times for short-arc orbit determination and maneuver identification are published, and whether 30-minute updates and 90-minute re-determination are achieved consistently.\n"
+        "- False alarms, misses and lead times of collision warnings; actual prices and named customers for subscriptions, APIs and insurance.\n"
+        "- Whether EyeSat data is shared with the government or the military.",
+    ))
+    st.caption(T3(
+        f"外部來源：星圖測控（{S['eyesat_si']}）、中科星圖（{S['eyesat_gv']}）、21 世紀經濟報道 2026-11-07（{S['launch21']}）、鳳凰網／央廣網（{S['ifeng']}）、新浪財經 2025-11-28（{S['sina']}）、中科院 2025-12-04（{S['cas']}）、星圖測控 2025 年報摘要（{S['annual']}）、東方財富（{S['eastmoney']}）、《航天新聞》（{S['nk']}）、JSR（{S['jsr']}）、China in Space（{S['cis']}）、鳳凰網 2026-12-04（{S['pocket_if']}）、東方財富財富號 2026-12-02（{S['pocket_em']}）。軌道資料：Space-Track 公開 SATCAT 與 TLE（GP 歷史，2026-12-07 分析）。",
+        f"外部ソース：星図測控（{S['eyesat_si']}）、中科星図（{S['eyesat_gv']}）、21世紀経済報道 2026-11-07（{S['launch21']}）、鳳凰網／央広網（{S['ifeng']}）、新浪財経 2025-11-28（{S['sina']}）、中国科学院 2025-12-04（{S['cas']}）、星図測控 2025年次報告要約（{S['annual']}）、東方財富（{S['eastmoney']}）、『宇宙ニュース』（{S['nk']}）、JSR（{S['jsr']}）、China in Space（{S['cis']}）、鳳凰網 2026-12-04（{S['pocket_if']}）、東方財富 財富号 2026-12-02（{S['pocket_em']}）。軌道データ：Space-Track 公開 SATCAT と TLE（GP 履歴、2026-12-07 分析）。",
+        f"External sources: Geovis Insighter ({S['eyesat_si']}); Geovis ({S['eyesat_gv']}); 21st Century Business Herald, 7 Nov 2026 ({S['launch21']}); ifeng / CNR ({S['ifeng']}); Sina Finance, 28 Nov 2025 ({S['sina']}); CAS, 4 Dec 2025 ({S['cas']}); Geovis Insighter 2025 annual report summary ({S['annual']}); East Money ({S['eastmoney']}); Novosti Kosmonavtiki ({S['nk']}); JSR ({S['jsr']}); China in Space ({S['cis']}); ifeng, 4 Dec 2026 ({S['pocket_if']}); East Money Caifuhao, 2 Dec 2026 ({S['pocket_em']}). Orbit data: public Space-Track SATCAT and TLEs (GP history; analysis of 7 Dec 2026).",
+    ))
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 # StoryMap 獨立進入點（2026-09-10 新增）：網址帶 ?mode=storymap（可選 &case=case3..case7）
@@ -15763,7 +16110,7 @@ if "app_mode_v" not in st.session_state and _qp.get("mode") in ("tool", "storyma
 if "storymap_case" not in st.session_state and _qp.get("case") in (
         "case3", "case4", "case5", "case6", "case7", "case8", "case9", "case10", "case1", "case2",
         "case11", "case12", "case13", "case14", "case15", "case16", "case17", "case18", "case19", "case20",
-        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34", "case35", "case36", "case37"):
+        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34", "case35", "case36", "case37", "case38"):
     st.session_state["storymap_case"] = _qp.get("case")
     st.session_state.setdefault("app_mode_v", "storymap")
 
@@ -15887,6 +16234,8 @@ if st.session_state.get("app_mode_v") == "storymap":
         render_storymap_case36()
     elif _case == "case37":
         render_storymap_case37()
+    elif _case == "case38":
+        render_storymap_case38()
     else:
         render_storymap_landing()
     st.stop()
