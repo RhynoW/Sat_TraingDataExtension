@@ -73,9 +73,9 @@ R_E = 6378.137
 LANG_LABELS = {"zh": "中文", "ja": "日本語", "en": "English"}
 L: dict[str, dict[str, str]] = {
     # ── 頁面 / 標題 ──────────────────────────────────────────────────────────
-    "page_title": {"zh": "機動偵測儀表板（2026 年 11 月版）",
-                   "ja": "マヌーバ検知ダッシュボード（2026年11月版）",
-                   "en": "Maneuver Detection Dashboard (November 2026)"},
+    "page_title": {"zh": "衛星軌道機動偵測儀表板｜太空態勢感知 SSA 案例（2026 年 11 月版）",
+                   "ja": "衛星軌道マヌーバ検知ダッシュボード｜宇宙状況把握 SSA 事例（2026年11月版）",
+                   "en": "Satellite Maneuver Detection Dashboard | SSA Case Studies (November 2026)"},
     "app_title": {"zh": "🛰️ 機動偵測儀表板（2026 年 11 月版）",
                   "ja": "🛰️ マヌーバ検知ダッシュボード（2026年11月版）",
                   "en": "🛰️ Maneuver Detection Dashboard (November 2026)"},
@@ -279,9 +279,9 @@ L: dict[str, dict[str, str]] = {
     "storymap_case41_card_title": {"zh": "案例四十一：遙感五十號與遙感四十九號——逆行偵察星座補到第四顆，新的三星組入軌",
                                    "ja": "事例四十一：遥感50号と遥感49号——逆行偵察コンステレーションが4機目に、新しい3機組が軌道へ",
                                    "en": "Case 41: Yaogan-50 and Yaogan-49 — A Fourth Retrograde Reconnaissance Satellite and a New Triplet"},
-    "storymap_case41_card_desc": {"zh": "11 月 26–29 日中國四天三次發射，報導把其中兩次寫成一件：第四顆逆行偵察星是長征六號改發射的遙感五十號 04 星（142°），長征六號丙新工位的四星則在太陽同步軌道。142° 與 35° 的軌道把衛星集中在台灣所在的緯度帶，每顆遙感五十號每天約 7 次經過台灣上空；遙感五十號 02 星發射另有 77 塊來源不明的碎片；遙感四十九號 01 組三星正在散開。",
-                                  "ja": "11月26〜29日、中国は4日間で3回打ち上げ、報道はそのうち2回を1つにまとめた。4機目の逆行偵察衛星は長征6号改で打ち上げた遥感50号04星（142°）で、長征6号丙の新発射台からの4機は太陽同期軌道にある。142° と35° の軌道は衛星を台湾のある緯度帯に集め、遥感50号は1機あたり1日約7回台湾上空を通る。遥感50号02星の打ち上げには出所不明の破片77個があり、遥感49号01組の3機は広がり始めている。",
-                                  "en": "China launched three times in four days (26–29 Nov), and reports merged two of them: the fourth retrograde reconnaissance satellite is Yaogan-50 04 (142°) on a modified Long March 6, while the Long March 6C's four from a new pad are sun-synchronous. Orbits at 142° and 35° concentrate satellites over Taiwan's latitudes — each Yaogan-50 passes over Taiwan about seven times a day; the Yaogan-50 02 launch left 77 debris pieces of unknown origin; and Yaogan-49 group 01's three satellites are spreading out."},
+    "storymap_case41_card_desc": {"zh": "11 月 26–29 日中國四天三次發射，報導把其中兩次寫成一件：第四顆逆行偵察星是長征六號改發射的遙感五十號 04 星（142°），長征六號丙新工位的四星則在太陽同步軌道。142° 與 35° 的軌道把衛星集中在台灣所在的緯度帶，每顆遙感五十號每天約 7 次經過台灣上空；遙感五十號 02 星 7 月中旬碎裂，已編目 77 塊碎片；遙感四十九號 01 組三星正在散開。",
+                                  "ja": "11月26〜29日、中国は4日間で3回打ち上げ、報道はそのうち2回を1つにまとめた。4機目の逆行偵察衛星は長征6号改で打ち上げた遥感50号04星（142°）で、長征6号丙の新発射台からの4機は太陽同期軌道にある。142° と35° の軌道は衛星を台湾のある緯度帯に集め、遥感50号は1機あたり1日約7回台湾上空を通る。遥感50号02星は7月中旬に破砕し、破片77個が登録済みで、遥感49号01組の3機は広がり始めている。",
+                                  "en": "China launched three times in four days (26–29 Nov), and reports merged two of them: the fourth retrograde reconnaissance satellite is Yaogan-50 04 (142°) on a modified Long March 6, while the Long March 6C's four from a new pad are sun-synchronous. Orbits at 142° and 35° concentrate satellites over Taiwan's latitudes — each Yaogan-50 passes over Taiwan about seven times a day; Yaogan-50 02 broke up in mid-July, with 77 debris pieces catalogued; and Yaogan-49 group 01's three satellites are spreading out."},
     "storymap_case40_card_title": {"zh": "案例四十：實驗三十二號——星鏈軌道殼層裡的中國衛星編隊",
                                    "ja": "事例四十：実験32号——スターリンクの軌道殻の中の中国衛星編隊",
                                    "en": "Case 40: Shiyan-32 — A Chinese Satellite Formation Inside a Starlink Shell"},
