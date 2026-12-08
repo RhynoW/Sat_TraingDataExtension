@@ -16777,6 +16777,8 @@ _CASE41_SRC = {
     "people": "https://finance.people.com.cn/n1/2026/1129/c1004-40842387.html",
     "cis": "https://www.china-in-space.com/p/second-retrograde-yaogan-remote-sensing",
     "wiki6c": "https://en.wikipedia.org/wiki/Long_March_6C",
+    "breakup": "https://spacenews.com/chinese-reconnaissance-satellite-breaks-up-in-rare-retrograde-orbit/",
+    "shell": "https://spacedomain.substack.com/p/chinas-yaogan-50-02-space-debris",
 }
 # 遙感五十號 01–04 星（NORAD 67433、68196、101149、101520）每 2 天的平均高度（半長軸減地球赤道半徑，km）；來源：Space-Track 公開 TLE（GP 歷史，至 2026-12-07），本專案計算
 _CASE41_YG50_ALT = {
@@ -16785,8 +16787,11 @@ _CASE41_YG50_ALT = {
     '03': (['2026-10-23', '2026-10-25', '2026-10-27', '2026-10-29', '2026-11-02', '2026-11-04', '2026-11-08', '2026-11-10', '2026-11-12', '2026-11-14', '2026-11-16', '2026-11-18', '2026-11-20', '2026-11-22', '2026-11-24', '2026-11-26', '2026-11-28', '2026-11-30', '2026-12-02', '2026-12-04', '2026-12-06'], [823.2, 853.3, 906.7, 950.5, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4]),
     '04': (['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-03'], [839.0, 852.6, 882.3, 926.9]),
 }
-# 遙感五十號 02 星發射（2026-051）編目碎片的累計數量（依每塊碎片第一組 TLE 的日期）
-_CASE41_DEB = (['2026-08-30', '2026-09-01', '2026-09-02', '2026-09-03', '2026-09-17', '2026-09-18', '2026-09-20', '2026-09-21', '2026-09-22', '2026-09-23', '2026-10-13', '2026-11-14', '2026-11-16', '2026-11-17'], [1, 2, 7, 43, 44, 47, 48, 51, 52, 62, 72, 73, 76, 77])
+# 遙感五十號 02 星（2026-051）碎片的公開編目累計數（依每塊碎片第一組 GP 資料在 Space-Track 的建立日期）
+_CASE41_DEB = (['2026-09-03', '2026-09-04', '2026-09-24', '2026-10-14', '2026-11-17'], [12, 43, 62, 72, 77])
+# 首批 43 塊碎片的軌道面（升交點經度）往回推，與遙感五十號 02 星軌道面差異的均方根（度）；
+# 第一組：只用 J2 長期項；第二組：再依每塊碎片實測的半長軸衰減率修正。來源：Space-Track 公開 TLE，本專案計算
+_CASE41_CONV = (["2026-06-01", "2026-06-03", "2026-06-05", "2026-06-07", "2026-06-09", "2026-06-11", "2026-06-13", "2026-06-15", "2026-06-17", "2026-06-19", "2026-06-21", "2026-06-23", "2026-06-25", "2026-06-27", "2026-06-29", "2026-07-01", "2026-07-03", "2026-07-05", "2026-07-07", "2026-07-09", "2026-07-11", "2026-07-13", "2026-07-15", "2026-07-17", "2026-07-19", "2026-07-21", "2026-07-23", "2026-07-25", "2026-07-27", "2026-07-29", "2026-07-31", "2026-08-02", "2026-08-04", "2026-08-06", "2026-08-08", "2026-08-10", "2026-08-12", "2026-08-14", "2026-08-16", "2026-08-18", "2026-08-20", "2026-08-22", "2026-08-24", "2026-08-26", "2026-08-28"], [7.21, 6.93, 6.65, 6.36, 6.08, 5.8, 5.52, 5.24, 4.96, 4.68, 4.39, 4.11, 3.83, 3.55, 3.27, 2.99, 2.71, 2.43, 2.15, 1.87, 1.59, 1.31, 1.03, 0.75, 0.49, 0.26, 0.23, 0.44, 0.71, 0.98, 1.26, 1.54, 1.81, 2.1, 2.38, 2.66, 2.94, 3.22, 3.5, 3.78, 4.06, 4.34, 4.62, 4.9, 5.19], [3.65, 3.51, 3.37, 3.23, 3.08, 2.94, 2.79, 2.64, 2.48, 2.33, 2.17, 2.0, 1.84, 1.67, 1.5, 1.33, 1.16, 0.98, 0.81, 0.64, 0.48, 0.35, 0.31, 0.39, 0.53, 0.71, 0.9, 1.11, 1.32, 1.53, 1.76, 1.98, 2.2, 2.44, 2.67, 2.91, 3.15, 3.39, 3.64, 3.89, 4.15, 4.41, 4.67, 4.93, 5.2])
 # 遙感四十九號 01 組三顆星（2026-267A/B/C）沿軌道的相位差（度），每天 0 時 UTC
 _CASE41_Y49_T = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07']
 _CASE41_Y49_AB = [0.4, 1.0, 1.6, 2.3, 3.0, 4.5, 14.3, 19.6, 24.9, 30.6, 36.3]
@@ -16811,9 +16816,9 @@ def render_storymap_case41():
         "Between 26 and 29 November 2026 China launched three times in four days: Yaogan-49 group 01 from Xichang, Yaogan-50 04 from Taiyuan, and four satellites on a Long March 6C from a new Taiyuan pad. Public TLEs show where they fly, how they are arranged and how often they pass over Taiwan.",
     ))
     st.info(T3(
-        "**先講結論**：這是**三次**發射，不是兩次。第四顆高傾角逆行偵察衛星是 **11 月 27 日由長征六號改（長征六號甲）發射的遙感五十號 04 星**，傾角 142°；同一則 SpaceNews 報導提到的長征六號丙「新工位」發射是另一次任務，四顆星進入 97.5° 的太陽同步軌道，並不逆行。遙感五十號 01–03 星都在約 952 km 的圓軌道，04 星仍在爬升；四個軌道面分散在不同的升交點經度，間隔約 70–110°。142° 傾角讓衛星只在南北緯 38° 之間飛行，台灣正在這個帶內：以仰角 20° 以上計算，每顆遙感五十號每天約 7 次經過台灣上空，約是太陽同步軌道衛星的 3.6 倍。另一個公開報導沒提的事實：遙感五十號 02 星那次發射，8 月底起被編目出 77 塊碎片，從軌道幾何看不可能來自火箭上面級，來源不明。遙感四十九號 01 組是三顆星，傾角 35°、高度約 490–500 km，入軌一週後開始沿軌道散開，型態和已有 30 顆的遙感三十號三星組相似（推論）。",
-        "**結論から**：これは2回ではなく**3回**の打ち上げである。4機目の高傾斜逆行偵察衛星は **11月27日に長征6号改（長征6号甲）で打ち上げられた遥感50号04星**で、傾斜角は142°。同じ SpaceNews 記事にある長征6号丙の「新発射台」からの打ち上げは別の任務で、4機は97.5° の太陽同期軌道に入り、逆行ではない。遥感50号01〜03星はいずれも約952 km の円軌道にあり、04星はまだ上昇中である。4つの軌道面は昇交点経度が分かれ、間隔は約70〜110°。142° の傾斜角では衛星は南北38° の間だけを飛び、台湾はこの帯の中にある。仰角20° 以上で数えると、遥感50号は1機あたり1日約7回台湾上空を通り、太陽同期軌道衛星の約3.6倍である。公開報道が触れていない事実もある：遥感50号02星の打ち上げからは8月末以降77個の破片がカタログ化され、軌道の幾何からロケット上段が由来とは考えられず、出所は不明である。遥感49号01組は3機で、傾斜角35°、高度約490〜500 km。軌道投入の1週間後から軌道に沿って広がり始め、すでに30機ある遥感30号の3機組と似た型である（推論）。",
-        "**Bottom line first**: these were **three** launches, not two. The fourth highly retrograde reconnaissance satellite is **Yaogan-50 04, launched on 27 November by a modified Long March 6 (Long March 6A)** at 142°. The Long March 6C \"new pad\" launch in the same SpaceNews story was a separate mission that put four satellites into a 97.5° sun-synchronous orbit — not retrograde. Yaogan-50 01–03 are in circular orbits at about 952 km, and 04 is still climbing; the four planes sit at different node longitudes, about 70–110° apart. A 142° inclination keeps the satellites between 38°N and 38°S, and Taiwan lies inside that band: counting passes above 20° elevation, each Yaogan-50 crosses Taiwan's sky about seven times a day, roughly 3.6 times a sun-synchronous satellite. One fact the reports did not mention: 77 debris pieces have been catalogued since late August from the Yaogan-50 02 launch; orbital geometry rules out the rocket upper stage as their source, which remains unknown. Yaogan-49 group 01 is three satellites at 35° and about 490–500 km; a week after launch they began spreading along their orbit, a pattern like the existing 30-satellite Yaogan-30 triplets (inference).",
+        "**先講結論**：這是**三次**發射，不是兩次。第四顆高傾角逆行偵察衛星是 **11 月 27 日由長征六號改（長征六號甲）發射的遙感五十號 04 星**，傾角 142°；同一則 SpaceNews 報導提到的長征六號丙「新工位」發射是另一次任務，四顆星進入 97.5° 的太陽同步軌道，並不逆行。遙感五十號 01–03 星都在約 952 km 的圓軌道，04 星仍在爬升；四個軌道面分散在不同的升交點經度，間隔約 70–110°。142° 傾角讓衛星只在南北緯 38° 之間飛行，台灣正在這個帶內：以仰角 20° 以上計算，每顆遙感五十號每天約 7 次經過台灣上空，約是太陽同步軌道衛星的 3.6 倍。遙感五十號 02 星本身在 2026 年 7 月中旬碎裂，9 月起被編目出 77 塊碎片（SpaceNews 9/4 已報導）；本專案把碎片軌道面往回推，在 7 月 15–23 日收斂到 02 星的軌道面，而 02 星之後仍有例行升軌，看來仍在運作，原因官方沒有說明。遙感四十九號 01 組是三顆星，傾角 35°、高度約 490–500 km，入軌一週後開始沿軌道散開，型態和已有 30 顆的遙感三十號三星組相似（推論）。",
+        "**結論から**：これは2回ではなく**3回**の打ち上げである。4機目の高傾斜逆行偵察衛星は **11月27日に長征6号改（長征6号甲）で打ち上げられた遥感50号04星**で、傾斜角は142°。同じ SpaceNews 記事にある長征6号丙の「新発射台」からの打ち上げは別の任務で、4機は97.5° の太陽同期軌道に入り、逆行ではない。遥感50号01〜03星はいずれも約952 km の円軌道にあり、04星はまだ上昇中である。4つの軌道面は昇交点経度が分かれ、間隔は約70〜110°。142° の傾斜角では衛星は南北38° の間だけを飛び、台湾はこの帯の中にある。仰角20° 以上で数えると、遥感50号は1機あたり1日約7回台湾上空を通り、太陽同期軌道衛星の約3.6倍である。遥感50号02星自体は2026年7月中旬に破砕し、9月以降77個の破片がカタログ化された（SpaceNews が9/4 に報道）。本プロジェクトが破片の軌道面をさかのぼると、7月15〜23日に02星の軌道面へ収束した。02星はその後も定例の軌道上昇を続けており、運用中とみられる。原因について公式の説明はない。遥感49号01組は3機で、傾斜角35°、高度約490〜500 km。軌道投入の1週間後から軌道に沿って広がり始め、すでに30機ある遥感30号の3機組と似た型である（推論）。",
+        "**Bottom line first**: these were **three** launches, not two. The fourth highly retrograde reconnaissance satellite is **Yaogan-50 04, launched on 27 November by a modified Long March 6 (Long March 6A)** at 142°. The Long March 6C \"new pad\" launch in the same SpaceNews story was a separate mission that put four satellites into a 97.5° sun-synchronous orbit — not retrograde. Yaogan-50 01–03 are in circular orbits at about 952 km, and 04 is still climbing; the four planes sit at different node longitudes, about 70–110° apart. A 142° inclination keeps the satellites between 38°N and 38°S, and Taiwan lies inside that band: counting passes above 20° elevation, each Yaogan-50 crosses Taiwan's sky about seven times a day, roughly 3.6 times a sun-synchronous satellite. Yaogan-50 02 itself fragmented in mid-July 2026, and 77 debris pieces have been catalogued since September (SpaceNews reported it on 4 Sep); tracing the debris planes back, this project finds them converging on 02's plane between 15 and 23 July. 02 has kept making routine orbit raises since, so it appears to be operating; no official cause has been given. Yaogan-49 group 01 is three satellites at 35° and about 490–500 km; a week after launch they began spreading along their orbit, a pattern like the existing 30-satellite Yaogan-30 triplets (inference).",
     ))
     st.info(T3(
         "**本頁引用來源說明**\n"
@@ -16821,18 +16826,21 @@ def render_storymap_case41():
         f"- **遙感五十號 04 星**：IT之家轉載央視（[2026-11-27]({S['y50']})）：北京時間 11/27 21:05，太原，長征六號改，長征系列第 682 次飛行；用途「國土普查、農作物估產和防災減災」。背景：China in Space（[2026-03-15]({S['cis']})）。\n"
         f"- **遙感四十九號 01 組**：IT之家（[2026-11-26]({S['y49']})）、The Defense Post（[2026-11-29]({S['defpost']})）：北京時間 11/26 17:38，西昌，長征二號丁，第 681 次飛行；官方沒有說明衛星數量與軌道。\n"
         f"- **長征六號丙遙三**：新華社（[2026-11-29]({S['xinhua6c']})）、人民網（[天基雲]({S['people']})）：北京時間 11/29 11:53，太原，天基雲技術驗證 01、02 星與中科衛星 12、13 星，第 683 次飛行。新華社稿沒有提到新工位；工位名稱 LC-16 見 [Wikipedia]({S['wiki6c']})。\n"
+        f"- **遙感五十號 02 星碎裂**：SpaceNews（Andrew Jones，2026-09-04，[原文]({S['breakup']})；原站限流，本專案讀的是 space4peace 的全文轉載），引述 Jonathan McDowell：美國太空軍編目 43 塊、高度 600–1,100 km，「速度相對低，不是很劇烈的解體」，可能只是隔熱材剝落或小型電池事件；CASC 未評論。Jim Shell（Substack，2026-09-20，[原文]({S['shell']})）：反推碎裂日約 7 月 20 日，02 星 9/10 有機動、衛星平台看來仍在運作，推測可能是小碎片撞擊。\n"
         "- **本專案分析**：衛星對應、高度、軌道面間隔、過頂次數、碎片與相位差，是本專案以 Space-Track 公開 SATCAT 與 TLE（GP 歷史，至 2026-12-07）所做的計算與推論。",
         "**本ページの引用元**\n"
         f"- **SpaceNews**（Andrew Jones、2026-11-30、[原文]({S['spacenews']})）：本プロジェクトが読めたのはリードと写真説明のみ（残りは購読が必要）：逆行偵察コンステレーションに4機目が加わり、長征6号丙が太原の新発射台から打ち上げ（11/29 UTC）。\n"
         f"- **遥感50号04星**：IT之家による CCTV の転載（[2026-11-27]({S['y50']})）：北京時間11/27 21:05、太原、長征6号改、長征シリーズ682回目。用途は「国土調査、農作物の収量推定、防災・減災」。背景：China in Space（[2026-03-15]({S['cis']})）。\n"
         f"- **遥感49号01組**：IT之家（[2026-11-26]({S['y49']})）、The Defense Post（[2026-11-29]({S['defpost']})）：北京時間11/26 17:38、西昌、長征2号丁、681回目。公式は機数と軌道を説明していない。\n"
         f"- **長征6号丙 遥3**：新華社（[2026-11-29]({S['xinhua6c']})）、人民網（[天基雲]({S['people']})）：北京時間11/29 11:53、太原、天基雲技術検証01・02星と中科衛星12・13星、683回目。新華社の記事は新発射台に触れていない。発射台名 LC-16 は [Wikipedia]({S['wiki6c']}) による。\n"
+        f"- **遥感50号02星の破砕**：SpaceNews（Andrew Jones、2026-09-04、[原文]({S['breakup']})。原サイトはアクセス制限のため、space4peace の全文転載を参照）は Jonathan McDowell を引用：米宇宙軍が43個をカタログ化、高度600〜1,100 km、「速度は比較的低く、激しい破壊ではない」、断熱材の剥離か小さなバッテリー事象の可能性。CASC はコメントしていない。Jim Shell（Substack、2026-09-20、[原文]({S['shell']})）：逆算した破砕日は7月20日ごろ、02星は9/10 に機動し衛星バスは運用中とみられ、小さなデブリの衝突の可能性を推測。\n"
         "- **本プロジェクトの分析**：衛星の対応、高度、軌道面の間隔、上空通過回数、破片、位相差は、Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-07まで）による本プロジェクトの計算と推論である。",
         "**Sources used on this page**\n"
         f"- **SpaceNews** (Andrew Jones, 30 Nov 2026, [article]({S['spacenews']})): only the lead and photo caption were readable (the rest is paywalled): a fourth satellite joins the retrograde reconnaissance constellation; a Long March 6C flew from a new Taiyuan pad (29 Nov UTC).\n"
         f"- **Yaogan-50 04**: IT Home relaying CCTV ([27 Nov 2026]({S['y50']})): 21:05 Beijing time on 27 Nov, Taiyuan, modified Long March 6, the 682nd Long March flight; purpose \"land surveys, crop yield estimation and disaster prevention and mitigation\". Background: China in Space ([15 Mar 2026]({S['cis']})).\n"
         f"- **Yaogan-49 group 01**: IT Home ([26 Nov 2026]({S['y49']})), The Defense Post ([29 Nov 2026]({S['defpost']})): 17:38 Beijing time on 26 Nov, Xichang, Long March 2D, the 681st flight; officials gave no satellite count or orbit.\n"
         f"- **Long March 6C Y3**: Xinhua ([29 Nov 2026]({S['xinhua6c']})), People's Daily ([Tianjiyun]({S['people']})): 11:53 Beijing time on 29 Nov, Taiyuan, Tianjiyun technology demonstrators 01 and 02 and Zhongke 12 and 13, the 683rd flight. Xinhua does not mention a new pad; the pad name LC-16 is from [Wikipedia]({S['wiki6c']}).\n"
+        f"- **Yaogan-50 02 break-up**: SpaceNews (Andrew Jones, 4 Sep 2026, [article]({S['breakup']}); the site was rate-limited, so this project read space4peace's full republication) quotes Jonathan McDowell: the US Space Force catalogued 43 pieces at 600–1,100 km; \"relatively low velocity, so not a super violent breakup\", possibly insulation shedding or a small battery event; CASC did not comment. Jim Shell (Substack, 20 Sep 2026, [post]({S['shell']})): back-propagation puts the event around 20 July; 02 maneuvered on 10 Sep and its bus appears to be operating; he suggests a small debris impact.\n"
         "- **This project's analysis**: satellite matching, altitudes, plane spacing, pass counts, debris and phase differences are this project's calculations and inferences from public Space-Track SATCAT and TLEs (GP history, to 7 Dec 2026).",
     ))
 
@@ -16921,25 +16929,37 @@ def render_storymap_case41():
     ))
 
     # ── ④ 碎片 ──────────────────────────────────────────────────────────────
-    st.header(T3("④ 報導沒提的事：遙感五十號 02 星發射的 77 塊碎片", "④ 報道が触れなかったこと：遥感50号02星の打ち上げの破片77個", "④ What the reports left out: 77 debris pieces from the Yaogan-50 02 launch"))
+    st.header(T3("④ 遙感五十號 02 星在 7 月中旬碎裂：77 塊碎片", "④ 遥感50号02星は7月中旬に破砕：破片77個", "④ Yaogan-50 02 fragmented in mid-July: 77 debris pieces"))
     _fig = go.Figure(go.Scatter(x=pd.to_datetime(_CASE41_DEB[0]), y=_CASE41_DEB[1], mode="lines+markers", line=dict(shape="hv", width=2.2), name=T3("累計編目碎片", "累計カタログ破片", "Catalogued debris (cumulative)")))
-    _fig.update_layout(height=340, margin=dict(l=10, r=10, t=60, b=10),
-                       title=T3("2026-051（遙感五十號 02 星發射）的碎片編目累計數", "2026-051（遥感50号02星の打ち上げ）の破片カタログ累計数", "Cumulative debris catalogued under 2026-051 (Yaogan-50 02 launch)"),
+    _fig.update_layout(height=320, margin=dict(l=10, r=10, t=60, b=10),
+                       title=T3("YAOGAN-50 02 DEB 公開編目累計數", "YAOGAN-50 02 DEB の公開カタログ累計数", "YAOGAN-50 02 DEB: cumulative public catalog entries"),
                        yaxis_title=T3("塊", "個", "Pieces"))
     st.plotly_chart(_fig, use_container_width=True)
+    _fig = go.Figure()
+    _fig.add_vrect(x0="2026-07-15", x1="2026-07-23", fillcolor="rgba(214,39,40,0.12)", line_width=0)
+    _fig.add_trace(go.Scatter(x=pd.to_datetime(_CASE41_CONV[0]), y=_CASE41_CONV[1], mode="lines", line=dict(width=2.2), name=T3("只計 J2", "J2 のみ", "J2 only")))
+    _fig.add_trace(go.Scatter(x=pd.to_datetime(_CASE41_CONV[0]), y=_CASE41_CONV[2], mode="lines", line=dict(width=2.2, dash="dash"), name=T3("再修正大氣衰減", "大気減衰も補正", "Plus drag decay")))
+    _fig.update_layout(height=360, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                       title=T3("往回推：首批 43 塊碎片的軌道面與 02 星軌道面的差異（均方根）", "さかのぼり：最初の43個の破片の軌道面と02星の軌道面の差（二乗平均）", "Tracing back: RMS difference between the first 43 pieces' planes and 02's plane"),
+                       yaxis_title=T3("升交點經度差（度）", "昇交点経度の差（度）", "Node difference (deg)"))
+    st.plotly_chart(_fig, use_container_width=True)
+    st.caption(T3("紅色區間 7/15–7/23 是兩種算法差異最小的日期範圍。碎片高度不同，軌道面每天轉動的速率也不同；往回推到所有軌道面重合的時候，就是碎裂時間。", "赤い区間7/15〜7/23 は2つの計算法で差が最小になる期間。破片は高度が違うので軌道面の回転速度も違う。すべての軌道面が重なる時点までさかのぼれば、それが破砕の時期である。", "The red band, 15–23 July, is where the two methods reach their minimum. Pieces at different altitudes precess at different rates; tracing back to when all planes coincide gives the break-up time."))
     st.markdown(T3(
-        "- **時間**：第一塊碎片的 TLE 出現在 2026-08-30，9 月 3 日一次多出 36 塊，到 11 月 17 日共 77 塊，全部仍在軌。\n"
+        "- **時間**：美國太空軍 9 月 3–4 日首批公開編目 43 塊（McDowell 9/4 在 X 發布同一數字，SpaceNews 同日報導），之後陸續增加，到 11 月 17 日共 77 塊，全部仍在軌。編目名稱都是「YAOGAN-50 02 DEB」，也就是美方把母體歸給 02 星本身。\n"
+        "- **碎裂約在 7 月中旬**：碎片高度各不相同，軌道面每天轉動的速率也不同。往回推，首批 43 塊碎片的軌道面在 7 月 15–23 日收斂到 02 星的軌道面，殘差只剩 0.2–0.3°；範圍取決於是否修正大氣衰減。Jim Shell 9/20 的估計是約 7 月 20 日，與本專案的獨立計算一致。換句話說，從碎裂到公開編目隔了約六週。\n"
         "- **不是火箭上面級**：同次發射的長征六號甲上面級（68197）軌道約 572 × 836 km，最高只到 836 km；但 77 塊碎片中有 26 塊在第一組 TLE 時近地點就高於 840 km。碎片的軌道一定經過破裂點，所以這些碎片不可能來自最高只到 836 km 的上面級。\n"
-        "- **來源不明**：碎片軌道大致圍繞約 950 km（近地點 593–906 km、遠地點 929–1,086 km），接近遙感五十號 02 星所在高度；但 02 星本身的軌道沒有可見變化。可能來自 02 星釋放或脫落的物體，或未編目的物體（推論）。官方沒有任何說明。\n"
-        "- **為什麼重要**：約 950 km 的碎片會在軌數十年；逆行軌道與多數順行衛星交會時相對速度很高。台灣在這個高度沒有衛星，但碎片會隨時間擴散到更大的高度範圍。",
-        "- **時期**：最初の破片の TLE は2026-08-30 に現れ、9月3日に一度に36個増え、11月17日までに計77個、すべて軌道上にある。\n"
+        "- **低速分離，02 星仍在運作**：首批 43 塊的遠地點都在 950 km 以上，半長軸都比 02 星小，軌道都經過 02 星的高度。粗估分離速度中位數約 16–22 m/s、最大約 50–70 m/s（只算沿軌方向）。02 星自己的軌道在 7 月沒有變化，之後 9/10、10/24 仍有和 7/1 同樣幅度的小幅升軌（半長軸 +0.03–0.07 km），像例行軌道維持。\n"
+        "- **原因不明**：McDowell 認為速度相對低，可能只是隔熱材剝落或小型電池事件；Shell 推測可能是小碎片撞擊，類比 2021 年雲海一號 02 星。中方與 CASC 都沒有說明。",
+        "- **時期**：米宇宙軍は9月3〜4日に最初の43個を公開カタログに載せた（McDowell が9/4 に X で同じ数を発表、SpaceNews も同日に報道）。その後も増え、11月17日までに計77個、すべて軌道上にある。カタログ名はすべて「YAOGAN-50 02 DEB」で、米国は母体を02星自身としている。\n"
+        "- **破砕は7月中旬**：破片は高度がそれぞれ違うため、軌道面の回転速度も違う。さかのぼると、最初の43個の軌道面は7月15〜23日に02星の軌道面へ収束し、残差は0.2〜0.3° まで小さくなる。幅は大気減衰を補正するかどうかによる。Jim Shell の9/20 の推定は7月20日ごろで、本プロジェクトの独立計算と一致する。つまり破砕から公開カタログ化まで約6週間あった。\n"
         "- **ロケット上段ではない**：同じ打ち上げの長征6号甲上段（68197）の軌道は約572 × 836 km で、最高でも836 km。ところが77個のうち26個は、最初の TLE の時点で近地点が840 km を超えている。破片の軌道は必ず破砕点を通るので、これらは最高836 km の上段からは生じ得ない。\n"
-        "- **出所不明**：破片の軌道はおおむね約950 km を囲み（近地点593〜906 km、遠地点929〜1,086 km）、遥感50号02星の高度に近い。だが02星自身の軌道には目に見える変化がない。02星から放出・脱落した物体か、未カタログの物体に由来する可能性がある（推論）。公式の説明は一切ない。\n"
-        "- **なぜ重要か**：約950 km の破片は数十年軌道にとどまる。逆行軌道はほとんどの順行衛星と高い相対速度で交差する。台湾はこの高度に衛星を持たないが、破片は時間とともにより広い高度範囲へ広がる。",
-        "- **Timing**: the first debris TLE appeared on 30 Aug 2026; 36 pieces were added on 3 Sep; by 17 Nov there were 77, all still in orbit.\n"
+        "- **低速の分離、02星は運用中**：最初の43個は遠地点がすべて950 km 以上、軌道長半径はすべて02星より小さく、軌道はいずれも02星の高度を通る。分離速度の概算は中央値約16〜22 m/s、最大約50〜70 m/s（軌道方向のみ）。02星自身の軌道は7月に変化がなく、その後も9/10、10/24 に7/1 と同程度の小さな軌道上昇（軌道長半径 +0.03〜0.07 km）があり、定例の軌道維持とみられる。\n"
+        "- **原因は不明**：McDowell は速度が比較的低く、断熱材の剥離か小さなバッテリー事象の可能性があるとみる。Shell は小さなデブリの衝突を推測し、2021年の雲海1号02星になぞらえる。中国側も CASC も説明していない。",
+        "- **Timing**: the US Space Force publicly catalogued the first 43 pieces on 3–4 Sep (McDowell posted the same number on X on 4 Sep and SpaceNews reported it that day); more followed, reaching 77 by 17 Nov, all still in orbit. Every entry is named \"YAOGAN-50 02 DEB\" — the US attributes the parent to 02 itself.\n"
+        "- **Break-up in mid-July**: pieces at different altitudes precess at different rates. Tracing back, the first 43 pieces' planes converge on 02's plane between 15 and 23 July, to a residual of only 0.2–0.3°; the range depends on whether drag decay is corrected. Jim Shell's 20 Sep estimate was around 20 July, consistent with this project's independent calculation. That means about six weeks passed between the break-up and public cataloguing.\n"
         "- **Not the upper stage**: the launch's Long March 6A upper stage (68197) orbits at about 572 × 836 km and never goes above 836 km, yet 26 of the 77 pieces had perigees above 840 km in their first TLEs. A fragment's orbit must pass through the break-up point, so these pieces cannot have come from a stage that never rises above 836 km.\n"
-        "- **Source unknown**: the debris orbits straddle about 950 km (perigees 593–906 km, apogees 929–1,086 km), near Yaogan-50 02's altitude, yet 02's own orbit shows no visible change. The source may be an object released or shed by 02, or an uncatalogued object (inference). There has been no official statement.\n"
-        "- **Why it matters**: debris near 950 km stays up for decades, and retrograde orbits cross most prograde satellites at high relative speed. Taiwan has no satellites at this altitude, but debris spreads over a wider altitude range with time.",
+        "- **Low-speed release; 02 still operating**: all of the first 43 pieces have apogees at or above 950 km and semi-major axes below 02's, so every orbit passes through 02's altitude. A rough estimate puts the separation speed at a median of about 16–22 m/s and a maximum of about 50–70 m/s (along-track only). 02's own orbit did not change in July, and on 10 Sep and 24 Oct it made small raises of the same size as on 1 Jul (semi-major axis +0.03–0.07 km), which look like routine station-keeping.\n"
+        "- **Cause unknown**: McDowell sees a relatively low-velocity event, possibly insulation shedding or a small battery event; Shell suggests a small debris impact, comparing it to Yunhai-1 02 in 2021. Neither China nor CASC has explained it.",
     ))
 
     # ── ⑤ 遙感四十九號 ───────────────────────────────────────────────────────
@@ -16983,15 +17003,15 @@ def render_storymap_case41():
         "- **中低緯度專用的軌道**：142° 與 35° 這兩種傾角都把衛星集中在台灣所在的緯度帶。遙感五十號每顆每天約 7 次經過台灣上空，遙感三十號與四十九號合計每天上百次。對台灣而言，「頭頂上有中國遙感衛星」是常態，而不是偶發事件（推論）。\n"
         "- **過頂時間表可以算**：這些衛星的公開 TLE 每天更新數次，任何人都能預測它們何時經過台灣。這對反偵察（遮蔽、欺敵、調整活動時間）是可用的資訊。\n"
         "- **新星要多久才看得清楚**：遙感四十九號 01 組入軌 10 天後仍未命名、仍在散開；遙感五十號 04 星還在爬升。新星最終的軌道與排列，要幾週後才穩定，監看需要持續更新。\n"
-        "- **碎片的長期風險**：約 950 km 的逆行碎片會在軌數十年；它的來源至今不明，本身就是透明度的問題。",
+        "- **碎片與透明度**：首批碎片的半長軸每天下降約 0.12–1.1 km（中位數 0.24），表示多半輕薄、面積質量比高；以目前速率，從約 900 km 降到 600 km 約需三年，壽命可能比報導說的「數十年」短，但仍取決於太陽活動（推論）。更值得注意的是，碎裂到公開編目隔了約六週，原因至今沒有官方說明；逆行碎片與順行衛星交會的相對速度很高。",
         "- **中低緯度向けの軌道**：142° と35° の2種類の傾斜角はいずれも衛星を台湾のある緯度帯に集中させる。遥感50号は1機あたり1日約7回台湾上空を通り、遥感30号と49号は合計で1日100回を超える。台湾にとって「頭上に中国の遥感衛星がいる」のは常態であり、偶発的な出来事ではない（推論）。\n"
         "- **通過の時刻表は計算できる**：これらの衛星の公開 TLE は1日に何度も更新され、誰でも台湾上空の通過時刻を予測できる。これは対偵察（遮蔽、欺瞞、活動時間の調整）に使える情報である。\n"
         "- **新しい衛星がはっきり見えるまで**：遥感49号01組は軌道投入から10日たっても名前がなく、まだ広がっている。遥感50号04星はまだ上昇中である。新しい衛星の最終的な軌道と配置が安定するのは数週間後で、監視は継続的な更新が要る。\n"
-        "- **破片の長期リスク**：約950 km の逆行破片は数十年軌道にとどまる。出所がいまだに不明であること自体が透明性の問題である。",
+        "- **破片と透明性**：最初の破片の軌道長半径は1日約0.12〜1.1 km（中央値0.24）低下しており、多くは薄く軽い、面積質量比の高い物体とみられる。現在の速度なら約900 km から600 km まで約3年で、寿命は報道の「数十年」より短い可能性があるが、太陽活動しだいである（推論）。より注目すべきは、破砕から公開カタログ化まで約6週間あり、原因について今も公式の説明がないことである。逆行の破片は順行衛星と高い相対速度で交差する。",
         "- **Orbits built for low and middle latitudes**: both 142° and 35° concentrate satellites in Taiwan's latitude band. Each Yaogan-50 passes over Taiwan about seven times a day, and Yaogan-30 and -49 together more than a hundred times. For Taiwan, Chinese remote-sensing satellites overhead are the norm, not an occasional event (inference).\n"
         "- **The pass schedule is computable**: public TLEs for these satellites update several times a day, so anyone can predict when they cross Taiwan. That is usable information for counter-reconnaissance — concealment, deception, timing of activities.\n"
         "- **How long until new satellites are clear**: ten days after launch, Yaogan-49 group 01 is still unnamed and still spreading, and Yaogan-50 04 is still climbing. Final orbits and arrangements take weeks to settle, so monitoring needs continuous updates.\n"
-        "- **Long-term debris risk**: retrograde debris near 950 km will stay up for decades, and that its source is still unknown is itself a transparency problem.",
+        "- **Debris and transparency**: the first pieces' semi-major axes are dropping by about 0.12–1.1 km a day (median 0.24), so most are light, high area-to-mass objects; at current rates they would fall from about 900 km to 600 km in about three years, so their lifetime may be shorter than the \"decades\" reported, though solar activity will decide (inference). More notable is that about six weeks passed between break-up and public cataloguing, and there is still no official explanation; retrograde debris crosses prograde satellites at high relative speed.",
     ))
 
     # ── ⑧ 事實 vs 推論 ──────────────────────────────────────────────────────
@@ -17003,9 +17023,12 @@ def render_storymap_case41():
             [("遙感五十號是 142° 逆行星座，已有四顆", "遥感50号は142° の逆行コンステレーションで4機", "Yaogan-50 is a 142° retrograde constellation of four"), ("✅ 公開資料可見", "✅ 公開データで確認", "✅ Visible in public data"), ("SATCAT 與 TLE", "SATCAT と TLE", "SATCAT and TLEs")],
             [("遙感五十號用於偵察", "遥感50号は偵察用", "Yaogan-50 is for reconnaissance"), ("🟡 外界歸類", "🟡 外部の分類", "🟡 Outside classification"), ("官方用途為國土普查、估產、防災", "公式の用途は国土調査、収量推定、防災", "Official purposes: land surveys, crop estimates, disaster relief")],
             [("每顆遙感五十號每天約 7 次經過台灣上空", "遥感50号は1機1日約7回台湾上空を通る", "Each Yaogan-50 passes over Taiwan about 7 times a day"), ("📈 公開資料可算", "📈 公開データで計算可能", "📈 Computable from public data"), ("仰角 20° 以上；不等於成像", "仰角20° 以上。撮像とは別", "Above 20° elevation; not the same as imaging")],
-            [("遙感五十號 02 星發射有 77 塊碎片", "遥感50号02星の打ち上げから破片77個", "77 debris pieces from the Yaogan-50 02 launch"), ("✅ 公開資料可見", "✅ 公開データで確認", "✅ Visible in public data"), ("SATCAT 2026-051", "SATCAT 2026-051", "SATCAT 2026-051")],
+            [("遙感五十號 02 星碎裂，已編目 77 塊碎片", "遥感50号02星が破砕し、破片77個がカタログ化", "Yaogan-50 02 broke up; 77 debris pieces catalogued"), ("✅ 公開資料可見", "✅ 公開データで確認", "✅ Visible in public data"), ("SATCAT 2026-051，編目名 YAOGAN-50 02 DEB", "SATCAT 2026-051、カタログ名 YAOGAN-50 02 DEB", "SATCAT 2026-051, named YAOGAN-50 02 DEB")],
             [("碎片不是來自火箭上面級", "破片はロケット上段由来ではない", "The debris did not come from the upper stage"), ("📈 軌道幾何", "📈 軌道の幾何", "📈 Orbital geometry"), ("26 塊近地點高於上面級的遠地點 836 km", "26個の近地点が上段の遠地点836 km より高い", "26 pieces have perigees above the stage's 836 km apogee")],
-            [("碎片來自遙感五十號 02 星", "破片は遥感50号02星由来", "The debris came from Yaogan-50 02"), ("❓ 無法判斷", "❓ 判断できない", "❓ Cannot tell"), ("高度相近，但 02 星軌道沒有變化", "高度は近いが、02星の軌道に変化はない", "Similar altitude, but 02's orbit is unchanged")],
+            [("碎片來自遙感五十號 02 星", "破片は遥感50号02星由来", "The debris came from Yaogan-50 02"), ("✅ 公開資料支持", "✅ 公開データが支持", "✅ Supported by public data"), ("碎片軌道面 7 月中收斂到 02 星；美方編目也歸給 02 星", "破片の軌道面が7月中旬に02星へ収束。米国のカタログも02星に帰属", "Debris planes converge on 02 in mid-July; the US catalog attributes them to 02")],
+            [("碎裂發生在 7 月中旬", "破砕は7月中旬", "The break-up happened in mid-July"), ("📈 本專案推算", "📈 本プロジェクトの推算", "📈 This project's estimate"), ("7/15–7/23；與 Jim Shell 估計的 7/20 一致", "7/15〜7/23。Jim Shell の推定7/20 と一致", "15–23 Jul; consistent with Jim Shell's 20 Jul")],
+            [("02 星碎裂後仍在運作", "02星は破砕後も運用中", "02 is still operating after the break-up"), ("📈 軌道資料", "📈 軌道データ", "📈 Orbit data"), ("9/10、10/24 例行小幅升軌", "9/10、10/24 に定例の小さな軌道上昇", "Routine small raises on 10 Sep and 24 Oct")],
+            [("碎裂原因：電池、隔熱材或撞擊", "破砕原因：バッテリー、断熱材、衝突", "Cause: battery, insulation or impact"), ("❓ 無法判斷", "❓ 判断できない", "❓ Cannot tell"), ("官方未說明；低速分離", "公式説明なし。低速の分離", "No official statement; low-speed release")],
             [("遙感四十九號 01 組為三顆、將排成類似遙感三十號的三星組", "遥感49号01組は3機で、遥感30号のような3機組に並ぶ", "Yaogan-49 group 01 is three satellites heading for a Yaogan-30-like triplet"), ("🟡 推論", "🟡 推論", "🟡 Inference"), ("SATCAT 三個 PAYLOAD；同軌道面、正在散開", "SATCAT に PAYLOAD 3つ。同じ軌道面で広がり中", "Three payloads in SATCAT; same plane, spreading")],
             [("國防部稱 11/26 火箭經防空識別區西南、對台無危害", "国防部は11/26 のロケットが防空識別圏の南西を通り無害と説明", "MND said the 26 Nov rocket passed southwest of the ADIZ, harmless"), ("❓ 待查", "❓ 要確認", "❓ Unverified"), ("只找到 7/23 西昌發射的類似說明", "7/23 の西昌打ち上げの同様の説明のみ", "Only a similar notice for a 23 Jul Xichang launch was found")],
         ],
@@ -17014,34 +17037,34 @@ def render_storymap_case41():
     # ── ⑨ 重點 ──────────────────────────────────────────────────────────────
     st.header(T3("⑨ 重點與後續追蹤", "⑨ 要点と今後の追跡", "⑨ Takeaways and what to watch"))
     st.markdown(T3(
-        "四天三次發射，報導把兩件事寫成一件；公開編目一查就能拆開。真正值得注意的是軌道的選擇：142° 的遙感五十號與 35° 的遙感三十號、四十九號，都把衛星集中在台灣所在的中低緯度帶，使中國遙感衛星經過台灣上空成為每天上百次的常態。另一件報導沒提的事，是遙感五十號 02 星那次發射留下 77 塊來源不明的長壽命碎片。\n\n"
+        "四天三次發射，報導把兩件事寫成一件；公開編目一查就能拆開。真正值得注意的是軌道的選擇：142° 的遙感五十號與 35° 的遙感三十號、四十九號，都把衛星集中在台灣所在的中低緯度帶，使中國遙感衛星經過台灣上空成為每天上百次的常態。另一件事是遙感五十號 02 星在 7 月中旬碎裂：碎片軌道面往回推會收斂到 02 星，衛星看來仍在運作，但從碎裂到公開編目隔了約六週，原因至今沒有官方說明。\n\n"
         "對本專案而言，新星入軌後的頭幾週（爬升、散開、命名）正是軌道變化最多的時候，監看與機動偵測要在這段期間更密集地更新。",
-        "4日間で3回の打ち上げがあり、報道は2つの出来事を1つに書いた。公開カタログを調べればすぐに分けられる。本当に注目すべきは軌道の選び方である。142° の遥感50号と35° の遥感30号・49号は、どちらも衛星を台湾のある中低緯度帯に集め、中国の遥感衛星が台湾上空を通るのを1日100回を超える常態にしている。もう1つ報道が触れなかったのは、遥感50号02星の打ち上げが出所不明の長寿命な破片を77個残したことである。\n\n"
+        "4日間で3回の打ち上げがあり、報道は2つの出来事を1つに書いた。公開カタログを調べればすぐに分けられる。本当に注目すべきは軌道の選び方である。142° の遥感50号と35° の遥感30号・49号は、どちらも衛星を台湾のある中低緯度帯に集め、中国の遥感衛星が台湾上空を通るのを1日100回を超える常態にしている。もう1つは、遥感50号02星が7月中旬に破砕したことである。破片の軌道面をさかのぼると02星に収束し、衛星は運用中とみられるが、破砕から公開カタログ化まで約6週間あり、原因について今も公式の説明はない。\n\n"
         "本プロジェクトにとって、新しい衛星の軌道投入後の最初の数週間（上昇、拡散、命名）こそ軌道変化が最も多い時期で、監視と機動検出はこの期間により頻繁に更新する必要がある。",
-        "Three launches in four days, and the reporting merged two of them; the public catalog separates them at once. What really matters is the choice of orbits: Yaogan-50 at 142° and Yaogan-30 and -49 at 35° all concentrate satellites in Taiwan's low-to-middle latitude band, making Chinese remote-sensing passes over Taiwan a daily norm in the hundreds. The other thing the reports missed is the 77 long-lived debris pieces of unknown origin from the Yaogan-50 02 launch.\n\n"
+        "Three launches in four days, and the reporting merged two of them; the public catalog separates them at once. What really matters is the choice of orbits: Yaogan-50 at 142° and Yaogan-30 and -49 at 35° all concentrate satellites in Taiwan's low-to-middle latitude band, making Chinese remote-sensing passes over Taiwan a daily norm in the hundreds. The other story is Yaogan-50 02's mid-July break-up: the debris planes trace back to 02, the satellite appears to be operating, but about six weeks passed before public cataloguing and there is still no official explanation.\n\n"
         "For this project, the first weeks after launch — climbing, spreading, naming — are when orbits change most, so monitoring and maneuver detection should update more often in that window.",
     ))
     st.markdown(T3(
         "**後續追蹤指標**\n"
         "- 遙感五十號 04 星何時到達約 952 km，四個軌道面最後的間隔；是否有第五顆。\n"
         "- 遙感四十九號 01 組是否散開到約 120°、何時正式命名；是否有 02 組。\n"
-        "- 2026-051 碎片是否繼續增加，以及是否有官方或第三方說明來源。\n"
+        "- 2026-051 碎片是否繼續增加、衰減多快；02 星是否持續例行升軌；是否有官方說明碎裂原因。\n"
         "- 太原新工位（LC-16）的使用頻率；國防部是否就 11/26 的發射發布說明。",
         "**今後の追跡指標**\n"
         "- 遥感50号04星がいつ約952 km に達し、4つの軌道面の最終的な間隔がどうなるか。5機目があるか。\n"
         "- 遥感49号01組が約120° まで広がるか、いつ正式に命名されるか。02組があるか。\n"
-        "- 2026-051 の破片が増え続けるか、公式または第三者が出所を説明するか。\n"
+        "- 2026-051 の破片が増え続けるか、どれほど速く減衰するか。02星が定例の軌道上昇を続けるか。破砕原因について公式の説明があるか。\n"
         "- 太原の新発射台（LC-16）の使用頻度。国防部が11/26 の打ち上げについて説明を出すか。",
         "**What to watch**\n"
         "- When Yaogan-50 04 reaches about 952 km and how the four planes finally space out; whether a fifth appears.\n"
         "- Whether Yaogan-49 group 01 spreads to about 120° and when it is formally named; whether a group 02 follows.\n"
-        "- Whether 2026-051 debris keeps growing, and whether officials or third parties explain the source.\n"
+        "- Whether 2026-051 debris keeps growing and how fast it decays; whether 02 keeps up routine raises; whether officials explain the break-up.\n"
         "- How often the new Taiyuan pad (LC-16) is used; whether the MND issues a statement on the 26 Nov launch.",
     ))
     st.caption(T3(
-        f"外部來源：SpaceNews 2026-11-30（{S['spacenews']}）、IT之家／央視（{S['y50']}、{S['y49']}）、The Defense Post（{S['defpost']}）、新華社（{S['xinhua6c']}）、人民網（{S['people']}）、China in Space（{S['cis']}）、Wikipedia（{S['wiki6c']}）。軌道資料：Space-Track 公開 SATCAT 與 TLE（GP 歷史，2026-12-08 分析）。",
-        f"外部ソース：SpaceNews 2026-11-30（{S['spacenews']}）、IT之家／CCTV（{S['y50']}、{S['y49']}）、The Defense Post（{S['defpost']}）、新華社（{S['xinhua6c']}）、人民網（{S['people']}）、China in Space（{S['cis']}）、Wikipedia（{S['wiki6c']}）。軌道データ：Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-08 分析）。",
-        f"External sources: SpaceNews, 30 Nov 2026 ({S['spacenews']}); IT Home / CCTV ({S['y50']}, {S['y49']}); The Defense Post ({S['defpost']}); Xinhua ({S['xinhua6c']}); People's Daily ({S['people']}); China in Space ({S['cis']}); Wikipedia ({S['wiki6c']}). Orbit data: public Space-Track SATCAT and TLEs (GP history, analysed 8 Dec 2026).",
+        f"外部來源：SpaceNews 2026-11-30（{S['spacenews']}）、IT之家／央視（{S['y50']}、{S['y49']}）、The Defense Post（{S['defpost']}）、新華社（{S['xinhua6c']}）、人民網（{S['people']}）、China in Space（{S['cis']}）、Wikipedia（{S['wiki6c']}）；碎裂：SpaceNews 2026-09-04（{S['breakup']}）、Jim Shell（{S['shell']}）。軌道資料：Space-Track 公開 SATCAT 與 TLE（GP 歷史，2026-12-08 分析）。",
+        f"外部ソース：SpaceNews 2026-11-30（{S['spacenews']}）、IT之家／CCTV（{S['y50']}、{S['y49']}）、The Defense Post（{S['defpost']}）、新華社（{S['xinhua6c']}）、人民網（{S['people']}）、China in Space（{S['cis']}）、Wikipedia（{S['wiki6c']}）。破砕：SpaceNews 2026-09-04（{S['breakup']}）、Jim Shell（{S['shell']}）。軌道データ：Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-08 分析）。",
+        f"External sources: SpaceNews, 30 Nov 2026 ({S['spacenews']}); IT Home / CCTV ({S['y50']}, {S['y49']}); The Defense Post ({S['defpost']}); Xinhua ({S['xinhua6c']}); People's Daily ({S['people']}); China in Space ({S['cis']}); Wikipedia ({S['wiki6c']}); break-up: SpaceNews, 4 Sep 2026 ({S['breakup']}), Jim Shell ({S['shell']}). Orbit data: public Space-Track SATCAT and TLEs (GP history, analysed 8 Dec 2026).",
     ))
 
 
