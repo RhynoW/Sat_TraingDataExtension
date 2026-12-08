@@ -61,6 +61,11 @@ BODY_EN = ("Satellite Maneuver Detection Dashboard: an open research tool that "
 
 MARK = "<!-- SEO-PATCHED -->"
 
+# Google Search Console 驗證檔（網址前置字元資源 https://rhynowu-maneuver-detection-i18n.hf.space/）
+GSC_VERIFY_FILES = {
+    "google0c97d983b6e0d700.html": "google-site-verification: google0c97d983b6e0d700.html",
+}
+
 
 def _static_block() -> str:
     e = html.escape
@@ -141,6 +146,11 @@ def main() -> None:
         print(f"SEO patched: {p}")
     else:
         print(f"already patched: {p}")
+    # Google Search Console 擁有權驗證檔（HTML 檔方式）。Streamlit 會原樣送出
+    # static/ 內實際存在的檔案，故放這裡即可在站台根目錄取得；驗證後也不可移除。
+    for name, body in GSC_VERIFY_FILES.items():
+        (p.parent / name).write_text(body, encoding="utf-8")
+        print(f"GSC verify file: {name}")
 
 
 if __name__ == "__main__":
