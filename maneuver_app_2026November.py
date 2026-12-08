@@ -276,6 +276,12 @@ L: dict[str, dict[str, str]] = {
     "storymap_case32_card_desc": {"zh": "從 Orbital Watch 的單向非機密簡報，到 JCO 發布的 NOTSO、邀請制可含機密的 CIC，以及付費會員制的 Space ISAC——比較四者的參與門檻、資訊等級與角色，並說明 TraCSS 與它們的差異、機密共享的制度難題，以及公開 TLE 機動偵測在「非機密早期預警」層的位置與限制。",
                                   "ja": "Orbital Watch の一方向の非機密ブリーフから、JCO が出す NOTSO、招待制で機密を含みうる CIC、有料会員制の Space ISAC まで——4 つの参加条件・情報区分・役割を比べ、TraCSS との違い、機密共有の制度的課題、そして公開 TLE による機動検出が「非機密の早期警戒」層で占める位置と限界を説明する。",
                                   "en": "From Orbital Watch's one-way unclassified briefings to JCO's NOTSOs, the invitation-only and possibly classified CIC, and the paid-membership Space ISAC — comparing entry bars, classification levels and roles, how TraCSS differs, the institutional hurdles of classified sharing, and where public-TLE maneuver detection fits (and falls short) in the unclassified early-warning layer."},
+    "storymap_case41_card_title": {"zh": "案例四十一：遙感五十號與遙感四十九號——逆行偵察星座補到第四顆，新的三星組入軌",
+                                   "ja": "事例四十一：遥感50号と遥感49号——逆行偵察コンステレーションが4機目に、新しい3機組が軌道へ",
+                                   "en": "Case 41: Yaogan-50 and Yaogan-49 — A Fourth Retrograde Reconnaissance Satellite and a New Triplet"},
+    "storymap_case41_card_desc": {"zh": "11 月 26–29 日中國四天三次發射，報導把其中兩次寫成一件：第四顆逆行偵察星是長征六號改發射的遙感五十號 04 星（142°），長征六號丙新工位的四星則在太陽同步軌道。142° 與 35° 的軌道把衛星集中在台灣所在的緯度帶，每顆遙感五十號每天約 7 次經過台灣上空；遙感五十號 02 星發射另有 77 塊來源不明的碎片；遙感四十九號 01 組三星正在散開。",
+                                  "ja": "11月26〜29日、中国は4日間で3回打ち上げ、報道はそのうち2回を1つにまとめた。4機目の逆行偵察衛星は長征6号改で打ち上げた遥感50号04星（142°）で、長征6号丙の新発射台からの4機は太陽同期軌道にある。142° と35° の軌道は衛星を台湾のある緯度帯に集め、遥感50号は1機あたり1日約7回台湾上空を通る。遥感50号02星の打ち上げには出所不明の破片77個があり、遥感49号01組の3機は広がり始めている。",
+                                  "en": "China launched three times in four days (26–29 Nov), and reports merged two of them: the fourth retrograde reconnaissance satellite is Yaogan-50 04 (142°) on a modified Long March 6, while the Long March 6C's four from a new pad are sun-synchronous. Orbits at 142° and 35° concentrate satellites over Taiwan's latitudes — each Yaogan-50 passes over Taiwan about seven times a day; the Yaogan-50 02 launch left 77 debris pieces of unknown origin; and Yaogan-49 group 01's three satellites are spreading out."},
     "storymap_case40_card_title": {"zh": "案例四十：實驗三十二號——星鏈軌道殼層裡的中國衛星編隊",
                                    "ja": "事例四十：実験32号——スターリンクの軌道殻の中の中国衛星編隊",
                                    "en": "Case 40: Shiyan-32 — A Chinese Satellite Formation Inside a Starlink Shell"},
@@ -1963,7 +1969,7 @@ def render_storymap_landing():
             st.session_state["storymap_case"] = "case13"
             st.rerun()
 
-    for _n in range(14, 41):
+    for _n in range(14, 42):
         _card = st.container(border=True)
         with _card:
             st.subheader(t(f"storymap_case{_n}_card_title"))
@@ -16721,6 +16727,286 @@ def render_storymap_case40():
     ))
 
 
+
+
+# --- render_storymap_case41 ---
+_CASE41_SRC = {
+    "spacenews": "https://spacenews.com/china-launches-new-highly-retrograde-spy-spacecraft-sends-four-satellites-into-orbit-from-new-pad/",
+    "y50": "https://tech.ifeng.com/c/8yOyhDFRXnB",
+    "y49": "https://tech.ifeng.com/c/8yN5XC4aS0N",
+    "defpost": "https://thedefensepost.com/2026/11/29/china-launches-yaogan-49-satellite-group-from-xichang/",
+    "xinhua6c": "https://www.news.cn/20261129/efa8d9a2f59249778c752d2d56373b84/c.html",
+    "people": "https://finance.people.com.cn/n1/2026/1129/c1004-40842387.html",
+    "cis": "https://www.china-in-space.com/p/second-retrograde-yaogan-remote-sensing",
+    "wiki6c": "https://en.wikipedia.org/wiki/Long_March_6C",
+}
+# 遙感五十號 01–04 星（NORAD 67433、68196、101149、101520）每 2 天的平均高度（半長軸減地球赤道半徑，km）；來源：Space-Track 公開 TLE（GP 歷史，至 2026-12-07），本專案計算
+_CASE41_YG50_ALT = {
+    '01': (['2026-01-14', '2026-01-16', '2026-01-20', '2026-01-22', '2026-01-24', '2026-01-26', '2026-01-28', '2026-01-30', '2026-02-01', '2026-02-03', '2026-02-05', '2026-02-07', '2026-02-09', '2026-02-11', '2026-02-13', '2026-02-15', '2026-02-17', '2026-02-19', '2026-02-21', '2026-02-23', '2026-02-25', '2026-02-27', '2026-03-01', '2026-03-03', '2026-03-05', '2026-03-07', '2026-03-09', '2026-03-11', '2026-03-13', '2026-03-15', '2026-03-17', '2026-03-19', '2026-03-21', '2026-03-23', '2026-03-25', '2026-03-27', '2026-03-29', '2026-03-31', '2026-04-02', '2026-04-04', '2026-04-06', '2026-04-08', '2026-04-10', '2026-04-12', '2026-04-14', '2026-04-16', '2026-04-18', '2026-04-20', '2026-04-22', '2026-04-24', '2026-04-26', '2026-04-28', '2026-04-30', '2026-05-02', '2026-05-04', '2026-05-06', '2026-05-08', '2026-05-10', '2026-05-12', '2026-05-14', '2026-05-16', '2026-05-18', '2026-05-20', '2026-05-22', '2026-05-24', '2026-05-26', '2026-05-28', '2026-05-30', '2026-06-01', '2026-06-03', '2026-06-05', '2026-06-07', '2026-06-09', '2026-06-11', '2026-06-13', '2026-06-15', '2026-06-17', '2026-06-19', '2026-06-21', '2026-06-23', '2026-06-25', '2026-06-27', '2026-06-29', '2026-07-01', '2026-07-03', '2026-07-05', '2026-07-07', '2026-07-09', '2026-07-11', '2026-07-13', '2026-07-15', '2026-07-17', '2026-07-19', '2026-07-21', '2026-07-23', '2026-07-25', '2026-07-27', '2026-07-29', '2026-07-31', '2026-08-02', '2026-08-04', '2026-08-06', '2026-08-08', '2026-08-10', '2026-08-12', '2026-08-14', '2026-08-16', '2026-08-18', '2026-08-20', '2026-08-22', '2026-08-24', '2026-08-26', '2026-08-28', '2026-08-30', '2026-09-01', '2026-09-03', '2026-09-05', '2026-09-07', '2026-09-09', '2026-09-11', '2026-09-13', '2026-09-15', '2026-09-17', '2026-09-19', '2026-09-21', '2026-09-23', '2026-09-25', '2026-09-27', '2026-09-29', '2026-10-01', '2026-10-03', '2026-10-05', '2026-10-07', '2026-10-09', '2026-10-11', '2026-10-13', '2026-10-15', '2026-10-17', '2026-10-19', '2026-10-21', '2026-10-23', '2026-10-25', '2026-10-27', '2026-10-29', '2026-10-31', '2026-11-02', '2026-11-04', '2026-11-06', '2026-11-08', '2026-11-10', '2026-11-12', '2026-11-14', '2026-11-16', '2026-11-18', '2026-11-20', '2026-11-22', '2026-11-24', '2026-11-26', '2026-11-28', '2026-11-30', '2026-12-02', '2026-12-04', '2026-12-06'], [819.1, 819.1, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4]),
+    '02': (['2026-03-16', '2026-03-18', '2026-03-20', '2026-03-22', '2026-03-24', '2026-03-26', '2026-03-28', '2026-03-30', '2026-04-01', '2026-04-03', '2026-04-05', '2026-04-07', '2026-04-09', '2026-04-11', '2026-04-13', '2026-04-15', '2026-04-17', '2026-04-19', '2026-04-21', '2026-04-23', '2026-04-25', '2026-04-27', '2026-04-29', '2026-05-01', '2026-05-03', '2026-05-05', '2026-05-07', '2026-05-09', '2026-05-11', '2026-05-13', '2026-05-15', '2026-05-17', '2026-05-19', '2026-05-21', '2026-05-23', '2026-05-25', '2026-05-27', '2026-05-29', '2026-05-31', '2026-06-02', '2026-06-04', '2026-06-06', '2026-06-08', '2026-06-10', '2026-06-12', '2026-06-14', '2026-06-16', '2026-06-18', '2026-06-20', '2026-06-22', '2026-06-24', '2026-06-26', '2026-06-28', '2026-06-30', '2026-07-02', '2026-07-04', '2026-07-06', '2026-07-08', '2026-07-10', '2026-07-12', '2026-07-18', '2026-07-20', '2026-07-22', '2026-07-24', '2026-07-26', '2026-07-28', '2026-07-30', '2026-08-01', '2026-08-03', '2026-08-05', '2026-08-07', '2026-08-09', '2026-08-11', '2026-08-13', '2026-08-15', '2026-08-17', '2026-08-19', '2026-08-21', '2026-08-23', '2026-08-25', '2026-08-27', '2026-08-29', '2026-08-31', '2026-09-02', '2026-09-04', '2026-09-06', '2026-09-08', '2026-09-10', '2026-09-12', '2026-09-14', '2026-09-16', '2026-09-18', '2026-09-20', '2026-09-22', '2026-09-24', '2026-09-26', '2026-09-28', '2026-09-30', '2026-10-02', '2026-10-04', '2026-10-06', '2026-10-08', '2026-10-10', '2026-10-12', '2026-10-14', '2026-10-16', '2026-10-18', '2026-10-20', '2026-10-22', '2026-10-24', '2026-10-26', '2026-10-28', '2026-10-30', '2026-11-01', '2026-11-03', '2026-11-05', '2026-11-07', '2026-11-09', '2026-11-11', '2026-11-13', '2026-11-15', '2026-11-17', '2026-11-19', '2026-11-21', '2026-11-23', '2026-11-25', '2026-11-27', '2026-11-29', '2026-12-01', '2026-12-03', '2026-12-05', '2026-12-07'], [847.8, 866.9, 885.7, 940.4, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4]),
+    '03': (['2026-10-23', '2026-10-25', '2026-10-27', '2026-10-29', '2026-11-02', '2026-11-04', '2026-11-08', '2026-11-10', '2026-11-12', '2026-11-14', '2026-11-16', '2026-11-18', '2026-11-20', '2026-11-22', '2026-11-24', '2026-11-26', '2026-11-28', '2026-11-30', '2026-12-02', '2026-12-04', '2026-12-06'], [823.2, 853.3, 906.7, 950.5, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4]),
+    '04': (['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-03'], [839.0, 852.6, 882.3, 926.9]),
+}
+# 遙感五十號 02 星發射（2026-051）編目碎片的累計數量（依每塊碎片第一組 TLE 的日期）
+_CASE41_DEB = (['2026-08-30', '2026-09-01', '2026-09-02', '2026-09-03', '2026-09-17', '2026-09-18', '2026-09-20', '2026-09-21', '2026-09-22', '2026-09-23', '2026-10-13', '2026-11-14', '2026-11-16', '2026-11-17'], [1, 2, 7, 43, 44, 47, 48, 51, 52, 62, 72, 73, 76, 77])
+# 遙感四十九號 01 組三顆星（2026-267A/B/C）沿軌道的相位差（度），每天 0 時 UTC
+_CASE41_Y49_T = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07']
+_CASE41_Y49_AB = [0.4, 1.0, 1.6, 2.3, 3.0, 4.5, 14.3, 19.6, 24.9, 30.6, 36.3]
+_CASE41_Y49_BC = [0.6, 1.5, 2.4, 3.3, 4.6, 11.1, 18.3, 25.2, 32.1, 39.1, 46.0]
+
+
+def render_storymap_case41():
+    if st.button(t("storymap_back"), key="back_from_case41"):
+        st.session_state["storymap_case"] = None
+        st.rerun()
+    S = _CASE41_SRC
+    _T3 = lambda s: (s, s, s)
+
+    st.title(T3(
+        "案例四十一：遙感五十號與遙感四十九號——逆行偵察星座補到第四顆，新的三星組入軌",
+        "事例四十一：遥感50号と遥感49号——逆行偵察コンステレーションが4機目に、新しい3機組が軌道へ",
+        "Case 41: Yaogan-50 and Yaogan-49 — A Fourth Retrograde Reconnaissance Satellite and a New Triplet",
+    ))
+    st.subheader(T3(
+        "2026 年 11 月 26 日到 29 日，中國四天內三次發射：西昌的遙感四十九號 01 組、太原的遙感五十號 04 星，以及太原新工位的長征六號丙一箭四星。公開 TLE 能看出它們飛在哪裡、怎麼排列，以及多常經過台灣上空。",
+        "2026年11月26日から29日の4日間に、中国は3回打ち上げた：西昌の遥感49号01組、太原の遥感50号04星、そして太原の新しい発射台からの長征6号丙による4機同時打ち上げである。公開 TLE から、どこを飛び、どう並び、どれほど頻繁に台湾上空を通るかが分かる。",
+        "Between 26 and 29 November 2026 China launched three times in four days: Yaogan-49 group 01 from Xichang, Yaogan-50 04 from Taiyuan, and four satellites on a Long March 6C from a new Taiyuan pad. Public TLEs show where they fly, how they are arranged and how often they pass over Taiwan.",
+    ))
+    st.info(T3(
+        "**先講結論**：這是**三次**發射，不是兩次。第四顆高傾角逆行偵察衛星是 **11 月 27 日由長征六號改（長征六號甲）發射的遙感五十號 04 星**，傾角 142°；同一則 SpaceNews 報導提到的長征六號丙「新工位」發射是另一次任務，四顆星進入 97.5° 的太陽同步軌道，並不逆行。遙感五十號 01–03 星都在約 952 km 的圓軌道，04 星仍在爬升；四個軌道面分散在不同的升交點經度，間隔約 70–110°。142° 傾角讓衛星只在南北緯 38° 之間飛行，台灣正在這個帶內：以仰角 20° 以上計算，每顆遙感五十號每天約 7 次經過台灣上空，約是太陽同步軌道衛星的 3.6 倍。另一個公開報導沒提的事實：遙感五十號 02 星那次發射，8 月底起被編目出 77 塊碎片，從軌道幾何看不可能來自火箭上面級，來源不明。遙感四十九號 01 組是三顆星，傾角 35°、高度約 490–500 km，入軌一週後開始沿軌道散開，型態和已有 30 顆的遙感三十號三星組相似（推論）。",
+        "**結論から**：これは2回ではなく**3回**の打ち上げである。4機目の高傾斜逆行偵察衛星は **11月27日に長征6号改（長征6号甲）で打ち上げられた遥感50号04星**で、傾斜角は142°。同じ SpaceNews 記事にある長征6号丙の「新発射台」からの打ち上げは別の任務で、4機は97.5° の太陽同期軌道に入り、逆行ではない。遥感50号01〜03星はいずれも約952 km の円軌道にあり、04星はまだ上昇中である。4つの軌道面は昇交点経度が分かれ、間隔は約70〜110°。142° の傾斜角では衛星は南北38° の間だけを飛び、台湾はこの帯の中にある。仰角20° 以上で数えると、遥感50号は1機あたり1日約7回台湾上空を通り、太陽同期軌道衛星の約3.6倍である。公開報道が触れていない事実もある：遥感50号02星の打ち上げからは8月末以降77個の破片がカタログ化され、軌道の幾何からロケット上段が由来とは考えられず、出所は不明である。遥感49号01組は3機で、傾斜角35°、高度約490〜500 km。軌道投入の1週間後から軌道に沿って広がり始め、すでに30機ある遥感30号の3機組と似た型である（推論）。",
+        "**Bottom line first**: these were **three** launches, not two. The fourth highly retrograde reconnaissance satellite is **Yaogan-50 04, launched on 27 November by a modified Long March 6 (Long March 6A)** at 142°. The Long March 6C \"new pad\" launch in the same SpaceNews story was a separate mission that put four satellites into a 97.5° sun-synchronous orbit — not retrograde. Yaogan-50 01–03 are in circular orbits at about 952 km, and 04 is still climbing; the four planes sit at different node longitudes, about 70–110° apart. A 142° inclination keeps the satellites between 38°N and 38°S, and Taiwan lies inside that band: counting passes above 20° elevation, each Yaogan-50 crosses Taiwan's sky about seven times a day, roughly 3.6 times a sun-synchronous satellite. One fact the reports did not mention: 77 debris pieces have been catalogued since late August from the Yaogan-50 02 launch; orbital geometry rules out the rocket upper stage as their source, which remains unknown. Yaogan-49 group 01 is three satellites at 35° and about 490–500 km; a week after launch they began spreading along their orbit, a pattern like the existing 30-satellite Yaogan-30 triplets (inference).",
+    ))
+    st.info(T3(
+        "**本頁引用來源說明**\n"
+        f"- **SpaceNews**（Andrew Jones，2026-11-30，[原文]({S['spacenews']})）：本專案只讀得到導言與圖說（其餘需訂閱）：逆行偵察星座加入第四顆，長征六號丙自太原新工位發射（11/29 UTC）。\n"
+        f"- **遙感五十號 04 星**：IT之家轉載央視（[2026-11-27]({S['y50']})）：北京時間 11/27 21:05，太原，長征六號改，長征系列第 682 次飛行；用途「國土普查、農作物估產和防災減災」。背景：China in Space（[2026-03-15]({S['cis']})）。\n"
+        f"- **遙感四十九號 01 組**：IT之家（[2026-11-26]({S['y49']})）、The Defense Post（[2026-11-29]({S['defpost']})）：北京時間 11/26 17:38，西昌，長征二號丁，第 681 次飛行；官方沒有說明衛星數量與軌道。\n"
+        f"- **長征六號丙遙三**：新華社（[2026-11-29]({S['xinhua6c']})）、人民網（[天基雲]({S['people']})）：北京時間 11/29 11:53，太原，天基雲技術驗證 01、02 星與中科衛星 12、13 星，第 683 次飛行。新華社稿沒有提到新工位；工位名稱 LC-16 見 [Wikipedia]({S['wiki6c']})。\n"
+        "- **本專案分析**：衛星對應、高度、軌道面間隔、過頂次數、碎片與相位差，是本專案以 Space-Track 公開 SATCAT 與 TLE（GP 歷史，至 2026-12-07）所做的計算與推論。",
+        "**本ページの引用元**\n"
+        f"- **SpaceNews**（Andrew Jones、2026-11-30、[原文]({S['spacenews']})）：本プロジェクトが読めたのはリードと写真説明のみ（残りは購読が必要）：逆行偵察コンステレーションに4機目が加わり、長征6号丙が太原の新発射台から打ち上げ（11/29 UTC）。\n"
+        f"- **遥感50号04星**：IT之家による CCTV の転載（[2026-11-27]({S['y50']})）：北京時間11/27 21:05、太原、長征6号改、長征シリーズ682回目。用途は「国土調査、農作物の収量推定、防災・減災」。背景：China in Space（[2026-03-15]({S['cis']})）。\n"
+        f"- **遥感49号01組**：IT之家（[2026-11-26]({S['y49']})）、The Defense Post（[2026-11-29]({S['defpost']})）：北京時間11/26 17:38、西昌、長征2号丁、681回目。公式は機数と軌道を説明していない。\n"
+        f"- **長征6号丙 遥3**：新華社（[2026-11-29]({S['xinhua6c']})）、人民網（[天基雲]({S['people']})）：北京時間11/29 11:53、太原、天基雲技術検証01・02星と中科衛星12・13星、683回目。新華社の記事は新発射台に触れていない。発射台名 LC-16 は [Wikipedia]({S['wiki6c']}) による。\n"
+        "- **本プロジェクトの分析**：衛星の対応、高度、軌道面の間隔、上空通過回数、破片、位相差は、Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-07まで）による本プロジェクトの計算と推論である。",
+        "**Sources used on this page**\n"
+        f"- **SpaceNews** (Andrew Jones, 30 Nov 2026, [article]({S['spacenews']})): only the lead and photo caption were readable (the rest is paywalled): a fourth satellite joins the retrograde reconnaissance constellation; a Long March 6C flew from a new Taiyuan pad (29 Nov UTC).\n"
+        f"- **Yaogan-50 04**: IT Home relaying CCTV ([27 Nov 2026]({S['y50']})): 21:05 Beijing time on 27 Nov, Taiyuan, modified Long March 6, the 682nd Long March flight; purpose \"land surveys, crop yield estimation and disaster prevention and mitigation\". Background: China in Space ([15 Mar 2026]({S['cis']})).\n"
+        f"- **Yaogan-49 group 01**: IT Home ([26 Nov 2026]({S['y49']})), The Defense Post ([29 Nov 2026]({S['defpost']})): 17:38 Beijing time on 26 Nov, Xichang, Long March 2D, the 681st flight; officials gave no satellite count or orbit.\n"
+        f"- **Long March 6C Y3**: Xinhua ([29 Nov 2026]({S['xinhua6c']})), People's Daily ([Tianjiyun]({S['people']})): 11:53 Beijing time on 29 Nov, Taiyuan, Tianjiyun technology demonstrators 01 and 02 and Zhongke 12 and 13, the 683rd flight. Xinhua does not mention a new pad; the pad name LC-16 is from [Wikipedia]({S['wiki6c']}).\n"
+        "- **This project's analysis**: satellite matching, altitudes, plane spacing, pass counts, debris and phase differences are this project's calculations and inferences from public Space-Track SATCAT and TLEs (GP history, to 7 Dec 2026).",
+    ))
+
+    # ── ① 三次發射 ───────────────────────────────────────────────────────────
+    st.header(T3("① 四天三次發射：先把報導拆開", "① 4日間で3回の打ち上げ：まず報道を整理する", "① Three launches in four days: untangling the reports"))
+    _case32_table(
+        [("發射（北京時間）", "打ち上げ（北京時間）", "Launch (Beijing time)"), ("火箭／發射場", "ロケット／射場", "Rocket / site"), ("酬載與 SATCAT", "ペイロードと SATCAT", "Payload and SATCAT"), ("軌道（公開 TLE）", "軌道（公開 TLE）", "Orbit (public TLEs)")],
+        [
+            [_T3("11-26 17:38"), ("長征二號丁／西昌", "長征2号丁／西昌", "Long March 2D / Xichang"), ("遙感四十九號 01 組：2026-267A、B、C（NORAD 101514–101516，編目仍為 OBJECT A–C）", "遥感49号01組：2026-267A・B・C（NORAD 101514〜101516、カタログ名はまだ OBJECT A〜C）", "Yaogan-49 group 01: 2026-267A, B, C (NORAD 101514–101516, still catalogued as OBJECT A–C)"), ("傾角 35.0°，約 490–500 km", "傾斜角35.0°、約490〜500 km", "35.0°, about 490–500 km")],
+            [_T3("11-27 21:05"), ("長征六號改（長征六號甲）／太原", "長征6号改（長征6号甲）／太原", "Modified Long March 6 (6A) / Taiyuan"), ("遙感五十號 04 星：2026-269A（NORAD 101520）", "遥感50号04星：2026-269A（NORAD 101520）", "Yaogan-50 04: 2026-269A (NORAD 101520)"), ("傾角 142.0°（逆行），由約 839 km 爬升中，12/4 約 934 km", "傾斜角142.0°（逆行）、約839 km から上昇中、12/4 に約934 km", "142.0° (retrograde), climbing from about 839 km, about 934 km on 4 Dec")],
+            [_T3("11-29 11:53"), ("長征六號丙／太原（新工位）", "長征6号丙／太原（新発射台）", "Long March 6C / Taiyuan (new pad)"), ("天基雲技術驗證 01、02 星，中科衛星 12、13 星：2026-270A–D（NORAD 101522–101525；個別對應未公開）", "天基雲技術検証01・02星、中科衛星12・13星：2026-270A〜D（NORAD 101522〜101525、個別の対応は未公表）", "Tianjiyun demonstrators 01–02, Zhongke 12–13: 2026-270A–D (NORAD 101522–101525; individual matching not published)"), ("傾角 97.5° 太陽同步，約 538 km", "傾斜角97.5° の太陽同期、約538 km", "97.5° sun-synchronous, about 538 km")],
+        ],
+    )
+    st.markdown(T3(
+        "- **常見的混淆**：SpaceNews 的標題把兩件事寫在一起——「新的高度逆行偵察星」與「新工位一箭四星」。部分轉述因此寫成「長征六號丙把第四顆逆行偵察星送入軌道」，這不正確。長征六號丙的四顆星傾角 97.5°，是一般的太陽同步軌道。\n"
+        "- **火箭名稱**：官方稿稱遙感五十號 04 星的火箭為「長征六號改」，SATCAT 的火箭殘骸名為 CZ-6A；遙感五十號 01、02 星的報導則稱「長征六號甲」（推論為同一型號的不同稱呼）。\n"
+        "- **台灣國防部說明**：有轉述稱國防部表示這次火箭航線經台灣防空識別區西南方、位於大氣層外、對台無危害。本專案只找到國防部對 2026 年 7 月 23 日西昌發射的類似說明，**沒有找到針對 11 月 26 日這次的公告**，列為待查。",
+        "- **よくある混同**：SpaceNews の見出しは2つの出来事——「新しい高逆行偵察衛星」と「新発射台からの4機打ち上げ」——を1つにまとめている。そのため一部の転載は「長征6号丙が4機目の逆行偵察衛星を軌道に送った」と書いたが、これは正しくない。長征6号丙の4機は傾斜角97.5° で、ふつうの太陽同期軌道である。\n"
+        "- **ロケットの名称**：公式記事は遥感50号04星のロケットを「長征6号改」と呼び、SATCAT のロケット残骸名は CZ-6A。遥感50号01・02星の報道は「長征6号甲」としている（同じ型の別の呼び方と推論）。\n"
+        "- **台湾国防部の説明**：国防部が、今回のロケットの飛行経路は台湾の防空識別圏の南西を通り、大気圏外で台湾に危害はないと説明したとする転載がある。本プロジェクトが見つけたのは2026年7月23日の西昌打ち上げについての同様の説明だけで、**11月26日の打ち上げについての発表は見つからず**、要確認とした。",
+        "- **A common mix-up**: the SpaceNews headline joins two events — \"new highly retrograde spy spacecraft\" and \"four satellites from a new pad\". Some retellings therefore said the Long March 6C carried the fourth retrograde satellite, which is wrong: the 6C's four satellites are at 97.5°, an ordinary sun-synchronous orbit.\n"
+        "- **Rocket name**: official reports call Yaogan-50 04's rocket the \"modified Long March 6\", the SATCAT rocket body is CZ-6A, and reports on Yaogan-50 01 and 02 say Long March 6A (inferred to be names for the same type).\n"
+        "- **Taiwan's Ministry of National Defense**: one retelling says the ministry described this rocket's path as passing southwest of Taiwan's ADIZ, outside the atmosphere and harmless to Taiwan. This project found only a similar notice for a 23 July 2026 Xichang launch and **no notice for the 26 November launch**; it is marked as unverified.",
+    ))
+
+    # ── ② 遙感五十號 ─────────────────────────────────────────────────────────
+    st.header(T3("② 遙感五十號：四顆 142° 逆行星，四個軌道面", "② 遥感50号：142° の逆行衛星4機、4つの軌道面", "② Yaogan-50: four satellites at 142°, four planes"))
+    _fig = go.Figure()
+    for _k in ("01", "02", "03", "04"):
+        _tt, _aa = _CASE41_YG50_ALT[_k]
+        _fig.add_trace(go.Scatter(x=pd.to_datetime(_tt), y=_aa, mode="lines", name=T3(f"遙感五十號 {_k} 星", f"遥感50号{_k}星", f"Yaogan-50 {_k}"), line=dict(width=2.2)))
+    _fig.update_layout(height=400, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                       title=T3("平均高度（半長軸減地球赤道半徑）：入軌約 823–839 km，爬升到約 952 km", "平均高度（軌道長半径−地球赤道半径）：投入時約823〜839 km、約952 km へ上昇", "Mean altitude (semi-major axis minus Earth radius): injected at about 823–839 km, raised to about 952 km"),
+                       yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"))
+    st.plotly_chart(_fig, use_container_width=True)
+    _case32_table(
+        [("衛星", "衛星", "Satellite"), ("發射", "打ち上げ", "Launch"), ("到達約 950 km", "約950 km に到達", "Reached ~950 km"), ("12/7 升交點赤經", "12/7 の昇交点赤経", "RAAN on 7 Dec")],
+        [
+            [("遙感五十號 01 星（67433）", "遥感50号01星（67433）", "Yaogan-50 01 (67433)"), _T3("2026-01-13"), _T3("2026-01-20"), _T3("330.9°")],
+            [("遙感五十號 02 星（68196）", "遥感50号02星（68196）", "Yaogan-50 02 (68196)"), _T3("2026-03-15"), _T3("2026-03-25"), _T3("82.2°")],
+            [("遙感五十號 03 星（101149）", "遥感50号03星（101149）", "Yaogan-50 03 (101149)"), _T3("2026-10-23"), _T3("2026-10-29"), _T3("262.7°")],
+            [("遙感五十號 04 星（101520）", "遥感50号04星（101520）", "Yaogan-50 04 (101520)"), _T3("2026-11-27"), ("爬升中", "上昇中", "Still climbing"), ("170.2°（仍會變）", "170.2°（まだ変わる）", "170.2° (still changing)")],
+        ],
+    )
+    st.markdown(T3(
+        "- **只在南北緯 38° 之間**：傾角 142° 的衛星，星下點最北到 38°N（180°−142°）。它把全部時間花在中低緯度帶，台灣（約 22–25°N）、南海、西太平洋都在帶內。\n"
+        "- **軌道面轉得很快、而且向東**：逆行軌道的升交點受地球扁率影響向東進動，01 星實測每天約 +4.8°，相對太陽每天約 3.8°。經過台灣的地方時因此約每 94 天繞一整圈，四個軌道面錯開，合起來可以在不同時段觀測（推論）。\n"
+        "- **四個軌道面錯開**：01、02 星的升交點一直相差約 112°；目前四個面的間隔約 70–110°。04 星到達約 952 km 後，彼此的間隔才會固定（推論）。\n"
+        f"- **為什麼逆行**：China in Space 的說法是，逆行讓衛星「比一般低軌道更快地經過成像目標」，並能涵蓋中國大部分地區（[原文]({S['cis']})）。官方用途是國土普查、農作物估產與防災減災；外界多把遙感系列視為軍用或軍民兩用。",
+        "- **南北38° の間だけ**：傾斜角142° の衛星の直下点は最北で38°N（180°−142°）。中低緯度帯に時間をすべて使い、台湾（約22〜25°N）、南シナ海、西太平洋はこの帯の中にある。\n"
+        "- **軌道面が東へ速く回る**：逆行軌道の昇交点は地球の扁平の影響で東へ歳差運動し、01星の実測は1日約 +4.8°、太陽に対しては1日約3.8°。台湾上空を通る地方時は約94日で一巡し、4つの軌道面がずれているため、合わせると異なる時間帯に観測できる（推論）。\n"
+        "- **4つの軌道面がずれている**：01星と02星の昇交点は常に約112° 離れている。現在の4面の間隔は約70〜110°。04星が約952 km に達してから間隔が固定される（推論）。\n"
+        f"- **なぜ逆行か**：China in Space は、逆行により衛星は「通常の低軌道より速く撮像目標の上を通過」でき、中国の大部分をカバーできるとする（[原文]({S['cis']})）。公式の用途は国土調査、農作物の収量推定、防災・減災で、外部は遥感シリーズを軍用または軍民両用と見ることが多い。",
+        "- **Only between 38°N and 38°S**: at 142° the ground track reaches no further north than 38°N (180° − 142°). The satellites spend all their time over low and middle latitudes; Taiwan (about 22–25°N), the South China Sea and the western Pacific are all inside the band.\n"
+        "- **Planes turn fast, and eastward**: Earth's oblateness drives a retrograde orbit's node eastward; for 01 it is measured at about +4.8° a day, about 3.8° a day relative to the Sun. The local time of passes over Taiwan therefore cycles through the full day in about 94 days, and with four planes offset the constellation can observe at different times of day (inference).\n"
+        "- **Four offset planes**: the nodes of 01 and 02 have stayed about 112° apart; the four planes are now about 70–110° apart. The spacing will settle once 04 reaches about 952 km (inference).\n"
+        f"- **Why retrograde**: China in Space says it lets the satellites \"pass over their imaging targets at a more rapid pace than a regular low Earth orbit\" and image most of China ([article]({S['cis']})). The official purposes are land surveys, crop yield estimation and disaster relief; outside observers usually treat the Yaogan series as military or dual-use.",
+    ))
+
+    # ── ③ 過頂台灣 ───────────────────────────────────────────────────────────
+    st.header(T3("③ 多常經過台灣上空", "③ どれほど頻繁に台湾上空を通るか", "③ How often they pass over Taiwan"))
+    _grp = [T3("遙感五十號（142°，約 950 km）", "遥感50号（142°、約950 km）", "Yaogan-50 (142°, ~950 km)"), T3("遙感三十號 30 顆平均（35°，約 556 km）", "遥感30号30機の平均（35°、約556 km）", "Yaogan-30, 30-sat average (35°, ~556 km)"), T3("遙感四十九號 01 組（35°，約 495 km）", "遥感49号01組（35°、約495 km）", "Yaogan-49 group 01 (35°, ~495 km)"), T3("長征六號丙 4 星（97.5° 太陽同步，約 538 km）", "長征6号丙の4機（97.5° 太陽同期、約538 km）", "Long March 6C four (97.5° SSO, ~538 km)")]
+    _fig = go.Figure(go.Bar(x=[6.9, 4.5, 4.1, 1.9], y=_grp, orientation="h", text=["6.9", "4.5", "4.1", "1.9"], textposition="outside"))
+    _fig.update_layout(height=320, margin=dict(l=10, r=40, t=60, b=10), yaxis=dict(autorange="reversed"),
+                       title=T3("每顆衛星每天經過台灣上空的次數（仰角 20° 以上，2026-12-01 至 07）", "1機あたり1日の台湾上空通過回数（仰角20° 以上、2026-12-01〜07）", "Passes over Taiwan per satellite per day (elevation above 20°, 1–7 Dec 2026)"),
+                       xaxis_title=T3("次／天", "回／日", "Passes per day"))
+    st.plotly_chart(_fig, use_container_width=True)
+    st.markdown(T3(
+        "- **遙感五十號約 7 次／天**：四顆合計一週 193 次，平均每天約 28 次。高度約 950 km 讓可見範圍較大，而軌道又只在 38° 以南，大部分時間落在台灣所在的緯度帶。\n"
+        "- **35° 的遙感三十號、四十九號約 4 次／天**：同樣只在 35° 以南飛行；遙感三十號共 30 顆，合計每天約 135 次。\n"
+        "- **太陽同步軌道約 2 次／天**：一般的極軌衛星大部分時間在高緯度，經過台灣的次數少得多。\n"
+        "- **「經過上空」不等於「拍到」**：仰角 20° 只是幾何門檻，成像還取決於感測器、側視角度、光照與天候；這裡比較的是機會，不是能力。",
+        "- **遥感50号は1日約7回**：4機合計で1週間に193回、1日平均約28回。高度約950 km で見える範囲が広く、軌道は38° より南だけなので、大半の時間を台湾のある緯度帯で過ごす。\n"
+        "- **35° の遥感30号・49号は1日約4回**：同じく35° より南だけを飛ぶ。遥感30号は30機あり、合計で1日約135回。\n"
+        "- **太陽同期軌道は1日約2回**：ふつうの極軌道衛星は大半の時間を高緯度で過ごし、台湾上空を通る回数はずっと少ない。\n"
+        "- **「上空を通る」は「撮れる」ではない**：仰角20° は幾何的な目安にすぎず、撮像はセンサー、斜め視の角度、日照、天候しだいである。ここで比べているのは機会であって能力ではない。",
+        "- **Yaogan-50: about seven a day**: 193 passes in a week for all four, about 28 a day. At about 950 km the visible area is large, and the orbit stays south of 38°, so most of the time is spent in Taiwan's latitude band.\n"
+        "- **Yaogan-30 and Yaogan-49 at 35°: about four a day**: they also stay south of 35°; the 30 Yaogan-30 satellites together make about 135 passes a day.\n"
+        "- **Sun-synchronous: about two a day**: an ordinary polar orbiter spends most of its time at high latitudes and passes over Taiwan far less often.\n"
+        "- **Passing over is not imaging**: 20° elevation is only a geometric threshold; imaging depends on the sensor, off-nadir angle, lighting and weather. This compares opportunities, not capability.",
+    ))
+    st.caption(T3(
+        "計算方式：觀測點取台灣中部（23.7°N、121.0°E），各星以最新 TLE、SGP4、30 秒步長推算 2026-12-01 至 07 的仰角；遙感五十號 04 星仍在爬升，次數為近似值。",
+        "計算方法：観測点は台湾中部（23.7°N、121.0°E）。各衛星の最新 TLE、SGP4、30秒刻みで 2026-12-01〜07 の仰角を推算。遥感50号04星はまだ上昇中のため回数は概算。",
+        "Method: observer in central Taiwan (23.7°N, 121.0°E); each satellite's latest TLE, SGP4 at 30-second steps, elevation over 1–7 Dec 2026. Yaogan-50 04 is still climbing, so its count is approximate.",
+    ))
+
+    # ── ④ 碎片 ──────────────────────────────────────────────────────────────
+    st.header(T3("④ 報導沒提的事：遙感五十號 02 星發射的 77 塊碎片", "④ 報道が触れなかったこと：遥感50号02星の打ち上げの破片77個", "④ What the reports left out: 77 debris pieces from the Yaogan-50 02 launch"))
+    _fig = go.Figure(go.Scatter(x=pd.to_datetime(_CASE41_DEB[0]), y=_CASE41_DEB[1], mode="lines+markers", line=dict(shape="hv", width=2.2), name=T3("累計編目碎片", "累計カタログ破片", "Catalogued debris (cumulative)")))
+    _fig.update_layout(height=340, margin=dict(l=10, r=10, t=60, b=10),
+                       title=T3("2026-051（遙感五十號 02 星發射）的碎片編目累計數", "2026-051（遥感50号02星の打ち上げ）の破片カタログ累計数", "Cumulative debris catalogued under 2026-051 (Yaogan-50 02 launch)"),
+                       yaxis_title=T3("塊", "個", "Pieces"))
+    st.plotly_chart(_fig, use_container_width=True)
+    st.markdown(T3(
+        "- **時間**：第一塊碎片的 TLE 出現在 2026-08-30，9 月 3 日一次多出 36 塊，到 11 月 17 日共 77 塊，全部仍在軌。\n"
+        "- **不是火箭上面級**：同次發射的長征六號甲上面級（68197）軌道約 572 × 836 km，最高只到 836 km；但 77 塊碎片中有 26 塊在第一組 TLE 時近地點就高於 840 km。碎片的軌道一定經過破裂點，所以這些碎片不可能來自最高只到 836 km 的上面級。\n"
+        "- **來源不明**：碎片軌道大致圍繞約 950 km（近地點 593–906 km、遠地點 929–1,086 km），接近遙感五十號 02 星所在高度；但 02 星本身的軌道沒有可見變化。可能來自 02 星釋放或脫落的物體，或未編目的物體（推論）。官方沒有任何說明。\n"
+        "- **為什麼重要**：約 950 km 的碎片會在軌數十年；逆行軌道與多數順行衛星交會時相對速度很高。台灣在這個高度沒有衛星，但碎片會隨時間擴散到更大的高度範圍。",
+        "- **時期**：最初の破片の TLE は2026-08-30 に現れ、9月3日に一度に36個増え、11月17日までに計77個、すべて軌道上にある。\n"
+        "- **ロケット上段ではない**：同じ打ち上げの長征6号甲上段（68197）の軌道は約572 × 836 km で、最高でも836 km。ところが77個のうち26個は、最初の TLE の時点で近地点が840 km を超えている。破片の軌道は必ず破砕点を通るので、これらは最高836 km の上段からは生じ得ない。\n"
+        "- **出所不明**：破片の軌道はおおむね約950 km を囲み（近地点593〜906 km、遠地点929〜1,086 km）、遥感50号02星の高度に近い。だが02星自身の軌道には目に見える変化がない。02星から放出・脱落した物体か、未カタログの物体に由来する可能性がある（推論）。公式の説明は一切ない。\n"
+        "- **なぜ重要か**：約950 km の破片は数十年軌道にとどまる。逆行軌道はほとんどの順行衛星と高い相対速度で交差する。台湾はこの高度に衛星を持たないが、破片は時間とともにより広い高度範囲へ広がる。",
+        "- **Timing**: the first debris TLE appeared on 30 Aug 2026; 36 pieces were added on 3 Sep; by 17 Nov there were 77, all still in orbit.\n"
+        "- **Not the upper stage**: the launch's Long March 6A upper stage (68197) orbits at about 572 × 836 km and never goes above 836 km, yet 26 of the 77 pieces had perigees above 840 km in their first TLEs. A fragment's orbit must pass through the break-up point, so these pieces cannot have come from a stage that never rises above 836 km.\n"
+        "- **Source unknown**: the debris orbits straddle about 950 km (perigees 593–906 km, apogees 929–1,086 km), near Yaogan-50 02's altitude, yet 02's own orbit shows no visible change. The source may be an object released or shed by 02, or an uncatalogued object (inference). There has been no official statement.\n"
+        "- **Why it matters**: debris near 950 km stays up for decades, and retrograde orbits cross most prograde satellites at high relative speed. Taiwan has no satellites at this altitude, but debris spreads over a wider altitude range with time.",
+    ))
+
+    # ── ⑤ 遙感四十九號 ───────────────────────────────────────────────────────
+    st.header(T3("⑤ 遙感四十九號 01 組：三顆星開始散開", "⑤ 遥感49号01組：3機が広がり始めた", "⑤ Yaogan-49 group 01: three satellites spreading out"))
+    _fig = go.Figure()
+    _fig.add_trace(go.Scatter(x=pd.to_datetime(_CASE41_Y49_T), y=_CASE41_Y49_AB, mode="lines+markers", name=T3("A → B", "A → B", "A → B")))
+    _fig.add_trace(go.Scatter(x=pd.to_datetime(_CASE41_Y49_T), y=_CASE41_Y49_BC, mode="lines+markers", name=T3("B → C", "B → C", "B → C")))
+    _fig.update_layout(height=360, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                       title=T3("同一軌道面內三顆星的相位差（沿軌道的角度）", "同じ軌道面内の3機の位相差（軌道に沿った角度）", "Phase differences within one plane (angle along the orbit)"),
+                       yaxis_title=T3("相位差（度）", "位相差（度）", "Phase difference (°)"))
+    st.plotly_chart(_fig, use_container_width=True)
+    st.markdown(T3(
+        "- **入軌一週後開始分開**：三顆星在同一軌道面（傾角 35.0°），前 5 天幾乎擠在一起；12 月 1 日起 C 星降到約 490 km、A 星升到約 500 km，高度不同使它們沿軌道以每天約 5–7° 拉開，12/7 已分別相差 36° 與 46°。\n"
+        "- **像遙感三十號**：遙感三十號 30 顆分成 10 組，每組三顆，多數在同一軌道面；其中 6 組的三顆星沿軌道約相隔 120°。遙感四十九號 01 組若照此散開，約三週後會排成類似的形狀（推論）。高度則較低（約 495 km 對 556 km）。\n"
+        "- **官方沒說是幾顆**：新華社與 The Defense Post 都沒有說明衛星數量；SATCAT 列出三個 PAYLOAD，名稱仍為 OBJECT A–C。",
+        "- **1週間後に離れ始めた**：3機は同じ軌道面（傾斜角35.0°）にあり、最初の5日はほぼ固まっていた。12月1日から C 星が約490 km へ下がり、A 星は約500 km へ上がった。高度の差で軌道に沿って1日約5〜7° ずつ離れ、12/7 には36° と46° の差になった。\n"
+        "- **遥感30号に似ている**：遥感30号の30機は10組に分かれ、各組3機で、多くは同じ軌道面にある。そのうち6組では3機が軌道に沿って約120° ずつ離れている。遥感49号01組がこのまま広がれば、約3週間で似た形に並ぶ（推論）。高度は低い（約495 km 対556 km）。\n"
+        "- **公式は機数を言っていない**：新華社も The Defense Post も機数を説明していない。SATCAT には3つの PAYLOAD があり、名前はまだ OBJECT A〜C である。",
+        "- **Spreading a week after launch**: the three share one plane at 35.0° and stayed bunched for five days; from 1 Dec C dropped to about 490 km and A rose to about 500 km, and the altitude difference now pulls them apart along the orbit by about 5–7° a day — 36° and 46° apart by 7 Dec.\n"
+        "- **Like Yaogan-30**: the 30 Yaogan-30 satellites form 10 groups of three, most sharing one plane; in six groups the three are spaced about 120° along the orbit. If Yaogan-49 group 01 keeps spreading it would reach a similar shape in about three weeks (inference), though lower (about 495 km versus 556 km).\n"
+        "- **Officials did not say how many**: neither Xinhua nor The Defense Post gave a count; SATCAT lists three payloads, still named OBJECT A–C.",
+    ))
+
+    # ── ⑥ 長征六號丙 ─────────────────────────────────────────────────────────
+    st.header(T3("⑥ 長征六號丙與太原新工位", "⑥ 長征6号丙と太原の新発射台", "⑥ The Long March 6C and the new Taiyuan pad"))
+    st.markdown(T3(
+        "- **四顆星還在同一列**：2026-270A–D 都在 97.5°、約 538 km 的同一軌道面，沿軌道只相差約 12°，仍在散開。天基雲技術驗證 01、02 星是中國科學院「天基雲」工程的首組驗證星，入軌後要組網互聯；中科衛星 12、13 星的細節官方稿沒有說明。哪個編號是哪顆星，尚未公開。\n"
+        "- **升交點地方時約 23 時**：以 12 月 7 日的太陽位置換算，這個軌道面的降交點地方時約上午 11 時（推論）。\n"
+        "- **新工位**：SpaceNews 的圖說稱這是太原的新發射工位，Wikipedia 列為 LC-16；新華社稿沒有提到。是否代表更高的發射頻率，要看之後的使用次數。",
+        "- **4機はまだ1列**：2026-270A〜D はいずれも97.5°、約538 km の同じ軌道面にあり、軌道に沿って約12° しか離れておらず、まだ広がっている途中である。天基雲技術検証01・02星は中国科学院「天基雲」計画の最初の検証衛星で、軌道投入後にネットワーク接続する。中科衛星12・13星の詳細は公式記事にない。どの番号がどの衛星かは未公表。\n"
+        "- **昇交点地方時は約23時**：12月7日の太陽位置で換算すると、この軌道面の降交点地方時は午前約11時（推論）。\n"
+        "- **新発射台**：SpaceNews の写真説明は太原の新発射台とし、Wikipedia は LC-16 としている。新華社の記事は触れていない。打ち上げ頻度の向上を意味するかは、今後の使用回数しだいである。",
+        "- **The four are still in a line**: 2026-270A–D share one plane at 97.5° and about 538 km, only about 12° apart along the orbit and still spreading. Tianjiyun demonstrators 01 and 02 are the first test satellites of the Chinese Academy of Sciences' Tianjiyun programme and will network once in orbit; official reports give no detail on Zhongke 12 and 13. Which catalog number is which satellite has not been published.\n"
+        "- **Ascending node near 23:00 local time**: using the Sun's position on 7 Dec, the plane's descending node is near 11:00 local time (inference).\n"
+        "- **New pad**: the SpaceNews caption calls it a new Taiyuan pad and Wikipedia lists LC-16; Xinhua does not mention it. Whether it means a higher launch rate depends on how often it is used.",
+    ))
+
+    # ── ⑦ 台灣 ──────────────────────────────────────────────────────────────
+    st.header(T3("⑦ 對台灣的意涵", "⑦ 台湾にとっての意味", "⑦ Implications for Taiwan"))
+    st.markdown(T3(
+        "- **中低緯度專用的軌道**：142° 與 35° 這兩種傾角都把衛星集中在台灣所在的緯度帶。遙感五十號每顆每天約 7 次經過台灣上空，遙感三十號與四十九號合計每天上百次。對台灣而言，「頭頂上有中國遙感衛星」是常態，而不是偶發事件（推論）。\n"
+        "- **過頂時間表可以算**：這些衛星的公開 TLE 每天更新數次，任何人都能預測它們何時經過台灣。這對反偵察（遮蔽、欺敵、調整活動時間）是可用的資訊。\n"
+        "- **新星要多久才看得清楚**：遙感四十九號 01 組入軌 10 天後仍未命名、仍在散開；遙感五十號 04 星還在爬升。新星最終的軌道與排列，要幾週後才穩定，監看需要持續更新。\n"
+        "- **碎片的長期風險**：約 950 km 的逆行碎片會在軌數十年；它的來源至今不明，本身就是透明度的問題。",
+        "- **中低緯度向けの軌道**：142° と35° の2種類の傾斜角はいずれも衛星を台湾のある緯度帯に集中させる。遥感50号は1機あたり1日約7回台湾上空を通り、遥感30号と49号は合計で1日100回を超える。台湾にとって「頭上に中国の遥感衛星がいる」のは常態であり、偶発的な出来事ではない（推論）。\n"
+        "- **通過の時刻表は計算できる**：これらの衛星の公開 TLE は1日に何度も更新され、誰でも台湾上空の通過時刻を予測できる。これは対偵察（遮蔽、欺瞞、活動時間の調整）に使える情報である。\n"
+        "- **新しい衛星がはっきり見えるまで**：遥感49号01組は軌道投入から10日たっても名前がなく、まだ広がっている。遥感50号04星はまだ上昇中である。新しい衛星の最終的な軌道と配置が安定するのは数週間後で、監視は継続的な更新が要る。\n"
+        "- **破片の長期リスク**：約950 km の逆行破片は数十年軌道にとどまる。出所がいまだに不明であること自体が透明性の問題である。",
+        "- **Orbits built for low and middle latitudes**: both 142° and 35° concentrate satellites in Taiwan's latitude band. Each Yaogan-50 passes over Taiwan about seven times a day, and Yaogan-30 and -49 together more than a hundred times. For Taiwan, Chinese remote-sensing satellites overhead are the norm, not an occasional event (inference).\n"
+        "- **The pass schedule is computable**: public TLEs for these satellites update several times a day, so anyone can predict when they cross Taiwan. That is usable information for counter-reconnaissance — concealment, deception, timing of activities.\n"
+        "- **How long until new satellites are clear**: ten days after launch, Yaogan-49 group 01 is still unnamed and still spreading, and Yaogan-50 04 is still climbing. Final orbits and arrangements take weeks to settle, so monitoring needs continuous updates.\n"
+        "- **Long-term debris risk**: retrograde debris near 950 km will stay up for decades, and that its source is still unknown is itself a transparency problem.",
+    ))
+
+    # ── ⑧ 事實 vs 推論 ──────────────────────────────────────────────────────
+    st.header(T3("⑧ 已證實的事實 vs 推論", "⑧ 確認された事実と推論", "⑧ Facts vs inferences"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("目前狀態", "現状", "Status"), ("依據", "根拠", "Basis")],
+        [
+            [("長征六號丙把第四顆逆行偵察星送入軌道", "長征6号丙が4機目の逆行偵察衛星を軌道へ送った", "The Long March 6C carried the fourth retrograde satellite"), ("❌ 不正確", "❌ 正しくない", "❌ Incorrect"), ("第四顆是 11/27 長征六號改發射的遙感五十號 04 星；長征六號丙的四星在 97.5°", "4機目は11/27 に長征6号改で打ち上げた遥感50号04星。長征6号丙の4機は97.5°", "The fourth is Yaogan-50 04 on a modified Long March 6 on 27 Nov; the 6C's four are at 97.5°")],
+            [("遙感五十號是 142° 逆行星座，已有四顆", "遥感50号は142° の逆行コンステレーションで4機", "Yaogan-50 is a 142° retrograde constellation of four"), ("✅ 公開資料可見", "✅ 公開データで確認", "✅ Visible in public data"), ("SATCAT 與 TLE", "SATCAT と TLE", "SATCAT and TLEs")],
+            [("遙感五十號用於偵察", "遥感50号は偵察用", "Yaogan-50 is for reconnaissance"), ("🟡 外界歸類", "🟡 外部の分類", "🟡 Outside classification"), ("官方用途為國土普查、估產、防災", "公式の用途は国土調査、収量推定、防災", "Official purposes: land surveys, crop estimates, disaster relief")],
+            [("每顆遙感五十號每天約 7 次經過台灣上空", "遥感50号は1機1日約7回台湾上空を通る", "Each Yaogan-50 passes over Taiwan about 7 times a day"), ("📈 公開資料可算", "📈 公開データで計算可能", "📈 Computable from public data"), ("仰角 20° 以上；不等於成像", "仰角20° 以上。撮像とは別", "Above 20° elevation; not the same as imaging")],
+            [("遙感五十號 02 星發射有 77 塊碎片", "遥感50号02星の打ち上げから破片77個", "77 debris pieces from the Yaogan-50 02 launch"), ("✅ 公開資料可見", "✅ 公開データで確認", "✅ Visible in public data"), ("SATCAT 2026-051", "SATCAT 2026-051", "SATCAT 2026-051")],
+            [("碎片不是來自火箭上面級", "破片はロケット上段由来ではない", "The debris did not come from the upper stage"), ("📈 軌道幾何", "📈 軌道の幾何", "📈 Orbital geometry"), ("26 塊近地點高於上面級的遠地點 836 km", "26個の近地点が上段の遠地点836 km より高い", "26 pieces have perigees above the stage's 836 km apogee")],
+            [("碎片來自遙感五十號 02 星", "破片は遥感50号02星由来", "The debris came from Yaogan-50 02"), ("❓ 無法判斷", "❓ 判断できない", "❓ Cannot tell"), ("高度相近，但 02 星軌道沒有變化", "高度は近いが、02星の軌道に変化はない", "Similar altitude, but 02's orbit is unchanged")],
+            [("遙感四十九號 01 組為三顆、將排成類似遙感三十號的三星組", "遥感49号01組は3機で、遥感30号のような3機組に並ぶ", "Yaogan-49 group 01 is three satellites heading for a Yaogan-30-like triplet"), ("🟡 推論", "🟡 推論", "🟡 Inference"), ("SATCAT 三個 PAYLOAD；同軌道面、正在散開", "SATCAT に PAYLOAD 3つ。同じ軌道面で広がり中", "Three payloads in SATCAT; same plane, spreading")],
+            [("國防部稱 11/26 火箭經防空識別區西南、對台無危害", "国防部は11/26 のロケットが防空識別圏の南西を通り無害と説明", "MND said the 26 Nov rocket passed southwest of the ADIZ, harmless"), ("❓ 待查", "❓ 要確認", "❓ Unverified"), ("只找到 7/23 西昌發射的類似說明", "7/23 の西昌打ち上げの同様の説明のみ", "Only a similar notice for a 23 Jul Xichang launch was found")],
+        ],
+    )
+
+    # ── ⑨ 重點 ──────────────────────────────────────────────────────────────
+    st.header(T3("⑨ 重點與後續追蹤", "⑨ 要点と今後の追跡", "⑨ Takeaways and what to watch"))
+    st.markdown(T3(
+        "四天三次發射，報導把兩件事寫成一件；公開編目一查就能拆開。真正值得注意的是軌道的選擇：142° 的遙感五十號與 35° 的遙感三十號、四十九號，都把衛星集中在台灣所在的中低緯度帶，使中國遙感衛星經過台灣上空成為每天上百次的常態。另一件報導沒提的事，是遙感五十號 02 星那次發射留下 77 塊來源不明的長壽命碎片。\n\n"
+        "對本專案而言，新星入軌後的頭幾週（爬升、散開、命名）正是軌道變化最多的時候，監看與機動偵測要在這段期間更密集地更新。",
+        "4日間で3回の打ち上げがあり、報道は2つの出来事を1つに書いた。公開カタログを調べればすぐに分けられる。本当に注目すべきは軌道の選び方である。142° の遥感50号と35° の遥感30号・49号は、どちらも衛星を台湾のある中低緯度帯に集め、中国の遥感衛星が台湾上空を通るのを1日100回を超える常態にしている。もう1つ報道が触れなかったのは、遥感50号02星の打ち上げが出所不明の長寿命な破片を77個残したことである。\n\n"
+        "本プロジェクトにとって、新しい衛星の軌道投入後の最初の数週間（上昇、拡散、命名）こそ軌道変化が最も多い時期で、監視と機動検出はこの期間により頻繁に更新する必要がある。",
+        "Three launches in four days, and the reporting merged two of them; the public catalog separates them at once. What really matters is the choice of orbits: Yaogan-50 at 142° and Yaogan-30 and -49 at 35° all concentrate satellites in Taiwan's low-to-middle latitude band, making Chinese remote-sensing passes over Taiwan a daily norm in the hundreds. The other thing the reports missed is the 77 long-lived debris pieces of unknown origin from the Yaogan-50 02 launch.\n\n"
+        "For this project, the first weeks after launch — climbing, spreading, naming — are when orbits change most, so monitoring and maneuver detection should update more often in that window.",
+    ))
+    st.markdown(T3(
+        "**後續追蹤指標**\n"
+        "- 遙感五十號 04 星何時到達約 952 km，四個軌道面最後的間隔；是否有第五顆。\n"
+        "- 遙感四十九號 01 組是否散開到約 120°、何時正式命名；是否有 02 組。\n"
+        "- 2026-051 碎片是否繼續增加，以及是否有官方或第三方說明來源。\n"
+        "- 太原新工位（LC-16）的使用頻率；國防部是否就 11/26 的發射發布說明。",
+        "**今後の追跡指標**\n"
+        "- 遥感50号04星がいつ約952 km に達し、4つの軌道面の最終的な間隔がどうなるか。5機目があるか。\n"
+        "- 遥感49号01組が約120° まで広がるか、いつ正式に命名されるか。02組があるか。\n"
+        "- 2026-051 の破片が増え続けるか、公式または第三者が出所を説明するか。\n"
+        "- 太原の新発射台（LC-16）の使用頻度。国防部が11/26 の打ち上げについて説明を出すか。",
+        "**What to watch**\n"
+        "- When Yaogan-50 04 reaches about 952 km and how the four planes finally space out; whether a fifth appears.\n"
+        "- Whether Yaogan-49 group 01 spreads to about 120° and when it is formally named; whether a group 02 follows.\n"
+        "- Whether 2026-051 debris keeps growing, and whether officials or third parties explain the source.\n"
+        "- How often the new Taiyuan pad (LC-16) is used; whether the MND issues a statement on the 26 Nov launch.",
+    ))
+    st.caption(T3(
+        f"外部來源：SpaceNews 2026-11-30（{S['spacenews']}）、IT之家／央視（{S['y50']}、{S['y49']}）、The Defense Post（{S['defpost']}）、新華社（{S['xinhua6c']}）、人民網（{S['people']}）、China in Space（{S['cis']}）、Wikipedia（{S['wiki6c']}）。軌道資料：Space-Track 公開 SATCAT 與 TLE（GP 歷史，2026-12-08 分析）。",
+        f"外部ソース：SpaceNews 2026-11-30（{S['spacenews']}）、IT之家／CCTV（{S['y50']}、{S['y49']}）、The Defense Post（{S['defpost']}）、新華社（{S['xinhua6c']}）、人民網（{S['people']}）、China in Space（{S['cis']}）、Wikipedia（{S['wiki6c']}）。軌道データ：Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-08 分析）。",
+        f"External sources: SpaceNews, 30 Nov 2026 ({S['spacenews']}); IT Home / CCTV ({S['y50']}, {S['y49']}); The Defense Post ({S['defpost']}); Xinhua ({S['xinhua6c']}); People's Daily ({S['people']}); China in Space ({S['cis']}); Wikipedia ({S['wiki6c']}). Orbit data: public Space-Track SATCAT and TLEs (GP history, analysed 8 Dec 2026).",
+    ))
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 # StoryMap 獨立進入點（2026-09-10 新增）：網址帶 ?mode=storymap（可選 &case=case3..case7）
@@ -16731,7 +17017,7 @@ if "app_mode_v" not in st.session_state and _qp.get("mode") in ("tool", "storyma
 if "storymap_case" not in st.session_state and _qp.get("case") in (
         "case3", "case4", "case5", "case6", "case7", "case8", "case9", "case10", "case1", "case2",
         "case11", "case12", "case13", "case14", "case15", "case16", "case17", "case18", "case19", "case20",
-        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34", "case35", "case36", "case37", "case38", "case39", "case40"):
+        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34", "case35", "case36", "case37", "case38", "case39", "case40", "case41"):
     st.session_state["storymap_case"] = _qp.get("case")
     st.session_state.setdefault("app_mode_v", "storymap")
 
@@ -16861,6 +17147,8 @@ if st.session_state.get("app_mode_v") == "storymap":
         render_storymap_case39()
     elif _case == "case40":
         render_storymap_case40()
+    elif _case == "case41":
+        render_storymap_case41()
     else:
         render_storymap_landing()
     st.stop()
