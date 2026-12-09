@@ -31,6 +31,7 @@ mod starlink;
 mod story;
 mod rpo;
 mod satadmin;
+mod seo;
 mod suggest;
 mod changes;
 mod obs;

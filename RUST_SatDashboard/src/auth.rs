@@ -449,6 +449,7 @@ fn is_public(path: &str) -> bool {
         "/api/auth/login", "/api/auth/logout", "/api/auth/me",
     ];
     EXACT.contains(&path) || path == "/api/auth/setup" || path.starts_with("/static/") || path.starts_with("/cesium/")
+        || crate::seo::is_public(path)
 }
 
 fn admin_only(method: &Method, path: &str) -> bool {

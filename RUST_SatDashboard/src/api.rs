@@ -85,8 +85,10 @@ pub fn router(state: Arc<AppState>) -> Router {
     let r = crate::changes::extend(r);
     let r = crate::obs::extend(r);
     let r = crate::launch::extend(r);
+    let r = crate::seo::extend(r);
     r.fallback(fallback)
         .layer(axum::middleware::from_fn_with_state(state.clone(), crate::auth::guard))
+        .layer(axum::middleware::from_fn_with_state(state.clone(), crate::seo::inject))
         .with_state(state)
 }
 
