@@ -295,6 +295,12 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.2.4（2026-12-09）
+
+- 衛星追蹤頁（`/tracker`）中／英介面：頂端「中／EN」切換，語言記錄與地球儀共用；觀測站名稱、資料類別值一併翻譯，衛星名稱維持原文
+- 過頂預報頁（`/forecast`）中／英介面：新增 `web/ext/forecast_i18n.js`，依翻譯表替換頁面文字與 alert／confirm／prompt 訊息，forecast.js 與 forecast_areas.js 不需修改；CSV 與簡要版 A／B 欄位名稱依客戶格式維持中文，群組名稱屬使用者資料不翻譯
+- 操作手冊 v0.2.4（`/manual`、`/manual.pdf`）
+
 ### v0.2.3（2026-12-09）
 
 - 修正地球儀首頁語言設定未套用：`globe.js` 由 `globe.html` 動態載入，載入時 DOMContentLoaded 常已觸發而未執行 `setLang`，選過英文或日文的使用者重開首頁仍顯示中文；改為 DOM 已就緒就立即套用（與線上版同步）
