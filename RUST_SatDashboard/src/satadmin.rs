@@ -1099,6 +1099,16 @@ pub fn import_csv(d: &mut Data, text: &str, by: &str, cur_names: &HashMap<u32, S
     Ok(json!({"ok": true, "renamed": renamed, "grouped": grouped, "created_groups": created, "errors": errors}))
 }
 
+/// CSV 位元組轉文字：先嚴格 UTF-8（去 BOM），失敗再以 Big5 解碼（中文 Windows Excel 預設存檔）；
+/// 兩者都不合法則回 None。
+pub fn decode_csv(b: &[u8]) -> Option<String> {
+    if let Ok(t) = std::str::from_utf8(b) {
+        return Some(t.trim_start_matches('\u{feff}').to_string());
+    }
+    let (t, had_errors) = encoding_rs::BIG5.decode_without_bom_handling(b);
+    (!had_errors).then(|| t.into_owned())
+}
+
 async fn api_import(State(st): St, Extension(c): Extension<Caller>, body: Bytes) -> Response {
     if !c.can_edit() {
         return forbid_edit();
@@ -1106,9 +1116,9 @@ async fn api_import(State(st): St, Extension(c): Extension<Caller>, body: Bytes)
     if body.len() > 8 << 20 {
         return json_err(StatusCode::PAYLOAD_TOO_LARGE, "CSV 檔超過 8 MB");
     }
-    let text = match String::from_utf8(body.to_vec()) {
-        Ok(t) => t,
-        Err(_) => return json_err(StatusCode::BAD_REQUEST, "CSV 需為 UTF-8 編碼（Excel 請另存為「CSV UTF-8」）"),
+    let text = match decode_csv(&body) {
+        Some(t) => t,
+        None => return json_err(StatusCode::BAD_REQUEST, "無法辨識 CSV 編碼：請用 Excel 存成「CSV（逗號分隔）」或「CSV UTF-8」"),
     };
     let idx = st.index();
     let cur: HashMap<u32, String> = idx.sats.iter().map(|(k, s)| (*k, s.name.clone())).collect();
@@ -1133,6 +1143,17 @@ async fn api_audit(State(st): St, Query(q): Q) -> Json<Value> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn decode_csv_utf8_bom_big5() {
+        let s = "norad_id,name,group\n62079,高景二號03星,PRC衛星/光學\n";
+        assert_eq!(super::decode_csv(s.as_bytes()).as_deref(), Some(s));
+        let bom = [&[0xEF, 0xBB, 0xBF][..], s.as_bytes()].concat();
+        assert_eq!(super::decode_csv(&bom).as_deref(), Some(s));
+        let (b5, _, _) = encoding_rs::BIG5.encode(s);
+        assert_eq!(super::decode_csv(&b5).as_deref(), Some(s));
+        assert_eq!(super::decode_csv(&[0x80, 0xFF, 0xFF]), None);
+    }
+
     use super::*;
 
     #[test]

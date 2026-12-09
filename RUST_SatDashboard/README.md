@@ -295,6 +295,11 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.3.1（2026-12-09）
+
+- 伺服器端 CSV 匯入（`POST /api/satadmin/import`）也自動辨識 Big5／UTF-8（含 BOM）：直接呼叫 API 或舊版前端送來的 Big5 CSV 不再被拒；兩者皆不合法才回錯誤（新增 `encoding_rs`）
+- 以 Playwright 端對端驗證：Big5 與 UTF-8 BOM 的 CSV 經網頁匯入後，群組與自訂名稱皆為正確中文
+
 ### v0.3.0（2026-12-09）
 
 - 版號升為 0.3.0，彙整 v0.2.x 系列：搜尋引擎資訊（v0.2.2）、地球儀語言修正（v0.2.3）、衛星追蹤與過頂預報中／英介面（v0.2.4）、CSV 匯入自動辨識 Big5 與 Win10 主控台色碼修正（v0.2.5）
