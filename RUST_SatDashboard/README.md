@@ -295,6 +295,11 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.2.2（2026-12-09）
+
+- 搜尋引擎最佳化（`src/seo.rs`，與線上版 `scenario04/api/seo.py` 同步）：`/robots.txt`、`/sitemap.xml`（主要頁面＋所有 StoryMap 案例）、Google 驗證檔；中介層對頁面 HTML 注入 description、keywords、Open Graph、Twitter 卡片，首頁另加 WebApplication JSON-LD，StoryMap 案例頁標題改為案例名稱；驗證 meta 可由環境變數 `GOOGLE_SITE_VERIFICATION`、`BING_SITE_VERIFICATION` 提供。單機版跑在 127.0.0.1 時搜尋引擎爬不到，部署於公開主機才有作用
+- 首頁標題改為「太空態勢儀表板 SatDashboard 單機版 — 3D 衛星即時位置、接近分析與過頂預報」（中英日），加 noscript 文字介紹；分享預覽圖 `web/static/img/og_cover.jpg`
+
 ### v0.2.1（2026-12-04）
 
 - 單顆衛星 3D 追蹤頁 `/tracker?norad=`（`web/ext/tracker.html`、`tracker.js`；`tracker.js` 與線上版 `scenario04/web/static/js/tracker.js` 共用）：Cesium 目標衛星、未來一圈軌道、地面軌跡、可見範圍、觀測站連線、同星座鄰近衛星（可點選切換）；左側目標詳情（國別：中國紅字、其他灰字；軌道根數、TLE 年齡），右側過境倒數與過境／事件序列／近距離（`/api/conjunctions` 50 km）分頁，底部儀表列，時間快轉 10×／60×／300×；觀測站取自 `/api/mission/config`。地球儀資訊卡新增「🎯 衛星追蹤」按鈕
