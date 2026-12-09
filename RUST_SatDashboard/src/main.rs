@@ -48,10 +48,16 @@ use tracing_subscriber::EnvFilter;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
+    // Windows 10 舊版主控台（conhost）預設不解讀 ANSI 色碼，會印出「←[2m」之類亂碼：
+    // 先嘗試開啟虛擬終端處理，失敗就改用無色輸出。
+    #[cfg(windows)]
+    let ansi_ok = nu_ansi_term::enable_ansi_support().is_ok();
+    #[cfg(not(windows))]
+    let ansi_ok = true;
     tracing_subscriber::fmt()
         .with_env_filter(EnvFilter::try_from_env("LOG_LEVEL").unwrap_or_else(|_| EnvFilter::new("info")))
         .with_target(false)
-        .with_ansi(std::io::IsTerminal::is_terminal(&std::io::stdout()))
+        .with_ansi(ansi_ok && std::io::IsTerminal::is_terminal(&std::io::stdout()))
         .init();
 
     let cfg = config::Config::from_args()?;

@@ -142,11 +142,16 @@
       .catch(function (e) { msg('q-msg', e.message); });
   }
 
+  function readTextAuto(f) {  // Excel 預設「CSV（逗號分隔）」在中文 Windows 是 Big5：非合法 UTF-8 就改用 Big5 解碼
+    return f.arrayBuffer().then(function (b) {
+      try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { return new TextDecoder('big5').decode(b); }
+    });
+  }
   function importCsv() {
     var f = $('csvfile').files[0];
     if (!f) { msg('csv-msg', '請先選擇 CSV 檔'); return; }
     msg('csv-msg', '匯入中…', true);
-    f.text().then(function (t) { return api('POST', '/api/satadmin/import', t, true); }).then(function (j) {
+    readTextAuto(f).then(function (t) { return api('POST', '/api/satadmin/import', t, true); }).then(function (j) {
       msg('csv-msg', '完成：更名 ' + j.renamed + ' 筆、加入群組 ' + j.grouped + ' 筆、新建群組 ' + j.created_groups + ' 個' +
         (j.errors.length ? '；錯誤 ' + j.errors.length + ' 筆：' + j.errors.slice(0, 3).join('；') : ''), !j.errors.length);
       GROUPS = [];
