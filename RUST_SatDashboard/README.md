@@ -295,6 +295,10 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.2.3（2026-12-09）
+
+- 修正地球儀首頁語言設定未套用：`globe.js` 由 `globe.html` 動態載入，載入時 DOMContentLoaded 常已觸發而未執行 `setLang`，選過英文或日文的使用者重開首頁仍顯示中文；改為 DOM 已就緒就立即套用（與線上版同步）
+
 ### v0.2.2（2026-12-09）
 
 - 搜尋引擎最佳化（`src/seo.rs`，與線上版 `scenario04/api/seo.py` 同步）：`/robots.txt`、`/sitemap.xml`（主要頁面＋所有 StoryMap 案例）、Google 驗證檔；中介層對頁面 HTML 注入 description、keywords、Open Graph、Twitter 卡片，首頁另加 WebApplication JSON-LD，StoryMap 案例頁標題改為案例名稱；驗證 meta 可由環境變數 `GOOGLE_SITE_VERIFICATION`、`BING_SITE_VERIFICATION` 提供。單機版跑在 127.0.0.1 時搜尋引擎爬不到，部署於公開主機才有作用
