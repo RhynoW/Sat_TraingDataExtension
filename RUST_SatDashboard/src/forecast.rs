@@ -758,6 +758,51 @@ pub struct Result_ {
     pub brief: HashMap<u32, (String, String)>,
     /// 本次預報實際使用的 TLE（NORAD, 標題列, line1, line2），供 STK 匯入
     pub tles: Vec<(u32, String, String, String)>,
+    /// 資料新鮮度：每顆衛星使用的 TLE 曆元與資料年齡（最舊的排前面）
+    pub fresh: Vec<FreshRow>,
+}
+
+/// 單顆衛星的 TLE 資料新鮮度
+#[derive(Debug, Clone, Serialize)]
+pub struct FreshRow {
+    pub norad_id: u32,
+    pub name: String,
+    pub orig_name: String,
+    pub group: String,
+    pub sensor: String,
+    /// TLE line1 第 19–32 欄原值（YYDDD.DDDDDDDD）
+    pub epoch_raw: String,
+    pub tle_epoch: Option<DateTime<Utc>>,
+    /// 分析（按下開始計算）時的資料年齡，小時
+    pub age_h: f64,
+    pub level: &'static str,
+    /// 預報開始／結束距 TLE 曆元天數（外推長度）
+    pub lead_start_d: f64,
+    pub lead_end_d: f64,
+    pub passes: usize,
+    /// 預報結束時的預估時間誤差秒（p90；有勾歷史誤差估算時才有）
+    pub est_err_end_s: Option<f64>,
+}
+
+/// 新鮮度分級（分析當下的資料年齡）：≤1 天新鮮、≤3 天尚可、≤7 天偏舊、>7 天過期
+pub fn fresh_level(age_h: f64) -> &'static str {
+    if !age_h.is_finite() {
+        "無法判讀"
+    } else if age_h <= 24.0 {
+        "新鮮"
+    } else if age_h <= 72.0 {
+        "尚可"
+    } else if age_h <= 168.0 {
+        "偏舊"
+    } else {
+        "過期"
+    }
+}
+
+const FRESH_LEVELS: [&str; 5] = ["新鮮", "尚可", "偏舊", "過期", "無法判讀"];
+
+fn r2(x: f64) -> f64 {
+    (x * 100.0).round() / 100.0
 }
 
 #[derive(Clone)]
@@ -978,6 +1023,7 @@ fn sat_passes(sj: &SatJob, targets: &[Target], t0: DateTime<Utc>, span: f64, req
 }
 
 fn run(st: Arc<AppState>, req: Req, job: Job) -> anyhow::Result<Result_> {
+    let analyzed = Utc::now();
     let t0 = match req.start.as_deref().filter(|s| !s.trim().is_empty()) {
         Some(s) => DateTime::parse_from_rfc3339(s.trim()).map_err(|e| anyhow::anyhow!("開始時間格式錯誤：{e}"))?.with_timezone(&Utc),
         None => Utc::now(),
@@ -1075,6 +1121,61 @@ fn run(st: Arc<AppState>, req: Req, job: Job) -> anyhow::Result<Result_> {
             e.2 += 1;
         }
     }
+    // 資料新鮮度
+    let t_end = at(t0, span);
+    let mut npass: HashMap<u32, usize> = HashMap::new();
+    for p in &passes {
+        *npass.entry(p.norad_id).or_default() += 1;
+    }
+    let days = |a: DateTime<Utc>, b: DateTime<Utc>| (a - b).num_milliseconds() as f64 / 86_400_000.0;
+    let mut fresh: Vec<FreshRow> = sats
+        .iter()
+        .map(|s| {
+            let ep = tle_epoch(&s.line1);
+            let age_h = ep.map(|e| (analyzed - e).num_milliseconds() as f64 / 3_600_000.0).unwrap_or(f64::NAN);
+            let lead_end = ep.map(|e| days(t_end, e)).unwrap_or(f64::NAN);
+            let est = if req.error_estimate && lead_end.is_finite() {
+                let c = curves.get(&s.norad).filter(|c| c.len() >= 2).unwrap_or(&fleet_curve);
+                est_err(c, lead_end.max(0.0)).map(|x| (x * 10.0).round() / 10.0)
+            } else {
+                None
+            };
+            FreshRow {
+                norad_id: s.norad,
+                name: s.name.clone(),
+                orig_name: s.orig.clone(),
+                group: s.group.clone(),
+                sensor: sensor_label(&s.sensor).to_string(),
+                epoch_raw: s.line1.get(18..32).map(|x| x.trim().to_string()).unwrap_or_default(),
+                tle_epoch: ep,
+                age_h: r2(age_h),
+                level: fresh_level(age_h),
+                lead_start_d: r2(ep.map(|e| days(t0, e)).unwrap_or(f64::NAN)),
+                lead_end_d: r2(lead_end),
+                passes: npass.get(&s.norad).copied().unwrap_or(0),
+                est_err_end_s: est,
+            }
+        })
+        .collect();
+    // 最舊（年齡最大）排前面，無法判讀的放最前
+    fresh.sort_by(|a, b| {
+        let ka = if a.age_h.is_finite() { a.age_h } else { f64::INFINITY };
+        let kb = if b.age_h.is_finite() { b.age_h } else { f64::INFINITY };
+        kb.partial_cmp(&ka).unwrap_or(std::cmp::Ordering::Equal).then(a.norad_id.cmp(&b.norad_id))
+    });
+    let fresh_counts: Vec<Value> = FRESH_LEVELS
+        .iter()
+        .map(|l| json!({"level": l, "n": fresh.iter().filter(|f| f.level == *l).count()}))
+        .collect();
+    let finite: Vec<&FreshRow> = fresh.iter().filter(|f| f.tle_epoch.is_some()).collect();
+    let fresh_summary = json!({
+        "analyzed": analyzed.to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
+        "counts": fresh_counts,
+        "oldest": finite.first().map(|f| json!({"norad_id": f.norad_id, "name": f.name, "tle_epoch": f.tle_epoch, "age_h": f.age_h})),
+        "newest": finite.last().map(|f| json!({"norad_id": f.norad_id, "name": f.name, "tle_epoch": f.tle_epoch, "age_h": f.age_h})),
+        "max_lead_end_d": finite.iter().map(|f| f.lead_end_d).fold(f64::NAN, f64::max),
+    });
+
     let skipped: Vec<u32> = req.norads.iter().copied().filter(|n| !sats.iter().any(|s| s.norad == *n)).collect();
     let mut look_values: Vec<f64> = sats.iter().map(|s| s.look).collect();
     look_values.sort_by(|a, b| a.partial_cmp(b).unwrap());
@@ -1087,6 +1188,7 @@ fn run(st: Arc<AppState>, req: Req, job: Job) -> anyhow::Result<Result_> {
         "not_in_catalog": skipped,
         "fleet_error": fleet_curve,
         "look_values": look_values,
+        "fresh": fresh_summary,
     });
     let attrs: HashMap<u32, SatAttr> = load_attrs(&st.cfg).into_iter().map(|a| (a.norad, a)).collect();
     let idx = st.index();
@@ -1102,7 +1204,7 @@ fn run(st: Arc<AppState>, req: Req, job: Job) -> anyhow::Result<Result_> {
         })
         .collect();
     let tles = sats.iter().map(|s| (s.norad, tle_title(s.norad, &s.orig, &s.name), s.line1.clone(), s.line2.clone())).collect();
-    Ok(Result_ { passes, sun, errors, summary, tz, brief, tles })
+    Ok(Result_ { passes, sun, errors, summary, tz, brief, tles, fresh })
 }
 
 // ── CSV ──────────────────────────────────────────────────────────────────────
@@ -1244,6 +1346,40 @@ pub fn tle_file(res: &Result_) -> String {
     let mut out = String::new();
     for (_, title, l1, l2) in &res.tles {
         out.push_str(&format!("{title}\r\n{}\r\n{}\r\n", l1.trim_end(), l2.trim_end()));
+    }
+    out
+}
+
+/// 資料新鮮度 CSV：每顆衛星使用的 TLE 曆元（UTC，到毫秒）、分析當下的資料年齡與外推長度，最舊的排前面
+pub fn fresh_csv(res: &Result_) -> String {
+    let tz = res.tz;
+    let off = tz.local_minus_utc() as f64 / 3600.0;
+    let analyzed = res.summary["fresh"]["analyzed"].as_str().unwrap_or("").replace('T', " ").replace('Z', "");
+    let num = |x: f64| if x.is_finite() { x.to_string() } else { String::new() };
+    let mut out = format!(
+        "\u{FEFF}NORAD,名稱,Space-Track原名,群組,感測器,TLE曆元(UTC),TLE曆元(UTC{off:+}),TLE曆元原值,分析時間(UTC),資料年齡(小時),資料年齡(天),新鮮度,\
+預報開始距曆元天數,預報結束距曆元天數,本次過頂筆數,預報結束時預估時間誤差秒(p90)\n"
+    );
+    for f in &res.fresh {
+        out.push_str(&format!(
+            "{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}\n",
+            f.norad_id,
+            esc(&f.name),
+            esc(&f.orig_name),
+            esc(&f.group),
+            f.sensor,
+            f.tle_epoch.map(|t| t.format("%Y-%m-%d %H:%M:%S%.3f").to_string()).unwrap_or_default(),
+            f.tle_epoch.map(|t| t.with_timezone(&tz).format("%Y-%m-%d %H:%M:%S%.3f").to_string()).unwrap_or_default(),
+            f.epoch_raw,
+            analyzed,
+            num(f.age_h),
+            num(r2(f.age_h / 24.0)),
+            f.level,
+            num(f.lead_start_d),
+            num(f.lead_end_d),
+            f.passes,
+            f.est_err_end_s.map(|x| x.to_string()).unwrap_or_default(),
+        ));
     }
     out
 }
@@ -1518,6 +1654,7 @@ fn job_json(j: &Job, preview: usize) -> Value {
     });
     if let Some(r) = res {
         v["summary"] = r.summary.clone();
+        v["fresh"] = json!(r.fresh);
         if preview > 0 {
             v["preview"] = json!(r.passes.iter().take(preview).collect::<Vec<_>>());
             v["sun_preview"] = json!(r.sun.iter().take(preview.min(62)).collect::<Vec<_>>());
@@ -1548,6 +1685,7 @@ async fn api_job_file(Path((id, file)): Path<(String, String)>, Query(q): Query<
         "passes.csv" => csv_resp(passes_csv(&r), &format!("passes_{stamp}.csv")),
         "sun.csv" => csv_resp(sun_csv(&r), &format!("sun_{stamp}.csv")),
         "errors.csv" => csv_resp(errors_csv(&r), &format!("tle_error_{stamp}.csv")),
+        "freshness.csv" => csv_resp(fresh_csv(&r), &format!("freshness_{stamp}.csv")),
         "brief_a.csv" => csv_resp(brief_a_csv(&r, &BriefOpt::from_query(&q)), &format!("brief_A_{stamp}.csv")),
         "brief_b.csv" => csv_resp(brief_b_csv(&r, &BriefOpt::from_query(&q)), &format!("brief_B_{stamp}.csv")),
         "tle.tle" => {
@@ -1656,7 +1794,31 @@ mod tests {
             tles: vec![(1, tle_title(1, "", "四維高景2號02星"), "1 00001U 24001A   26335.50000000  .00000000  00000-0  00000-0 0  9990".into(),
                         "2 00001  97.5000 100.0000 0001000  90.0000 270.0000 15.00000000    09".into()),
                        (2, tle_title(2, "YAOGAN-32 02B", "遙感32號2B星"), "1 00002U".into(), "2 00002".into())],
+            fresh: vec![],
         }
+    }
+
+    #[test]
+    fn freshness() {
+        assert_eq!(fresh_level(5.0), "新鮮");
+        assert_eq!(fresh_level(24.0), "新鮮");
+        assert_eq!(fresh_level(48.0), "尚可");
+        assert_eq!(fresh_level(100.0), "偏舊");
+        assert_eq!(fresh_level(200.0), "過期");
+        assert_eq!(fresh_level(f64::NAN), "無法判讀");
+        let mut r = brief_fixture();
+        let ep = tle_epoch("1 00001U 24001A   26335.50000000  .00000000  00000-0  00000-0 0  9990");
+        assert_eq!(ep.map(|t| t.format("%Y-%m-%d %H:%M:%S%.3f").to_string()).as_deref(), Some("2026-12-01 12:00:00.000"));
+        r.summary = json!({"fresh": {"analyzed": "2026-12-03T12:00:00Z"}});
+        r.fresh = vec![FreshRow {
+            norad_id: 1, name: "四維高景2號02星".into(), orig_name: "SUPERVIEW NEO-2 02".into(), group: "光學".into(), sensor: "光學".into(),
+            epoch_raw: "26335.50000000".into(), tle_epoch: ep, age_h: 48.0, level: fresh_level(48.0),
+            lead_start_d: 2.0, lead_end_d: 9.0, passes: 3, est_err_end_s: Some(12.5),
+        }];
+        let c = fresh_csv(&r);
+        let lines: Vec<&str> = c.trim_start_matches('\u{FEFF}').lines().collect();
+        assert!(lines[0].starts_with("NORAD,名稱,Space-Track原名,群組,感測器,TLE曆元(UTC),TLE曆元(UTC+8),TLE曆元原值,分析時間(UTC)"));
+        assert_eq!(lines[1], "1,四維高景2號02星,SUPERVIEW NEO-2 02,光學,光學,2026-12-01 12:00:00.000,2026-12-01 20:00:00.000,26335.50000000,2026-12-03 12:00:00,48,2,尚可,2,9,3,12.5");
     }
 
     #[test]

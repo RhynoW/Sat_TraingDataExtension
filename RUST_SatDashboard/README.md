@@ -295,6 +295,12 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.3.5（2026-12-10）
+
+- 過頂預報新增「資料新鮮度」：`/api/forecast/jobs/{id}/freshness.csv` 每顆衛星一列（最舊排前），含 TLE 曆元 UTC（到毫秒）與所選時區、曆元原值、分析時間、資料年齡（小時／天）、新鮮度（≤1 天新鮮、≤3 天尚可、≤7 天偏舊、>7 天過期）、預報開始／結束距曆元天數、過頂筆數、預報結束時預估時間誤差（p90）
+- 結果區新增「資料新鮮度」摘要（各等級顆數、最舊衛星、最長外推）與可展開明細表；工作 JSON 加 `fresh` 與 `summary.fresh`
+- 只在單機版提供；操作手冊 v0.3.5
+
 ### v0.3.4（2026-12-10）
 
 - STK 資料更新頁新增「指定使用版本」：版本清單每列「設為使用中」，未指定時自動使用最新版；`PUT /api/stkdata/pin {"id": "YYYY-MM-DD" | null}`（編輯者以上），設定存在 `stk_dataupdate.json` 的 `pinned`

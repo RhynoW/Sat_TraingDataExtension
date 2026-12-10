@@ -65,6 +65,11 @@
     '只輸出經過日期、國際名稱、過頂時間、種類': 'Only date, international name, pass time and type',
     '電子偵察': 'SIGINT', '光學': 'Optical', '雷達': 'Radar', '其他': 'Other',
     '⬇ TLE（STK 匯入用）': '⬇ TLE (for STK import)',
+    '⬇ 資料新鮮度 CSV': '⬇ Data freshness CSV',
+    '每顆衛星使用的 TLE 曆元（UTC，到毫秒）、分析當下的資料年齡與新鮮度，最舊的排前面': 'TLE epoch (UTC, to the millisecond) of every satellite, data age at analysis time and freshness, oldest first (column names in Chinese)',
+    '資料新鮮度': 'Data freshness', '新鮮': 'Fresh', '尚可': 'OK', '偏舊': 'Aging', '過期': 'Stale', '無法判讀': 'Unreadable',
+    'TLE 曆元（UTC）': 'TLE epoch (UTC)', '資料年齡': 'Data age', '新鮮度': 'Freshness', '預報結束距曆元': 'End − epoch', '過頂筆數': 'Passes', '結束時預估誤差 s': 'Est. error at end (s)',
+    '新鮮度依分析當下的資料年齡分級：≤1 天新鮮、≤3 天尚可、≤7 天偏舊、>7 天過期。資料越舊、預報越遠，過頂時間誤差越大。': 'Freshness is graded by data age at analysis time: ≤1 day fresh, ≤3 days OK, ≤7 days aging, >7 days stale. Older data and longer horizons mean larger pass-time errors.',
     '🗄 STK 資料更新': '🗄 STK data update', '每天保存 AGI 發布的 STK DataUpdate.zip': 'Keeps a daily copy of the STK DataUpdate.zip published by AGI',
     '本次預報實際使用的 TLE（三行格式），匯入 STK 後兩邊用的是同一組 TLE': 'The TLEs used by this run (3-line format); import them into STK so both use the same TLEs',
     'TLE 匯入 STK：Insert → Satellite → From File（或 Satellite 的 Basic → Orbit 選 SGP4、Use TLE File）指定下載的 .tle 檔；過頂時間與本頁相差應在 1 秒內。':
