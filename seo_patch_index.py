@@ -66,6 +66,19 @@ GSC_VERIFY_FILES = {
     "google0c97d983b6e0d700.html": "google-site-verification: google0c97d983b6e0d700.html",
 }
 
+# sitemap.xml／robots.txt：Streamlit 對不存在的路徑一律回 index.html，
+# GSC 會報「Sitemap 是 HTML」，故建置時寫成 static/ 內的實體檔。
+# 只列首頁：?mode=storymap&case=… 等深連結回傳的 HTML 與首頁相同，列出只會被判為重複內容。
+APP_URL = "https://rhynowu-maneuver-detection-i18n.hf.space/"
+SITEMAP_XML = (
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    f"  <url><loc>{APP_URL}</loc><changefreq>weekly</changefreq></url>\n"
+    "</urlset>\n"
+)
+ROBOTS_TXT = f"User-agent: *\nAllow: /\n\nSitemap: {APP_URL}sitemap.xml\n"
+GSC_VERIFY_FILES.update({"sitemap.xml": SITEMAP_XML, "robots.txt": ROBOTS_TXT})
+
 
 def _static_block() -> str:
     e = html.escape
@@ -150,7 +163,7 @@ def main() -> None:
     # static/ 內實際存在的檔案，故放這裡即可在站台根目錄取得；驗證後也不可移除。
     for name, body in GSC_VERIFY_FILES.items():
         (p.parent / name).write_text(body, encoding="utf-8")
-        print(f"GSC verify file: {name}")
+        print(f"static file: {name}")
 
 
 if __name__ == "__main__":
