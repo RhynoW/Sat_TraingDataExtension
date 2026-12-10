@@ -15,7 +15,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 
-use axum::extract::{Path, State};
+use axum::extract::{Path, Query, State};
 use axum::http::{header, HeaderValue, StatusCode};
 use axum::response::{Html, IntoResponse, Response};
 use axum::routing::{get, post};
@@ -1161,15 +1161,34 @@ fn sensor_rank(s: &str) -> u8 {
     }
 }
 
-/// 可偵照的過頂（簡要版只列有可偵照時段者）
-fn brief_rows(res: &Result_) -> Vec<(&PassRow, DateTime<Utc>, DateTime<Utc>)> {
-    res.passes.iter().filter(|p| p.coverable).filter_map(|p| Some((p, p.img_start?, p.img_end?))).collect()
+/// 簡要版下載選項：`types`＝只列這些種類（逗號分隔；未設定或不在四類者算「其他」），`compact`＝檔案 B 只輸出前 4 欄
+#[derive(Default, Clone)]
+pub struct BriefOpt {
+    pub types: Option<Vec<String>>,
+    pub compact: bool,
+}
+
+impl BriefOpt {
+    pub fn from_query(q: &HashMap<String, String>) -> Self {
+        let types = q.get("types").map(|t| t.split(',').map(|x| x.trim().to_string()).filter(|x| !x.is_empty()).collect());
+        let compact = matches!(q.get("compact").map(|s| s.as_str()), Some("1" | "true" | "yes"));
+        BriefOpt { types, compact }
+    }
+    fn keep(&self, sensor: &str) -> bool {
+        let k = if sensor_rank(sensor) >= 3 { "其他" } else { sensor };
+        self.types.as_ref().map_or(true, |t| t.iter().any(|x| x == k))
+    }
+}
+
+/// 可偵照的過頂（簡要版只列有可偵照時段者），再依種類篩選
+fn brief_rows<'a>(res: &'a Result_, opt: &BriefOpt) -> Vec<(&'a PassRow, DateTime<Utc>, DateTime<Utc>)> {
+    res.passes.iter().filter(|p| p.coverable && opt.keep(&p.sensor)).filter_map(|p| Some((p, p.img_start?, p.img_end?))).collect()
 }
 
 /// 簡要版檔案 A：經過日期、衛星隸屬、衛星種類、國際名稱、解析度、開始／結束時間（可偵照時段，CSV 時區）
-pub fn brief_a_csv(res: &Result_) -> String {
+pub fn brief_a_csv(res: &Result_, opt: &BriefOpt) -> String {
     let tz = res.tz;
-    let mut rows = brief_rows(res);
+    let mut rows = brief_rows(res, opt);
     let day = |t: &DateTime<Utc>| t.with_timezone(&tz).format("%Y-%m-%d").to_string();
     rows.sort_by(|a, b| {
         a.0.site.cmp(&b.0.site).then(day(&a.1).cmp(&day(&b.1))).then(sensor_rank(&a.0.sensor).cmp(&sensor_rank(&b.0.sensor)))
@@ -1188,16 +1207,19 @@ pub fn brief_a_csv(res: &Result_) -> String {
     out
 }
 
-/// 簡要版檔案 B：經過日期（M月D日）、國際名稱、過頂時間（HHMM-HHMM）、種類，依時間排序
-pub fn brief_b_csv(res: &Result_) -> String {
+/// 簡要版檔案 B：經過日期（M月D日）、國際名稱、過頂時間（HHMM-HHMM）、種類，依時間排序；compact 時不含 NORAD、中心點
+pub fn brief_b_csv(res: &Result_, opt: &BriefOpt) -> String {
     let tz = res.tz;
-    let mut rows = brief_rows(res);
+    let mut rows = brief_rows(res, opt);
     rows.sort_by(|a, b| a.0.site.cmp(&b.0.site).then(a.1.cmp(&b.1)).then(a.0.norad_id.cmp(&b.0.norad_id)));
-    let mut out = String::from("\u{FEFF}經過日期,國際名稱,過頂時間,種類,NORAD,中心點\n");
+    let mut out = String::from(if opt.compact { "\u{FEFF}經過日期,國際名稱,過頂時間,種類\n" } else { "\u{FEFF}經過日期,國際名稱,過頂時間,種類,NORAD,中心點\n" });
     for (p, a, b) in rows {
         let (la, lb) = (a.with_timezone(&tz), b.with_timezone(&tz));
-        let cols = [la.format("%-m月%-d日").to_string(), esc(&p.name), format!("{}-{}", la.format("%H%M"), lb.format("%H%M")),
-            p.sensor.clone(), p.norad_id.to_string(), esc(&p.site)];
+        let mut cols = vec![la.format("%-m月%-d日").to_string(), esc(&p.name), format!("{}-{}", la.format("%H%M"), lb.format("%H%M")), p.sensor.clone()];
+        if !opt.compact {
+            cols.push(p.norad_id.to_string());
+            cols.push(esc(&p.site));
+        }
         out.push_str(&cols.join(","));
         out.push('\n');
     }
@@ -1495,7 +1517,7 @@ async fn api_job(Path(id): Path<String>) -> Response {
     }
 }
 
-async fn api_job_file(Path((id, file)): Path<(String, String)>) -> Response {
+async fn api_job_file(Path((id, file)): Path<(String, String)>, Query(q): Query<HashMap<String, String>>) -> Response {
     let j = JOBS.lock().iter().find(|j| j.id == id).cloned();
     let Some(j) = j else { return jerr(StatusCode::NOT_FOUND, "找不到此預報") };
     let Some(r) = j.result.lock().clone() else { return jerr(StatusCode::CONFLICT, "預報尚未完成") };
@@ -1504,8 +1526,8 @@ async fn api_job_file(Path((id, file)): Path<(String, String)>) -> Response {
         "passes.csv" => csv_resp(passes_csv(&r), &format!("passes_{stamp}.csv")),
         "sun.csv" => csv_resp(sun_csv(&r), &format!("sun_{stamp}.csv")),
         "errors.csv" => csv_resp(errors_csv(&r), &format!("tle_error_{stamp}.csv")),
-        "brief_a.csv" => csv_resp(brief_a_csv(&r), &format!("brief_A_{stamp}.csv")),
-        "brief_b.csv" => csv_resp(brief_b_csv(&r), &format!("brief_B_{stamp}.csv")),
+        "brief_a.csv" => csv_resp(brief_a_csv(&r, &BriefOpt::from_query(&q)), &format!("brief_A_{stamp}.csv")),
+        "brief_b.csv" => csv_resp(brief_b_csv(&r, &BriefOpt::from_query(&q)), &format!("brief_B_{stamp}.csv")),
         _ => jerr(StatusCode::NOT_FOUND, "檔案需為 passes.csv／sun.csv／errors.csv／brief_a.csv／brief_b.csv"),
     }
 }
@@ -1606,18 +1628,29 @@ mod tests {
     #[test]
     fn brief_csvs() {
         let r = brief_fixture();
-        let a = brief_a_csv(&r);
+        let a = brief_a_csv(&r, &BriefOpt::default());
         let lines: Vec<&str> = a.trim_start_matches('\u{FEFF}').lines().collect();
         assert_eq!(lines[0], "經過日期,衛星隸屬,衛星種類,國際名稱,解析度,開始時間,結束時間,NORAD,中心點");
         assert_eq!(lines[1], "2026-12-01,中共,電子偵察,遙感32號2B星,,02:26:30,02:27:05,2,台北");
         assert_eq!(lines[2], "2026-12-01,中共,光學,四維高景2號02星,判優於1公尺,06:27:30,06:30:34,1,台北");
         assert_eq!(lines[3], "2026-12-01,,雷達,\"X, \"\"Y\"\"\",,00:27:49,00:31:43,3,台北");
         assert_eq!(lines.len(), 4, "不可偵照的不列");
-        let b = brief_b_csv(&r);
+        let b = brief_b_csv(&r, &BriefOpt::default());
         let lines: Vec<&str> = b.trim_start_matches('\u{FEFF}').lines().collect();
         assert_eq!(lines[0], "經過日期,國際名稱,過頂時間,種類,NORAD,中心點");
         assert_eq!(lines[1], "12月1日,\"X, \"\"Y\"\"\",0027-0031,雷達,3,台北");
         assert_eq!(lines[3], "12月1日,四維高景2號02星,0627-0630,光學,1,台北");
+        // 客戶「最終輸出格式」：只要光學、4 欄
+        let mut q = HashMap::new();
+        q.insert("types".to_string(), "光學".to_string());
+        q.insert("compact".to_string(), "1".to_string());
+        let opt = BriefOpt::from_query(&q);
+        let b = brief_b_csv(&r, &opt);
+        let lines: Vec<&str> = b.trim_start_matches('\u{FEFF}').lines().collect();
+        assert_eq!(lines, vec!["經過日期,國際名稱,過頂時間,種類", "12月1日,四維高景2號02星,0627-0630,光學"]);
+        assert_eq!(brief_a_csv(&r, &opt).lines().count(), 2, "檔案 A 也套用種類篩選（compact 只影響 B）");
+        q.insert("types".to_string(), "雷達,其他".to_string());
+        assert_eq!(brief_b_csv(&r, &BriefOpt::from_query(&q)).lines().count(), 2);
         assert_eq!(owner_label("中國", "CIS"), "中共");
         assert_eq!(owner_label("不明", ""), "");
         assert_eq!(owner_label("美國", "CIS"), "美國", "系統分類優先");

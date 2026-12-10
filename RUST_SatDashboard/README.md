@@ -295,6 +295,11 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.3.2（2026-12-10）
+
+- 過頂預報簡要版新增下載選項（依客戶「最終輸出格式建議」）：`brief_a.csv`／`brief_b.csv` 加 `?types=光學,雷達` 篩選種類（未設定種類者算「其他」），`brief_b.csv` 加 `?compact=1` 只輸出 4 欄（經過日期、國際名稱、過頂時間、種類）；結果區新增「簡要版選項」勾選列，選擇記在瀏覽器；預設維持 6 欄、全部種類
+- 與線上版同一組測試期望
+
 ### v0.3.1（2026-12-09）
 
 - 伺服器端 CSV 匯入（`POST /api/satadmin/import`）也自動辨識 Big5／UTF-8（含 BOM）：直接呼叫 API 或舊版前端送來的 Big5 CSV 不再被拒；兩者皆不合法才回錯誤（新增 `encoding_rs`）
