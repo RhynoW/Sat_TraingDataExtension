@@ -295,6 +295,12 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.3.3（2026-12-10）
+
+- 過頂預報新增「⬇ TLE（STK 匯入用）」：`/api/forecast/jobs/{id}/tle.tle` 輸出本次預報實際使用的 TLE（三行格式、CRLF；標題列為 Space-Track 原名，非 ASCII 時用 `NORAD n`），STK 以 Insert From File 或 SGP4 TLE 檔讀入後與本系統用同一組 TLE
+- 新增「STK 資料更新」頁（`/stkdata`，`src/stkdata.rs`）：每 6 小時檢查 AGI DataUpdate.zip（預設 `https://stk13-00-duu.agi.com/dist/DataUpdate.zip`），以 `.sha256` 比對與驗證，依 AGI 發布日期存 `<資料目錄>\stk_dataupdate\YYYY-MM-DD\`（同日重發加 `_2`），預設保留 30 版；可下載、刪除、立即檢查；設定存 `user_private\stk_dataupdate.json`（來源網址限 https .zip、變更需管理者）；`--no-update` 停用背景檢查
+- 只在單機版提供（線上版不轉發 AGI 檔案）；操作手冊 v0.3.3
+
 ### v0.3.2（2026-12-10）
 
 - 過頂預報簡要版新增下載選項（依客戶「最終輸出格式建議」）：`brief_a.csv`／`brief_b.csv` 加 `?types=光學,雷達` 篩選種類（未設定種類者算「其他」），`brief_b.csv` 加 `?compact=1` 只輸出 4 欄（經過日期、國際名稱、過頂時間、種類）；結果區新增「簡要版選項」勾選列，選擇記在瀏覽器；預設維持 6 欄、全部種類

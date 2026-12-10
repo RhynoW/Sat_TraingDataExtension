@@ -28,6 +28,7 @@ mod orbit_history;
 mod phase2;
 mod physics;
 mod starlink;
+mod stkdata;
 mod story;
 mod rpo;
 mod satadmin;
@@ -90,6 +91,7 @@ async fn main() -> anyhow::Result<()> {
 
     update::spawn_first_run(state.clone());
     update::spawn_auto_check(state.clone());
+    stkdata::spawn_auto(state.clone());
     // 前端與 API 同源，不設 CORS（資安檢測 H-2）
     let setup_code = (!state.auth.enabled()).then(|| state.auth.setup_code());
     let app = api::router(state);

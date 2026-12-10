@@ -756,6 +756,8 @@ pub struct Result_ {
     pub tz: FixedOffset,
     /// 簡要版輸出用：NORAD →（衛星隸屬, 解析度）
     pub brief: HashMap<u32, (String, String)>,
+    /// 本次預報實際使用的 TLE（NORAD, 標題列, line1, line2），供 STK 匯入
+    pub tles: Vec<(u32, String, String, String)>,
 }
 
 #[derive(Clone)]
@@ -1099,7 +1101,8 @@ fn run(st: Arc<AppState>, req: Req, job: Job) -> anyhow::Result<Result_> {
             (s.norad, (own, a.map(|a| a.resolution.trim().to_string()).unwrap_or_default()))
         })
         .collect();
-    Ok(Result_ { passes, sun, errors, summary, tz, brief })
+    let tles = sats.iter().map(|s| (s.norad, tle_title(s.norad, &s.orig, &s.name), s.line1.clone(), s.line2.clone())).collect();
+    Ok(Result_ { passes, sun, errors, summary, tz, brief, tles })
 }
 
 // ── CSV ──────────────────────────────────────────────────────────────────────
@@ -1222,6 +1225,25 @@ pub fn brief_b_csv(res: &Result_, opt: &BriefOpt) -> String {
         }
         out.push_str(&cols.join(","));
         out.push('\n');
+    }
+    out
+}
+
+/// TLE 標題列：Space-Track 原名（自訂中文名稱時用原名），非 ASCII 時改用「NORAD n」；限 24 字元（三行 TLE 慣例）
+fn tle_title(norad: u32, orig: &str, name: &str) -> String {
+    let n = if orig.trim().is_empty() { name.trim() } else { orig.trim() };
+    if n.is_empty() || !n.is_ascii() {
+        return format!("NORAD {norad}");
+    }
+    n.chars().take(24).collect()
+}
+
+/// 三行 TLE（標題、line1、line2），CRLF 換行：STK「Insert From File」或 SGP4 傳播器的 TLE 檔可直接讀取，
+/// 與本次預報用的是同一組 TLE
+pub fn tle_file(res: &Result_) -> String {
+    let mut out = String::new();
+    for (_, title, l1, l2) in &res.tles {
+        out.push_str(&format!("{title}\r\n{}\r\n{}\r\n", l1.trim_end(), l2.trim_end()));
     }
     out
 }
@@ -1528,7 +1550,16 @@ async fn api_job_file(Path((id, file)): Path<(String, String)>, Query(q): Query<
         "errors.csv" => csv_resp(errors_csv(&r), &format!("tle_error_{stamp}.csv")),
         "brief_a.csv" => csv_resp(brief_a_csv(&r, &BriefOpt::from_query(&q)), &format!("brief_A_{stamp}.csv")),
         "brief_b.csv" => csv_resp(brief_b_csv(&r, &BriefOpt::from_query(&q)), &format!("brief_B_{stamp}.csv")),
-        _ => jerr(StatusCode::NOT_FOUND, "檔案需為 passes.csv／sun.csv／errors.csv／brief_a.csv／brief_b.csv"),
+        "tle.tle" => {
+            let mut resp = tle_file(&r).into_response();
+            let h = resp.headers_mut();
+            h.insert(header::CONTENT_TYPE, HeaderValue::from_static("text/plain; charset=us-ascii"));
+            if let Ok(v) = HeaderValue::from_str(&format!("attachment; filename=\"tle_{stamp}.tle\"")) {
+                h.insert(header::CONTENT_DISPOSITION, v);
+            }
+            resp
+        }
+        _ => jerr(StatusCode::NOT_FOUND, "檔案需為 passes.csv／sun.csv／errors.csv／brief_a.csv／brief_b.csv／tle.tle"),
     }
 }
 
@@ -1622,6 +1653,9 @@ mod tests {
                 mk(4, "不可偵照", "光學", "2026-11-30T17:00:00Z", "2026-11-30T17:05:00Z", false),
             ],
             sun: vec![], errors: vec![], summary: json!({}), tz: FixedOffset::east_opt(8 * 3600).unwrap(), brief,
+            tles: vec![(1, tle_title(1, "", "四維高景2號02星"), "1 00001U 24001A   26335.50000000  .00000000  00000-0  00000-0 0  9990".into(),
+                        "2 00001  97.5000 100.0000 0001000  90.0000 270.0000 15.00000000    09".into()),
+                       (2, tle_title(2, "YAOGAN-32 02B", "遙感32號2B星"), "1 00002U".into(), "2 00002".into())],
         }
     }
 
@@ -1657,6 +1691,10 @@ mod tests {
         assert_eq!(owner_label("其他", "PRC"), "中共", "未收錄的新物體用 SATCAT 代碼");
         assert_eq!(owner_label("其他", "TBD"), "");
         assert_eq!(owner_label("", "ORB"), "ORB");
+        let t = tle_file(&r);
+        assert!(t.starts_with("NORAD 1\r\n1 00001U"), "中文名稱改用 NORAD");
+        assert!(t.contains("\r\nYAOGAN-32 02B\r\n1 00002U\r\n2 00002\r\n"), "更名過的用 Space-Track 原名");
+        assert_eq!(tle_title(3, "", "A VERY LONG SATELLITE NAME 12345"), "A VERY LONG SATELLITE NA");
         assert!(check_attrs(&vec![SatAttr { norad: 5, owner: String::new(), resolution: String::new(), note: String::new() }; 2]).is_err(), "重複 NORAD");
     }
 

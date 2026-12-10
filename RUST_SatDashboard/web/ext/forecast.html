@@ -46,6 +46,7 @@ td.num{font-variant-numeric:tabular-nums;text-align:right}
   <h1>🛰 過頂預報</h1>
   <span class="muted">多中心點・偵照角度・日照・歷史誤差估算，輸出 CSV</span>
   <span class="sp"></span>
+  <a class="btn" href="/stkdata" target="_blank" title="每天保存 AGI 發布的 STK DataUpdate.zip">🗄 STK 資料更新</a>
   <a class="btn" href="/satadmin" target="_blank">🗂 衛星管理</a>
   <a class="btn" href="/">← 3D 地球儀</a>
 </div>
@@ -125,6 +126,7 @@ td.num{font-variant-numeric:tabular-nums;text-align:right}
       <a class="btn" id="dl-err" href="#">⬇ 歷史誤差 CSV</a>
       <a class="btn" id="dl-brief-a" href="#" title="經過日期、衛星隸屬、衛星種類、國際名稱、解析度、開始／結束時間（可偵照時段）">⬇ 簡要版 A CSV</a>
       <a class="btn" id="dl-brief-b" href="#" title="經過日期、國際名稱、過頂時間 HHMM-HHMM、種類">⬇ 簡要版 B CSV</a>
+      <a class="btn" id="dl-tle" href="#" title="本次預報實際使用的 TLE（三行格式），匯入 STK 後兩邊用的是同一組 TLE">⬇ TLE（STK 匯入用）</a>
       <span class="muted">（表格只顯示前 300 筆，完整資料請下載 CSV）</span>
     </div>
     <div class="row" id="brief-opt" style="margin-top:6px">
@@ -136,6 +138,7 @@ td.num{font-variant-numeric:tabular-nums;text-align:right}
       <label><input type="checkbox" class="bo-type" value="雷達" checked> 雷達</label>
       <label><input type="checkbox" class="bo-type" value="其他" checked> 其他</label>
     </div>
+    <div class="muted" style="margin-top:6px">TLE 匯入 STK：Insert → Satellite → From File（或 Satellite 的 Basic → Orbit 選 SGP4、Use TLE File）指定下載的 .tle 檔；過頂時間與本頁相差應在 1 秒內。</div>
     <div id="errbox"></div>
     <div class="tw"><table id="pv"><thead><tr><th>中心點</th><th>NORAD</th><th>名稱</th><th>群組</th><th>開始</th><th>TCA</th><th>結束</th><th>最高仰角</th><th>最小離天底角</th><th>偵照角度</th><th>可偵照時段</th><th>日照</th><th>太陽仰角</th><th>預估誤差 s</th></tr></thead><tbody></tbody></table></div>
   </div>

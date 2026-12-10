@@ -64,6 +64,11 @@
     '簡要版選項：': 'Brief options:', '種類：': 'Types:', '簡要版 B 只輸出 4 欄（不含 NORAD、中心點）': 'Brief B with 4 columns only (no NORAD, site)',
     '只輸出經過日期、國際名稱、過頂時間、種類': 'Only date, international name, pass time and type',
     '電子偵察': 'SIGINT', '光學': 'Optical', '雷達': 'Radar', '其他': 'Other',
+    '⬇ TLE（STK 匯入用）': '⬇ TLE (for STK import)',
+    '🗄 STK 資料更新': '🗄 STK data update', '每天保存 AGI 發布的 STK DataUpdate.zip': 'Keeps a daily copy of the STK DataUpdate.zip published by AGI',
+    '本次預報實際使用的 TLE（三行格式），匯入 STK 後兩邊用的是同一組 TLE': 'The TLEs used by this run (3-line format); import them into STK so both use the same TLEs',
+    'TLE 匯入 STK：Insert → Satellite → From File（或 Satellite 的 Basic → Orbit 選 SGP4、Use TLE File）指定下載的 .tle 檔；過頂時間與本頁相差應在 1 秒內。':
+      'TLE into STK: Insert → Satellite → From File (or Satellite Basic → Orbit, SGP4, Use TLE File) and pick the downloaded .tle file; pass times should agree with this page within 1 s.',
     '中心點': 'Site', '群組': 'Group', '開始': 'Start', '結束': 'End', '最高仰角': 'Max elev.', '最小離天底角': 'Min off-nadir',
     '偵照角度': 'Imaging angle', '可偵照時段': 'Imaging window', '日照': 'Sunlit', '夜間': 'Night', '太陽仰角': 'Sun elev.', '預估誤差 s': 'Est. error s',
     '過頂': 'Passes', '可偵照': 'Imageable', '筆過頂': 'passes',
