@@ -302,7 +302,7 @@
       return '<span class="' + (FRESH_CLS[c.level] || '') + '">' + esc(c.level) + ' ' + c.n + '</span>';
     }).join('・');
     var o = fs.oldest;
-    $('freshbox').innerHTML = '<details style="margin:8px 0"><summary style="cursor:pointer"><b>資料新鮮度</b>（分析時間 ' + esc(utcMs(fs.analyzed)) + ' UTC）：' + cnt +
+    $('freshbox').innerHTML = '<details style="margin:8px 0"><summary style="cursor:pointer"><b>資料新鮮度</b>（分析時間 ' + esc(utcMs(fs.analyzed)) + ' UTC' + (fs.tle_source ? '・TLE 來源：' + esc(fs.tle_source) : '') + '）：' + cnt +
       (o ? '<span class="muted">　最舊：' + esc(o.name) + '（' + o.norad_id + '）TLE ' + esc(epMs(o.tle_epoch)) + ' UTC，' + age(o.age_h) + '前</span>' : '') +
       (isFinite(fs.max_lead_end_d) && fs.max_lead_end_d != null ? '<span class="muted">　最長外推 ' + fs.max_lead_end_d + ' 天</span>' : '') + '</summary>' +
       '<div class="muted" style="margin:6px 0">新鮮度依分析當下的資料年齡分級：≤1 天新鮮、≤3 天尚可、≤7 天偏舊、&gt;7 天過期。資料越舊、預報越遠，過頂時間誤差越大。</div>' +

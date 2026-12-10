@@ -1,6 +1,6 @@
 [package]
 name = "sat_dashboard"
-version = "0.3.5"
+version = "0.3.6"
 edition = "2021"
 description = "ATRDC SatDashboard — Rust 單機版（Windows x86_64 / ARM64）"
 license = "Proprietary"
@@ -49,6 +49,8 @@ sofars = "0.6.3"
 # AIS 船舶追蹤（src/ais.rs）：aisstream.io WebSocket，需 permessage-deflate（tungstenite 不支援壓縮）
 yawc = "0.5"
 futures = { version = "0.3", default-features = false, features = ["std"] }
+# AGI DataUpdate.zip 內的星曆（src/stkdata.rs）
+zip = { version = "9.6", default-features = false, features = ["deflate"] }
 
 [build-dependencies]
 cc = "1"

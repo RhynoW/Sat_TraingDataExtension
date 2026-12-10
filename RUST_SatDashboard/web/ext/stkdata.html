@@ -76,6 +76,19 @@ tr.on td{background:#12261a}
   </div>
 
   <div class="card">
+    <h2>TLE 來源</h2>
+    <div class="row">
+      <label style="margin-right:14px"><input type="radio" name="tle-src" value="db"> 發布的資料庫（預設）</label>
+      <label><input type="radio" name="tle-src" value="agi"> AGI 星曆（使用中版本的 stkAllTLE）</label>
+      <button id="btn-src" style="margin-left:10px">套用</button>
+      <span id="src-msg" class="msg"></span>
+    </div>
+    <div class="muted">選 AGI 星曆時，3D 地球、過頂預報等全系統改用使用中版本 DataUpdate.zip 內的 TLE（約 3.3 萬顆；名稱、國別沿用資料庫），
+      自訂 TLE 照常併入，「一鍵重抓星歷」不套用；時間回溯（過去時刻）仍用資料庫。<b style="color:#e3b341">AGI 每天打包一次，資料可能落後最新的 TLE。</b>
+      切換需編輯者以上，切換後重新整理頁面生效。</div>
+  </div>
+
+  <div class="card">
     <h2>設定</h2>
     <div class="row">
       <span style="width:90px">來源網址</span>
@@ -85,7 +98,7 @@ tr.on td{background:#12261a}
     <div class="row">
       <span style="width:90px">保留版數</span>
       <input id="s-keep" type="number" min="1" max="365" step="1"/>
-      <label style="margin-left:14px"><input type="checkbox" id="s-auto"/> 自動檢查（啟動 90 秒後一次，之後每 6 小時）</label>
+      <label style="margin-left:14px"><input type="checkbox" id="s-auto"/> 定期檢查（每 6 小時；程式啟動時一律先檢查一次）</label>
     </div>
     <div class="row">
       <button id="btn-save">儲存設定</button>
@@ -99,11 +112,12 @@ tr.on td{background:#12261a}
     <div class="tw"><table id="vt"><thead><tr><th>版本（AGI 發布日期）</th><th>發布時間（UTC）</th><th>大小</th><th>SHA-256</th><th>AGI 雜湊驗證</th><th>下載時間（UTC）</th><th></th></tr></thead><tbody></tbody></table></div>
     <div class="muted" style="margin-top:8px">
       套用到 STK：先關閉 STK，把下載的 zip 依 STK 的資料更新方式套用（例如 STK 13 為 <code>C:\ProgramData\AGI\STK_ODTK 13</code>，STK 12 為 <code>C:\ProgramData\AGI\STK 12</code>），套用前請先備份。<br>
-      DataUpdate 內的衛星 TLE 由 AGI 打包時已落後數天；要讓 STK 與本系統的過頂時間一致，請在「過頂預報」下載「TLE（STK 匯入用）」給 STK 使用。<br>
+      DataUpdate 內的衛星 TLE 是 AGI 打包當下的資料，可能落後最新的 TLE；要讓 STK 與本系統的過頂時間一致，請在「過頂預報」下載「TLE（STK 匯入用）」給 STK 使用。<br>
       檔案只保存在本機（<span id="dir"></span>），請依 AGI 授權條款使用，勿轉發。
     </div>
   </div>
 </main>
 <script src="/ext/stkdata.js?v=__BUILD__"></script>
+<script src="/ext/agi_notice.js?v=__BUILD__"></script>
 </body>
 </html>

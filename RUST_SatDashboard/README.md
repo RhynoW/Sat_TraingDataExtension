@@ -295,6 +295,13 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.3.6（2026-12-10）
+
+- TLE 來源可選「發布的資料庫」（預設）或「AGI 星曆」：`PUT /api/stkdata/source {"source": "db"|"agi"}`（編輯者以上），設定存 `stk_dataupdate.json` 的 `tle_source`。選 AGI 時 `index::build_index` 改用使用中版本 DataUpdate.zip 內 `Databases/Satellite/stkAllTLE.tce`（名稱、國別沿用資料庫，AGI 才有的衛星用 `stkAllTLE.sd`；含 Alpha-5 編號），自訂 TLE 照常併入、一鍵重抓覆蓋層不套用；時間回溯仍用資料庫；使用中版本不存在時退回資料庫
+- 程式啟動時立即檢查 AGI 新版（原為 90 秒後；`--no-update` 時不連線）；新增 `/api/stkdata/notice` 與 `web/ext/agi_notice.js`：每次啟動後第一次開地球儀主頁、過頂預報或 STK 資料更新頁時跳出對話框，顯示檢查結果、目前來源、AGI 與資料庫 TLE 資料年齡（中位數、p90），提醒 AGI 資料可能落後最新 TLE，可直接切換來源
+- 過頂預報資料新鮮度摘要顯示本次 TLE 來源（`summary.fresh.tle_source`）；STK 資料更新頁新增「TLE 來源」區塊
+- 新增依賴 `zip`（deflate）；操作手冊 v0.3.6
+
 ### v0.3.5（2026-12-10）
 
 - 過頂預報新增「資料新鮮度」：`/api/forecast/jobs/{id}/freshness.csv` 每顆衛星一列（最舊排前），含 TLE 曆元 UTC（到毫秒）與所選時區、曆元原值、分析時間、資料年齡（小時／天）、新鮮度（≤1 天新鮮、≤3 天尚可、≤7 天偏舊、>7 天過期）、預報開始／結束距曆元天數、過頂筆數、預報結束時預估時間誤差（p90）

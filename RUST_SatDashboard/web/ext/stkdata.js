@@ -1,7 +1,7 @@
 /* STK 資料更新頁（src/stkdata.rs）：DataUpdate.zip 分日版本管理 */
 (function () {
   'use strict';
-  var TIMER = null, LOADED = false;
+  var TIMER = null, LOADED = false, SRC_TOUCHED = false;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function msg(id, t, ok) { var el = $(id); el.textContent = t || ''; el.className = 'msg ' + (ok ? 'ok' : 'bad'); }
@@ -26,6 +26,9 @@
       LOADED = true;
     }
     $('dir').textContent = j.dir;
+    if (!SRC_TOUCHED) document.querySelectorAll('input[name="tle-src"]').forEach(function (r) { r.checked = r.value === (j.tle_source || 'db'); });
+    var agiR = document.querySelector('input[name="tle-src"][value="agi"]');
+    if (agiR) agiR.disabled = !j.current;
     $('btn-check').disabled = !!s.checking;
     if (s.message) msg('st-msg', s.message, !s.error); else msg('st-msg', '');
     $('bar').style.display = s.checking && s.total ? '' : 'none';
@@ -56,6 +59,17 @@
     api('PUT', '/api/stkdata/settings', { url: $('s-url').value.trim(), keep: parseInt($('s-keep').value, 10), auto: $('s-auto').checked })
       .then(function (j) { msg('save-msg', '已儲存' + (j.removed ? '，刪除較舊 ' + j.removed + ' 版' : ''), true); LOADED = false; load(); })
       .catch(function (e) { msg('save-msg', e.message); });
+  };
+  document.querySelectorAll('input[name="tle-src"]').forEach(function (r) { r.addEventListener('change', function () { SRC_TOUCHED = true; }); });
+  $('btn-src').onclick = function () {
+    var sel = document.querySelector('input[name="tle-src"]:checked');
+    if (!sel) return;
+    $('btn-src').disabled = true;
+    msg('src-msg', '切換中，重建衛星索引…', true);
+    api('PUT', '/api/stkdata/source', { source: sel.value })
+      .then(function (j) { msg('src-msg', '已改用' + j.label + '（' + j.sats.toLocaleString() + ' 顆）', true); SRC_TOUCHED = false; load(); })
+      .catch(function (e) { msg('src-msg', e.message); })
+      .then(function () { $('btn-src').disabled = false; });
   };
   function pin(id) {
     api('PUT', '/api/stkdata/pin', { id: id })

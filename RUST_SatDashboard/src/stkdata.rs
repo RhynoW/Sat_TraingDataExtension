@@ -1,16 +1,22 @@
 //! AGI STK DataUpdate.zip 分日版本管理（/stkdata）
 //!
-//! - 定期（啟動 90 秒後一次，之後每 6 小時）檢查發布位址（預設 STK 13：`stk13-00-duu.agi.com/dist/DataUpdate.zip`），
+//! - 程式啟動時與之後每 6 小時檢查發布位址（預設 STK 13：`stk13-00-duu.agi.com/dist/DataUpdate.zip`），
 //!   以 AGI 同目錄的 `.sha256` 比對，沒有收過的版本才下載；下載後驗證 SHA-256
 //! - 依 AGI 發布日期（HTTP Last-Modified，UTC）分資料夾存放：`<資料目錄>\stk_dataupdate\YYYY-MM-DD\DataUpdate.zip`
 //!   ＋ `meta.json`；同一天重新發布時資料夾加 `_2`、`_3`…；預設保留最近 30 版
 //! - 設定存 `user_private\stk_dataupdate.json`；`--no-update`／`SATDASH_NO_UPDATE` 會停用背景自動檢查（手動檢查仍可用）
 //! - 可指定「使用中版本」（未指定＝最新版）；固定網址 `/api/stkdata/current/DataUpdate.zip` 永遠回傳使用中版本，
 //!   使用中版本不會被自動清理，也不能直接刪除
+//! - TLE 來源（`tle_source`）：`db`＝發布的資料庫（預設）；`agi`＝使用中版本 DataUpdate.zip 內的 `stkAllTLE.tce`
+//!   （名稱、國別沿用資料庫，AGI 才有的衛星用 `stkAllTLE.sd`），由 index::build_index 套用
+//! - 每次程式啟動先檢查一次 AGI 新版（`--no-update` 時不連線），前端第一次開頁面時以對話框提示結果，
+//!   並提醒 AGI 資料可能落後最新 TLE（`/api/stkdata/notice`）
 //! - 只在本機保存與提供下載，不轉發到其他地方（DataUpdate 是給有授權的 STK 使用者用的）
 
 use std::io::Write;
 use std::path::PathBuf;
+use std::collections::HashMap;
+use std::sync::atomic::Ordering;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -27,6 +33,7 @@ use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 
 use crate::auth::Caller;
+use crate::config::Config;
 use crate::state::AppState;
 
 type St = State<Arc<AppState>>;
@@ -44,11 +51,18 @@ pub struct Settings {
     /// 指定使用中的版本；None＝自動使用最新版
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pinned: Option<String>,
+    /// TLE 來源：db（發布的資料庫，預設）或 agi（AGI DataUpdate 星曆）
+    #[serde(default = "default_source")]
+    pub tle_source: String,
+}
+
+fn default_source() -> String {
+    "db".into()
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { url: DEFAULT_URL.into(), keep: 30, auto: true, pinned: None }
+        Settings { url: DEFAULT_URL.into(), keep: 30, auto: true, pinned: None, tle_source: default_source() }
     }
 }
 
@@ -85,20 +99,20 @@ static CLIENT: Lazy<reqwest::Client> = Lazy::new(|| {
         .expect("reqwest client")
 });
 
-fn root(st: &AppState) -> PathBuf {
-    st.cfg.home.join("stk_dataupdate")
+fn root(cfg: &Config) -> PathBuf {
+    cfg.home.join("stk_dataupdate")
 }
 
-fn settings_path(st: &AppState) -> PathBuf {
-    st.cfg.home.join("user_private").join("stk_dataupdate.json")
+fn settings_path(cfg: &Config) -> PathBuf {
+    cfg.home.join("user_private").join("stk_dataupdate.json")
 }
 
-pub fn load_settings(st: &AppState) -> Settings {
-    std::fs::read(settings_path(st)).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+pub fn load_settings(cfg: &Config) -> Settings {
+    std::fs::read(settings_path(cfg)).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
 }
 
-fn save_settings(st: &AppState, s: &Settings) -> std::io::Result<()> {
-    let p = settings_path(st);
+fn save_settings(cfg: &Config, s: &Settings) -> std::io::Result<()> {
+    let p = settings_path(cfg);
     if let Some(d) = p.parent() {
         std::fs::create_dir_all(d)?;
     }
@@ -128,8 +142,8 @@ pub fn check_url(u: &str) -> Result<(), String> {
     Ok(())
 }
 
-pub fn list_versions(st: &AppState) -> Vec<Meta> {
-    let mut v: Vec<Meta> = std::fs::read_dir(root(st))
+pub fn list_versions(cfg: &Config) -> Vec<Meta> {
+    let mut v: Vec<Meta> = std::fs::read_dir(root(cfg))
         .into_iter()
         .flatten()
         .flatten()
@@ -163,14 +177,14 @@ pub fn current(cfg: &Settings, versions: &[Meta]) -> Option<(Meta, bool)> {
 }
 
 /// 保留最新 keep 版，其餘刪除（指定使用中的版本一律保留）
-fn prune(st: &AppState, keep: usize) -> usize {
-    let pinned = load_settings(st).pinned;
+fn prune(cfg: &Config, keep: usize) -> usize {
+    let pinned = load_settings(cfg).pinned;
     let mut n = 0;
-    for m in list_versions(st).into_iter().skip(keep.max(1)) {
+    for m in list_versions(cfg).into_iter().skip(keep.max(1)) {
         if pinned.as_deref() == Some(m.id.as_str()) {
             continue;
         }
-        if valid_id(&m.id) && std::fs::remove_dir_all(root(st).join(&m.id)).is_ok() {
+        if valid_id(&m.id) && std::fs::remove_dir_all(root(cfg).join(&m.id)).is_ok() {
             n += 1;
         }
     }
@@ -178,12 +192,85 @@ fn prune(st: &AppState, keep: usize) -> usize {
 }
 
 /// 為新版本挑資料夾：發布日期；同日已有不同內容時加 _2、_3…
-fn pick_id(st: &AppState, date: &str) -> String {
-    let base = root(st);
+fn pick_id(cfg: &Config, date: &str) -> String {
+    let base = root(cfg);
     if !base.join(date).exists() {
         return date.to_string();
     }
     (2..1000).map(|i| format!("{date}_{i}")).find(|id| !base.join(id).exists()).unwrap_or_else(|| format!("{date}_999"))
+}
+
+/// AGI 星曆中的一顆衛星
+pub struct AgiSat {
+    pub name: String,
+    pub line1: String,
+    pub line2: String,
+    /// SATCAT 擁有者代碼（US、PRC、CIS…）
+    pub owner: String,
+    pub intl: String,
+}
+
+/// 讀取使用中版本 DataUpdate.zip 的 AGI 星曆：回傳（版本代號, NORAD → 衛星）
+pub fn agi_catalog(cfg: &Config) -> anyhow::Result<(String, std::collections::BTreeMap<u32, AgiSat>)> {
+    let s = load_settings(cfg);
+    let (m, _) = current(&s, &list_versions(cfg)).ok_or_else(|| anyhow::anyhow!("尚未下載任何 AGI DataUpdate 版本"))?;
+    let f = std::fs::File::open(root(cfg).join(&m.id).join(FILE))?;
+    let mut z = zip::ZipArchive::new(std::io::BufReader::new(f))?;
+    let read = |z: &mut zip::ZipArchive<_>, name: &str| -> anyhow::Result<String> {
+        let mut e = z.by_name(name)?;
+        let mut b = Vec::new();
+        std::io::Read::read_to_end(&mut e, &mut b)?;
+        Ok(String::from_utf8_lossy(&b).into_owned())
+    };
+    let tce = read(&mut z, "Databases/Satellite/stkAllTLE.tce")?;
+    let sd = read(&mut z, "Databases/Satellite/stkAllTLE.sd").unwrap_or_default();
+    Ok((m.id, parse_agi(&tce, &sd)))
+}
+
+/// stkAllTLE.tce（二行 TLE）＋ stkAllTLE.sd（固定欄寬：NORAD 5、通用名 15、正式名 15、國際編號 11、擁有者 10…）
+pub fn parse_agi(tce: &str, sd: &str) -> std::collections::BTreeMap<u32, AgiSat> {
+    let mut meta: HashMap<u32, (String, String, String)> = HashMap::new();
+    for l in sd.lines() {
+        let Some(n) = l.get(..5).and_then(|x| crate::userdata::tle_norad_id(&format!("1 {x}"))) else { continue };
+        let f = |a: usize, b: usize| l.get(a..b.min(l.len())).unwrap_or("").trim().to_string();
+        meta.insert(n, (f(5, 20), f(35, 46), f(46, 56)));
+    }
+    crate::userdata::parse_tle_text(tce, "stkAllTLE.tce")
+        .into_iter()
+        .map(|(n, t)| {
+            let (name, intl, owner) = meta.remove(&n).unwrap_or_default();
+            (n, AgiSat { name, line1: t.line1.trim().to_string(), line2: t.line2.trim().to_string(), owner, intl })
+        })
+        .collect()
+}
+
+/// TLE 資料年齡統計（小時）：中位數、p90、顆數
+pub fn age_stats<'a>(line1s: impl Iterator<Item = &'a str>, now: DateTime<Utc>) -> Value {
+    let mut v: Vec<f64> = line1s
+        .filter_map(crate::satadmin::tle_epoch)
+        .map(|e| (now - e).num_seconds() as f64 / 3600.0)
+        .filter(|h| h.is_finite() && *h > -48.0)
+        .collect();
+    if v.is_empty() {
+        return json!(null);
+    }
+    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let q = |p: f64| ((v[((v.len() - 1) as f64 * p).round() as usize]) * 10.0).round() / 10.0;
+    json!({"n": v.len(), "median_h": q(0.5), "p90_h": q(0.9)})
+}
+
+static BOOT_ID: Lazy<String> = Lazy::new(|| Utc::now().format("%Y%m%d%H%M%S").to_string());
+/// 啟動檢查是否已完成（對話框等它完成再顯示結果）
+static BOOT_CHECKED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+/// 統計快取：AGI 依版本代號、資料庫依檔案修改時間
+static AGI_STATS: Lazy<Mutex<Option<(String, Value)>>> = Lazy::new(|| Mutex::new(None));
+static DB_STATS: Lazy<Mutex<Option<(Option<std::time::SystemTime>, Value)>>> = Lazy::new(|| Mutex::new(None));
+
+fn rebuild_if_agi(st: &Arc<AppState>) {
+    if load_settings(&st.cfg).tle_source == "agi" {
+        let st = st.clone();
+        std::thread::spawn(move || st.rebuild_index_now());
+    }
 }
 
 fn parse_sha_file(s: &str) -> Option<String> {
@@ -227,7 +314,7 @@ pub async fn check_now(st: Arc<AppState>) -> anyhow::Result<String> {
 }
 
 async fn check_inner(st: &Arc<AppState>) -> anyhow::Result<String> {
-    let cfg = load_settings(st);
+    let cfg = load_settings(&st.cfg);
     check_url(&cfg.url).map_err(|e| anyhow::anyhow!(e))?;
     let url = cfg.url.trim().to_string();
     let head = CLIENT.head(&url).send().await?;
@@ -249,7 +336,7 @@ async fn check_inner(st: &Arc<AppState>) -> anyhow::Result<String> {
         _ => None,
     };
     let lm_s = last_mod.map(|d| d.to_rfc3339_opts(chrono::SecondsFormat::Secs, true));
-    let have = list_versions(st);
+    let have = list_versions(&st.cfg);
     let same = have.iter().find(|m| match &sha_remote {
         Some(h) => &m.sha256 == h,
         None => m.last_modified.is_some() && m.last_modified == lm_s && Some(m.size) == length,
@@ -259,8 +346,8 @@ async fn check_inner(st: &Arc<AppState>) -> anyhow::Result<String> {
     }
 
     let date = last_mod.unwrap_or_else(Utc::now).format("%Y-%m-%d").to_string();
-    let id = pick_id(st, &date);
-    let dir = root(st).join(&id);
+    let id = pick_id(&st.cfg, &date);
+    let dir = root(&st.cfg).join(&id);
     std::fs::create_dir_all(&dir)?;
     let part = dir.join(format!("{FILE}.part"));
     let res = download(&url, &part, length).await;
@@ -293,7 +380,8 @@ async fn check_inner(st: &Arc<AppState>) -> anyhow::Result<String> {
         downloaded_at: Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
     };
     std::fs::write(dir.join("meta.json"), serde_json::to_vec_pretty(&meta)?)?;
-    let removed = prune(st, cfg.keep);
+    let removed = prune(&st.cfg, cfg.keep);
+    rebuild_if_agi(st);
     tracing::info!("STK DataUpdate：已下載新版 {id}（{:.1} MB）", size as f64 / 1048576.0);
     Ok(format!("已下載新版 {id}（{:.1} MB）{}", size as f64 / 1048576.0, if removed > 0 { format!("，刪除較舊 {removed} 版") } else { String::new() }))
 }
@@ -335,20 +423,26 @@ async fn download(url: &str, part: &std::path::Path, length: Option<u64>) -> any
     Ok((done, h.finalize().iter().map(|b| format!("{b:02x}")).collect()))
 }
 
-/// 背景自動檢查：啟動 90 秒後一次，之後每 6 小時（設定可關閉；--no-update 時不啟動）
+/// 啟動時先檢查一次 AGI 新版（--no-update 時不連線），之後每 6 小時（「自動檢查」設定可關閉定期檢查）
 pub fn spawn_auto(st: Arc<AppState>) {
+    Lazy::force(&BOOT_ID);
     if !st.cfg.update_auto {
+        BOOT_CHECKED.store(true, Ordering::SeqCst);
+        set(|s| s.message = "以 --no-update 啟動，未檢查 AGI 新版".into());
         return;
     }
     tokio::spawn(async move {
-        tokio::time::sleep(Duration::from_secs(90)).await;
+        if let Err(e) = check_now(st.clone()).await {
+            tracing::warn!("STK DataUpdate 啟動檢查失敗：{e:#}");
+        }
+        BOOT_CHECKED.store(true, Ordering::SeqCst);
         loop {
-            if load_settings(&st).auto {
+            tokio::time::sleep(CHECK_EVERY).await;
+            if load_settings(&st.cfg).auto {
                 if let Err(e) = check_now(st.clone()).await {
                     tracing::warn!("STK DataUpdate 檢查失敗：{e:#}");
                 }
             }
-            tokio::time::sleep(CHECK_EVERY).await;
         }
     });
 }
@@ -365,6 +459,8 @@ pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
         .route("/api/stkdata/check", post(api_check))
         .route("/api/stkdata/settings", put(api_settings))
         .route("/api/stkdata/pin", put(api_pin))
+        .route("/api/stkdata/source", put(api_source))
+        .route("/api/stkdata/notice", get(api_notice))
         .route("/api/stkdata/current", get(api_current))
         .route("/api/stkdata/current/DataUpdate.zip", get(api_current_file))
         .route("/api/stkdata/files/{id}", delete(api_delete))
@@ -377,18 +473,19 @@ async fn page() -> Html<String> {
 }
 
 async fn api_status(State(st): St) -> Json<Value> {
-    let cfg = load_settings(&st);
-    let versions = list_versions(&st);
+    let cfg = load_settings(&st.cfg);
+    let versions = list_versions(&st.cfg);
     let cur = current(&cfg, &versions);
     let s = STATUS.lock();
     Json(json!({
         "current": cur.as_ref().map(|(m, _)| m.id.clone()),
+        "tle_source": cfg.tle_source,
         "pinned": cur.as_ref().is_some_and(|(_, p)| *p),
         "pin_missing": cfg.pinned.is_some() && !cur.as_ref().is_some_and(|(_, p)| *p),
         "settings": cfg,
         "default_url": DEFAULT_URL,
         "auto_disabled_by_cli": !st.cfg.update_auto,
-        "dir": root(&st).display().to_string(),
+        "dir": root(&st.cfg).display().to_string(),
         "versions": versions,
         "status": {"checking": s.checking, "last_check": s.last_check, "message": s.message, "error": s.error, "done": s.done, "total": s.total},
     }))
@@ -415,7 +512,7 @@ struct SettingsReq {
 }
 
 async fn api_settings(State(st): St, Extension(c): Extension<Caller>, Json(b): Json<SettingsReq>) -> Response {
-    let mut s = load_settings(&st);
+    let mut s = load_settings(&st.cfg);
     if let Some(u) = &b.url {
         // 來源網址決定下載什麼：只有管理者能改
         if !c.is_admin() && u.trim() != s.url {
@@ -441,10 +538,10 @@ async fn api_settings(State(st): St, Extension(c): Extension<Caller>, Json(b): J
     if let Some(a) = b.auto {
         s.auto = a;
     }
-    if let Err(e) = save_settings(&st, &s) {
+    if let Err(e) = save_settings(&st.cfg, &s) {
         return jerr(StatusCode::INTERNAL_SERVER_ERROR, format!("無法儲存設定：{e}"));
     }
-    let removed = prune(&st, s.keep);
+    let removed = prune(&st.cfg, s.keep);
     Json(json!({"ok": true, "settings": s, "removed": removed})).into_response()
 }
 
@@ -455,10 +552,10 @@ async fn api_delete(State(st): St, Extension(c): Extension<Caller>, Path(id): Pa
     if !valid_id(&id) {
         return jerr(StatusCode::BAD_REQUEST, "版本代號錯誤");
     }
-    if load_settings(&st).pinned.as_deref() == Some(id.as_str()) {
+    if load_settings(&st.cfg).pinned.as_deref() == Some(id.as_str()) {
         return jerr(StatusCode::CONFLICT, "此版本已指定為使用中，請先取消指定再刪除");
     }
-    match std::fs::remove_dir_all(root(&st).join(&id)) {
+    match std::fs::remove_dir_all(root(&st.cfg).join(&id)) {
         Ok(()) => Json(json!({"ok": true})).into_response(),
         Err(_) => jerr(StatusCode::NOT_FOUND, "找不到此版本"),
     }
@@ -479,33 +576,147 @@ async fn api_pin(State(st): St, Extension(c): Extension<Caller>, Json(b): Json<P
         if !valid_id(id) {
             return jerr(StatusCode::BAD_REQUEST, "版本代號錯誤");
         }
-        if !list_versions(&st).iter().any(|m| &m.id == id) {
+        if !list_versions(&st.cfg).iter().any(|m| &m.id == id) {
             return jerr(StatusCode::NOT_FOUND, "找不到此版本");
         }
     }
-    let mut s = load_settings(&st);
+    let mut s = load_settings(&st.cfg);
     s.pinned = id;
-    if let Err(e) = save_settings(&st, &s) {
+    if let Err(e) = save_settings(&st.cfg, &s) {
         return jerr(StatusCode::INTERNAL_SERVER_ERROR, format!("無法儲存設定：{e}"));
     }
     tracing::info!("STK DataUpdate：使用中版本 {}（{}）", s.pinned.as_deref().unwrap_or("最新版"), c.name());
-    let removed = prune(&st, s.keep); // 取消或改指定後，原本因指定而保留的舊版依保留版數清理
-    let cur = current(&s, &list_versions(&st));
+    rebuild_if_agi(&st);
+    let removed = prune(&st.cfg, s.keep); // 取消或改指定後，原本因指定而保留的舊版依保留版數清理
+    let cur = current(&s, &list_versions(&st.cfg));
     Json(json!({"ok": true, "pinned": s.pinned, "current": cur.map(|(m, _)| m.id), "removed": removed})).into_response()
+}
+
+#[derive(Deserialize)]
+struct SourceReq {
+    source: String,
+}
+
+/// 切換 TLE 來源（db／agi），切換後重建衛星索引
+async fn api_source(State(st): St, Extension(c): Extension<Caller>, Json(b): Json<SourceReq>) -> Response {
+    if !c.can_edit() {
+        return jerr(StatusCode::FORBIDDEN, "需要編輯者以上權限");
+    }
+    let src = b.source.trim().to_ascii_lowercase();
+    if src != "db" && src != "agi" {
+        return jerr(StatusCode::BAD_REQUEST, "來源需為 db 或 agi");
+    }
+    if src == "agi" {
+        let cfg = st.cfg.clone();
+        let ok = tokio::task::spawn_blocking(move || agi_catalog(&cfg).map(|(id, m)| (id, m.len()))).await;
+        match ok {
+            Ok(Ok((_, n))) if n > 0 => {}
+            Ok(Ok(_)) => return jerr(StatusCode::CONFLICT, "AGI 星曆內沒有可用的 TLE"),
+            Ok(Err(e)) => return jerr(StatusCode::CONFLICT, format!("無法使用 AGI 星曆：{e:#}")),
+            Err(e) => return jerr(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+        }
+    }
+    let mut s = load_settings(&st.cfg);
+    s.tle_source = src.clone();
+    if let Err(e) = save_settings(&st.cfg, &s) {
+        return jerr(StatusCode::INTERNAL_SERVER_ERROR, format!("無法儲存設定：{e}"));
+    }
+    tracing::info!("TLE 來源改為 {}（{}）", if src == "agi" { "AGI 星曆" } else { "發布的資料庫" }, c.name());
+    let st2 = st.clone();
+    let _ = tokio::task::spawn_blocking(move || st2.rebuild_index_now()).await;
+    let idx = st.index();
+    Json(json!({"ok": true, "tle_source": src, "sats": idx.sats.len(), "label": source_label(&st.cfg)})).into_response()
+}
+
+/// 目前 TLE 來源的說明文字（過頂預報摘要、對話框用）
+pub fn source_label(cfg: &Config) -> String {
+    let s = load_settings(cfg);
+    if s.tle_source == "agi" {
+        match current(&s, &list_versions(cfg)) {
+            Some((m, _)) => format!("AGI 星曆（DataUpdate {}）", m.id),
+            None => "發布的資料庫（AGI 尚無版本，暫用資料庫）".into(),
+        }
+    } else {
+        "發布的資料庫".into()
+    }
+}
+
+/// 啟動提示：AGI 檢查結果、目前來源、AGI 與資料庫的 TLE 資料年齡
+async fn api_notice(State(st): St) -> Json<Value> {
+    let cfg = load_settings(&st.cfg);
+    let versions = list_versions(&st.cfg);
+    let cur = current(&cfg, &versions);
+    let (checking, message, error, last_check) = {
+        let s = STATUS.lock();
+        (s.checking, s.message.clone(), s.error, s.last_check.clone())
+    };
+    let ready = BOOT_CHECKED.load(Ordering::SeqCst) && !checking;
+    let now = Utc::now();
+    let mut agi = json!(null);
+    if let Some((m, pinned)) = &cur {
+        let cached = AGI_STATS.lock().as_ref().filter(|(id, _)| id == &m.id).map(|(_, v)| v.clone());
+        let stats = match cached {
+            Some(v) => v,
+            None if ready => {
+                let c2 = st.cfg.clone();
+                let v = tokio::task::spawn_blocking(move || {
+                    agi_catalog(&c2).map(|(_, m)| age_stats(m.values().map(|a| a.line1.as_str()), Utc::now())).unwrap_or(json!(null))
+                })
+                .await
+                .unwrap_or(json!(null));
+                *AGI_STATS.lock() = Some((m.id.clone(), v.clone()));
+                v
+            }
+            None => json!(null),
+        };
+        agi = json!({"id": m.id, "pinned": pinned, "last_modified": m.last_modified, "downloaded_at": m.downloaded_at, "age": stats});
+    }
+    // 資料庫的 TLE 年齡：目前來源是資料庫就用現行索引，否則查一次資料庫（依檔案修改時間快取）
+    let db_stats = if cfg.tle_source != "agi" {
+        let idx = st.index();
+        age_stats(idx.sats.values().filter(|s| !s.user_defined).map(|s| s.line1.as_str()), now)
+    } else {
+        let mt = st.cfg.resolve_db().and_then(|p| std::fs::metadata(p).ok()).and_then(|m| m.modified().ok());
+        let cached = DB_STATS.lock().as_ref().filter(|(t, _)| *t == mt).map(|(_, v)| v.clone());
+        match cached {
+            Some(v) => v,
+            None => {
+                let c2 = st.cfg.clone();
+                let v = tokio::task::spawn_blocking(move || crate::index::db_line1s(&c2).map(|l| age_stats(l.iter().map(|x| x.as_str()), Utc::now())).unwrap_or(json!(null)))
+                    .await
+                    .unwrap_or(json!(null));
+                *DB_STATS.lock() = Some((mt, v.clone()));
+                v
+            }
+        }
+    };
+    Json(json!({
+        "boot": *BOOT_ID,
+        "ready": ready,
+        "checking": checking,
+        "message": message,
+        "error": error,
+        "last_check": last_check,
+        "no_update": !st.cfg.update_auto,
+        "tle_source": cfg.tle_source,
+        "label": source_label(&st.cfg),
+        "agi": agi,
+        "db": {"age": db_stats},
+    }))
 }
 
 /// 使用中版本的資訊（給 STK 端或其他電腦確認目前是哪一天的版本）
 async fn api_current(State(st): St) -> Response {
-    let cfg = load_settings(&st);
-    match current(&cfg, &list_versions(&st)) {
+    let cfg = load_settings(&st.cfg);
+    match current(&cfg, &list_versions(&st.cfg)) {
         Some((m, pinned)) => Json(json!({"id": m.id, "pinned": pinned, "meta": m, "url": "/api/stkdata/current/DataUpdate.zip"})).into_response(),
         None => jerr(StatusCode::NOT_FOUND, "尚未保存任何版本"),
     }
 }
 
 async fn api_current_file(State(st): St) -> Response {
-    let cfg = load_settings(&st);
-    let Some((m, pinned)) = current(&cfg, &list_versions(&st)) else {
+    let cfg = load_settings(&st.cfg);
+    let Some((m, pinned)) = current(&cfg, &list_versions(&st.cfg)) else {
         return jerr(StatusCode::NOT_FOUND, "尚未保存任何版本");
     };
     let mut r = send_zip(&st, &m.id, "DataUpdate.zip".into()).await;
@@ -530,7 +741,7 @@ async fn api_file(State(st): St, Path(id): Path<String>) -> Response {
 }
 
 async fn send_zip(st: &AppState, id: &str, name: String) -> Response {
-    let p = root(st).join(id).join(FILE);
+    let p = root(&st.cfg).join(id).join(FILE);
     match tokio::task::spawn_blocking(move || std::fs::read(p)).await {
         Ok(Ok(b)) => {
             let mut r = b.into_response();
@@ -585,5 +796,22 @@ mod tests {
         // 舊設定檔沒有 pinned 欄位也能讀
         let old: Settings = serde_json::from_str(r#"{"url":"https://a/b.zip","keep":5,"auto":false}"#).unwrap();
         assert_eq!(old.pinned, None);
+        assert_eq!(old.tle_source, "db", "舊設定檔預設用資料庫");
+    }
+
+    #[test]
+    fn agi_parse() {
+        let tce = "1 00005U 58002B   26343.11656193  .00000269  00000-0  31959-3 0  9997\r\n2 00005  34.2482 134.3449 1839708 207.3678 141.6918 10.86112974462301\r\n\
+1 A0000U 26067CY  26343.61277788  .00008844  00000-0  38105-3 0  9999\r\n2 A0000  97.4000 100.0000 0001000  90.0000 270.0000 15.20000000    05\r\n";
+        let sd = "00005VANGUARD 1     VANGUARD 1     1958-002B  US        Earth Sci AFE195803171215\nA0000SARAMAGO       SARAMAGO       2026-067CY POR       Unknown   AFW202603300000\n";
+        let m = parse_agi(tce, sd);
+        assert_eq!(m.len(), 2);
+        assert_eq!(m[&5].name, "VANGUARD 1");
+        assert_eq!(m[&5].owner, "US");
+        assert_eq!(m[&5].intl, "1958-002B");
+        assert_eq!(m[&100000].name, "SARAMAGO", "Alpha-5：A0000 = 100000");
+        assert_eq!(m[&100000].owner, "POR");
+        let st = age_stats(m.values().map(|a| a.line1.as_str()), DateTime::parse_from_rfc3339("2026-12-10T00:00:00Z").unwrap().with_timezone(&Utc));
+        assert_eq!(st["n"], 2);
     }
 }

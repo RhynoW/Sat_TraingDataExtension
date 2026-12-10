@@ -1170,6 +1170,7 @@ fn run(st: Arc<AppState>, req: Req, job: Job) -> anyhow::Result<Result_> {
     let finite: Vec<&FreshRow> = fresh.iter().filter(|f| f.tle_epoch.is_some()).collect();
     let fresh_summary = json!({
         "analyzed": analyzed.to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
+        "tle_source": crate::stkdata::source_label(&st.cfg),
         "counts": fresh_counts,
         "oldest": finite.first().map(|f| json!({"norad_id": f.norad_id, "name": f.name, "tle_epoch": f.tle_epoch, "age_h": f.age_h})),
         "newest": finite.last().map(|f| json!({"norad_id": f.norad_id, "name": f.name, "tle_epoch": f.tle_epoch, "age_h": f.age_h})),
