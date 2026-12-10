@@ -295,6 +295,12 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.3.4（2026-12-10）
+
+- STK 資料更新頁新增「指定使用版本」：版本清單每列「設為使用中」，未指定時自動使用最新版；`PUT /api/stkdata/pin {"id": "YYYY-MM-DD" | null}`（編輯者以上），設定存在 `stk_dataupdate.json` 的 `pinned`
+- 固定網址 `/api/stkdata/current/DataUpdate.zip` 永遠回傳使用中版本（檔名 DataUpdate.zip，回應標頭 `X-DataUpdate-Version`、`X-DataUpdate-Pinned`、`ETag`=SHA-256）；`/api/stkdata/current` 回傳使用中版本資訊
+- 使用中版本不會被自動清理，刪除前需先取消指定；指定的版本不存在時自動退回最新版；操作手冊 v0.3.4
+
 ### v0.3.3（2026-12-10）
 
 - 過頂預報新增「⬇ TLE（STK 匯入用）」：`/api/forecast/jobs/{id}/tle.tle` 輸出本次預報實際使用的 TLE（三行格式、CRLF；標題列為 Space-Track 原名，非 ASCII 時用 `NORAD n`），STK 以 Insert From File 或 SGP4 TLE 檔讀入後與本系統用同一組 TLE

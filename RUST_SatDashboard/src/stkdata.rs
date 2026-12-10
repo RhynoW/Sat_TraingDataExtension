@@ -5,6 +5,8 @@
 //! - 依 AGI 發布日期（HTTP Last-Modified，UTC）分資料夾存放：`<資料目錄>\stk_dataupdate\YYYY-MM-DD\DataUpdate.zip`
 //!   ＋ `meta.json`；同一天重新發布時資料夾加 `_2`、`_3`…；預設保留最近 30 版
 //! - 設定存 `user_private\stk_dataupdate.json`；`--no-update`／`SATDASH_NO_UPDATE` 會停用背景自動檢查（手動檢查仍可用）
+//! - 可指定「使用中版本」（未指定＝最新版）；固定網址 `/api/stkdata/current/DataUpdate.zip` 永遠回傳使用中版本，
+//!   使用中版本不會被自動清理，也不能直接刪除
 //! - 只在本機保存與提供下載，不轉發到其他地方（DataUpdate 是給有授權的 STK 使用者用的）
 
 use std::io::Write;
@@ -39,11 +41,14 @@ pub struct Settings {
     pub url: String,
     pub keep: usize,
     pub auto: bool,
+    /// 指定使用中的版本；None＝自動使用最新版
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pinned: Option<String>,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { url: DEFAULT_URL.into(), keep: 30, auto: true }
+        Settings { url: DEFAULT_URL.into(), keep: 30, auto: true, pinned: None }
     }
 }
 
@@ -147,10 +152,24 @@ fn sort_key(id: &str) -> (String, u32) {
     }
 }
 
-/// 保留最新 keep 版，其餘刪除
+/// 使用中版本：有指定且仍存在就用指定的，否則用最新版。回傳（版本, 是否為指定）
+pub fn current(cfg: &Settings, versions: &[Meta]) -> Option<(Meta, bool)> {
+    if let Some(p) = &cfg.pinned {
+        if let Some(m) = versions.iter().find(|m| &m.id == p) {
+            return Some((m.clone(), true));
+        }
+    }
+    versions.first().map(|m| (m.clone(), false))
+}
+
+/// 保留最新 keep 版，其餘刪除（指定使用中的版本一律保留）
 fn prune(st: &AppState, keep: usize) -> usize {
+    let pinned = load_settings(st).pinned;
     let mut n = 0;
     for m in list_versions(st).into_iter().skip(keep.max(1)) {
+        if pinned.as_deref() == Some(m.id.as_str()) {
+            continue;
+        }
         if valid_id(&m.id) && std::fs::remove_dir_all(root(st).join(&m.id)).is_ok() {
             n += 1;
         }
@@ -345,6 +364,9 @@ pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
         .route("/api/stkdata", get(api_status))
         .route("/api/stkdata/check", post(api_check))
         .route("/api/stkdata/settings", put(api_settings))
+        .route("/api/stkdata/pin", put(api_pin))
+        .route("/api/stkdata/current", get(api_current))
+        .route("/api/stkdata/current/DataUpdate.zip", get(api_current_file))
         .route("/api/stkdata/files/{id}", delete(api_delete))
         .route("/api/stkdata/files/{id}/DataUpdate.zip", get(api_file))
 }
@@ -355,13 +377,19 @@ async fn page() -> Html<String> {
 }
 
 async fn api_status(State(st): St) -> Json<Value> {
+    let cfg = load_settings(&st);
+    let versions = list_versions(&st);
+    let cur = current(&cfg, &versions);
     let s = STATUS.lock();
     Json(json!({
-        "settings": load_settings(&st),
+        "current": cur.as_ref().map(|(m, _)| m.id.clone()),
+        "pinned": cur.as_ref().is_some_and(|(_, p)| *p),
+        "pin_missing": cfg.pinned.is_some() && !cur.as_ref().is_some_and(|(_, p)| *p),
+        "settings": cfg,
         "default_url": DEFAULT_URL,
         "auto_disabled_by_cli": !st.cfg.update_auto,
         "dir": root(&st).display().to_string(),
-        "versions": list_versions(&st),
+        "versions": versions,
         "status": {"checking": s.checking, "last_check": s.last_check, "message": s.message, "error": s.error, "done": s.done, "total": s.total},
     }))
 }
@@ -427,23 +455,88 @@ async fn api_delete(State(st): St, Extension(c): Extension<Caller>, Path(id): Pa
     if !valid_id(&id) {
         return jerr(StatusCode::BAD_REQUEST, "版本代號錯誤");
     }
+    if load_settings(&st).pinned.as_deref() == Some(id.as_str()) {
+        return jerr(StatusCode::CONFLICT, "此版本已指定為使用中，請先取消指定再刪除");
+    }
     match std::fs::remove_dir_all(root(&st).join(&id)) {
         Ok(()) => Json(json!({"ok": true})).into_response(),
         Err(_) => jerr(StatusCode::NOT_FOUND, "找不到此版本"),
     }
 }
 
+#[derive(Deserialize)]
+struct PinReq {
+    /// 版本代號；null 或空字串＝取消指定（改用最新版）
+    id: Option<String>,
+}
+
+async fn api_pin(State(st): St, Extension(c): Extension<Caller>, Json(b): Json<PinReq>) -> Response {
+    if !c.can_edit() {
+        return jerr(StatusCode::FORBIDDEN, "需要編輯者以上權限");
+    }
+    let id = b.id.map(|x| x.trim().to_string()).filter(|x| !x.is_empty());
+    if let Some(id) = &id {
+        if !valid_id(id) {
+            return jerr(StatusCode::BAD_REQUEST, "版本代號錯誤");
+        }
+        if !list_versions(&st).iter().any(|m| &m.id == id) {
+            return jerr(StatusCode::NOT_FOUND, "找不到此版本");
+        }
+    }
+    let mut s = load_settings(&st);
+    s.pinned = id;
+    if let Err(e) = save_settings(&st, &s) {
+        return jerr(StatusCode::INTERNAL_SERVER_ERROR, format!("無法儲存設定：{e}"));
+    }
+    tracing::info!("STK DataUpdate：使用中版本 {}（{}）", s.pinned.as_deref().unwrap_or("最新版"), c.name());
+    let removed = prune(&st, s.keep); // 取消或改指定後，原本因指定而保留的舊版依保留版數清理
+    let cur = current(&s, &list_versions(&st));
+    Json(json!({"ok": true, "pinned": s.pinned, "current": cur.map(|(m, _)| m.id), "removed": removed})).into_response()
+}
+
+/// 使用中版本的資訊（給 STK 端或其他電腦確認目前是哪一天的版本）
+async fn api_current(State(st): St) -> Response {
+    let cfg = load_settings(&st);
+    match current(&cfg, &list_versions(&st)) {
+        Some((m, pinned)) => Json(json!({"id": m.id, "pinned": pinned, "meta": m, "url": "/api/stkdata/current/DataUpdate.zip"})).into_response(),
+        None => jerr(StatusCode::NOT_FOUND, "尚未保存任何版本"),
+    }
+}
+
+async fn api_current_file(State(st): St) -> Response {
+    let cfg = load_settings(&st);
+    let Some((m, pinned)) = current(&cfg, &list_versions(&st)) else {
+        return jerr(StatusCode::NOT_FOUND, "尚未保存任何版本");
+    };
+    let mut r = send_zip(&st, &m.id, "DataUpdate.zip".into()).await;
+    let h = r.headers_mut();
+    if let Ok(v) = HeaderValue::from_str(&m.id) {
+        h.insert("x-dataupdate-version", v);
+    }
+    h.insert("x-dataupdate-pinned", HeaderValue::from_static(if pinned { "1" } else { "0" }));
+    if let Ok(v) = HeaderValue::from_str(&format!("\"{}\"", m.sha256)) {
+        h.insert(header::ETAG, v);
+    }
+    h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-cache"));
+    r
+}
+
 async fn api_file(State(st): St, Path(id): Path<String>) -> Response {
     if !valid_id(&id) {
         return jerr(StatusCode::BAD_REQUEST, "版本代號錯誤");
     }
-    let p = root(&st).join(&id).join(FILE);
+    let name = format!("DataUpdate_{id}.zip");
+    send_zip(&st, &id, name).await
+}
+
+async fn send_zip(st: &AppState, id: &str, name: String) -> Response {
+    let p = root(st).join(id).join(FILE);
     match tokio::task::spawn_blocking(move || std::fs::read(p)).await {
         Ok(Ok(b)) => {
             let mut r = b.into_response();
             let h = r.headers_mut();
             h.insert(header::CONTENT_TYPE, HeaderValue::from_static("application/zip"));
-            if let Ok(v) = HeaderValue::from_str(&format!("attachment; filename=\"DataUpdate_{id}.zip\"")) {
+            if let Ok(v) = HeaderValue::from_str(&format!("attachment; filename=\"{name}\"")) {
                 h.insert(header::CONTENT_DISPOSITION, v);
             }
             r
@@ -476,5 +569,21 @@ mod tests {
         let mut ids = vec!["2026-12-08", "2026-12-09_2", "2026-12-09", "2026-12-10"];
         ids.sort_by(|a, b| sort_key(b).cmp(&sort_key(a)));
         assert_eq!(ids, vec!["2026-12-10", "2026-12-09_2", "2026-12-09", "2026-12-08"]);
+    }
+
+    #[test]
+    fn current_version() {
+        let mk = |id: &str| Meta { id: id.into(), size: 1, sha256: String::new(), sha_verified: false, last_modified: None, url: String::new(), downloaded_at: String::new() };
+        let vs = vec![mk("2026-12-10"), mk("2026-12-09")];
+        let mut cfg = Settings::default();
+        assert!(current(&cfg, &[]).is_none());
+        assert_eq!(current(&cfg, &vs).map(|(m, p)| (m.id, p)), Some(("2026-12-10".into(), false)));
+        cfg.pinned = Some("2026-12-09".into());
+        assert_eq!(current(&cfg, &vs).map(|(m, p)| (m.id, p)), Some(("2026-12-09".into(), true)));
+        cfg.pinned = Some("2026-11-01".into()); // 指定的版本已不存在 → 退回最新版
+        assert_eq!(current(&cfg, &vs).map(|(m, p)| (m.id, p)), Some(("2026-12-10".into(), false)));
+        // 舊設定檔沒有 pinned 欄位也能讀
+        let old: Settings = serde_json::from_str(r#"{"url":"https://a/b.zip","keep":5,"auto":false}"#).unwrap();
+        assert_eq!(old.pinned, None);
     }
 }

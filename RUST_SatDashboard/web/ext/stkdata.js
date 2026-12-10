@@ -31,10 +31,16 @@
     $('bar').style.display = s.checking && s.total ? '' : 'none';
     $('prog').style.width = s.total ? Math.min(100, s.done / s.total * 100).toFixed(1) + '%' : '0';
     $('st-info').textContent = '來源：' + j.settings.url + (s.last_check ? '　上次檢查：' + t(s.last_check) + ' UTC' : '') + '　共 ' + j.versions.length + ' 版';
+    $('cur-id').textContent = j.current || '（尚無版本）';
+    $('cur-mode').textContent = !j.current ? '' : j.pinned ? '已指定' : (j.pin_missing ? '指定的版本已不存在，暫用最新版' : '自動使用最新版');
+    $('btn-unpin').style.display = j.settings.pinned ? '' : 'none';
+    $('cur-url').value = location.origin + '/api/stkdata/current/DataUpdate.zip';
     document.querySelector('#vt tbody').innerHTML = j.versions.map(function (v) {
-      return '<tr><td><b>' + esc(v.id) + '</b></td><td>' + esc(t(v.last_modified)) + '</td><td class="num">' + mb(v.size) +
+      var on = v.id === j.current;
+      return '<tr' + (on ? ' class="on"' : '') + '><td><b>' + esc(v.id) + '</b>' + (on ? '<span class="tag">使用中</span>' : '') + '</td><td>' + esc(t(v.last_modified)) + '</td><td class="num">' + mb(v.size) +
         '</td><td class="mono" title="' + esc(v.sha256) + '">' + esc(v.sha256.slice(0, 16)) + '…</td><td class="' + (v.sha_verified ? 'yes">✓ 相符' : 'no">未提供') +
         '</td><td>' + esc(t(v.downloaded_at)) + '</td><td><a class="btn" href="/api/stkdata/files/' + encodeURIComponent(v.id) + '/DataUpdate.zip">⬇ 下載</a> ' +
+        (on && j.pinned ? '' : '<button data-pin="' + esc(v.id) + '">設為使用中</button> ') +
         '<button class="dan" data-del="' + esc(v.id) + '">刪除</button></td></tr>';
     }).join('') || '<tr><td colspan="7" class="muted">尚未保存任何版本，按「立即檢查」下載目前版本</td></tr>';
     clearTimeout(TIMER);
@@ -51,7 +57,19 @@
       .then(function (j) { msg('save-msg', '已儲存' + (j.removed ? '，刪除較舊 ' + j.removed + ' 版' : ''), true); LOADED = false; load(); })
       .catch(function (e) { msg('save-msg', e.message); });
   };
+  function pin(id) {
+    api('PUT', '/api/stkdata/pin', { id: id })
+      .then(function (j) { msg('pin-msg', j.pinned ? '已指定使用 ' + j.pinned : '已改回自動使用最新版' + (j.current ? '（' + j.current + '）' : ''), true); load(); })
+      .catch(function (e) { msg('pin-msg', e.message); });
+  }
+  $('btn-unpin').onclick = function () { pin(null); };
+  $('btn-copy').onclick = function () {
+    var el = $('cur-url'); el.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(el.value) : Promise.reject()).then(function () { msg('pin-msg', '已複製網址', true); }, function () { document.execCommand('copy'); msg('pin-msg', '已複製網址', true); });
+  };
   document.querySelector('#vt tbody').addEventListener('click', function (ev) {
+    var pid = ev.target.getAttribute && ev.target.getAttribute('data-pin');
+    if (pid) { pin(pid); return; }
     var id = ev.target.getAttribute && ev.target.getAttribute('data-del');
     if (!id || !confirm('刪除 ' + id + ' 版？')) return;
     api('DELETE', '/api/stkdata/files/' + encodeURIComponent(id)).then(load).catch(function (e) { msg('st-msg', e.message); });
