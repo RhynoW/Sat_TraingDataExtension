@@ -8,6 +8,9 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
 header { height: 44px; display: flex; align-items: center; gap: 14px; padding: 0 12px;
   background: var(--panel); border-bottom: 1px solid var(--line); }
 .brand { font-weight: 700; font-size: 15px; white-space: nowrap; }
+.org { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 13px; color: #d2a8ff; font-weight: 600;
+  padding-right: 12px; border-right: 1px solid var(--line); }
+.org img { width: 32px; height: 32px; border-radius: 50%; background: #fff; padding: 1px; }
 .stn { color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 26vw; }
 .chips { display: flex; gap: 6px; flex: 1; overflow: hidden; }
 .chip { border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; color: var(--mute); white-space: nowrap; }

@@ -216,7 +216,10 @@ pub fn render(c: &Ctx) -> String {
 <style>
 @page {{ size: A4 landscape; margin: 11mm 10mm; }}
 body {{ font-family: "Microsoft JhengHei","Noto Sans TC",sans-serif; font-size: 9pt; color: #1f2328; margin: 0 auto; max-width: 1180px; padding: 10px; }}
-h1 {{ font-size: 16pt; margin: 0 0 2mm; color: #0b3d91; }}
+h1 {{ font-size: 16pt; margin: 0; color: #0b3d91; }}
+.hd {{ display: flex; align-items: center; gap: 3mm; margin: 0 0 2mm; }}
+.hd img {{ width: 15mm; height: 15mm; }}
+.hd .org {{ font-size: 10pt; color: #7b1d82; font-weight: 600; }}
 h2 {{ font-size: 11.5pt; color: #0b3d91; border-bottom: 1.5px solid #0b3d91; margin: 5mm 0 2mm; padding-bottom: .5mm; break-after: avoid; }}
 h3 {{ font-size: 10pt; margin: 4mm 0 1mm; break-after: avoid; }}
 table {{ border-collapse: collapse; width: 100%; }}
@@ -236,7 +239,7 @@ table.d tbody tr:nth-child(even) td {{ background: #fafbfc; }}
 @media print {{ .bar {{ display: none; }} body {{ padding: 0; max-width: none; }} }}
 </style></head><body>
 <div class="bar"><button onclick="window.print()">列印／存成 PDF</button><a href="/api/passes.csv?{qs}" download>下載 CSV</a><span class="note">提示：列印對話框選「另存為 PDF」、版面「橫向」即可輸出 PDF</span></div>
-<h1>衛星過頂時間報表</h1>
+<div class="hd"><img src="/nthu_seal_256.png" alt="國立清華大學校徽"><div><div class="org">國立清華大學</div><h1>衛星過頂時間報表</h1></div></div>
 <table class="kv">
 <tr><td>地面站</td><td>{name}（{lat:.5}°N, {lon:.5}°E）</td><td>期間</td><td>{d0} ～ {d1}（{tz}，{days} 天）</td></tr>
 <tr><td>天線與地形</td><td colspan="3">{mask}</td></tr>
