@@ -7,6 +7,9 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
   font: 13px/1.45 "Microsoft JhengHei UI", "Noto Sans TC", system-ui, sans-serif; }
 header { height: 44px; display: flex; align-items: center; gap: 14px; padding: 0 12px;
   background: var(--panel); border-bottom: 1px solid var(--line); }
+.menuBtn { width: 32px; height: 30px; padding: 0; font-size: 18px; line-height: 1; background: none; border: 1px solid var(--line);
+  border-radius: 6px; color: var(--fg); cursor: pointer; flex: none; }
+.menuBtn:hover, body.collapsed .menuBtn { background: #1f6feb55; border-color: #1f6feb; }
 .brand { font-weight: 700; font-size: 15px; white-space: nowrap; }
 .org { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 13px; color: #d2a8ff; font-weight: 600;
   padding-right: 12px; border-right: 1px solid var(--line); }

@@ -56,10 +56,12 @@ function setAside(collapsed) {
   document.body.classList.toggle("collapsed", collapsed);
   const b = $("#btnAside");
   b.textContent = collapsed ? "▶" : "◀";
-  b.title = (collapsed ? "展開" : "收起") + "側欄（快捷鍵 \\）";
+  b.title = $("#btnMenu").title = (collapsed ? "展開" : "收起") + "側欄（快捷鍵 \\）";
   try { localStorage.setItem("b5g.asideCollapsed", collapsed ? "1" : "0"); } catch (e) {}
 }
-$("#btnAside").addEventListener("click", () => setAside(!document.body.classList.contains("collapsed")));
+const toggleAside = () => setAside(!document.body.classList.contains("collapsed"));
+$("#btnAside").addEventListener("click", toggleAside);
+$("#btnMenu").addEventListener("click", toggleAside);
 document.addEventListener("keydown", (e) => {
   if (e.key !== "\\" || e.ctrlKey || e.altKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   setAside(!document.body.classList.contains("collapsed"));
