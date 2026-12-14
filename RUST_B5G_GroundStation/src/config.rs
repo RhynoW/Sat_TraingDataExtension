@@ -26,6 +26,13 @@ pub struct Obstacle {
     pub note: String,
 }
 
+/// 單顆衛星的下行／上行頻率（MHz）
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq)]
+pub struct SatFreq {
+    pub down_mhz: f64,
+    pub up_mhz: f64,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Station {
     pub name: String,
@@ -58,9 +65,15 @@ pub struct Settings {
     /// 方位-仰角座架 keyhole 警示仰角（度）
     #[serde(default = "d_keyhole")]
     pub keyhole_el: f64,
-    /// 下行頻率（MHz，Doppler 計算用；0＝不算）
+    /// 預設下行頻率（MHz，都卜勒計算用；0＝不算）
     #[serde(default = "d_freq")]
     pub freq_mhz: f64,
+    /// 預設上行頻率（MHz，上行預補償用；0＝不算）
+    #[serde(default = "d_up")]
+    pub uplink_mhz: f64,
+    /// 個別衛星的頻率（覆蓋預設值）
+    #[serde(default)]
+    pub sat_freqs: std::collections::BTreeMap<u32, SatFreq>,
     /// 追蹤的 NORAD ID（依優先順序；排程衝突時排前面的優先）
     pub sats: Vec<u32>,
     /// TLE 選用規則：newest（各來源取曆元最新）／agi／celestrak
@@ -85,6 +98,9 @@ fn d_keyhole() -> f64 {
 }
 fn d_freq() -> f64 {
     2200.0
+}
+fn d_up() -> f64 {
+    2050.0
 }
 fn d_pref() -> String {
     "newest".into()
@@ -115,6 +131,8 @@ impl Default for Settings {
             obstacles: vec![],
             keyhole_el: d_keyhole(),
             freq_mhz: d_freq(),
+            uplink_mhz: d_up(),
+            sat_freqs: Default::default(),
             sats: DEFAULT_SATS.to_vec(),
             tle_pref: d_pref(),
             auto_agi: true,
@@ -126,6 +144,14 @@ impl Default for Settings {
 }
 
 impl Settings {
+    /// 衛星實際使用的（下行, 上行）頻率 MHz
+    pub fn freqs(&self, norad: u32) -> (f64, f64) {
+        match self.sat_freqs.get(&norad) {
+            Some(f) => (f.down_mhz, f.up_mhz),
+            None => (self.freq_mhz, self.uplink_mhz),
+        }
+    }
+
     pub fn validate(&self) -> Result<(), String> {
         let s = &self.station;
         if !(s.lat.is_finite() && (-89.9..=89.9).contains(&s.lat)) {
@@ -151,7 +177,8 @@ impl Settings {
         if !(self.keyhole_el.is_finite() && (45.0..=90.0).contains(&self.keyhole_el)) {
             return Err("keyhole 仰角須在 45～90°".into());
         }
-        if !(self.freq_mhz.is_finite() && (0.0..=100000.0).contains(&self.freq_mhz)) {
+        let fok = |f: f64| f.is_finite() && (0.0..=100000.0).contains(&f);
+        if !fok(self.freq_mhz) || !fok(self.uplink_mhz) || self.sat_freqs.values().any(|x| !fok(x.down_mhz) || !fok(x.up_mhz)) {
             return Err("頻率須在 0～100000 MHz".into());
         }
         for o in &self.obstacles {

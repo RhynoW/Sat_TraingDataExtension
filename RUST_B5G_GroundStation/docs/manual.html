@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>B5G／福衛地面站監控程式 v0.2.0 檔案結構與操作說明</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+body { font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; font-size: 10.5pt; line-height: 1.6; color: #1f2328; }
+h1 { font-size: 22pt; margin: 0 0 4mm; color: #0b3d91; }
+h2 { font-size: 15pt; color: #0b3d91; border-bottom: 2px solid #0b3d91; padding-bottom: 1mm; margin: 8mm 0 3mm; break-after: avoid; }
+h3 { font-size: 12pt; margin: 5mm 0 2mm; break-after: avoid; }
+p { margin: 1.5mm 0; }
+code, pre, .tree { font-family: Consolas, "Microsoft JhengHei", monospace; font-size: 9pt; }
+code { background: #f0f2f5; padding: 0 1mm; border-radius: 2px; }
+pre, .tree { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 3px; padding: 3mm; white-space: pre-wrap; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0; font-size: 9.5pt; break-inside: auto; }
+th, td { border: 1px solid #d0d7de; padding: 1.2mm 2mm; vertical-align: top; text-align: left; }
+th { background: #eaf0fb; }
+tr { break-inside: avoid; }
+img { max-width: 100%; border: 1px solid #d0d7de; }
+figure { margin: 3mm 0; text-align: center; break-inside: avoid; }
+figcaption { font-size: 9pt; color: #57606a; margin-top: 1mm; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+.cover .sub { font-size: 13pt; color: #57606a; }
+.cover .meta { margin-top: 15mm; font-size: 10.5pt; }
+.note { border-left: 4px solid #d29922; background: #fff8e5; padding: 2mm 3mm; margin: 3mm 0; break-inside: avoid; }
+.tip { border-left: 4px solid #2f81f7; background: #eef5ff; padding: 2mm 3mm; margin: 3mm 0; break-inside: avoid; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; }
+.pb { break-before: page; }
+ol, ul { margin: 1mm 0 1mm 0; padding-left: 6mm; }
+li { margin: 0.6mm 0; }
+.toc li { margin: 0.4mm 0; }
+.k { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>B5G／福衛系列衛星<br>地面站監控程式</h1>
+  <div class="sub">Rust 單機版 v0.2.0　檔案結構與操作說明</div>
+  <div class="meta">
+    <p>適用站址：新竹市香山區中華大學建物頂樓簡易衛星接收站</p>
+    <p>用途：TASA 規劃 2027 年發射之兩顆 B5G 衛星的基本導控，以及福衛系列衛星的過頂監控</p>
+    <p>執行環境：Windows 10／11（x64 或 ARM64），新版 Edge 或 Chrome</p>
+    <p>文件日期：2026-12-14</p>
+  </div>
+  <h3>目錄</h3>
+  <ol class="toc">
+    <li>快速開始（解壓縮後的操作）</li>
+    <li>檔案結構</li>
+    <li>畫面總覽</li>
+    <li>地面站設定與地形遮蔽</li>
+    <li>衛星清單與軌道資料</li>
+    <li>過頂預報、排程與天線指向表</li>
+    <li>都卜勒頻移預測</li>
+    <li>過頂時間報表（列印／PDF／CSV）</li>
+    <li>3D 畫面與天空圖</li>
+    <li>資料更新與離線運作</li>
+    <li>計算方法</li>
+    <li>疑難排解</li>
+    <li>重新建置（開發者）</li>
+    <li>資料出處、授權與待確認事項</li>
+  </ol>
+</section>
+
+<h2>1. 快速開始（解壓縮後的操作）</h2>
+<ol>
+  <li><b>解壓縮</b>：把 <code>RUST_B5G_GroundStation_v0.2.0.zip</code> 整個解壓縮到任一資料夾（桌面、<code>D:\</code>、隨身碟皆可，路徑可含中文或空白）。
+    <b>請保持資料夾結構不變</b>：<code>START_B5G_GroundStation.bat</code>、<code>dist\</code>、<code>data\</code> 必須在同一層。</li>
+  <li><b>啟動</b>：雙擊 <code>START_B5G_GroundStation.bat</code>。啟動檔會依電腦架構挑選 <code>dist\B5G_GroundStation-x64.exe</code> 或 <code>-arm64.exe</code>，
+    並以「啟動檔所在位置」的 <code>data\</code> 作為資料目錄——全部使用相對路徑，不需安裝、不寫登錄檔。</li>
+  <li><b>開啟畫面</b>：瀏覽器會自動開啟 <code>http://127.0.0.1:8780/</code>。若沒有自動開啟，請看黑色主控台視窗顯示的網址
+    （8780 被占用時會自動改用 8781～8799）。</li>
+  <li><b>等待第一次初始化</b>（需要網路，約 1～2 分鐘）：下載 AGI 星曆、從 CelesTrak 下載衛星 TLE、載入內政部 DTM 並計算地形遮蔽。
+    頂端「地形」標籤變綠即完成。</li>
+  <li><b>結束</b>：關閉黑色主控台視窗，或在視窗內按 <code>Ctrl+C</code>。設定與下載的資料都保存在 <code>data\</code>，下次啟動沿用。</li>
+</ol>
+<div class="note">第一次執行時 Windows SmartScreen 可能顯示「Windows 已保護您的電腦」（執行檔未經程式碼簽章）：按「其他資訊」→「仍要執行」。</div>
+
+<h3>命令列參數</h3>
+<p>可在命令提示字元中於啟動檔後面加參數，例如 <code>START_B5G_GroundStation.bat --offline --port 9000</code>：</p>
+<table>
+  <tr><th style="width:28%">參數</th><th>說明</th></tr>
+  <tr><td><code>--port 8780</code></td><td>指定連接埠（被占用時往後找 20 個）</td></tr>
+  <tr><td><code>--offline</code></td><td>不連線 AGI／CelesTrak／AWS，只用已下載的資料（隔離網路環境用）</td></tr>
+  <tr><td><code>--no-browser</code></td><td>不自動開啟瀏覽器</td></tr>
+  <tr><td><code>--data &lt;資料夾&gt;</code></td><td>改用其他資料目錄（啟動檔預設傳入同一層的 <code>data\</code>）</td></tr>
+</table>
+<p>直接執行 <code>dist\*.exe</code>（不經啟動檔）時，程式會從執行檔所在資料夾往上找第一個含 <code>data\dem</code> 的 <code>data</code> 資料夾；
+也可用環境變數 <code>B5GGS_DATA</code> 指定。</p>
+<div class="tip">程式只綁定本機 127.0.0.1，沒有帳號機制，其他電腦無法連入；不需要設定防火牆。</div>
+
+<h2 class="pb">2. 檔案結構</h2>
+<div class="tree">RUST_B5G_GroundStation\
+├─ START_B5G_GroundStation.bat   啟動檔（相對路徑；請用這個啟動）
+├─ 00_README_FIRST.txt           解壓縮後先讀（純文字精簡版）
+├─ README.md                     專案說明（開發者）
+├─ docs\
+│   ├─ B5G_GroundStation_Manual_zh-TW.pdf   本文件
+│   ├─ manual.html                本文件原稿
+│   └─ img\                       截圖
+├─ dist\                         可執行檔（網頁與 Cesium 3D 元件已內嵌）
+│   ├─ B5G_GroundStation-x64.exe     Intel／AMD 電腦
+│   ├─ B5G_GroundStation-arm64.exe   ARM 電腦（Snapdragon 等）
+│   ├─ B5G_GroundStation.bat         dist 內的啟動檔（獨立帶走 dist 時用）
+│   └─ README.md
+├─ data\                         資料目錄（執行時讀寫）
+│   ├─ dem\moi20\*.zip            內政部 20 m DTM 縣市分幅檔（不用解壓）
+│   ├─ dem\copernicus\*.tif       Copernicus GLO-30 DEM（缺的圖幅自動下載）
+│   ├─ dem\copernicus\*.none      AWS 沒有的純海面圖幅標記（以 0 m 處理）
+│   ├─ tle_cache.json            TLE 快取（CelesTrak／AGI／手動，自動更新）
+│   ├─ settings.json             設定（第一次儲存時建立）
+│   └─ agi\                       AGI DataUpdate.zip 與 meta.json（執行時下載）
+├─ src\                          Rust 原始碼
+│   ├─ main.rs      啟動、命令列參數、本機 HTTP 伺服器
+│   ├─ config.rs    設定檔、資料目錄、事件紀錄
+│   ├─ api.rs       HTTP API 與背景工作（地形重算、AGI、CelesTrak）
+│   ├─ dem.rs       內政部 DTM 與 Copernicus 讀取、圖幅自動下載
+│   ├─ horizon.rs   360° 地形遮蔽與有效遮蔽表
+│   ├─ geo.rs       SGP4、座標轉換、TWD97 TM2 投影
+│   ├─ tle.rs       TLE 解析、來源選擇、CelesTrak 下載
+│   ├─ agi.rs       AGI DataUpdate 檢查、下載、SHA-256 驗證、解析
+│   ├─ passes.rs    過頂預報、單天線排程、天線指向表、都卜勒
+│   └─ report.rs    過頂時間報表（HTML，可列印成 PDF）
+├─ web\                          前端（編譯時內嵌進執行檔）
+│   ├─ index.html, app.js, style.css
+│   └─ cesium\                    CesiumJS 1.114（含離線 Natural Earth II 底圖）
+├─ scripts\build.ps1             建置 x64／ARM64 可攜包
+├─ Cargo.toml, Cargo.lock        Rust 專案設定與相依版本
+└─ .gitignore</div>
+<div class="note">壓縮檔<b>不附</b>：<code>target\</code>（約 1.3 GB 編譯快取，重新建置會自動產生）、<code>dist\data\</code>（與 <code>data\dem</code> 重複）、
+<code>data\agi\</code>（AGI DataUpdate 僅供有授權的 STK 使用者在本機使用、不得轉發；程式第一次執行會自動下載）。
+<code>data\tle_cache.json</code> 有附（2026-12-14 下載的公開 TLE），讓沒有網路的電腦也能用 <code>--offline</code> 先行預報；時間越久誤差越大，請盡早連網更新。</div>
+
+<h2 class="pb">3. 畫面總覽</h2>
+<figure><img src="img/04_passes.png"><figcaption>圖 1　主畫面：左側四個分頁，右側 3D 地球；選取過頂後顯示指向線、選取資訊（右上）與天空圖（右下）</figcaption></figure>
+<table>
+  <tr><th style="width:22%">區域</th><th>內容</th></tr>
+  <tr><td>頂端列</td><td>站名與座標；「地形」標籤（綠＝遮蔽已算好，黃＝計算中）；「AGI」標籤（最新 AGI 發布時間，超過 3 天轉黃）；
+    下一次已排入排程的可用過頂（或「通聯中」）；本地時間與 UTC。</td></tr>
+  <tr><td>左側分頁</td><td>地面站／衛星／過頂預報／資料更新（第 4～6、8 章）。</td></tr>
+  <tr><td>3D 地球</td><td>左上：底圖切換、回到地面站、回到現在、可見範圍與遮蔽牆開關；左下：時間控制（播放、暫停、倍速）；下方：時間軸（可拖曳）。</td></tr>
+  <tr><td>側欄收合</td><td>按 3D 畫面左緣中間的 ◀ 收起左側分頁，3D 畫面改為全寬；按 ▶ 展開。也可按鍵盤 <code>\</code> 切換（在輸入框打字時不作用）。下次開啟會維持上次的狀態。</td></tr>
+  <tr><td>右上資訊框</td><td>選取衛星的方位、仰角、斜距、高度、該方位的有效遮蔽、是否可通聯、TLE 來源與齡、即時都卜勒（斜距變化率、下行接收頻率、上行發射頻率）、下一次可用過頂、指向／都卜勒表下載。</td></tr>
+  <tr><td>右下天空圖</td><td>站心極座標（中心＝天頂、外圈＝地平線），見第 7 章。</td></tr>
+</table>
+
+<h2 class="pb">4. 地面站設定與地形遮蔽</h2>
+<div class="two">
+  <figure><img src="img/02_horizon.png"><figcaption>圖 2　「地面站」分頁與地形遮蔽摘要</figcaption></figure>
+  <div>
+    <h3>4.1 欄位說明</h3>
+    <table>
+      <tr><th>欄位</th><th>說明</th></tr>
+      <tr><td>站名</td><td>顯示用</td></tr>
+      <tr><td>緯度、經度</td><td>WGS84 十進位度。可按「在 3D 地球上點選位置」後點地球（Esc 取消）</td></tr>
+      <tr><td>地面海拔</td><td>空白＝由 DEM 自動取得（建議）；有實測值時填入</td></tr>
+      <tr><td>天線離地高度</td><td>天線相位中心離地面的高度，<b>含建物高度</b></td></tr>
+      <tr><td>作業最低仰角</td><td>低於此仰角不排通聯（預設 5°）</td></tr>
+      <tr><td>大地起伏 N</td><td>橢球高＝海拔＋N；新竹約 19.5 m</td></tr>
+      <tr><td>預設下行／上行頻率</td><td>都卜勒預測用（MHz，可到 1 Hz）。預設 2200／2050 MHz；個別衛星可在「衛星」分頁另設（第 7 章）</td></tr>
+      <tr><td>keyhole 警示仰角</td><td>最大仰角超過此值的過頂標「K」（方位-仰角座架接近天頂時方位轉速過快）</td></tr>
+      <tr><td>顯示時區</td><td>畫面與 CSV 的時間（預設 UTC+8）</td></tr>
+      <tr><td>套用 DEM 地形遮蔽</td><td>取消勾選則只用作業最低仰角與近場遮蔽</td></tr>
+      <tr><td>近場遮蔽</td><td>屋頂設備、樹、建物：方位區間（可跨 0°，如 350→10）內仰角至少要高於設定值</td></tr>
+    </table>
+    <p>按「<b>儲存並重算</b>」後，位置或高度有變更時自動重算地形遮蔽（同一地點約 0.1 秒；移動超過 25 km 需重新載入 DTM，約 2 秒），
+    過頂預報也會跟著更新。</p>
+  </div>
+</div>
+<h3>4.2 地形遮蔽表</h3>
+<p>分頁下方以每 30° 方位列出最大遮蔽仰角、所在方位、距離、地物海拔與資料來源；上方說明取樣來源比例（內政部／Copernicus／海面）。</p>
+<p><b>中華大學站址的初步結果</b>（天線離地 20 m 的假設）：最大地形遮蔽 4.46°（方位 158°，31 km，苗栗泰安一帶高山）；
+方位 143° 約 4.1°（雪山山脈）；西側臺灣海峽 0.3° 以下。遠方地形都低於 5° 作業仰角。</p>
+<div class="note"><b>近場障礙物才是關鍵</b>：天線離地 10 m 時，北側約 100 m 的校內地形就升到 6.4°。內政部 DTM 是「地形」模型，<b>不含建物與樹木</b>，
+架設前請在屋頂用指北針與傾角儀（或手機 App）沿 360° 量測遮蔽仰角，填入「近場遮蔽」。</div>
+<figure><img src="img/05_fence.png" style="max-height:95mm"><figcaption>圖 3　3D 遮蔽牆：半徑 5 km，牆頂高度＝從天線看出去的有效遮蔽仰角（未誇大）</figcaption></figure>
+
+<h2 class="pb">5. 衛星清單與軌道資料</h2>
+<div class="two">
+  <figure><img src="img/03_sats.png"><figcaption>圖 4　「衛星」分頁</figcaption></figure>
+  <div>
+    <h3>5.1 新增衛星（自動下載 TLE）</h3>
+    <p>在上方輸入 NORAD 編號（可一次多個，以逗號或空白分隔）→「新增並下載」。程式立即向 CelesTrak 下載 TLE，並從 AGI 星曆中找同一顆衛星。
+    查不到時名稱下方會顯示原因（未發射、已衰退或尚未公開）。</p>
+    <p>預設追蹤：福衛五號（42920）、福衛七號 1～6（44343、44349、44350、44351、44353、44358）、福衛七號 R 獵風者（58017）、福衛八號 A（66666）。</p>
+    <h3>5.2 TLE 來源與選用規則</h3>
+    <table>
+      <tr><th>來源</th><th>更新方式</th></tr>
+      <tr><td>CelesTrak</td><td>新增時立即下載；之後每顆每 2 小時自動更新（遵守 CelesTrak 的頻率要求）；「重新下載 CelesTrak」強制更新，每顆至少間隔 60 秒</td></tr>
+      <tr><td>AGI</td><td>啟動時與每 6 小時檢查 AGI STK DataUpdate；有新版才下載並驗證 SHA-256</td></tr>
+      <tr><td>手動</td><td>自行貼上的 TLE，<b>一律優先</b></td></tr>
+    </table>
+    <p>「TLE 選用規則」：曆元較新者（預設）／CelesTrak 優先／AGI 優先。表格「齡」欄為 TLE 曆元距今天數：綠 ≤3 天、黃 3～7 天、紅 &gt;7 天。</p>
+  </div>
+</div>
+<h3>5.3 B5G 衛星（發射前）</h3>
+<p>展開「手動輸入 TLE」，填名稱（例如 B5G-1）並貼上兩行 TLE（第 1、2 行的 NORAD 欄位需一致，檢查碼錯誤會自動修正）→「加入」。
+可用 TASA 提供的設計軌道或初始軌道產生 TLE；發射並取得正式 NORAD 編號後，新增正式編號，再按該列的「M✕」移除手動 TLE。</p>
+<h3>5.4 排程優先序</h3>
+<p>清單順序即排程優先序（越上面越優先）。用 ▲▼ 調整；✕ 移除追蹤；✎ 設定該衛星頻率（第 7 章）。點任一列會在 3D 中飛到該衛星並選取。</p>
+
+<h2 class="pb">6. 過頂預報、排程與天線指向表</h2>
+<ol>
+  <li>「過頂預報」分頁選天數（1、3、7、14）→「計算」。地面站或衛星清單變更後會自動重算。</li>
+  <li>表格每列一次過頂：AOS／LOS（扣除遮蔽後的可用起訖）、最大仰角、可用時間（滑鼠移上可看損失時間）、最大都卜勒、排程狀態。</li>
+  <li>點任一列：3D 時間跳到該次 AOS 前 60 秒並以 10 倍速播放，天空圖畫出軌跡，左下出現都卜勒曲線，右上資訊框出現「下載指向／都卜勒表（1 s）」。</li>
+  <li>「下載 CSV」匯出整份預報（UTF-8，Excel 可直接開啟）；要指定日期、衛星或篩選條件，請用表格下方的報表區（第 8 章）。</li>
+</ol>
+<table>
+  <tr><th style="width:20%">欄位／標記</th><th>意義</th></tr>
+  <tr><td>可用</td><td>仰角 ≥ 有效遮蔽（作業最低仰角、地形、近場取最大）的時間。被地形切成數段時標「n 段」</td></tr>
+  <tr><td>損失（可用欄提示）</td><td>幾何過頂（仰角 ≥ 0°）時長 − 可用時長</td></tr>
+  <tr><td>都卜勒</td><td>可用時段內下行都卜勒頻移的最大絕對值（kHz）；滑鼠移上可看下行頻率與最大頻移變化率</td></tr>
+  <tr><td>排入</td><td>單天線排程已指派</td></tr>
+  <tr><td>衝突</td><td>與優先序較高的衛星重疊（滑鼠移上可看對象）；兩次接觸之間保留 60 秒轉台回轉</td></tr>
+  <tr><td>部分</td><td>多段中只有部分排入</td></tr>
+  <tr><td>不可用</td><td>有幾何過頂但全程低於有效遮蔽（取消「只列可用」才顯示）</td></tr>
+  <tr><td>K</td><td>最大仰角超過 keyhole 警示仰角</td></tr>
+</table>
+<h3>天線指向／都卜勒表（CSV）</h3>
+<p>選取過頂後，按右上資訊框的「下載指向／都卜勒表（1 s）」。每秒一列，欄位如下，可作為轉台 program track 與收發機頻率補償的輸入。</p>
+<table>
+  <tr><th style="width:26%">欄位</th><th>說明</th></tr>
+  <tr><td>UTC</td><td>時刻（毫秒）</td></tr>
+  <tr><td>方位°、仰角°、斜距 km</td><td>從天線相位中心看衛星</td></tr>
+  <tr><td>斜距變化率 km/s</td><td>ṙ，正＝遠離、負＝接近</td></tr>
+  <tr><td>下行都卜勒 Hz／下行接收頻率 MHz</td><td>地面接收機應調到的頻率＝下行頻率＋都卜勒</td></tr>
+  <tr><td>上行預補償 Hz／上行發射頻率 MHz</td><td>地面發射機應送出的頻率，讓衛星收到的剛好是標稱上行頻率</td></tr>
+  <tr><td>頻移變化率 Hz/s</td><td>下行頻移每秒的變化，用於確認接收機鎖相迴路能否追上</td></tr>
+  <tr><td>可見</td><td>1＝高於有效遮蔽、0＝被遮蔽或低於作業仰角</td></tr>
+</table>
+<div class="two">
+  <figure><img src="img/08_selinfo.png"><figcaption>圖 5　選取資訊框</figcaption></figure>
+  <figure><img src="img/06_sky.png"><figcaption>圖 6　天空圖</figcaption></figure>
+</div>
+
+<h2 class="pb">7. 都卜勒頻移預測</h2>
+<p>衛星相對地面站移動時，收到的頻率會偏移。低軌衛星（約 550～720 km）在 S 頻段 2.2 GHz 的偏移可達 ±50 kHz，
+在頭頂附近每秒變化數百 Hz，所以地面站要預先知道偏移量，接收機才能鎖住訊號，發射機才能讓衛星收到正確頻率。</p>
+<h3>7.1 頻率設定</h3>
+<ul>
+  <li><b>預設頻率</b>：「地面站」分頁的「預設下行頻率」與「預設上行頻率」（MHz），適用於所有沒有個別設定的衛星。</li>
+  <li><b>個別衛星</b>：「衛星」分頁按該列的 ✎，輸入「下行,上行」（例：<code>2245.5,2067.25</code>）。留空按確定即改回預設。
+    頻率欄顯示「下行／上行」，<b>粗體</b>表示個別設定。</li>
+  <li>B5G 兩顆衛星的實際 TT&amp;C 頻率尚未公布，取得後請依此設定。</li>
+</ul>
+<div class="note"><b>注意：程式沒有內建任何福衛衛星的實際頻率。</b>預設 2200／2050 MHz 只是 S 頻段 TT&amp;C 的代表值，用來示範計算。
+頻移與頻率成正比，所以曲線形狀與時間點仍然正確，但收發機要設定的絕對頻率，必須換成正式數值。
+正式頻率請向 TASA 索取 TT&amp;C 介面文件（ICD）；ITU 頻率登記或 SatNOGS 等觀測資料只能作為參考。</div>
+<figure><img src="img/11_satfreq.png" style="max-height:80mm"><figcaption>圖 7　「衛星」分頁的頻率欄（FORMOSAT-5 已個別設定 2245.5／2067.25 MHz）</figcaption></figure>
+<h3 class="pb">7.2 畫面上的都卜勒資訊</h3>
+<figure><img src="img/09_doppler.png"><figcaption>圖 8　選取過頂後：左下都卜勒曲線、右上即時頻率、過頂表格的都卜勒欄</figcaption></figure>
+<table>
+  <tr><th style="width:22%">位置</th><th>內容</th></tr>
+  <tr><td>過頂表格「都卜勒」欄</td><td>該次可用時段內下行頻移的最大值（±kHz）</td></tr>
+  <tr><td>左下都卜勒曲線</td><td>點選過頂後出現。實線＝下行接收頻移（綠＝可用時段、灰＝被遮蔽或低於作業仰角）；紫色虛線＝上行預補償；
+    橘色直線＝3D 目前時刻。下方文字列出頻移範圍、最大變化率與目前數值。按 ✕ 關閉</td></tr>
+  <tr><td>右上資訊框</td><td>隨 3D 時間即時更新：斜距變化率（接近／遠離）、下行都卜勒與接收頻率、上行預補償與發射頻率</td></tr>
+  <tr><td>指向／都卜勒表</td><td>每秒一列的 CSV（見第 6 章）</td></tr>
+</table>
+<h3>7.3 如何解讀</h3>
+<ul>
+  <li>衛星<b>接近</b>時（AOS 到 TCA）下行頻率<b>偏高</b>、上行要<b>調低</b>；<b>遠離</b>時相反。TCA（最接近時刻）附近頻移通過 0。</li>
+  <li>最大仰角越高，頻移在 TCA 附近變化越快（頭頂過頂可達 600 Hz/s 以上）；低仰角過頂變化較緩，但頻移幅度接近最大。</li>
+  <li>精度取決於 TLE：SGP4 的速度誤差約每天數 m/s，相當於 2.2 GHz 下數十 Hz；TLE 齡超過 3 天時建議先更新。</li>
+</ul>
+
+<h2 class="pb">8. 過頂時間報表（列印／PDF／CSV）</h2>
+<p>報表把指定期間、指定衛星的過頂時間整理成可列印的 A4 橫式表格，用於排班、通聯規劃與留存紀錄。</p>
+<h3>8.1 產生報表</h3>
+<ol>
+  <li>「過頂預報」分頁捲到表格下方的「過頂時間報表」區。</li>
+  <li>設定條件：
+    <ul>
+      <li><b>起始日期</b>：預設今天，從該日 00:00（顯示時區）起算</li>
+      <li><b>天數</b>：1、3、7、14</li>
+      <li><b>衛星 NORAD</b>：空白＝全部追蹤衛星；多顆用逗號分隔</li>
+      <li><b>最大仰角 ≥</b>：只列最大仰角高於此值的過頂（空白＝不限）</li>
+      <li><b>只列可用</b>（預設勾選）、<b>只列排入排程</b></li>
+    </ul></li>
+  <li>按「<b>產生報表</b>」：新分頁開啟報表。按左上「列印／存成 PDF」，印表機選「另存為 PDF」、版面「橫向」即可存成 PDF。</li>
+  <li>「下載報表 CSV」或報表內的「下載 CSV」：以相同條件匯出 CSV。</li>
+</ol>
+<figure><img src="img/10_report.png"><figcaption>圖 9　過頂時間報表（FORMOSAT-5 與 FORMOSAT-8A，7 天）</figcaption></figure>
+<h3 class="pb">8.2 報表內容</h3>
+<table>
+  <tr><th style="width:22%">區塊</th><th>內容</th></tr>
+  <tr><td>表頭</td><td>地面站名稱與座標、期間與時區、地面與天線海拔、最大地形遮蔽、可用判定方式、近場遮蔽、篩選條件、產生時間</td></tr>
+  <tr><td>總計</td><td>過頂次數、可用次數、排入排程次數、排程通聯時間合計</td></tr>
+  <tr><td>一、各衛星統計</td><td>優先序、過頂／可用／排入次數、可用時間、排程時間、每日平均可用分鐘、最高仰角、下行／上行頻率、最大都卜勒、TLE 來源與曆元齡</td></tr>
+  <tr><td>二、過頂明細</td><td>依日期分組；每次過頂的 AOS、TCA、LOS（含方位）、最大仰角、可用時間、損失時間、最大都卜勒、頻移變化率、排程狀態（衝突時列出對象）、
+    備註（keyhole、地形切段、TLE 外推超過 3 天）</td></tr>
+  <tr><td>三、說明</td><td>名詞與計算方法</td></tr>
+</table>
+<div class="note">排程衝突是在<b>全部追蹤衛星</b>之間判定的。報表只列部分衛星時，仍可能看到與未列出衛星的衝突（例：「衝突：FORMOSAT 7-2」），
+表示天線該時段已分配給優先序較高的衛星。</div>
+<h3>8.3 報表 CSV 欄位</h3>
+<p>NORAD、名稱、TLE 來源、優先序、幾何 AOS／LOS／TCA、最大仰角、TCA 方位、可用 AOS／LOS 與方位、可用秒、損失秒、排入排程、衝突對象、keyhole、
+下行 MHz、最大都卜勒 kHz、最大頻移變化率 Hz/s、TLE 外推天數（TCA − 曆元，負值表示過頂在曆元之前）。被地形切成數段的過頂每段一列。</p>
+<h3>8.4 以網址直接產生</h3>
+<p>報表也可直接用瀏覽器開啟，方便建書籤或排程列印：</p>
+<pre>http://127.0.0.1:8780/report?date=2026-12-15&amp;days=7&amp;sats=42920,66666&amp;sched=1
+http://127.0.0.1:8780/api/passes.csv?date=2026-12-15&amp;days=7&amp;min_el=30</pre>
+<p>參數：<code>date</code>（起始日）、<code>days</code>（1～14）、<code>sats</code>、<code>usable</code>（報表預設 1；<code>usable=0</code> 含不可用）、<code>sched=1</code>、<code>min_el</code>。</p>
+
+<h2 class="pb">9. 3D 畫面與天空圖</h2>
+<table>
+  <tr><th style="width:22%">元素</th><th>說明</th></tr>
+  <tr><td>衛星點</td><td>綠＝可通聯（仰角高於有效遮蔽）、橘＝在地平線上但被遮蔽、其他顏色＝在地平線下；軌跡為前後 50 分鐘</td></tr>
+  <tr><td>黃點</td><td>地面站</td></tr>
+  <tr><td>青色實線圈</td><td>可見範圍：選取衛星的高度下（未選取時 550 km），衛星星下點在此圈內才高於有效遮蔽</td></tr>
+  <tr><td>灰色虛線圈</td><td>0° 幾何地平線的可見範圍（比較遮蔽造成的縮減）</td></tr>
+  <tr><td>橘色牆</td><td>遮蔽牆（第 4 章）</td></tr>
+  <tr><td>綠色線</td><td>選取的衛星可通聯時，地面站到衛星的指向線</td></tr>
+  <tr><td>天空圖</td><td>灰色區＝有效遮蔽；橘線＝地形＋近場遮蔽；點＝此刻在地平線上的衛星（綠可通聯、黃被遮蔽）；
+    選取過頂的軌跡（綠＝可通聯段、黃＝被遮蔽段）；同心圓為 0°、30°、60° 仰角</td></tr>
+</table>
+<p>操作：左鍵拖曳旋轉、右鍵拖曳或滾輪縮放、中鍵拖曳傾斜；點衛星即選取。左上「底圖」可切換離線 Natural Earth（預設，不需網路）、
+Esri 衛星影像或 OpenStreetMap（需網路）。「回到現在」把時間拉回目前並恢復 1 倍速。</p>
+
+<h2 class="pb">10. 資料更新與離線運作</h2>
+<div class="two">
+  <figure><img src="img/07_data.png"><figcaption>圖 10　「資料更新」分頁</figcaption></figure>
+  <div>
+    <p>「資料更新」分頁顯示：AGI 發布時間、下載時間、大小與 TLE 筆數、SHA-256 是否與 AGI 公布值相符；DEM 載入狀況；最近 200 筆事件紀錄。</p>
+    <h3>自動更新</h3>
+    <ul>
+      <li>AGI：啟動時與每 6 小時（「衛星」分頁可關閉）</li>
+      <li>CelesTrak：每 10 分鐘檢查，各衛星滿 2 小時才重抓（可關閉）</li>
+      <li>Copernicus：地面站周圍 150 km 缺的圖幅在重算地形時自動下載</li>
+    </ul>
+    <h3>離線使用</h3>
+    <p>用 <code>--offline</code> 啟動即不連任何網站，使用 <code>data\</code> 中已有的 TLE、AGI 與 DEM。
+    隔離網路的電腦可先在有網路的電腦執行一次，再把整個資料夾（含 <code>data\</code>）複製過去。</p>
+    <h3>地面站移到其他縣市</h3>
+    <p>到政府資料開放平臺資料集 <b>175239</b>（全臺灣 20 公尺網格數值地形模型 DTM 資料）下載該縣市「分幅_○○20MDEM」zip，
+    放進 <code>data\dem\moi20\</code>（不用解壓）後重新啟動。沒有內政部資料的地方自動使用 Copernicus。</p>
+    <div class="note">內政部 2025 年上架的 DTM 為各縣市「局部地區更新」資料，高山區有缺漏；程式取樣時四個格點都有值才用內政部資料，否則改用 Copernicus。
+    中華大學站址的取樣中約 40% 來自內政部、50% 來自 Copernicus、10% 為海面。</div>
+  </div>
+</div>
+
+<h2 class="pb">11. 計算方法</h2>
+<table>
+  <tr><th style="width:20%">項目</th><th>方法</th></tr>
+  <tr><td>地形遮蔽</td><td>每 1° 方位用 4 條子射線（±0.125°、±0.375°）取最大值；取樣到 150 km（5 km 內每 20 m、30 km 內每 40 m、之後每 100 m）；
+    遮蔽角 = atan((h − h₀ − d²/(2kR)) / d)，k = 4/3（標準大氣折射等效地球半徑），h₀ = 地面海拔 + 天線離地高度</td></tr>
+  <tr><td>有效遮蔽</td><td>max(作業最低仰角, 地形遮蔽, 近場遮蔽)，以 1° 方位格查表</td></tr>
+  <tr><td>DEM</td><td>內政部 DTM（TWD97 TM2、TWVD2001，20 m 格點雙線性內插）優先；Copernicus GLO-30 DSM（EGM2008）補缺；都沒有視為 0 m</td></tr>
+  <tr><td>軌道</td><td>SGP4（TLE）；TEME→ECEF 以 GMST 旋轉，不含極移（指向誤差遠小於 0.01°）；站心以 WGS84 橢球計算</td></tr>
+  <tr><td>過頂</td><td>20 秒粗掃找仰角 0° 穿越，二分法細化至 0.1 秒；幾何過頂內再以 2 秒掃描找有效遮蔽穿越；黃金分割求最大仰角</td></tr>
+  <tr><td>排程</td><td>單一天線；依優先序（同優先序依時間）貪婪指派，與已指派接觸需間隔 60 秒</td></tr>
+  <tr><td>都卜勒</td><td>一階近似，ṙ 由 SGP4 速度（ECEF，含地球自轉）投影到視線方向。下行接收偏移 Δf = −ṙ/c × f<sub>down</sub>；
+    上行預補償 f<sub>tx</sub> = f<sub>up</sub> / (1 − ṙ/c)；頻移變化率以 ±0.5 秒差分計算。相對論與大氣折射效應小於 1 Hz，不計</td></tr>
+</table>
+<p>驗證：地形遮蔽與獨立的 Python 實作一致（4.46°@158° 對 4.45°@158°）；TWD97 TM2 投影與 pyproj 相差 2 m 內；10 項單元測試通過（含都卜勒正負號、上行預補償與報表格式）。</p>
+
+<h2>12. 疑難排解</h2>
+<table>
+  <tr><th style="width:32%">症狀</th><th>處理</th></tr>
+  <tr><td>雙擊啟動檔後出現「not found」</td><td>啟動檔與 <code>dist\</code> 不在同一層；請完整解壓縮，不要只拉出啟動檔</td></tr>
+  <tr><td>Windows 顯示「已保護您的電腦」</td><td>按「其他資訊」→「仍要執行」</td></tr>
+  <tr><td>瀏覽器沒有自動開啟</td><td>手動開主控台視窗顯示的網址（如 <code>http://127.0.0.1:8780/</code>）</td></tr>
+  <tr><td>「連接埠 … 都被占用」</td><td>加 <code>--port 9000</code> 等其他連接埠</td></tr>
+  <tr><td>地球是黑的或空白</td><td>瀏覽器需支援 WebGL；改用新版 Edge／Chrome，或更新顯示卡驅動</td></tr>
+  <tr><td>「地形」一直是黃色</td><td>第一次需要下載 Copernicus 圖幅；離線時請確認 <code>data\dem\</code> 有資料，或看「資料更新」的事件紀錄</td></tr>
+  <tr><td>過頂預報顯示「地形遮蔽尚未算完」</td><td>等「地形」標籤變綠後再按「計算」</td></tr>
+  <tr><td>衛星名稱下方顯示 CelesTrak 錯誤</td><td>網路或 CelesTrak 暫時無法連線；程式會自動再試，也可改用 AGI 來源</td></tr>
+  <tr><td>AGI 檢查失敗</td><td>確認可連到 <code>stk13-00-duu.agi.com</code>；「資料更新」分頁有失敗原因</td></tr>
+  <tr><td>設定改壞了</td><td>結束程式，刪除 <code>data\settings.json</code> 後重新啟動即恢復預設</td></tr>
+</table>
+
+<h2>13. 重新建置（開發者）</h2>
+<p>需要 Rust stable、Visual Studio 2022 Build Tools；在 ARM64 電腦上另需 LLVM clang（<code>C:\Program Files\LLVM\bin</code>，建置腳本會自動加入 PATH）。</p>
+<pre>pwsh -File scripts\build.ps1         # 建置 x64 與 ARM64，輸出到 dist\（含 DEM）
+pwsh -File scripts\build.ps1 -NoDem  # 不複製 DEM
+cargo test --release                  # 單元測試</pre>
+<p>網頁（<code>web\</code>）在編譯時內嵌進執行檔，修改後需重新建置。</p>
+
+<h2>14. 資料出處、授權與待確認事項</h2>
+<ul>
+  <li>內政部 20 公尺網格數值地形模型 DTM（政府資料開放授權條款－第 1 版）</li>
+  <li>Copernicus GLO-30 DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</li>
+  <li>CelesTrak GP 資料（T.S. Kelso）</li>
+  <li>AGI STK DataUpdate：給有授權的 STK 使用者；本程式只在本機使用、不轉發，壓縮檔亦不附</li>
+  <li>CesiumJS（Apache 2.0）、Natural Earth II、OpenStreetMap contributors、Esri World Imagery</li>
+</ul>
+<h3>待確認事項</h3>
+<ul>
+  <li>屋頂確切位置與天線離地高度（目前假設 20 m；站址取 OpenStreetMap「中華大學」24.7600°N、120.9534°E）</li>
+  <li>屋頂近場遮蔽實測值</li>
+  <li>B5G 兩顆衛星的設計軌道與 TT&amp;C 頻段（預設下行 2200 MHz、上行 2050 MHz）</li>
+  <li>大地起伏（預設 19.5 m，可依實測修改）</li>
+</ul>
+</body>
+</html>

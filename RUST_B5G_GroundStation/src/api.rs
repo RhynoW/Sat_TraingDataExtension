@@ -135,7 +135,10 @@ impl AppState {
             .filter_map(|(prio, id)| {
                 let e = c.get(id)?;
                 let (r, src) = tle::choose(e, &s.tle_pref)?;
+                let (down_mhz, up_mhz) = s.freqs(*id);
                 Some(SatJob {
+                    down_mhz,
+                    up_mhz,
                     norad: *id,
                     name: if e.name.is_empty() { r.name.clone() } else { e.name.clone() },
                     src,
@@ -331,6 +334,7 @@ pub fn router(st: Arc<AppState>) -> Router {
         .route("/api/passes.csv", get(api_passes_csv))
         .route("/api/track", get(api_track))
         .route("/api/track.csv", get(api_track_csv))
+        .route("/report", get(api_report))
         .route("/api/orbits", get(api_orbits))
         .route("/api/now", get(api_now))
         .fallback(static_file)
@@ -445,7 +449,9 @@ fn sat_rows(st: &AppState) -> Vec<Value> {
                 Some(json!({"az": (l.az*10.0).round()/10.0, "el": (l.el*10.0).round()/10.0, "range_km": l.range_km.round(),
                             "visible": l.el >= eff.at(l.az), "alt_km": llh[2].round()}))
             });
+            let (fd, fu) = s.freqs(*id);
             json!({
+                "down_mhz": fd, "up_mhz": fu, "freq_custom": s.sat_freqs.contains_key(id),
                 "prio": i, "norad": id,
                 "name": if e.name.is_empty() { ch.map(|x| x.0.name.clone()).unwrap_or_default() } else { e.name.clone() },
                 "src": ch.map(|x| x.1), "epoch": ch.map(|x| x.0.epoch.clone()),
@@ -600,7 +606,10 @@ async fn compute_passes(st: &Arc<AppState>, q: &HashMap<String, String>) -> Resu
         return Err(jerr(StatusCode::SERVICE_UNAVAILABLE, "地形遮蔽尚未算完（需要地面海拔），請稍候"));
     };
     let days = q_f(q, "days", 3.0, 0.05, 14.0);
-    let t0 = q_t(q, "start").unwrap_or_else(Utc::now);
+    // date=YYYY-MM-DD：以顯示時區該日 00:00 起算
+    let tz = st.settings.read().tz_hours;
+    let by_date = q.get("date").and_then(|d| chrono::NaiveDate::parse_from_str(d, "%Y-%m-%d").ok()).and_then(|d| d.and_hms_opt(0, 0, 0)).and_then(|n| n.and_local_timezone(tz_offset(tz)).single()).map(|t| t.with_timezone(&Utc));
+    let t0 = by_date.or_else(|| q_t(q, "start")).unwrap_or_else(Utc::now);
     let eff = st.eff();
     let jobs = st.jobs();
     let keyhole = st.settings.read().keyhole_el;
@@ -624,39 +633,48 @@ fn csv_resp(body: String, name: &str) -> Response {
     r
 }
 
+/// 報表與 CSV 共用的篩選：sats=逗號分隔 NORAD、usable=1 只列可用、sched=1 只列排入排程、min_el=最大仰角下限
+pub fn filter_passes(q: &HashMap<String, String>, v: Vec<passes::Pass>) -> Vec<passes::Pass> {
+    let ids: Vec<u32> = q.get("sats").map(|s| s.split(',').filter_map(|x| x.trim().parse().ok()).collect()).unwrap_or_default();
+    let usable = q.get("usable").is_some_and(|x| x == "1");
+    let sched = q.get("sched").is_some_and(|x| x == "1");
+    let min_el = q_f(q, "min_el", -90.0, -90.0, 90.0);
+    v.into_iter()
+        .filter(|p| ids.is_empty() || ids.contains(&p.norad))
+        .filter(|p| !usable || !p.segs.is_empty())
+        .filter(|p| !sched || p.segs.iter().any(|s| s.scheduled))
+        .filter(|p| p.max_el >= min_el)
+        .collect()
+}
+
+pub fn tz_offset(tz: f64) -> chrono::FixedOffset {
+    chrono::FixedOffset::east_opt((tz * 3600.0).round() as i32).unwrap_or(chrono::FixedOffset::east_opt(0).unwrap())
+}
+
 async fn api_passes_csv(State(st): St, Query(q): Query<HashMap<String, String>>) -> Response {
     let tz = st.settings.read().tz_hours;
-    let off = chrono::FixedOffset::east_opt((tz * 3600.0) as i32).unwrap_or(chrono::FixedOffset::east_opt(0).unwrap());
+    let off = tz_offset(tz);
     match compute_passes(&st, &q).await {
         Ok((_, _, v)) => {
+            let v = filter_passes(&q, v);
             let f = |t: &DateTime<Utc>| t.with_timezone(&off).format("%Y-%m-%d %H:%M:%S").to_string();
-            let mut s = format!("NORAD,名稱,TLE來源,優先序,幾何AOS(UTC{tz:+}),幾何LOS,TCA,最大仰角°,TCA方位°,可用AOS,可用LOS,AOS方位°,LOS方位°,可用秒,損失秒,排入排程,衝突對象,keyhole,TLE齡(天)\n");
+            let mut s = format!("NORAD,名稱,TLE來源,優先序,幾何AOS(UTC{tz:+}),幾何LOS,TCA,最大仰角°,TCA方位°,可用AOS,可用LOS,AOS方位°,LOS方位°,可用秒,損失秒,排入排程,衝突對象,keyhole,下行MHz,最大都卜勒kHz,最大頻移變化率Hz/s,TLE外推天數(TCA−曆元)\n");
             for p in &v {
+                let tail = |sch: &str, conf: &str| format!("{},{},{},{},{},{},{}", sch, conf, if p.keyhole { "是" } else { "" }, p.down_mhz, p.dop_max_khz, p.dop_rate_max, p.tle_age_d);
+                let head = format!("{},{},{},{},{},{},{},{},{}", p.norad, p.name.replace(',', " "), p.src, p.prio + 1, f(&p.geo_aos), f(&p.geo_los), f(&p.tca), p.max_el, p.tca_az);
                 if p.segs.is_empty() {
-                    s += &format!("{},{},{},{},{},{},{},{},{},,,,,0,{},否,,{},{}\n", p.norad, p.name.replace(',', " "), p.src, p.prio, f(&p.geo_aos), f(&p.geo_los), f(&p.tca), p.max_el, p.tca_az, p.lost_s, if p.keyhole { "是" } else { "" }, p.tle_age_d);
+                    s += &format!("{head},,,,,0,{},{}\n", p.lost_s, tail("不可用", ""));
                 }
                 for g in &p.segs {
                     s += &format!(
-                        "{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}\n",
-                        p.norad,
-                        p.name.replace(',', " "),
-                        p.src,
-                        p.prio,
-                        f(&p.geo_aos),
-                        f(&p.geo_los),
-                        f(&p.tca),
-                        p.max_el,
-                        p.tca_az,
+                        "{head},{},{},{},{},{},{},{}\n",
                         f(&g.aos),
                         f(&g.los),
                         g.aos_az,
                         g.los_az,
                         g.dur_s,
                         p.lost_s,
-                        if g.scheduled { "是" } else { "否" },
-                        g.conflict.clone().unwrap_or_default().replace(',', " "),
-                        if p.keyhole { "是" } else { "" },
-                        p.tle_age_d
+                        tail(if g.scheduled { "是" } else { "否" }, &g.conflict.clone().unwrap_or_default().replace(',', " "))
                     );
                 }
             }
@@ -666,7 +684,7 @@ async fn api_passes_csv(State(st): St, Query(q): Query<HashMap<String, String>>)
     }
 }
 
-async fn track_rows(st: &Arc<AppState>, q: &HashMap<String, String>) -> Result<(String, Vec<passes::TrackRow>), Response> {
+async fn track_rows(st: &Arc<AppState>, q: &HashMap<String, String>) -> Result<(SatJob, Vec<passes::TrackRow>), Response> {
     let norad: u32 = q.get("norad").and_then(|v| v.parse().ok()).ok_or_else(|| jerr(StatusCode::BAD_REQUEST, "缺 norad"))?;
     let (Some(a), Some(b)) = (q_t(q, "aos"), q_t(q, "los")) else {
         return Err(jerr(StatusCode::BAD_REQUEST, "缺 aos／los（RFC3339）"));
@@ -678,26 +696,52 @@ async fn track_rows(st: &Arc<AppState>, q: &HashMap<String, String>) -> Result<(
     let obs = st.observer().ok_or_else(|| jerr(StatusCode::SERVICE_UNAVAILABLE, "地形遮蔽尚未算完"))?;
     let job = st.jobs().into_iter().find(|j| j.norad == norad).ok_or_else(|| jerr(StatusCode::NOT_FOUND, "此 NORAD 沒有可用 TLE"))?;
     let eff = st.eff();
-    let f = st.settings.read().freq_mhz;
-    Ok((job.name.clone(), passes::track(&job.prop, &obs, &eff, a, b, step, f)))
+    let rows = passes::track(&job.prop, &obs, &eff, a, b, step, job.down_mhz, job.up_mhz);
+    Ok((job, rows))
 }
 
 async fn api_track(State(st): St, Query(q): Query<HashMap<String, String>>) -> Response {
     match track_rows(&st, &q).await {
-        Ok((name, rows)) => Json(json!({"name": name, "rows": rows})).into_response(),
+        Ok((job, rows)) => {
+            let vis: Vec<&passes::TrackRow> = rows.iter().filter(|r| r.visible).collect();
+            let mx = |f: &dyn Fn(&passes::TrackRow) -> f64| vis.iter().map(|r| f(r)).fold(f64::NAN, f64::max);
+            let mn = |f: &dyn Fn(&passes::TrackRow) -> f64| vis.iter().map(|r| f(r)).fold(f64::NAN, f64::min);
+            let summary = json!({
+                "down_mhz": job.down_mhz, "up_mhz": job.up_mhz,
+                "down_max_hz": mx(&|r| r.doppler_hz), "down_min_hz": mn(&|r| r.doppler_hz),
+                "up_max_hz": mx(&|r| r.up_offset_hz), "up_min_hz": mn(&|r| r.up_offset_hz),
+                "rate_max_hz_s": mx(&|r| r.dop_rate_hz_s.abs()),
+            });
+            Json(json!({"name": job.name, "norad": job.norad, "summary": summary, "rows": rows})).into_response()
+        }
         Err(r) => r,
     }
 }
 
 async fn api_track_csv(State(st): St, Query(q): Query<HashMap<String, String>>) -> Response {
-    let f = st.settings.read().freq_mhz;
     match track_rows(&st, &q).await {
-        Ok((name, rows)) => {
-            let mut s = format!("# {name}  下行頻率 {f} MHz\nUTC,方位°,仰角°,斜距km,斜距變化率km/s,Doppler Hz,可見\n");
+        Ok((job, rows)) => {
+            let mut s = format!(
+                "# {} (NORAD {})  下行 {} MHz／上行 {} MHz；都卜勒一階近似：下行接收＝f_down×(1−ṙ/c)，上行發射＝f_up/(1−ṙ/c)\nUTC,方位°,仰角°,斜距km,斜距變化率km/s,下行都卜勒Hz,下行接收頻率MHz,上行預補償Hz,上行發射頻率MHz,頻移變化率Hz/s,可見\n",
+                job.name, job.norad, job.down_mhz, job.up_mhz
+            );
             for r in rows {
-                s += &format!("{},{},{},{},{},{},{}\n", r.t.format("%Y-%m-%dT%H:%M:%S%.3fZ"), r.az, r.el, r.range_km, r.rate_km_s, r.doppler_hz, if r.visible { 1 } else { 0 });
+                s += &format!(
+                    "{},{},{},{},{},{},{:.6},{},{:.6},{},{}\n",
+                    r.t.format("%Y-%m-%dT%H:%M:%S%.3fZ"),
+                    r.az,
+                    r.el,
+                    r.range_km,
+                    r.rate_km_s,
+                    r.doppler_hz,
+                    job.down_mhz + r.doppler_hz / 1e6,
+                    r.up_offset_hz,
+                    job.up_mhz + r.up_offset_hz / 1e6,
+                    r.dop_rate_hz_s,
+                    if r.visible { 1 } else { 0 }
+                );
             }
-            csv_resp(s, &format!("track_{}.csv", q.get("norad").cloned().unwrap_or_default()))
+            csv_resp(s, &format!("track_{}.csv", job.norad))
         }
         Err(r) => r,
     }
@@ -733,6 +777,25 @@ async fn api_orbits(State(st): St, Query(q): Query<HashMap<String, String>>) -> 
     .await
     .unwrap_or_default();
     Json(json!({"start": t0, "step": step, "sats": v}))
+}
+
+/// 衛星過頂時間報表（可列印／另存 PDF 的 HTML）
+async fn api_report(State(st): St, Query(q): Query<HashMap<String, String>>) -> Response {
+    let mut q = q;
+    q.entry("usable".into()).or_insert_with(|| "1".into());
+    match compute_passes(&st, &q).await {
+        Ok((t0, days, v)) => {
+            let v = filter_passes(&q, v);
+            let s = st.settings.read().clone();
+            let h = st.horizon.read().clone();
+            let sats = sat_rows(&st);
+            let html = crate::report::render(&crate::report::Ctx { settings: &s, horizon: h.as_ref(), sats: &sats, passes: &v, t0, days, query: &q });
+            let mut r = html.into_response();
+            r.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static("text/html; charset=utf-8"));
+            r
+        }
+        Err(r) => r,
+    }
 }
 
 async fn api_now(State(st): St) -> Json<Value> {

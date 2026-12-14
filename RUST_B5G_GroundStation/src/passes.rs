@@ -4,7 +4,11 @@
 //! - 可用時段：幾何過頂內「仰角 ≥ 有效遮蔽(方位)」的區段（2 s 掃描＋二分法）。地形可能把一次過頂切成幾段
 //! - 損失時間：幾何過頂時長 − 可用時長（作業最低仰角、地形、近場遮蔽合計造成）
 //! - 排程：只有一副天線，依追蹤清單順序（越前面越優先）貪婪指派，兩次接觸之間保留轉台回轉時間 SLEW_S
-//! - 指向表：每 step 秒的方位、仰角、斜距、斜距變化率、Doppler（下行頻率 f：Δf = −ṙ/c·f）
+//! - 指向表：每 step 秒的方位、仰角、斜距、斜距變化率與都卜勒頻移
+//! - 都卜勒（一階近似，LEO 的二階項在 2 GHz 約 1 Hz，可忽略）：
+//!   下行接收頻率 f_rx = f_down·(1 − ṙ/c)，頻移 Δf = −ṙ/c·f_down（接近時為正）；
+//!   上行預補償：地面發射 f_tx = f_up / (1 − ṙ/c)，讓衛星收到的正好是 f_up；
+//!   頻移變化率 dΔf/dt = −f/c·dṙ/dt（過頂最高點附近最大，接收機鎖相迴路要追得上）
 
 use chrono::{DateTime, Duration, Utc};
 use rayon::prelude::*;
@@ -23,6 +27,19 @@ pub struct SatJob {
     pub epoch: DateTime<Utc>,
     pub prop: Propagator,
     pub prio: usize,
+    pub down_mhz: f64,
+    pub up_mhz: f64,
+}
+
+/// 下行都卜勒頻移（Hz）
+pub fn down_shift_hz(rate_km_s: f64, f_mhz: f64) -> f64 {
+    -rate_km_s / C_KM_S * f_mhz * 1e6
+}
+
+/// 上行預補償：地面發射頻率相對標稱值的偏移（Hz）
+pub fn up_offset_hz(rate_km_s: f64, f_mhz: f64) -> f64 {
+    let b = rate_km_s / C_KM_S;
+    f_mhz * 1e6 * b / (1.0 - b)
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -53,6 +70,11 @@ pub struct Pass {
     pub lost_s: f64,
     pub keyhole: bool,
     pub tle_age_d: f64,
+    pub down_mhz: f64,
+    /// 可用時段內下行都卜勒頻移最大值（kHz，絕對值）
+    pub dop_max_khz: f64,
+    /// 可用時段內下行頻移變化率最大值（Hz/s，絕對值）
+    pub dop_rate_max: f64,
     pub segs: Vec<Seg>,
 }
 
@@ -189,6 +211,17 @@ fn build_pass(sj: &SatJob, o: &Observer, _eff: &EffMask, t0: DateTime<Utc>, a: f
         })
         .collect();
     let usable: f64 = segs.iter().map(|s| s.dur_s).sum();
+    // 都卜勒：|ṙ| 在可用區段兩端（仰角最低）最大；|dṙ/dt| 在最高點附近最大
+    let rr = |s: f64| look(&sj.prop, o, &at(t0, s)).map(|l| l.rate_km_s).unwrap_or(0.0);
+    let acc = |s: f64| (rr(s + 0.5) - rr(s - 0.5)).abs();
+    let (mut rmax, mut amax) = (0f64, 0f64);
+    for g in &segs {
+        let (x, y) = ((g.aos - t0).num_milliseconds() as f64 / 1000.0, (g.los - t0).num_milliseconds() as f64 / 1000.0);
+        rmax = rmax.max(rr(x).abs()).max(rr(y).abs());
+        let c = tca_s.clamp(x, y);
+        amax = amax.max(acc(c)).max(acc(x)).max(acc(y));
+    }
+    let f = sj.down_mhz * 1e6 / C_KM_S;
     Pass {
         norad: sj.norad,
         name: sj.name.clone(),
@@ -204,6 +237,9 @@ fn build_pass(sj: &SatJob, o: &Observer, _eff: &EffMask, t0: DateTime<Utc>, a: f
         lost_s: r1((b - a) - usable),
         keyhole: max_el >= keyhole_el,
         tle_age_d: r2((at(t0, tca_s) - sj.epoch).num_seconds() as f64 / 86400.0),
+        down_mhz: sj.down_mhz,
+        dop_max_khz: r2(rmax * f / 1000.0),
+        dop_rate_max: r1(amax * f),
         segs,
     }
 }
@@ -249,24 +285,39 @@ pub struct TrackRow {
     pub el: f64,
     pub range_km: f64,
     pub rate_km_s: f64,
+    /// 下行都卜勒頻移（Hz）
     pub doppler_hz: f64,
+    /// 上行預補償偏移（Hz，地面發射頻率＝標稱上行頻率＋此值）
+    pub up_offset_hz: f64,
+    /// 下行頻移變化率（Hz/s）
+    pub dop_rate_hz_s: f64,
     pub visible: bool,
 }
 
-pub fn track(p: &Propagator, o: &Observer, eff: &EffMask, a: DateTime<Utc>, b: DateTime<Utc>, step_s: f64, freq_mhz: f64) -> Vec<TrackRow> {
+#[allow(clippy::too_many_arguments)]
+pub fn track(p: &Propagator, o: &Observer, eff: &EffMask, a: DateTime<Utc>, b: DateTime<Utc>, step_s: f64, down_mhz: f64, up_mhz: f64) -> Vec<TrackRow> {
     let span = (b - a).num_milliseconds() as f64 / 1000.0;
     let n = (span / step_s).floor() as usize;
     (0..=n)
         .filter_map(|i| {
             let t = at(a, (i as f64 * step_s).min(span));
             let l = look(p, o, &t)?;
+            // 頻移變化率：前後 0.5 秒的斜距變化率差分
+            let lp = look(p, o, &(t + Duration::milliseconds(500)));
+            let lm = look(p, o, &(t - Duration::milliseconds(500)));
+            let drr = match (lp, lm) {
+                (Some(x), Some(y)) => x.rate_km_s - y.rate_km_s,
+                _ => 0.0,
+            };
             Some(TrackRow {
                 t,
                 az: (l.az * 1000.0).round() / 1000.0,
                 el: (l.el * 1000.0).round() / 1000.0,
                 range_km: (l.range_km * 1000.0).round() / 1000.0,
                 rate_km_s: (l.rate_km_s * 10000.0).round() / 10000.0,
-                doppler_hz: if freq_mhz > 0.0 { (-l.rate_km_s / C_KM_S * freq_mhz * 1e6).round() } else { 0.0 },
+                doppler_hz: (down_shift_hz(l.rate_km_s, down_mhz) * 10.0).round() / 10.0,
+                up_offset_hz: (up_offset_hz(l.rate_km_s, up_mhz) * 10.0).round() / 10.0,
+                dop_rate_hz_s: (-drr / C_KM_S * down_mhz * 1e6 * 100.0).round() / 100.0,
                 visible: l.el >= eff.at(l.az),
             })
         })
@@ -276,6 +327,18 @@ pub fn track(p: &Propagator, o: &Observer, eff: &EffMask, a: DateTime<Utc>, b: D
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn doppler_signs() {
+        // 接近（ṙ < 0）時下行頻率升高、上行要往下補償；7 km/s 在 2200 MHz 約 51.4 kHz
+        let d = down_shift_hz(-7.0, 2200.0);
+        assert!((d - 51_367.0).abs() < 5.0, "{d}");
+        let u = up_offset_hz(-7.0, 2050.0);
+        assert!(u < 0.0 && (u + 47_865.0).abs() < 5.0, "{u}");
+        // 預補償後衛星收到的頻率＝標稱值
+        let b = -7.0 / C_KM_S;
+        assert!(((2050e6 + u) * (1.0 - b) - 2050e6).abs() < 1e-3);
+    }
 
     #[test]
     fn schedule_priority() {
@@ -305,6 +368,9 @@ mod tests {
             lost_s: 0.0,
             keyhole: false,
             tle_age_d: 0.0,
+            down_mhz: 2200.0,
+            dop_max_khz: 0.0,
+            dop_rate_max: 0.0,
             segs: vec![s],
         };
         let mut v = vec![mk("LOW", 1, seg(0, 600)), mk("HIGH", 0, seg(300, 900)), mk("LATE", 1, seg(1000, 1200))];

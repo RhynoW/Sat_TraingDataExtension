@@ -12,7 +12,15 @@ async function api(url, opt) {
   return j;
 }
 const jbody = (method, obj) => ({ method, headers: { "content-type": "application/json" }, body: JSON.stringify(obj) });
-const D2R = Math.PI / 180, R2D = 180 / Math.PI, RE = 6371008.8;
+const D2R = Math.PI / 180, R2D = 180 / Math.PI, RE = 6371008.8, C_KM_S = 299792.458;
+// 一階都卜勒：下行接收偏移 −ṙ/c·f；上行預補償 f·β/(1−β)（β=ṙ/c，ṙ>0 遠離）
+const dopDown = (rate, fMHz) => -rate / C_KM_S * fMHz * 1e6;
+const dopUp = (rate, fMHz) => { const b = rate / C_KM_S; return fMHz * 1e6 * b / (1 - b); };
+const fmtHz = (hz) => Math.abs(hz) >= 1000 ? `${hz >= 0 ? "+" : "−"}${(Math.abs(hz) / 1000).toFixed(2)} kHz` : `${hz >= 0 ? "+" : "−"}${Math.abs(hz).toFixed(0)} Hz`;
+function satFreq(norad) {
+  const f = S?.sat_freqs?.[norad] || S?.sat_freqs?.[String(norad)];
+  return f ? [f.down_mhz, f.up_mhz] : [S?.freq_mhz ?? 2200, S?.uplink_mhz ?? 2050];
+}
 
 let S = null;          // 設定
 let H = null;          // /api/horizon 回應
@@ -42,6 +50,21 @@ $$(".tabs button").forEach((b) => b.addEventListener("click", () => {
   $$(".tab").forEach((t) => t.classList.toggle("on", t.id === "tab-" + b.dataset.tab));
   if (b.dataset.tab === "data") refreshData();
 }));
+
+// ───────── 側欄收合 ─────────
+function setAside(collapsed) {
+  document.body.classList.toggle("collapsed", collapsed);
+  const b = $("#btnAside");
+  b.textContent = collapsed ? "▶" : "◀";
+  b.title = (collapsed ? "展開" : "收起") + "側欄（快捷鍵 \\）";
+  try { localStorage.setItem("b5g.asideCollapsed", collapsed ? "1" : "0"); } catch (e) {}
+}
+$("#btnAside").addEventListener("click", () => setAside(!document.body.classList.contains("collapsed")));
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "\\" || e.ctrlKey || e.altKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  setAside(!document.body.classList.contains("collapsed"));
+});
+try { if (localStorage.getItem("b5g.asideCollapsed") === "1") setAside(true); } catch (e) {}
 
 // ───────── Cesium ─────────
 function initViewer() {
@@ -253,12 +276,17 @@ function tick(time) {
     const r = Cesium.Cartesian3.magnitude(v);
     const el = Math.asin(v.z / r) * R2D;
     const az = ((Math.atan2(v.x, v.y) * R2D) + 360) % 360;
-    e._look = { az, el, range: r / 1000, visible: el >= effAt(az) };
+    let rate = null;
+    const p1 = e.position.getValue(Cesium.JulianDate.addSeconds(time, 1, new Cesium.JulianDate()));
+    const p0 = e.position.getValue(Cesium.JulianDate.addSeconds(time, -1, new Cesium.JulianDate()));
+    if (p1 && p0) rate = (Cesium.Cartesian3.distance(p1, stationPos) - Cesium.Cartesian3.distance(p0, stationPos)) / 2000;
+    e._look = { az, el, range: r / 1000, rate, visible: el >= effAt(az) };
     const g = Cesium.Cartographic.fromCartesian(p);
     e._alt = g ? g.height / 1000 : null;
   }
   drawSky(time);
   updateSel(time);
+  drawDop(time);
   updateSatCells();
 }
 
@@ -334,20 +362,87 @@ function updateSel(time) {
   let trk = "";
   if (selPass && selPass.norad === selNorad) {
     const sg = selPass.segs[0];
-    trk = sg ? `<a class="btn ghost" href="/api/track.csv?norad=${selNorad}&aos=${encodeURIComponent(sg.aos)}&los=${encodeURIComponent(selPass.segs[selPass.segs.length - 1].los)}&step=1" download>下載指向表（1 s）</a>` : "";
+    trk = sg ? `<a class="btn ghost" href="/api/track.csv?norad=${selNorad}&aos=${encodeURIComponent(sg.aos)}&los=${encodeURIComponent(selPass.segs[selPass.segs.length - 1].los)}&step=1" download>下載指向／都卜勒表（1 s）</a>` : "";
   }
   box.innerHTML = `<b>${esc(e.name)}</b>（NORAD ${selNorad}）<br>
     ${l ? `方位 ${l.az.toFixed(1)}°　仰角 <span class="${l.visible ? "vis" : "dim"}">${l.el.toFixed(1)}°</span>　斜距 ${Math.round(l.range)} km<br>
-    高度 ${e._alt ? Math.round(e._alt) : "—"} km　有效遮蔽 ${effAt(l.az).toFixed(2)}°　${l.visible ? '<span class="tag ok">可通聯</span>' : '<span class="tag">不可見</span>'}<br>` : "（此時刻無軌道資料）<br>"}
+    高度 ${e._alt ? Math.round(e._alt) : "—"} km　有效遮蔽 ${effAt(l.az).toFixed(2)}°　${l.visible ? '<span class="tag ok">可通聯</span>' : '<span class="tag">不可見</span>'}<br>
+    ${dopLine(l)}` : "（此時刻無軌道資料）<br>"}
     TLE：${esc(s.src || "—")}，曆元齡 ${s.age_d ?? "—"} 天<br>${next}<div class="actions">${trk}</div>`;
 }
+
+function dopLine(l) {
+  if (l.rate == null) return "";
+  const [fd, fu] = satFreq(selNorad);
+  const dn = dopDown(l.rate, fd), up = dopUp(l.rate, fu);
+  return `斜距變化率 ${l.rate >= 0 ? "+" : ""}${l.rate.toFixed(3)} km/s（${l.rate >= 0 ? "遠離" : "接近"}）<br>
+    下行 ${fd} MHz：都卜勒 <b>${fmtHz(dn)}</b>，接收 ${(fd + dn / 1e6).toFixed(6)} MHz<br>
+    上行 ${fu} MHz：預補償 ${fmtHz(up)}，發射 ${(fu + up / 1e6).toFixed(6)} MHz<br>`;
+}
+
+// ───────── 都卜勒曲線 ─────────
+function drawDop(time) {
+  const box = $("#dopBox");
+  if (!selTrack || !selTrack.rows.length || !selPass || selTrack.norad !== selPass.norad) { box.hidden = true; return; }
+  box.hidden = false;
+  const R = selTrack.rows, sm = selTrack.summary || {};
+  const cv = $("#dop"), g = cv.getContext("2d"), W = cv.width, Hh = cv.height;
+  const L = 52, Rm = 10, T = 10, B = 24;
+  const t0 = new Date(R[0].t).getTime(), t1 = new Date(R[R.length - 1].t).getTime();
+  let m = 1;
+  for (const r of R) m = Math.max(m, Math.abs(r.doppler_hz), Math.abs(r.up_offset_hz));
+  const ymax = Math.ceil(m / 1e4) * 1e4;
+  const X = (t) => L + (t - t0) / Math.max(t1 - t0, 1) * (W - L - Rm);
+  const Y = (hz) => T + (1 - (hz + ymax) / (2 * ymax)) * (Hh - T - B);
+  g.clearRect(0, 0, W, Hh);
+  g.fillStyle = "#0d1117"; g.fillRect(0, 0, W, Hh);
+  g.strokeStyle = "#30363d"; g.lineWidth = 1; g.fillStyle = "#8b949e"; g.font = "10px sans-serif";
+  g.textAlign = "right"; g.textBaseline = "middle";
+  for (let k = -2; k <= 2; k++) {
+    const hz = ymax * k / 2, y = Y(hz);
+    g.beginPath(); g.moveTo(L, y); g.lineTo(W - Rm, y); g.stroke();
+    g.fillText(`${(hz / 1000).toFixed(0)} kHz`, L - 4, y);
+  }
+  g.textAlign = "center"; g.textBaseline = "top";
+  for (let k = 0; k <= 4; k++) {
+    const t = t0 + (t1 - t0) * k / 4, x = X(t);
+    g.beginPath(); g.moveTo(x, T); g.lineTo(x, Hh - B); g.stroke();
+    g.fillText(fmtT(new Date(t).toISOString(), false), x, Hh - B + 4);
+  }
+  // 上行預補償（虛線）
+  g.setLineDash([5, 4]); g.strokeStyle = "#a371f7"; g.lineWidth = 1.5; g.beginPath();
+  R.forEach((r, i) => { const x = X(new Date(r.t).getTime()), y = Y(r.up_offset_hz); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+  g.stroke(); g.setLineDash([]);
+  // 下行都卜勒（實線：可用段綠、其餘灰）
+  g.lineWidth = 2;
+  for (let i = 1; i < R.length; i++) {
+    const a = R[i - 1], b = R[i];
+    g.strokeStyle = a.visible && b.visible ? "#3fb950" : "#6e7681";
+    g.beginPath(); g.moveTo(X(new Date(a.t).getTime()), Y(a.doppler_hz)); g.lineTo(X(new Date(b.t).getTime()), Y(b.doppler_hz)); g.stroke();
+  }
+  // 目前時刻
+  const now = Cesium.JulianDate.toDate(time).getTime();
+  let cur = "";
+  if (now >= t0 && now <= t1) {
+    const x = X(now);
+    g.strokeStyle = "#ffa657"; g.lineWidth = 1; g.beginPath(); g.moveTo(x, T); g.lineTo(x, Hh - B); g.stroke();
+    let j = R.findIndex((r) => new Date(r.t).getTime() >= now); if (j < 0) j = R.length - 1;
+    const r = R[j];
+    g.fillStyle = "#ffa657"; g.beginPath(); g.arc(x, Y(r.doppler_hz), 3.5, 0, 2 * Math.PI); g.fill();
+    cur = `｜目前 下行 ${fmtHz(r.doppler_hz)}、上行 ${fmtHz(r.up_offset_hz)}、變化率 ${r.dop_rate_hz_s.toFixed(0)} Hz/s`;
+  }
+  $("#dopTitle").textContent = `${selTrack.name}（${selTrack.norad}）${fmtT(R[0].t)}～${fmtT(R[R.length - 1].t, false)}`;
+  $("#dopInfo").innerHTML = `<span style="color:#3fb950">━</span> 下行 ${sm.down_mhz} MHz 接收頻移（灰＝遮蔽或低於作業仰角）　<span style="color:#a371f7">┅</span> 上行 ${sm.up_mhz} MHz 預補償<br>
+    下行範圍 ${fmtHz(sm.down_min_hz ?? 0)}～${fmtHz(sm.down_max_hz ?? 0)}，最大變化率 ${Math.round(sm.rate_max_hz_s ?? 0)} Hz/s${cur}`;
+}
+$("#dopClose").addEventListener("click", () => { selTrack = null; $("#dopBox").hidden = true; });
 
 // ───────── 地面站設定 ─────────
 function fillStn() {
   const f = $("#fStn"), st = S.station;
   f.name.value = st.name; f.lat.value = st.lat; f.lon.value = st.lon;
   f.ground_m.value = st.ground_m ?? ""; f.mast_m.value = st.mast_m; f.geoid_m.value = st.geoid_m;
-  f.min_el.value = S.min_el; f.freq_mhz.value = S.freq_mhz; f.keyhole_el.value = S.keyhole_el;
+  f.min_el.value = S.min_el; f.freq_mhz.value = S.freq_mhz; f.uplink_mhz.value = S.uplink_mhz; f.keyhole_el.value = S.keyhole_el;
   f.tz_hours.value = S.tz_hours; f.use_terrain.checked = S.use_terrain;
   const tb = $("#obsTable tbody");
   tb.innerHTML = "";
@@ -376,7 +471,7 @@ $("#fStn").addEventListener("submit", async (ev) => {
   });
   const ns = structuredClone(S);
   Object.assign(ns.station, { name: f.name.value.trim() || "地面站", lat: n(f.lat), lon: n(f.lon), ground_m: f.ground_m.value.trim() === "" ? null : n(f.ground_m), mast_m: n(f.mast_m), geoid_m: n(f.geoid_m) });
-  Object.assign(ns, { min_el: n(f.min_el), freq_mhz: n(f.freq_mhz), keyhole_el: n(f.keyhole_el), tz_hours: n(f.tz_hours), use_terrain: f.use_terrain.checked, obstacles: obs });
+  Object.assign(ns, { min_el: n(f.min_el), freq_mhz: n(f.freq_mhz), uplink_mhz: n(f.uplink_mhz), keyhole_el: n(f.keyhole_el), tz_hours: n(f.tz_hours), use_terrain: f.use_terrain.checked, obstacles: obs });
   await saveSettings(ns, $("#stnMsg"));
 });
 
@@ -444,9 +539,11 @@ function renderSats() {
     if (s.norad === selNorad) tr.className = "sel";
     tr.innerHTML = `<td>${i + 1}</td><td>${s.norad}</td><td title="${esc(s.ct_error || "")}">${esc(s.name || "（未知）")}${s.ct_error && !s.src ? '<br><small class="msg err">' + esc(s.ct_error) + "</small>" : ""}</td>
       <td>${s.src ? `<span class="tag">${s.src}</span>` : '<span class="tag bad">無</span>'}</td>
-      <td><span class="${ageCls(s.age_d)}">${s.age_d ?? "—"}</span></td><td class="ae" data-n="${s.norad}">—</td>
-      <td><button class="x up" title="提高優先序">▲</button><button class="x dn" title="降低優先序">▼</button>${s.manual ? '<button class="x mn" title="移除手動 TLE">M✕</button>' : ""}<button class="x del" title="移除">✕</button></td>`;
+      <td><span class="${ageCls(s.age_d)}">${s.age_d ?? "—"}</span></td>
+      <td class="fq" title="${s.freq_custom ? "個別設定" : "使用預設頻率"}">${s.freq_custom ? "<b>" : ""}${s.down_mhz ?? "—"}<br>${s.up_mhz ?? "—"}${s.freq_custom ? "</b>" : ""}</td><td class="ae" data-n="${s.norad}">—</td>
+      <td><button class="x fqb" title="設定此衛星的下行／上行頻率">✎</button><button class="x up" title="提高優先序">▲</button><button class="x dn" title="降低優先序">▼</button>${s.manual ? '<button class="x mn" title="移除手動 TLE">M✕</button>' : ""}<button class="x del" title="移除">✕</button></td>`;
     tr.addEventListener("click", (ev) => { if (ev.target.tagName !== "BUTTON") selectSat(s.norad, true); });
+    tr.querySelector(".fqb").addEventListener("click", () => editFreq(s));
     tr.querySelector(".up").addEventListener("click", () => move(i, -1));
     tr.querySelector(".dn").addEventListener("click", () => move(i, 1));
     tr.querySelector(".del").addEventListener("click", async () => {
@@ -467,6 +564,22 @@ function updateSatCells() {
     const l = e && e._look;
     td.innerHTML = l ? `<span class="${l.visible ? "vis" : "dim"}">${l.az.toFixed(0)}° / ${l.el.toFixed(1)}°</span>` : "—";
   });
+}
+async function editFreq(s) {
+  const [fd, fu] = satFreq(s.norad);
+  const v = prompt(`${s.name}（${s.norad}）的「下行,上行」頻率 MHz\n例：2245.5,2067.25；留空＝改回預設（${S.freq_mhz},${S.uplink_mhz}）`, s.freq_custom ? `${fd},${fu}` : "");
+  if (v === null) return;
+  const ns = structuredClone(S);
+  ns.sat_freqs = ns.sat_freqs || {};
+  if (v.trim() === "") delete ns.sat_freqs[s.norad];
+  else {
+    const a = v.split(/[,，\s/]+/).map(Number).filter((x) => x > 0);
+    if (a.length !== 2) { alert("請輸入兩個正數：下行,上行"); return; }
+    ns.sat_freqs[s.norad] = { down_mhz: a[0], up_mhz: a[1] };
+  }
+  await saveSettings(ns, $("#satMsg"));
+  await loadSats();
+  if (selPass && selPass.norad === s.norad) selectPass(selPass, true);
 }
 async function move(i, d) {
   const j = i + d;
@@ -571,18 +684,20 @@ function renderPasses() {
     if (selPass && selPass.norad === p.norad && selPass.geo_aos === p.geo_aos) tr.className = "sel";
     tr.innerHTML = `<td>${esc(p.name)}</td><td>${fmtT(a)}</td><td>${fmtT(z, false)}</td>
       <td>${p.max_el.toFixed(1)}°${p.keyhole ? ' <span class="tag warn" title="接近天頂，方位-仰角座架可能追不上">K</span>' : ""}</td>
-      <td>${fmtDur(p.usable_s)}${p.segs.length > 1 ? ` <span class="tag" title="被地形切成 ${p.segs.length} 段">${p.segs.length}段</span>` : ""}</td><td class="dim">${fmtDur(p.lost_s)}</td><td>${st}</td>`;
+      <td title="損失 ${fmtDur(p.lost_s)}（作業仰角＋地形＋近場遮蔽）">${fmtDur(p.usable_s)}${p.segs.length > 1 ? ` <span class="tag" title="被地形切成 ${p.segs.length} 段">${p.segs.length}段</span>` : ""}</td>
+      <td title="下行 ${p.down_mhz} MHz；最大頻移變化率 ${Math.round(p.dop_rate_max)} Hz/s">${p.segs.length ? `±${p.dop_max_khz.toFixed(1)}k` : '<span class="dim">—</span>'}</td><td>${st}</td>`;
     tr.addEventListener("click", () => selectPass(p));
     tb.appendChild(tr);
   }
   updateNextChip();
 }
-async function selectPass(p) {
+async function selectPass(p, keepClock) {
   selPass = p;
   renderPasses();
   try {
     selTrack = await api(`/api/track?norad=${p.norad}&aos=${encodeURIComponent(p.geo_aos)}&los=${encodeURIComponent(p.geo_los)}&step=5`);
   } catch (e) { selTrack = null; }
+  if (keepClock) return;
   const t = Cesium.JulianDate.fromIso8601(p.segs.length ? p.segs[0].aos : p.geo_aos);
   viewer.clock.currentTime = Cesium.JulianDate.addSeconds(t, -60, new Cesium.JulianDate());
   viewer.clock.multiplier = 10;
@@ -603,6 +718,28 @@ function updateNextChip() {
   c.className = dt <= 0 ? "chip ok" : "chip";
   c.textContent = dt <= 0 ? `通聯中：${best.p.name}（到 ${fmtT(best.s.los, false)}）` : `下一次：${best.p.name} ${fmtT(best.s.aos, false)}（${Math.round(dt)} 分後，${best.s.max_el.toFixed(0)}°）`;
 }
+
+// ───────── 過頂報表 ─────────
+function rptQuery() {
+  const q = new URLSearchParams();
+  const d = $("#rptDate").value;
+  if (d) q.set("date", d);
+  q.set("days", $("#rptDays").value);
+  const sats = $("#rptSats").value.split(/[\s,，、;]+/).map((x) => parseInt(x, 10)).filter((x) => x > 0);
+  if (sats.length) q.set("sats", sats.join(","));
+  const me = $("#rptMinEl").value.trim();
+  if (me !== "") q.set("min_el", me);
+  q.set("usable", $("#rptUsable").checked ? "1" : "0");
+  if ($("#rptSched").checked) q.set("sched", "1");
+  return q.toString();
+}
+function updRptLink() { $("#lnkRptCsv").href = "/api/passes.csv?" + rptQuery(); }
+function localDate(off = 0) {
+  const d = new Date(Date.now() + tzOff() + off * 86400e3);
+  return d.toISOString().slice(0, 10);
+}
+["rptDate", "rptDays", "rptSats", "rptMinEl", "rptUsable", "rptSched"].forEach((id) => $("#" + id).addEventListener("change", updRptLink));
+$("#btnReport").addEventListener("click", () => window.open("/report?" + rptQuery(), "_blank"));
 
 // ───────── 資料更新 ─────────
 async function refreshData() {
@@ -640,6 +777,8 @@ function clock() {
 (async function main() {
   S = await api("/api/settings");
   fillStn();
+  $("#rptDate").value = localDate();
+  updRptLink();
   initViewer();
   clock();
   setInterval(clock, 1000);

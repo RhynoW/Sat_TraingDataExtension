@@ -19,7 +19,11 @@ header { height: 44px; display: flex; align-items: center; gap: 14px; padding: 0
 .clock small { color: var(--mute); font-size: 11px; }
 main { display: flex; height: calc(100% - 44px); }
 aside { width: 500px; min-width: 380px; display: flex; flex-direction: column; background: var(--panel);
-  border-right: 1px solid var(--line); }
+  border-right: 1px solid var(--line); transition: margin-left .2s ease; }
+body.collapsed aside { margin-left: -501px; min-width: 0; }
+.asideTgl { position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 5; width: 16px; height: 64px; padding: 0;
+  border: 1px solid var(--line); border-left: 0; border-radius: 0 6px 6px 0; background: var(--panel); color: var(--mute); font-size: 10px; cursor: pointer; }
+.asideTgl:hover { color: var(--fg); background: #1f6feb55; }
 .tabs { display: flex; border-bottom: 1px solid var(--line); }
 .tabs button { flex: 1; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--mute);
   padding: 9px 4px; cursor: pointer; font: inherit; }
@@ -81,6 +85,17 @@ details > * { margin-top: 6px; }
 .overlay.tl { top: 8px; left: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 340px); }
 .overlay.tr { top: 8px; right: 8px; width: 290px; font-size: 12px; }
 .overlay.br { bottom: 40px; right: 8px; }
+.overlay.bl { bottom: 40px; left: 178px; width: 500px; }
+.dophead { display: flex; gap: 8px; align-items: center; font-size: 12px; }
+.dophead span { color: var(--mute); flex: 1; }
+#dop { display: block; margin-top: 4px; }
+td.fq { font-variant-numeric: tabular-nums; }
+td.fq b { color: var(--warn); font-weight: 600; }
 .overlay.tc { top: 52px; left: 50%; transform: translateX(-50%); color: var(--warn); }
 .overlay label.chk { margin: 0; color: var(--fg); }
 #sky { display: block; }
+#satTable td { padding: 3px 2px; }
+#satTable td.fq { font-size: 11px; line-height: 1.15; }
+#satTable td:last-child { padding: 0; }
+#satTable button.x { padding: 0 2px; }
+#satTable td:nth-child(3) { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }

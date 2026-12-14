@@ -11,6 +11,7 @@ mod dem;
 mod geo;
 mod horizon;
 mod passes;
+mod report;
 mod tle;
 
 use std::path::PathBuf;

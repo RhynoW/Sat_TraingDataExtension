@@ -1,6 +1,6 @@
 [package]
 name = "b5g_groundstation"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "B5G／福衛系列衛星地面站監控程式（Rust 單機版；地形遮蔽、過頂預報、天線指向、3D 展示）"
 license = "Proprietary"
