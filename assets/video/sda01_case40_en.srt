@@ -1,0 +1,36 @@
+1
+00:00:00,500 --> 00:00:08,020
+Two Chinese satellites flew in formation among Starlinks. Can public data alone show it?
+
+2
+00:00:09,025 --> 00:00:20,550
+Space Domain Awareness, episode 1: Shiyan-32. 01 never maneuvered and kept decaying; 02 and 03 shared one orbital plane all year.
+
+3
+00:00:21,525 --> 00:00:31,040
+From February the pair stayed 100–300 km apart and raised their orbits on the same days: a nearly year-long formation exercise.
+
+4
+00:00:33,525 --> 00:00:43,920
+In November they phased using an altitude offset, then made small burns together; from late November to 2 December they were only 1.4–5 km apart.
+
+5
+00:00:45,525 --> 00:00:59,360
+From 3 December they drifted apart, to about 70 km on the 7th; after a small raise by 02 they turned back, burned together on the 13th, and were about 15 km apart on the 16th.
+
+6
+00:01:00,358 --> 00:01:13,320
+The reported 150 Starlinks and the 11 km pass reproduce; 559 m and "tens of metres" cannot be confirmed, and there is no sign of targeting Starlink.
+
+7
+00:01:14,358 --> 00:01:24,600
+In Formosa SDA's RPO (rendezvous and proximity operations) interactive view, centred on 02, satellite 03 sits just one to two kilometres along-track.
+
+8
+00:01:27,358 --> 00:01:36,720
+For maneuver detection: one satellite's small burn looks like noise; two satellites changing together is the signal.
+
+9
+00:01:38,158 --> 00:01:43,120
+The interactive case is online. Let's read space with public data.
+
