@@ -14855,6 +14855,11 @@ def render_storymap_case33():
         "- **Data gaps**: Space-Track's last day (December 2) had only about 6,100 satellites, so the last row of the weekly table is incomplete; the SupGP archive now includes December 3 (one of that day's four scheduled pulls, in UTC, is missing).\n\n"
         "The most direct indicators to track remain weekly new reentries (the DECAY field in SATCAT) and whether the count of SupGP satellites below 350 km rises; as of December 3, the first shows no jump and the second has risen slightly (222 → 227).",
     ))
+    st.info(T3(
+        "**🆕 後續追蹤（Space-Track 公開 TLE 與 SATCAT，至 2026-12-16）**\n- **仍在下降的顆數緩慢減少**：本專案以 Space-Track GP 歷史約每 4 天取一次全體 Starlink 快照，計算以超過 1 km/天下降的顆數：11/28→12/02 為 778 顆，之後依序 732、683、677，12/14→12/16 為 608 顆。沒有出現新一波大量下降。\n- **仍以舊衛星為主，但比例下降**：12 月上旬 2020–2023 年發射占 92–95%；12/10 之後降到約 80%，2024 年發射的增加（12/10–14 有 122 顆）。不過以 12/10–16 整段計算，持續下降的 2024 年衛星只有 28 顆，多數像是短期調整，目前無法判定為離軌（本頁推論）。\n- **下降速度沒變**：中位下降速率維持每天約 3.1–3.3 km。\n- **再入沒有加快**：SATCAT 記錄 12/01–12/16 共 35 顆 Starlink 再入；12 月前兩週各 14、16 顆，與 9–11 月每週 4–18 顆同一範圍（12/14 那週因登錄延遲尚不完整）。\n\n**判讀**：約 600–800 顆仍在往下走，但再入的節奏沒有加快。依目前的公開資料，「約 1,000 顆」的離軌是以月計的過程，不是一次性事件。",
+        "**🆕 その後の追跡（Space-Track 公開 TLE と SATCAT、2026-12-16 まで）**\n- **降下中の機数はゆっくり減少**：Space-Track の GP 履歴から約4日ごとに Starlink 全機のスナップショットを取り、1日1 km超で降下中の機数を数えた：11/28→12/02 は778機、以後732、683、677、12/14→12/16 は608機。新たな大量降下の波はない。\n- **依然として古い衛星が中心だが比率は低下**：12月上旬は2020〜2023年打ち上げが92〜95%。12/10 以降は約80%に下がり、2024年打ち上げが増えた（12/10〜14 に122機）。ただし 12/10〜16 の全期間で見ると降下を続けた2024年打ち上げ機は28機のみで、多くは短期的な調整とみられ、現時点で軌道離脱とは判断できない（本ページの推論）。\n- **降下速度は不変**：降下速度の中央値は1日約3.1〜3.3 km。\n- **再突入は加速していない**：SATCAT では 12/01〜12/16 に Starlink 35機が再突入。12月最初の2週は各14機、16機で、9〜11月の週4〜18機と同じ範囲（12/14 の週は登録遅れで不完全）。\n\n**判読**：約600〜800機がなお降下中だが、再突入のペースは速まっていない。現時点の公開データでは、「約1,000機」の軌道離脱は月単位で進む過程であり、一度きりの出来事ではない。",
+        "**🆕 Follow-up (public Space-Track TLEs and SATCAT, to 2026-12-16)**\n- **The number still descending is slowly falling**: taking a snapshot of the whole Starlink fleet from Space-Track GP history about every 4 days, the count descending faster than 1 km/day was 778 for 11/28→12/02, then 732, 683, 677, and 608 for 12/14→12/16. No new wave of mass descents has appeared.\n- **Still mostly older satellites, but less so**: in early December 92–95% were launched in 2020–2023; after 12/10 that fell to about 80% as 2024 launches rose (122 in 12/10–14). Over the whole 12/10–16 span, however, only 28 of the 2024 satellites kept descending, so most look like short adjustments and cannot yet be called deorbits (this page's inference).\n- **Same descent speed**: the median rate stays about 3.1–3.3 km per day.\n- **Reentries have not sped up**: SATCAT logs 35 Starlink reentries from 12/01 to 12/16; the first two weeks of December had 14 and 16, the same range as the 4–18 a week in September–November (the week of 12/14 is incomplete because of logging delays).\n\n**Reading**: some 600–800 satellites are still coming down, but the reentry pace has not increased. On current public data, the deorbit of \"about 1,000\" is a process measured in months, not a one-off event.",
+    ))
 
     # ── ⑦ 意義 ───────────────────────────────────────────────────────────────
     st.header(T3("⑦ 重點", "⑦ 要点", "⑦ Takeaways"))
@@ -14895,12 +14900,12 @@ _CASE34_DEC_ALT = {
 }
 # 2026-10-10 起每日 SHIYAN 32-02 與 32-03 的最近距離（km；SGP4、每 2 分鐘取樣、各取當時最新 TLE）
 _CASE34_OCT_T0 = "2026-10-10"
-_CASE34_OCT_DMIN = [207.8, 196.1, 189.6, 186.8, 187.2, 190.0, 197.0, 266.2, 265.8, 267.2, 271.6, 263.0, 247.8, 233.9, 222.6, 212.2, 202.4, 193.9, 186.8, 151.5, 117.5, 90.2, 922.3, 2131.2, 3384.5, 2897.0, 1980.3, 1404.7, 932.3, 427.6, 128.4, 264.7, 221.1, 183.3]
+_CASE34_OCT_DMIN = [207.8, 196.1, 189.6, 186.8, 187.2, 190.0, 197.0, 266.2, 265.8, 267.2, 271.6, 263.0, 247.8, 233.9, 222.6, 212.2, 202.4, 193.9, 186.8, 151.5, 117.5, 90.2, 922.3, 2131.2, 3384.5, 2897.0, 1980.3, 1404.7, 932.3, 427.6, 128.4, 264.7, 221.1, 183.3, 150.2, 102.9, 90.6, 86.1, 77.3, 70.1, 23.9, 20.6, 22.5, 29.4, 25.1, 11.1, 0.6, 3.6, 2.9, 2.9, 2.4, 2.6, 1.4, 1.4, 3.0, 8.4, 17.9, 33.4, 55.2, 51.9, 39.5, 30.7, 25.8, 24.4, 16.1, 8.2, 11.8, 14.3]
 # 2026-10-08 起每日平均高度（km）
 _CASE34_OCT_ALT_T0 = "2026-10-08"
 _CASE34_OCT_ALT = {
-    "SHIYAN 32-02": [439.5, 439.3, 439.6, 439.4, 439.3, 439.2, 439.1, 439.0, 442.0, 442.0, 441.9, 441.8, 441.7, 441.8, 441.7, 441.7, 441.6, 441.6, 441.5, 441.5, 441.4, 441.6, 441.5, 441.4, 441.4, 441.3, 449.0, 452.5, 456.0, 453.1, 453.0, 452.9, 449.7, 449.6, 449.5],
-    "SHIYAN 32-03": [439.7, 439.6, 439.5, 439.4, 439.3, 439.2, 439.1, 439.1, 442.0, 441.9, 441.9, 441.8, 441.8, 441.7, 441.6, 441.6, 441.5, 441.5, 441.5, 441.4, 441.4, 441.3, 441.3, 445.6, 449.9, 449.9, 449.8, 449.8, 449.7, 449.6, 449.5, 449.4, 449.4, 449.3, 449.2],
+    "SHIYAN 32-02": [439.5, 439.3, 439.6, 439.4, 439.3, 439.2, 439.1, 439.0, 442.0, 442.0, 441.9, 441.8, 441.7, 441.8, 441.7, 441.7, 441.6, 441.6, 441.5, 441.5, 441.4, 441.6, 441.5, 441.4, 441.4, 441.3, 449.0, 452.5, 456.0, 453.1, 453.0, 452.9, 449.7, 449.6, 449.5, 449.4, 449.3, 449.1, 449.7, 449.6, 449.9, 449.8, 449.0, 449.1, 449.3, 449.3, 449.2, 449.2, 449.2, 449.2, 449.1, 449.1, 449.1, 449.0, 448.9, 448.9, 448.8, 448.7, 448.6, 448.4, 448.3, 448.5, 448.4, 448.3, 448.2, 448.1, 448.3, 448.2, 448.2, 448.1],
+    "SHIYAN 32-03": [439.7, 439.6, 439.5, 439.4, 439.3, 439.2, 439.1, 439.1, 442.0, 441.9, 441.9, 441.8, 441.8, 441.7, 441.6, 441.6, 441.5, 441.5, 441.5, 441.4, 441.4, 441.3, 441.3, 445.6, 449.9, 449.9, 449.8, 449.8, 449.7, 449.6, 449.5, 449.4, 449.4, 449.3, 449.2, 449.1, 449.1, 448.8, 449.5, 449.4, 449.9, 449.8, 448.9, 449.1, 449.3, 449.2, 449.2, 449.2, 449.1, 449.2, 449.1, 449.1, 449.1, 449.0, 448.9, 448.9, 448.8, 448.8, 448.7, 448.6, 448.5, 448.4, 448.3, 448.2, 448.2, 448.1, 448.2, 448.2, 448.2, 448.1],
 }
 
 
@@ -15029,22 +15034,27 @@ def render_storymap_case34():
     _fig2.add_vrect(x0="2026-10-20", x1="2026-11-01", fillcolor="orange", opacity=0.12, line_width=0)
     _fig2.update_yaxes(type="log", title_text=T3("距離（km，對數尺度）", "距離（km、対数）", "Distance (km, log scale)"))
     _fig2.update_layout(height=360, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
-                        title=T3("SHIYAN 32-02 與 32-03 的每日最近距離（2026-10-10 至 11-12）；橘色為路透社所說的「10 月下旬」",
-                                 "SHIYAN 32-02 と 32-03 の1日ごとの最接近距離（2026-10-10〜11-12）。橙色はロイターの言う「10月下旬」",
-                                 "Daily closest distance between SHIYAN 32-02 and 32-03 (10 Oct – 12 Nov 2026); orange marks Reuters' \"late October\""))
+                        title=T3("SHIYAN 32-02 與 32-03 的每日最近距離（2026-10-10 至 12-16）；橘色為路透社所說的「10 月下旬」",
+                                 "SHIYAN 32-02 と 32-03 の1日ごとの最接近距離（2026-10-10〜12-16）。橙色はロイターの言う「10月下旬」",
+                                 "Daily closest distance between SHIYAN 32-02 and 32-03 (10 Oct – 16 Dec 2026); orange marks Reuters' \"late October\""))
     st.plotly_chart(_fig2, use_container_width=True)
-    _d2 = pd.date_range(_CASE34_OCT_ALT_T0, periods=35, freq="D")
+    _d2 = pd.date_range(_CASE34_OCT_ALT_T0, periods=70, freq="D")
     _fig3 = go.Figure()
     for _name, _vals in _CASE34_OCT_ALT.items():
         _fig3.add_trace(go.Scatter(x=_d2[:len(_vals)], y=_vals, mode="lines", name=_name, line=dict(width=2)))
     _fig3.update_layout(height=320, margin=dict(l=10, r=10, t=40, b=10),
-                        title=T3("兩顆的平均高度（2026-10-08 至 11-11）", "2機の平均高度（2026-10-08〜11-11）", "Mean altitude of the two (8 Oct – 11 Nov 2026)"),
+                        title=T3("兩顆的平均高度（2026-10-08 至 12-16）", "2機の平均高度（2026-10-08〜12-16）", "Mean altitude of the two (8 Oct – 16 Dec 2026)"),
                         yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"), legend=dict(orientation="h", y=-0.25))
     st.plotly_chart(_fig3, use_container_width=True)
     st.caption(T3(
         "計算方式：Space-Track 公開 TLE（本專案存檔），以 SGP4 每 2 分鐘取樣、各取當時最新的 TLE，求每日最近距離；高度為半長軸減地球半徑的每日中位數。TLE 位置誤差約為公里級，距離小於數公里時不可靠。",
         "計算方法：Space-Track の公開 TLE（本プロジェクトのアーカイブ）を SGP4 で2分ごとに伝播し、各時点で最新の TLE を用いて1日ごとの最接近距離を求めた。高度は軌道長半径から地球半径を引いた日ごとの中央値。TLE の位置誤差は km 級で、数 km 未満の距離は信頼できない。",
         "Method: public Space-Track TLEs (this project's archive), propagated with SGP4 every 2 minutes using the latest TLE at each time, to get the daily closest distance; altitude is the daily median of semi-major axis minus Earth radius. TLE position errors are on the order of a kilometer, so distances below a few km are unreliable.",
+    ))
+    st.info(T3(
+        "**🆕 後續追蹤（公開 TLE 至 2026-12-16）：32-02 與 32-03 進入近距編隊**\n- **同步點火**：11/15、11/17、11/19 兩顆在同一時刻各做一次小機動（+0.6／+0.7、+0.4／+0.5、−0.8／−0.9 km），幅度幾乎相同。\n- **距離一路縮短**：每日最近距離從 11/9 約 128 km、11/19 約 24 km，到 11/25 約 0.6 km；11/25 至 12/3 都在約 1–4 km 內，已低於公開 TLE 的精度，只能說「非常接近」，看不出實際距離與相對幾何。\n- **拉開又靠回**：12/4 起 32-02 比 32-03 低約 0.1–0.2 km，兩星漂開到 12/7 約 55 km；12/8 高度差反轉，又開始靠近，12/14 約 8 km、12/16 約 14 km。高度差每次只有 0.1–0.2 km，低於本專案的機動門檻，卻能決定靠近或分開——這是刻意維持的編隊（本頁判讀）。\n- **32-01** 沒有類似動作，只有兩次約 0.3–0.4 km 的小幅降低，12/16 約 384 km。\n\n**判讀**：一對共平面衛星反覆練習「靠近、貼近、分開、再靠近」，和 10 月下旬的接近屬於同一類行為，而且更近。它的用途（編隊、檢查、對接或其他在軌操作試驗）公開資料看不出來，仍屬推論。路透社點名的試驗衛星是 Shiyan-33（見案例三十七），不是本頁的 32-02。",
+        "**🆕 その後の追跡（公開 TLE、2026-12-16 まで）：32-02 と 32-03 が近接編隊に**\n- **同時噴射**：11/15、11/17、11/19 に2機が同じ時刻にそれぞれ小さな機動を行った（+0.6／+0.7、+0.4／+0.5、−0.8／−0.9 km）。幅はほぼ同じ。\n- **距離は縮まり続けた**：1日ごとの最接近距離は 11/9 の約128 km、11/19 の約24 km から、11/25 には約0.6 km。11/25〜12/3 は約1〜4 km 以内で、公開 TLE の精度を下回るため「非常に近い」としか言えず、実際の距離や相対幾何は見えない。\n- **離れて、また近づく**：12/4 から 32-02 が 32-03 より約0.1〜0.2 km 低くなり、12/7 には約55 km まで離れた。12/8 に高度差が反転して再び接近し、12/14 は約8 km、12/16 は約14 km。高度差は毎回0.1〜0.2 km で本プロジェクトの機動しきい値を下回るが、接近か離脱かを決めている——意図的に維持された編隊である（本ページの判読）。\n- **32-01** には同様の動きはなく、約0.3〜0.4 km の小さな降下が2回あるのみで、12/16 は約384 km。\n\n**判読**：同一軌道面の2機が「接近・密着・離脱・再接近」を繰り返しており、10月下旬の接近と同じ種類の行動で、しかもより近い。その用途（編隊、点検、ドッキング、その他の軌道上運用試験）は公開データでは分からず、推論にとどまる。ロイターが名指しした試験衛星は Shiyan-33（事例三十七）で、本ページの 32-02 ではない。",
+        "**🆕 Follow-up (public TLEs to 2026-12-16): 32-02 and 32-03 move into close formation**\n- **Synchronized burns**: on 11/15, 11/17 and 11/19 both made a small maneuver at the same moment (+0.6/+0.7, +0.4/+0.5, −0.8/−0.9 km), almost identical in size.\n- **Distance kept shrinking**: the daily closest distance went from about 128 km on 11/9 and about 24 km on 11/19 to about 0.6 km on 11/25; from 11/25 to 12/3 it stayed within about 1–4 km, below public TLE accuracy, so all we can say is \"very close\" — the actual range and geometry are not visible.\n- **Apart, then back**: from 12/4 32-02 sat about 0.1–0.2 km lower than 32-03 and the pair drifted to about 55 km on 12/7; on 12/8 the altitude difference reversed and they closed again, about 8 km on 12/14 and 14 km on 12/16. Each altitude offset was only 0.1–0.2 km, below this project's maneuver threshold, yet it decides whether they close or open — a deliberately maintained formation (this page's reading).\n- **32-01** shows nothing similar, only two small lowerings of about 0.3–0.4 km, at about 384 km on 12/16.\n\n**Reading**: a coplanar pair is repeatedly rehearsing \"approach, hold close, separate, approach again\" — the same kind of behavior as the late-October approach, but closer. Its purpose (formation flying, inspection, docking or another on-orbit test) cannot be seen in public data and remains inference. The test satellite Reuters named is Shiyan-33 (Case 37), not this page's 32-02.",
     ))
 
     # ── ⑤ 事實與推論 ─────────────────────────────────────────────────────────
