@@ -16464,6 +16464,7 @@ _CASE40_SRC = {
     "spacenews": "https://spacenews.com/chinese-experimental-satellites-demonstrate-close-formation-in-starlink-heavy-orbit/",
     "defence24": "https://defence24.com/geopolitics/china-is-practising-orbital-manoeuvres-close-to-starlink",
     "neoteo": "https://www.neoteo.com/en/chinese-satellite-formation-flight-what-orbital-records-add",
+    "integrityflash": "https://integrityflash.com/integrity-flash/issue-159/china-shiyan-32-rpo-in-a-starlink-dominated-corridor-2/",
 }
 # 實驗三十二號 01–03 星（NORAD 66376、66378、66379）每 2 天的平均高度（半長軸減地球赤道半徑，km）；來源：Space-Track 公開 TLE（GP 歷史，至 2026-12-07），本專案計算
 _CASE40_ALT = {
@@ -16504,16 +16505,19 @@ def render_storymap_case40():
         f"- **SpaceNews**（Andrew Jones，2026-12-02，[原文]({S['spacenews']})）：本專案只讀得到導言（其餘需訂閱）：兩顆中國實驗衛星在與約 150 顆星鏈共用的走廊編隊數週。高度約 449 km、傾角 53° 等細節依使用者提供的摘要。\n"
         f"- **Defence24**（2026-12-04，[原文]({S['defence24']})）：衛星名稱實驗三十二號 02、03 星；01 星疑似失效；2 月 1 日首次近距、之後 100–300 km 鬆散編隊；11 月 26 日起近距編隊、12 月 1 日 1.6 km；11 月 26 日與 Starlink-35432 約 11 km。\n"
         f"- **Neoteo**（2026-12-03，[原文]({S['neoteo']})）：引用 Orbital Radar 的單次接近紀錄：12 月 2 日兩星 1.37、1.40 km；11 月 30 日 02 星與 Starlink-3978 559 m。\n"
+        f"- **Integrity Flash**（Issue 159，2026-12，[原文]({S['integrityflash']})）：以 CelesTrak、SaberAstro 的公開根數整理機動史：10/31 03 星抬升、約 11/4 02 星升到約 456 km、約 11/9 交錯約 10 km、11/15–21 兩星同步小修正；11/25 兩星平均高度約 449.2 km、相差約 80 m。以傾角差 0.17°、RAAN 差 5° 內計約 150 顆星鏈（最近的是 2025-232、2022-076 兩批共 81 顆）；11/26 15:11Z 與 Starlink-35432 約 11 km。另稱 1/13–20 有三次近距接近（引其 Issue 138）。評估對星鏈沒有立即威脅，但部署位置是刻意選擇的測試環境。\n"
         "- **本專案分析**：衛星身分、高度、兩星距離、機動時序、星鏈數量與交會距離，是本專案以 Space-Track 公開 SATCAT 與 TLE（GP 歷史，至 2026-12-07）所做的計算與推論。",
         "**本ページの引用元**\n"
         f"- **SpaceNews**（Andrew Jones、2026-12-02、[原文]({S['spacenews']})）：本プロジェクトが読めたのはリードのみ（残りは購読が必要）：2機の中国実験衛星が約150機のスターリンクと共有する回廊で数週間編隊を組んだ。高度約449 km、傾斜角53° などの詳細は利用者提供の要約による。\n"
         f"- **Defence24**（2026-12-04、[原文]({S['defence24']})）：衛星名は実験32号02星・03星。01星は故障の疑い。2月1日に初めて近接し、その後100〜300 km のゆるい編隊。11月26日から近距離編隊、12月1日に1.6 km。11月26日に Starlink-35432 と約11 km。\n"
         f"- **Neoteo**（2026-12-03、[原文]({S['neoteo']})）：Orbital Radar の個別接近記録を引用：12月2日に両機1.37 km・1.40 km、11月30日に02星と Starlink-3978 が559 m。\n"
+        f"- **Integrity Flash**（Issue 159、2026-12、[原文]({S['integrityflash']})）：CelesTrak・SaberAstro の公開軌道要素で機動の経過を整理：10/31 に03星が上昇、11/4 頃に02星が約456 km へ、11/9 頃に約10 km ですれ違い、11/15〜21 に両機が同期して小修正。11/25 の両機の平均高度は約449.2 km で差は約80 m。傾斜角差0.17°・RAAN 差5° 以内で約150機のスターリンク（最も近いのは 2025-232 と 2022-076 の計81機）。11/26 15:11Z に Starlink-35432 と約11 km。また 1/13〜20 に3回の近接があったとする（同誌 Issue 138 を引用）。スターリンクへの差し迫った脅威はないが、配置は意図的に選んだ試験環境と評価。\n"
         "- **本プロジェクトの分析**：衛星の特定、高度、両機の距離、機動の時系列、スターリンクの機数と接近距離は、Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-07まで）による本プロジェクトの計算と推論である。",
         "**Sources used on this page**\n"
         f"- **SpaceNews** (Andrew Jones, 2 Dec 2026, [article]({S['spacenews']})): only the lead was readable (the rest is paywalled): two Chinese experimental satellites flew in formation for weeks in a corridor shared with about 150 Starlinks. Details such as about 449 km and 53° come from a summary supplied by the user.\n"
         f"- **Defence24** (4 Dec 2026, [article]({S['defence24']})): names Shiyan-32 02 and 03; 01 likely failed; first close approach on 1 Feb, then a loose 100–300 km formation; close formation from 26 Nov, 1.6 km on 1 Dec; about 11 km from Starlink-35432 on 26 Nov.\n"
         f"- **Neoteo** (3 Dec 2026, [article]({S['neoteo']})): cites individual Orbital Radar pass records: the pair at 1.37 and 1.40 km on 2 Dec; 02 and Starlink-3978 at 559 m on 30 Nov.\n"
+        f"- **Integrity Flash** (Issue 159, Dec 2026, [article]({S['integrityflash']})): maneuver history from public CelesTrak and SaberAstro elements: 03 raised on 31 Oct, 02 up to about 456 km around 4 Nov, a crossing at about 10 km around 9 Nov, synchronized small trims on 15–21 Nov; on 25 Nov mean altitudes about 449.2 km, about 80 m apart. About 150 Starlinks within 0.17° inclination and 5° RAAN (closest: 81 from launches 2025-232 and 2022-076); about 11 km from Starlink-35432 at 15:11Z on 26 Nov. Also reports three close approaches on 13–20 Jan (citing its Issue 138). Assesses no immediate threat to Starlink, but calls the placement a deliberately chosen test environment.\n"
         "- **This project's analysis**: satellite identities, altitudes, pair distances, maneuver timing, Starlink counts and approach distances are this project's calculations and inferences from public Space-Track SATCAT and TLEs (GP history, to 7 Dec 2026).",
     ))
 
@@ -16722,12 +16726,14 @@ def render_storymap_case40():
             [("01 星失效", "01星は故障", "01 failed"), ("🟡 推論", "🟡 推論", "🟡 Inference"), ("一年沒有任何抬升、持續衰減", "1年間一度も上昇せず、低下し続けている", "No raise in a year, steady decay")],
             [("11/26–12/2 近距編隊，最近約 1.4 km", "11/26〜12/2 に近距離編隊、最接近約1.4 km", "Close formation 26 Nov–2 Dec, closest about 1.4 km"), ("📈 公開資料可見", "📈 公開データで見える", "📈 Visible in public data"), ("公開 TLE＋SGP4；與 Defence24、Orbital Radar 一致", "公開 TLE＋SGP4。Defence24・Orbital Radar と一致", "Public TLEs + SGP4; consistent with Defence24 and Orbital Radar")],
             [("兩星距離「數十公尺」", "両機の距離は「数十メートル」", "Separation of \"tens of metres\""), ("❌ 公開資料不支持", "❌ 公開データは支持しない", "❌ Not supported by public data"), ("最近約 1.4 km；1 km 以下超出 TLE 精度", "最接近約1.4 km。1 km 未満は TLE の精度を超える", "Closest about 1.4 km; below 1 km is beyond TLE accuracy")],
-            [("11 月的機動是協同編隊控制", "11月の機動は協調した編隊制御", "November maneuvers were coordinated formation control"), ("🟡 推論", "🟡 推論", "🟡 Inference"), ("兩星同時、同幅度變化，01 星沒有", "両機が同時に同程度変化し、01星にはない", "Simultaneous, similar changes in both, none in 01")],
-            [("近距編隊 12/3 結束", "近距離編隊は12/3 に終了", "Close formation ended 3 Dec"), ("📈 公開資料可見", "📈 公開データで見える", "📈 Visible in public data"), ("12/7 已約 55–80 km；之後是否再會合待觀察", "12/7 には約55〜80 km。再会合するかは要観察", "About 55–80 km by 7 Dec; whether they rejoin remains to be seen")],
-            [("軌道走廊有約 150 顆星鏈", "軌道回廊に約150機のスターリンク", "About 150 Starlinks in the corridor"), ("✅ 吻合（看高度帶定義）", "✅ 一致（高度帯の定義による）", "✅ Matches (depends on band)"), ("440–460 km 有 148 顆；上方約 15 km 有約 3,400 顆", "440〜460 km に148機。約15 km 上に約3,400機", "148 in 440–460 km; about 3,400 some 15 km above")],
-            [("與 Starlink-35432 約 11 km", "Starlink-35432 と約11 km", "About 11 km from Starlink-35432"), ("✅ 吻合", "✅ 一致", "✅ Matches"), ("公開 TLE 約 11.0 km", "公開 TLE で約11.0 km", "About 11.0 km from public TLEs")],
+            [("11 月的機動是協同編隊控制", "11月の機動は協調した編隊制御", "November maneuvers were coordinated formation control"), ("🟡 推論", "🟡 推論", "🟡 Inference"), ("兩星同時、同幅度變化，01 星沒有；Integrity Flash 記錄的 11/15–21 修正與本專案相同", "両機が同時に同程度変化し、01星にはない。Integrity Flash が記録した 11/15〜21 の修正も本プロジェクトと一致", "Simultaneous, similar changes in both, none in 01; Integrity Flash logs the same 15–21 Nov trims")],
+            [("近距編隊 12/3 結束", "近距離編隊は12/3 に終了", "Close formation ended 3 Dec"), ("📈 公開資料可見", "📈 公開データで見える", "📈 Visible in public data"), ("12/7 已約 55–80 km；之後是否再會合待觀察。Integrity Flash 稱「持續」近距作業，但其資料只到 11/27", "12/7 には約55〜80 km。再会合するかは要観察。Integrity Flash は「継続的な」近接運用とするが、データは 11/27 まで", "About 55–80 km by 7 Dec; whether they rejoin remains to be seen. Integrity Flash calls the proximity operations \"sustained\", but its data end on 27 Nov")],
+            [("1/13–20 兩星有三次近距接近（Integrity Flash 引 Issue 138）", "1/13〜20 に両機が3回近接（Integrity Flash が Issue 138 を引用）", "Three close approaches between the pair on 13–20 Jan (Integrity Flash, citing Issue 138)"), ("❓ 與公開 TLE 不符", "❓ 公開 TLE と合わない", "❓ Inconsistent with public TLEs"), ("公開 TLE 推算兩星 1/13–20 相距約 7,800–8,300 km；兩星的近距在 12/31（0.52 km）與 2/1（2.66 km），屬漂移中交錯。可能是日期或物體不同，待查 Issue 138 原文", "公開 TLE の推算では 1/13〜20 の両機の距離は約7,800〜8,300 km。近接は 12/31（0.52 km）と 2/1（2.66 km）で、ドリフト中のすれ違い。日付か対象物体の違いの可能性があり、Issue 138 の原文を要確認", "Public TLEs put the pair about 7,800–8,300 km apart on 13–20 Jan; their close passes were 31 Dec (0.52 km) and 1 Feb (2.66 km), crossings while drifting. The date or objects may differ; Issue 138 itself still needs checking")],
+            [("軌道走廊有約 150 顆星鏈", "軌道回廊に約150機のスターリンク", "About 150 Starlinks in the corridor"), ("✅ 吻合（看高度帶定義）", "✅ 一致（高度帯の定義による）", "✅ Matches (depends on band)"), ("本專案以高度帶計：440–460 km 有 148 顆，上方約 15 km 有約 3,400 顆。Integrity Flash 以軌道面計：傾角差 0.17°、RAAN 差 5° 內約 150 顆。兩種定義都得到約 150", "本プロジェクトは高度帯で数え、440〜460 km に148機、約15 km 上に約3,400機。Integrity Flash は軌道面で数え、傾斜角差0.17°・RAAN 差5° 以内で約150機。どちらの定義でも約150", "This project counts by altitude: 148 in 440–460 km, about 3,400 some 15 km above. Integrity Flash counts by plane: about 150 within 0.17° inclination and 5° RAAN. Both definitions give about 150")],
+            [("與 Starlink-35432 約 11 km", "Starlink-35432 と約11 km", "About 11 km from Starlink-35432"), ("✅ 吻合", "✅ 一致", "✅ Matches"), ("公開 TLE 約 11.0 km（15:12 UTC）；Defence24 與 Integrity Flash（15:11Z）都記約 11 km", "公開 TLE で約11.0 km（15:12 UTC）。Defence24 と Integrity Flash（15:11Z）も約11 km", "About 11.0 km from public TLEs (15:12 UTC); Defence24 and Integrity Flash (15:11Z) both give about 11 km")],
             [("與 Starlink-3978 559 m", "Starlink-3978 と559 m", "559 m from Starlink-3978"), ("❓ 無法確認", "❓ 確認できない", "❓ Unconfirmed"), ("時間吻合；公開 TLE 約 5–12 km，星鏈當時在降軌", "時刻は一致。公開 TLE では約5〜12 km、スターリンクは降下中", "Time matches; public TLEs give about 5–12 km while Starlink was descending")],
-            [("編隊是針對星鏈", "編隊はスターリンクを狙ったもの", "The formation targets Starlink"), ("❓ 無證據", "❓ 証拠なし", "❓ No evidence"), ("交會分散在數十顆星鏈，沒有反覆接近同一顆", "接近は数十機に分散し、同じ衛星への繰り返しの接近はない", "Passes spread over dozens of Starlinks, no repeated approach to one")],
+            [("編隊是針對星鏈", "編隊はスターリンクを狙ったもの", "The formation targets Starlink"), ("❓ 無證據", "❓ 証拠なし", "❓ No evidence"), ("交會分散在數十顆星鏈，沒有反覆接近同一顆；Integrity Flash 也評估兩星的機動以彼此為對象，對星鏈沒有立即威脅", "接近は数十機に分散し、同じ衛星への繰り返しの接近はない。Integrity Flash も両機の機動は互いを対象とし、スターリンクへの差し迫った脅威はないと評価", "Passes spread over dozens of Starlinks, no repeated approach to one; Integrity Flash also judges the maneuvers aimed at each other, with no immediate threat to Starlink")],
+            [("部署在星鏈 53° 走廊是刻意選擇的測試環境", "スターリンクの53°回廊への配置は意図的に選んだ試験環境", "Placement in the 53° Starlink corridor was a deliberate test-environment choice"), ("🟡 推論", "🟡 推論", "🟡 Inference"), ("Integrity Flash 的評估：兩星是它找到唯一在約 53.0° 的中國活躍衛星；中國未公布任務說明", "Integrity Flash の評価：約53.0° にある中国の現役衛星は両機だけだったという。中国は任務説明を公表していない", "Integrity Flash's assessment: it found these the only active Chinese satellites near 53.0°; China has published no mission description")],
         ],
     )
 
@@ -16759,9 +16765,9 @@ def render_storymap_case40():
         "- Whether Chinese officials publish a mission description for Shiyan-32.",
     ))
     st.caption(T3(
-        f"外部來源：SpaceNews 2026-12-02（{S['spacenews']}）、Defence24 2026-12-04（{S['defence24']}）、Neoteo 2026-12-03（{S['neoteo']}）。軌道資料：Space-Track 公開 SATCAT 與 TLE（GP 歷史，2026-12-08 分析）。",
-        f"外部ソース：SpaceNews 2026-12-02（{S['spacenews']}）、Defence24 2026-12-04（{S['defence24']}）、Neoteo 2026-12-03（{S['neoteo']}）。軌道データ：Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-08 分析）。",
-        f"External sources: SpaceNews, 2 Dec 2026 ({S['spacenews']}); Defence24, 4 Dec 2026 ({S['defence24']}); Neoteo, 3 Dec 2026 ({S['neoteo']}). Orbit data: public Space-Track SATCAT and TLEs (GP history, analysed 8 Dec 2026).",
+        f"外部來源：SpaceNews 2026-12-02（{S['spacenews']}）、Defence24 2026-12-04（{S['defence24']}）、Neoteo 2026-12-03（{S['neoteo']}）、Integrity Flash Issue 159（{S['integrityflash']}）。軌道資料：Space-Track 公開 SATCAT 與 TLE（GP 歷史，2026-12-08 分析）。",
+        f"外部ソース：SpaceNews 2026-12-02（{S['spacenews']}）、Defence24 2026-12-04（{S['defence24']}）、Neoteo 2026-12-03（{S['neoteo']}）、Integrity Flash Issue 159（{S['integrityflash']}）。軌道データ：Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-08 分析）。",
+        f"External sources: SpaceNews, 2 Dec 2026 ({S['spacenews']}); Defence24, 4 Dec 2026 ({S['defence24']}); Neoteo, 3 Dec 2026 ({S['neoteo']}); Integrity Flash, Issue 159 ({S['integrityflash']}). Orbit data: public Space-Track SATCAT and TLEs (GP history, analysed 8 Dec 2026).",
     ))
 
 
