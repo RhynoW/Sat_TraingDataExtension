@@ -14381,9 +14381,9 @@ def render_storymap_case32():
             _subs = dict(reversed(list(_subs.items())))
         st.video(_vid, subtitles=_subs)
         st.caption(T3(
-            "🎬 太空態勢感知 SDA 系列 04「NOTSO、JCO、CIC 與 Space ISAC」（約 2 分 9 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；內容與本頁相同，最新動態整理自公開報導（至 2026-12-16）。",
-            "🎬 宇宙領域把握 SDA シリーズ 04「NOTSO・JCO・CIC と Space ISAC」（約2 分 9 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。内容は本ページと同じで、最新の動きは公開報道（2026-12-16まで）による。",
-            "🎬 Space Domain Awareness series, episode 04: \"NOTSO, JCO, CIC and Space ISAC\" (about 2 min 9 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; content matches this page, and the latest developments come from public reporting (to 2026-12-16).",
+            "🎬 太空態勢感知 SDA 系列 04「NOTSO、JCO、CIC 與 Space ISAC」（約 2 分 26 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；內容與本頁相同，最新動態整理自公開報導（至 2026-12-16）。",
+            "🎬 宇宙領域把握 SDA シリーズ 04「NOTSO・JCO・CIC と Space ISAC」（約2 分 26 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。内容は本ページと同じで、最新の動きは公開報道（2026-12-16まで）による。",
+            "🎬 Space Domain Awareness series, episode 04: \"NOTSO, JCO, CIC and Space ISAC\" (about 2 min 26 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; content matches this page, and the latest developments come from public reporting (to 2026-12-16).",
         ))
     st.subheader(T3(
         "商業衛星可能比軍方更早看到異常，也可能成為目標。從單向的非機密通知，到可交換機密資訊的協同圈，這幾個機制各自扮演什麼角色？",
@@ -14639,9 +14639,9 @@ def render_storymap_case33():
             _subs = dict(reversed(list(_subs.items())))
         st.video(_vid, subtitles=_subs)
         st.caption(T3(
-            "🎬 太空態勢感知 SDA 系列 05「Starlink 約 1,000 顆受控離軌」（約 2 分 1 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
-            "🎬 宇宙領域把握 SDA シリーズ 05「Starlink 約1,000機の制御落下」（約2 分 1 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
-            "🎬 Space Domain Awareness series, episode 05: \"Starlink's controlled deorbit of about 1,000 satellites\" (about 2 min 1 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+            "🎬 太空態勢感知 SDA 系列 05「Starlink 約 1,000 顆受控離軌」（約 2 分 4 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 05「Starlink 約1,000機の制御落下」（約2 分 4 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 05: \"Starlink's controlled deorbit of about 1,000 satellites\" (about 2 min 4 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
         ))
     st.subheader(T3(
         "SpaceX 要求每顆 Starlink 衛星都必須與地面保持持續聯繫，做不到的約 1,000 顆將分批受控離軌。時間點落在 FCC 核准 100 萬顆 Starmind 之後幾天——哪些是事實，哪些只是推論？",
@@ -14932,6 +14932,18 @@ def render_storymap_case34():
         "事例三十四：SHIYAN 32-02——子衛星を放出した中国の実験衛星と、ロイターが報じた宇宙兵器試験",
         "Case 34: SHIYAN 32-02 — A Chinese Experimental Satellite That Released a Sub-Satellite, and Reuters' Space-Weapon Report",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda06_case34_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda06_case34_zh-TW.srt"), "English": os.path.join(_vdir, "sda06_case34_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 06「SHIYAN 32-02 釋放子衛星與近距編隊」（約 2 分 2 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 06「SHIYAN 32-02 子衛星の放出と近距離編隊」（約2 分 2 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 06: \"SHIYAN 32-02: sub-satellite release and close formation\" (about 2 min 2 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+        ))
     st.subheader(T3(
         "路透社說中國 10 月下旬在低軌測試了一種動能太空武器，卻沒有公布衛星名稱。公開 TLE 能找出哪些可疑軌道？又有哪些事情是 TLE 看不到的？",
         "ロイターは中国が10月下旬に低軌道で運動エネルギー型の宇宙兵器を試験したと報じたが、衛星名は明かしていない。公開 TLE でどの軌道が疑わしいと言えるのか。TLE では何が見えないのか。",
@@ -15161,6 +15173,18 @@ def render_storymap_case35():
         "事例三十五：COSMOS 2612——ロシア軍事衛星が ICEYE-X36 レーダー衛星に接近、2回目の RPO は来るのか？",
         "Case 35: COSMOS 2612 — A Russian Military Satellite Shadows the ICEYE-X36 Radar Satellite. Is a Second RPO Coming?",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda07_case35_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda07_case35_zh-TW.srt"), "English": os.path.join(_vdir, "sda07_case35_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 07「COSMOS 2612 第二次 RPO 來了嗎？」（約 2 分 3 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 07「COSMOS 2612 2回目の RPO は来るか」（約2 分 3 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 07: \"COSMOS 2612: is a second RPO coming?\" (about 2 min 3 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+        ))
     st.subheader(T3(
         "2026 年 10 月中旬，俄羅斯國防部的 COSMOS 2612 在未經同意下貼近美國註冊的商用雷達衛星 ICEYE-X36，之後一直留在幾百公里外，還做了兩次修正機動。公開 TLE 能把這半年的布局還原到什麼程度？",
         "2026年10月中旬、ロシア国防省の COSMOS 2612 は同意なしに米国登録の商用レーダー衛星 ICEYE-X36 に接近し、その後も数百 km の距離にとどまり、2回の修正機動を行った。公開 TLE でこの半年の布石をどこまで再現できるか。",
@@ -15422,6 +15446,18 @@ def render_storymap_case36():
         "事例三十六：PRC TEST SPACECRAFT 4——中国の再使用型試験宇宙機、単独飛行する子物体、軌道が公開されない OBJECT J",
         "Case 36: PRC TEST SPACECRAFT 4 — China's Reusable Experimental Spacecraft, a Free-Flying Sub-Object, and an OBJECT J With No Public Orbit",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda08_case36_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda08_case36_zh-TW.srt"), "English": os.path.join(_vdir, "sda08_case36_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 08「PRC TEST SPACECRAFT 4：會離開又回來的子物體」（約 1 分 58 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 08「PRC TEST SPACECRAFT 4：離れては戻る子物体」（約1 分 58 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 08: \"PRC TEST SPACECRAFT 4: the sub-object that leaves and returns\" (about 1 min 58 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+        ))
     st.subheader(T3(
         "2026 年 2 月入軌的中國可重複使用試驗航天器，帶著一個會離開又回來的子物體，9 月還多了一個沒有公開軌道的物體。它和路透社報導的 10 月下旬太空武器測試有關嗎？公開 TLE 能回答到哪裡？",
         "2026年2月に軌道投入された中国の再使用型試験宇宙機は、離れては戻る子物体を伴い、9月には軌道が公開されない物体が加わった。ロイターが報じた10月下旬の宇宙兵器試験と関係があるのか。公開 TLE でどこまで答えられるか。",

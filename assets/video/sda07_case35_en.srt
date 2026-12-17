@@ -1,0 +1,28 @@
+1
+00:00:00,500 --> 00:00:12,180
+After closing in on a radar satellite in October, the Russian military satellite COSMOS 2612 has stayed a few hundred kilometres away. Will it come back?
+
+2
+00:00:13,192 --> 00:00:28,550
+Space Domain Awareness, episode 7. Before the first approach it spent half a year setting up: a phasing climb on 30 September, then in mid-October it caught up from behind, flew a relative loop around the target and left.
+
+3
+00:00:29,567 --> 00:00:39,330
+Plot half a year of distance: a slow drift in from thousands of kilometres, to mid-October, when public orbit data can no longer resolve the gap.
+
+4
+00:00:42,567 --> 00:00:56,410
+After 20 October the distance has swung between about 400 and 690 km. Two small lowerings on 11 and 27 November turned it from opening to closing.
+
+5
+00:00:57,400 --> 00:01:27,320
+Projecting early-December orbits, without a maneuver it would have closed to about 240 km in late December. But on 10 December it climbed about 0.08 km. The chaser in the lower orbit moves faster; raising the orbit lengthens the period and slows the catch-up, a space brake, and it stopped at about 400 km.
+
+6
+00:01:28,317 --> 00:01:50,960
+Three maneuvers of only 0.1 to 0.3 km keep the distance within a band, which looks like sustained shadowing. The real warning sign would be a kilometre-class drop in the TLEs first: on 15 October it dropped about 2 km to catch up, then climbed back the next day to brake and close in.
+
+7
+00:01:51,742 --> 00:02:00,780
+The interactive case is linked on screen and in the description. Try the charts yourself, and let's read space with public data.
+

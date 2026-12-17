@@ -7,26 +7,26 @@ Commercial satellites may spot anomalies before the military does, and may also 
 Space Domain Awareness, episode 4. Threats are diverse, from debris and cyberattacks to jamming and anti-satellite weapons; many defense missions rely on commercial satellites, and operators are often first to notice anomalies.
 
 3
-00:00:29,692 --> 00:00:51,850
-Four terms, four depths of participation. NOTSO is a notice, not an organization; JCO fuses commercial sensor data into round-the-clock unclassified awareness and issues the notices; CIC is invitation-only and can share classified information; Space ISAC is a paid industry community that pools reports and monitors cyber threats.
+00:00:29,692 --> 00:01:00,410
+Four terms, four depths of participation. NOTSO, a Notice to Space Operators, is like an aviation NOTAM: a notice, not an organization; JCO fuses commercial sensor data into round-the-clock unclassified awareness that can be shared in real time with allies and industry, and issues the notices; CIC is invitation-only and can share classified information; Space ISAC is a paid industry community that pools reports and monitors cyber threats.
 
 4
-00:00:52,858 --> 00:01:07,100
+00:01:01,400 --> 00:01:15,640
 Orbital Watch phase one sends unclassified briefings one way to registered companies; phase two plans two-way exchange. Classified sharing also needs contracts, personnel clearances and secure facilities.
 
 5
-00:01:08,108 --> 00:01:23,150
-Approaching another satellite is not hostile by itself; it can be refueling or inspection, or surveillance and interference. Reading it requires the continuous sequence of maneuvers, which is what Case 31 does.
+00:01:16,650 --> 00:01:39,690
+Approaching another satellite is not hostile by itself; it can be refueling or inspection, or surveillance and interference. Reading it requires the continuous sequence of maneuvers, which is what Case 31 does. The civil traffic system TraCSS answers "where is it"; Orbital Watch has to answer "why is it doing that".
 
 6
-00:01:24,150 --> 00:01:44,470
+00:01:40,692 --> 00:02:01,010
 Latest: Orbital Watch was announced in April 2025. In October Space Systems Command signed six commercial surge agreements; in December Space ISAC partnered with Australian industry. But as of 16 December there is still no word that the phase-two portal is live.
 
 7
-00:01:45,483 --> 00:02:00,760
+00:02:02,025 --> 00:02:17,310
 For Taiwan the point is a layered architecture: unclassified early warning, commercial data integration and allied sharing. Public orbit data can cue the first layer, but cannot replace precise orbit determination or classified intelligence.
 
 8
-00:02:01,575 --> 00:02:06,530
+00:02:18,117 --> 00:02:23,080
 The interactive case is online. Let's read space with public data.
 

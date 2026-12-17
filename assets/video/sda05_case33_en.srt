@@ -7,26 +7,26 @@ Starlink says about 1,000 satellites will be deorbited in controlled batches. A 
 Space Domain Awareness, episode 5. Starlink now requires every satellite to keep continuous contact with the ground, and those that cannot come down, dodging conjunctions on the way and reentering over the open ocean. No timeline was given, and no models named.
 
 3
-00:00:32,108 --> 00:00:49,150
-The timing is sensitive: the FCC approved the million-satellite application on 25 November, and Starlink announced the deorbit six or seven days later. But the official statement mentions only safety; a response to the regulator remains an inference.
+00:00:32,108 --> 00:00:49,950
+The timing is sensitive: the FCC approved the application for a million Starmind satellites on 25 November, and Starlink announced the deorbit six or seven days later. But the official statement mentions only safety; a response to the regulator remains an inference.
 
 4
-00:00:50,150 --> 00:01:05,190
+00:00:50,942 --> 00:01:05,980
 Public orbit data show the number of Starlinks descending at once accelerating from October, already about 830 before the announcement. In December it slowly fell, to about 600 on the 16th, with no new wave.
 
 5
-00:01:06,192 --> 00:01:18,830
+00:01:06,983 --> 00:01:19,620
 Most of those descending are older satellites launched in 2020 to 2023, over 90% in early December; later, 2024 launches rose, but mostly as short adjustments.
 
 6
-00:01:19,817 --> 00:01:34,060
+00:01:20,608 --> 00:01:34,850
 Reentry records show no jump either. From 1 to 16 December, 35 Starlinks reentered, 14 to 16 a week, the same range as September to November.
 
 7
-00:01:35,067 --> 00:01:52,510
+00:01:35,858 --> 00:01:53,300
 What we can see: a large deorbit of mostly older satellites, playing out over months, not 1,000 burning up in one afternoon. What we cannot see is motive. Public orbit data can independently check an operator's claims.
 
 8
-00:01:53,325 --> 00:01:58,280
-The interactive case is online. Let's read space with public data.
+00:01:54,117 --> 00:02:03,160
+The interactive case is linked on screen and in the description. Try the charts yourself, and let's read space with public data.
 

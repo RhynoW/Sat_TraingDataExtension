@@ -1,0 +1,28 @@
+1
+00:00:00,500 --> 00:00:13,220
+China's reusable experimental spacecraft has been in orbit for over 300 days on its fourth mission, with a sub-object that leaves and returns, and another object with no public orbit.
+
+2
+00:00:14,233 --> 00:00:40,630
+Space Domain Awareness, episode 8. The vehicle first flew in 2020, and the next two missions each lasted about 270 days. The fourth launched on 7 February 2026 and had reached 312 days by 16 December, the longest of the four; officially it is only technology verification.
+
+3
+00:00:41,650 --> 00:00:51,410
+Public orbit data show the vehicle climbing to about 592 km in February and then barely moving, with no maneuvers in December either.
+
+4
+00:00:53,650 --> 00:01:15,250
+The sub-object OBJECT H left in June and July, up to about 1,700 km away, and came back; after leaving once more in September, it has shared the vehicle's elements since 13 September and was still within 1 km on 16 December.
+
+5
+00:01:16,233 --> 00:01:30,390
+OBJECT J, from the same launch, has a catalogue number and is typed as a payload, but no public orbit at all. As of 16 December it still has no elements and no reentry record.
+
+6
+00:01:31,400 --> 00:01:46,760
+In late October these objects showed no separation and no approach to other satellites, so they cannot be tied to the Reuters report. The next verifiable signal is the day the vehicle comes home.
+
+7
+00:01:47,575 --> 00:01:56,620
+The interactive case is linked on screen and in the description. Try the charts yourself, and let's read space with public data.
+
