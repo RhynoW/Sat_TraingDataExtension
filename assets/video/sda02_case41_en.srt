@@ -3,30 +3,30 @@
 Three launches in four days, and the reports merged two of them. How often do China's retrograde reconnaissance satellites pass over Taiwan?
 
 2
-00:00:11,275 --> 00:00:29,760
-Space Domain Awareness, episode 2. In late November Xichang launched Yaogan-49, Taiyuan launched Yaogan-50 04, and a Long March 6C flew four satellites from a new pad. The fourth retrograde satellite is Yaogan-50 04, not the Long March 6C.
+00:00:11,275 --> 00:00:31,670
+Space Domain Awareness, episode 2. In late November Xichang launched Yaogan-49, Taiyuan launched Yaogan-50 04, and a Long March 6C flew four satellites from a new pad. The fourth retrograde satellite is Yaogan-50 04; it was not launched by the Long March 6C.
 
 3
-00:00:30,775 --> 00:00:44,610
+00:00:32,692 --> 00:00:46,530
 All four Yaogan-50 satellites fly retrograde orbits at about 950 km and 142°; 04 reached station on 7 December, and the four planes are offset by about 65 to 112 degrees.
 
 4
-00:00:45,608 --> 00:01:01,130
-A 142° orbit stays between 38°N and 38°S, and Taiwan lies inside that band. On 7 December the four took turns over Taiwan: 28 passes, nearly three hours in all.
+00:00:47,525 --> 00:01:07,450
+An inclination of 142° reaches at most 180 minus 142, that is 38° north and south, and Taiwan lies inside that band. Counting passes above 20° elevation, on 7 December the four took turns over Taiwan: 28 passes, nearly three hours of visibility in all.
 
 5
-00:01:03,608 --> 00:01:16,890
+00:01:08,442 --> 00:01:21,720
 Yaogan-50 02 broke up in mid-July; 77 pieces have been catalogued. Tracing back, the debris planes converge on 02 in mid-July, and 02 has kept making routine orbit raises since.
 
 6
-00:01:17,900 --> 00:01:30,300
+00:01:22,733 --> 00:01:35,130
 The three Yaogan-49 group 01 satellites were about 89 and 106 degrees apart on 16 December and still spreading, possibly into a Yaogan-30-style triplet.
 
 7
-00:01:31,317 --> 00:01:43,640
+00:01:36,150 --> 00:01:48,470
 For Taiwan, Chinese remote-sensing satellites overhead are the norm. Their pass schedule can be computed from public data, but passing overhead is not the same as imaging.
 
 8
-00:01:44,450 --> 00:01:49,410
+00:01:49,283 --> 00:01:54,240
 The interactive case is online. Let's read space with public data.
 

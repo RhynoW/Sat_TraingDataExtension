@@ -3,30 +3,30 @@
 In October the Russian military satellite COSMOS 2612 closed in on a US-registered radar satellite. How much can public data alone reconstruct?
 
 2
-00:00:12,317 --> 00:00:30,800
+00:00:12,317 --> 00:00:32,640
 Space Domain Awareness, episode 3. On 30 September COSMOS 2612 rose about 47 km and stayed 12 days to adjust its phase; on 12 October it came back down to ICEYE-X36's altitude.
 
 3
-00:00:31,817 --> 00:00:46,140
-On 15–16 October it dropped and climbed back, catching up from behind and entering a circumnavigation centred on X36; the reconstructed closest approach fell on the 18th.
+00:00:33,650 --> 00:00:48,130
+On 15–16 October it dropped and climbed back, catching up from behind and entering a relative fly-around centred on X36; the reconstructed closest approach fell on the 18th.
 
 4
-00:00:47,150 --> 00:00:58,190
+00:00:49,150 --> 00:01:04,030
 Zoomed in, the distance swung between zero and a few kilometres each orbit. But anything below one kilometre is under public TLE accuracy, not a measurement.
 
 5
-00:00:59,192 --> 00:01:12,150
+00:01:05,025 --> 00:01:20,620
 SatDashboard's RPO report shows the two in the same plane at the same altitude; after 20 October COSMOS 2612 sat about 475 km behind X36.
 
 6
-00:01:13,150 --> 00:01:27,790
-The latest public data: on 27 November it lowered its orbit by 0.23 km and the pair began closing again; after about 400 km on 10 December they drifted apart, about 450 km on the 16th.
+00:01:21,608 --> 00:01:40,650
+The latest public data: on 27 November it lowered its orbit by 0.23 km and the pair began closing again; after about 408 km on 10 December they drifted apart, about 450 km on the 16th.
 
 7
-00:01:28,775 --> 00:01:39,090
+00:01:41,650 --> 00:01:51,970
 Public data shows the order and size of the whole maneuver sequence, but not sub-kilometre distances or intent. What matters is the continuous sequence of maneuvers.
 
 8
-00:01:41,575 --> 00:01:46,530
+00:01:54,450 --> 00:01:59,410
 The interactive case is online. Let's read space with public data.
 

@@ -14145,9 +14145,9 @@ def render_storymap_case31():
             _subs = dict(reversed(list(_subs.items())))
         st.video(_vid, subtitles=_subs)
         st.caption(T3(
-            "🎬 太空態勢感知 SDA 系列 03「COSMOS 2612 逼近 ICEYE-X36」（約 1 分 49 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
-            "🎬 宇宙領域把握 SDA シリーズ 03「COSMOS 2612 の ICEYE-X36 への接近」（約1 分 49 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
-            "🎬 Space Domain Awareness series, episode 03: \"COSMOS 2612 approaches ICEYE-X36\" (about 1 min 49 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+            "🎬 太空態勢感知 SDA 系列 03「COSMOS 2612 逼近 ICEYE-X36」（約 2 分 5 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 03「COSMOS 2612 の ICEYE-X36 への接近」（約2 分 5 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 03: \"COSMOS 2612 approaches ICEYE-X36\" (about 2 min 5 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
         ))
     st.subheader(T3(
         "2026 年 10 月，俄國衛星 COSMOS 2612 經過數週的軌道調整，接近 ICEYE 營運、美國註冊的雷達成像衛星 ICEYE-X36。只用公開 TLE，能看出多少？",
@@ -14165,9 +14165,9 @@ def render_storymap_case31():
         "**Data basis**: every altitude, distance and maneuver time on this page was computed by this project from public TLEs (TLEs through 22 Oct 2026). External reporting (LeoLabs, RUSI, ICEYE's statement, CNN) is labeled separately as third-party figures; this project has no access to their underlying data.",
     ))
     st.success(T3(
-        "**🆕 後續追蹤（公開 TLE 至 2026-12-16）**：10/20 之後 COSMOS 2612 再沒有公里級的機動，只在 11/11（−0.30 km）與 11/27（−0.23 km）各有一次小幅降低。兩星距離先從約 475 km 漂到 11/26 約 640 km，11/27 降軌後轉為靠近，12/10 最近約 408 km，之後又慢慢拉開，12/16 約 450 km。兩星平均高度相差不到 0.1 km，相對漂移的方向由很小的高度差決定。第二次接近的分析見案例三十五。",
-        "**🆕 その後の追跡（公開 TLE、2026-12-16 まで）**：10/20 以降、COSMOS 2612 に km 級のマヌーバはなく、11/11（−0.30 km）と 11/27（−0.23 km）に小さな降下があるのみ。両機の距離は約 475 km から 11/26 に約 640 km まで広がり、11/27 の降下後は接近に転じ、12/10 に最小約 408 km、その後ゆっくり離れて 12/16 は約 450 km。両機の平均高度差は 0.1 km 未満で、相対ドリフトの向きはこのわずかな高度差で決まる。2 回目の接近はケース 35 を参照。",
-        "**🆕 Follow-up (public TLE to 2026-12-16)**: after 10/20 COSMOS 2612 made no km-class maneuver, only two small lowerings on 11/11 (−0.30 km) and 11/27 (−0.23 km). The separation drifted from ~475 km to ~640 km on 11/26, turned to closing after the 11/27 lowering, reached a minimum of ~408 km on 12/10, then slowly opened again to ~450 km on 12/16. The two mean altitudes differ by less than 0.1 km, so that tiny difference sets the drift direction. See Case 35 for the second approach.",
+        "**🆕 後續追蹤（公開 TLE 至 2026-12-16）**：10/20 之後 COSMOS 2612 再沒有公里級的機動，只在 11/11（−0.30 km）與 11/27（−0.23 km）各有一次小幅降低，12/10 又小幅升高約 0.08 km。兩星距離先從約 475 km 漂到 11/26 約 640 km，11/27 降軌後轉為靠近，12/10 最近約 408 km，當天的小幅升高讓它停止靠近、慢慢拉開，12/16 約 450 km。兩星平均高度相差不到 0.1 km，相對漂移的方向由很小的高度差決定。第二次接近的分析見案例三十五。",
+        "**🆕 その後の追跡（公開 TLE、2026-12-16 まで）**：10/20 以降、COSMOS 2612 に km 級のマヌーバはなく、11/11（−0.30 km）と 11/27（−0.23 km）に小さな降下があり、12/10 に約0.08 km のわずかな上昇があるのみ。両機の距離は約 475 km から 11/26 に約 640 km まで広がり、11/27 の降下後は接近に転じ、12/10 に最小約 408 km、同日のわずかな上昇で接近が止まり、ゆっくり離れて 12/16 は約 450 km。両機の平均高度差は 0.1 km 未満で、相対ドリフトの向きはこのわずかな高度差で決まる。2 回目の接近はケース 35 を参照。",
+        "**🆕 Follow-up (public TLE to 2026-12-16)**: after 10/20 COSMOS 2612 made no km-class maneuver, only two small lowerings on 11/11 (−0.30 km) and 11/27 (−0.23 km) and a small raise of about 0.08 km on 12/10. The separation drifted from ~475 km to ~640 km on 11/26, turned to closing after the 11/27 lowering, reached a minimum of ~408 km on 12/10, when that small raise stopped the approach, then slowly opened again to ~450 km on 12/16. The two mean altitudes differ by less than 0.1 km, so that tiny difference sets the drift direction. See Case 35 for the second approach.",
     ))
 
     # ── ① 事件經過 ───────────────────────────────────────────────────────────
@@ -14631,6 +14631,18 @@ def render_storymap_case33():
         "事例三十三：Starlink が約1,000機の衛星に制御落下を自ら指示——安全基準の引き上げか、別の狙いか？",
         "Case 33: Starlink Orders About 1,000 Satellites into Controlled Deorbit — A Higher Safety Bar, or Something More?",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda05_case33_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda05_case33_zh-TW.srt"), "English": os.path.join(_vdir, "sda05_case33_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 05「Starlink 約 1,000 顆受控離軌」（約 2 分 1 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 05「Starlink 約1,000機の制御落下」（約2 分 1 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 05: \"Starlink's controlled deorbit of about 1,000 satellites\" (about 2 min 1 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+        ))
     st.subheader(T3(
         "SpaceX 要求每顆 Starlink 衛星都必須與地面保持持續聯繫，做不到的約 1,000 顆將分批受控離軌。時間點落在 FCC 核准 100 萬顆 Starmind 之後幾天——哪些是事實，哪些只是推論？",
         "SpaceX はすべての Starlink 衛星に地上との常時接続を求め、満たせない約1,000機を段階的に制御落下させる。FCC が100万機の Starmind を承認した数日後というタイミング——どこまでが事実で、どこからが推論か？",
@@ -15126,15 +15138,15 @@ _CASE35_SRC = {
 }
 # 2026-05-01 起每日最近距離（km；SGP4、每 20 分鐘取樣、各取當時最新 TLE；低於 1 km 以 1.0 表示，TLE 無法分辨）
 _CASE35_DMIN_T0 = "2026-05-01"
-_CASE35_DMIN = [4268.3, 4169.0, 4065.5, 3961.5, 3864.3, 3770.8, 3671.0, 3578.2, 3482.7, 3390.7, 3305.6, 3220.5, 3133.3, 3053.2, 2975.0, 2896.7, 2831.0, 2769.4, 2702.4, 2643.0, 2590.2, 2529.9, 2477.1, 2425.0, 2374.0, 2329.2, 2282.6, 2233.0, 2188.0, 2142.8, 2093.1, 2049.1, 2006.5, 1960.1, 1919.6, 1881.8, 1839.7, 1804.5, 1767.5, 1735.3, 1708.5, 1678.2, 1650.8, 1627.4, 1600.3, 1576.5, 1557.0, 1535.6, 1518.0, 1504.0, 1489.5, 1479.1, 1471.4, 1464.8, 1461.9, 1460.6, 1460.3, 1462.0, 1464.9, 1468.6, 1475.3, 1481.4, 1488.3, 1499.3, 1508.9, 1518.8, 1533.8, 1547.7, 1565.5, 1587.6, 1608.2, 1635.0, 1665.3, 1694.4, 1730.3, 1768.5, 1805.2, 1848.6, 1892.8, 1936.9, 1987.8, 2040.1, 2093.9, 2150.3, 2205.9, 2266.0, 2327.2, 2388.7, 2456.6, 2522.4, 2590.4, 2663.2, 2731.2, 2803.7, 2880.4, 2955.9, 3034.0, 3108.5, 3186.3, 3265.3, 3340.8, 3421.0, 3500.1, 3578.0, 3661.1, 3741.4, 3822.2, 3908.2, 3993.2, 4079.8, 4165.0, 4248.4, 4337.9, 4425.3, 4511.2, 4603.8, 4692.7, 4781.3, 4877.2, 4968.7, 5060.6, 5161.0, 5260.5, 5360.7, 5460.5, 5554.8, 5655.4, 5755.4, 5849.6, 5950.6, 6050.3, 6146.1, 6248.9, 6350.2, 6448.3, 6553.4, 6660.6, 6765.0, 6872.7, 6973.1, 7079.0, 7185.9, 7286.4, 7391.8, 7496.5, 7597.1, 7702.5, 7806.1, 7908.6, 8016.5, 8127.8, 8236.0, 8343.1, 11367.9, 13060.9, 9371.0, 3537.6, 71.4, 3205.6, 9120.4, 12950.1, 11575.4, 6678.8, 251.1, 75.2, 453.9, 426.7, 108.1, 1.0, 1.0, 1.0, 174.3, 477.1, 475.0, 475.1, 475.5, 477.2, 480.5, 484.0, 488.6, 494.2, 500.4, 507.7, 515.5, 524.7, 534.2, 545.4, 557.9, 570.4, 584.4, 599.6, 616.7, 637.1, 658.5, 680.4, 666.0, 654.0, 644.8, 635.1, 628.4, 623.0, 618.9, 616.9, 616.3, 616.2, 617.1, 619.1, 621.7, 625.9, 630.4, 620.1, 594.0, 570.5, 548.6, 526.6, 506.7, 486.3, 476.7]
+_CASE35_DMIN = [4268.3, 4169.0, 4065.5, 3961.5, 3864.3, 3770.8, 3671.0, 3578.2, 3482.7, 3390.7, 3305.6, 3220.5, 3133.3, 3053.2, 2975.0, 2896.7, 2831.0, 2769.4, 2702.4, 2643.0, 2590.2, 2529.9, 2477.1, 2425.0, 2374.0, 2329.2, 2282.6, 2233.0, 2188.0, 2142.8, 2093.1, 2049.1, 2006.5, 1960.1, 1919.6, 1881.8, 1839.7, 1804.5, 1767.5, 1735.3, 1708.5, 1678.2, 1650.8, 1627.4, 1600.3, 1576.5, 1557.0, 1535.6, 1518.0, 1504.0, 1489.5, 1479.1, 1471.4, 1464.8, 1461.9, 1460.6, 1460.3, 1462.0, 1464.9, 1468.6, 1475.3, 1481.4, 1488.3, 1499.3, 1508.9, 1518.8, 1533.8, 1547.7, 1565.5, 1587.6, 1608.2, 1635.0, 1665.3, 1694.4, 1730.3, 1768.5, 1805.2, 1848.6, 1892.8, 1936.9, 1987.8, 2040.1, 2093.9, 2150.3, 2205.9, 2266.0, 2327.2, 2388.7, 2456.6, 2522.4, 2590.4, 2663.2, 2731.2, 2803.7, 2880.4, 2955.9, 3034.0, 3108.5, 3186.3, 3265.3, 3340.8, 3421.0, 3500.1, 3578.0, 3661.1, 3741.4, 3822.2, 3908.2, 3993.2, 4079.8, 4165.0, 4248.4, 4337.9, 4425.3, 4511.2, 4603.8, 4692.7, 4781.3, 4877.2, 4968.7, 5060.6, 5161.0, 5260.5, 5360.7, 5460.5, 5554.8, 5655.4, 5755.4, 5849.6, 5950.6, 6050.3, 6146.1, 6248.9, 6350.2, 6448.3, 6553.4, 6660.6, 6765.0, 6872.7, 6973.1, 7079.0, 7185.9, 7286.4, 7391.8, 7496.5, 7597.1, 7702.5, 7806.1, 7908.6, 8016.5, 8127.8, 8236.0, 8343.1, 11367.9, 13060.9, 9371.0, 3537.6, 71.4, 3205.6, 9120.4, 12950.1, 11575.4, 6678.8, 251.1, 75.2, 453.9, 426.7, 108.1, 1.0, 1.0, 1.0, 174.3, 477.1, 475.0, 475.1, 475.5, 477.2, 480.5, 484.0, 488.6, 494.2, 500.4, 507.7, 515.5, 524.7, 534.2, 545.4, 557.9, 570.4, 584.4, 599.6, 616.7, 637.1, 658.5, 680.4, 666.0, 654.0, 644.8, 635.1, 628.4, 623.0, 618.9, 616.9, 616.3, 616.2, 617.1, 619.1, 621.7, 625.9, 630.4, 620.1, 594.0, 570.5, 548.6, 526.6, 506.7, 486.3, 476.7, 451.8, 437.6, 425.8, 415.7, 407.1, 402.1, 404.6, 409.4, 415.7, 423.8, 432.0, 441.2]
 # 2026-10-13 起每日距離中位數（km）
 _CASE35_MED_T0 = "2026-10-13"
-_CASE35_MED = [467.6, 439.7, 413.2, 12.5, 1.4, 8.7, 356.5, 481.9, 478.4, 477.5, 478.5, 480.9, 484.3, 488.6, 493.7, 499.8, 506.6, 514.1, 522.5, 531.7, 542.2, 554.3, 566.0, 580.6, 593.9, 610.8, 629.5, 650.2, 674.1, 690.2, 675.9, 664.1, 652.0, 643.0, 635.3, 629.2, 624.9, 621.9, 620.7, 620.9, 622.4, 624.5, 628.0, 632.1, 637.1, 638.0, 610.4, 585.9, 562.3, 540.8, 519.4, 499.5, 483.9]
+_CASE35_MED = [467.6, 439.7, 413.2, 12.5, 1.4, 8.7, 356.5, 481.9, 478.4, 477.5, 478.5, 480.9, 484.3, 488.6, 493.7, 499.8, 506.6, 514.1, 522.5, 531.7, 542.2, 554.3, 566.0, 580.6, 593.9, 610.8, 629.5, 650.2, 674.1, 690.2, 675.9, 664.1, 652.0, 643.0, 635.3, 629.2, 624.9, 621.9, 620.7, 620.9, 622.4, 624.5, 628.0, 632.1, 637.1, 638.0, 610.4, 585.9, 562.3, 540.8, 519.4, 499.5, 483.9, 462.7, 448.0, 435.3, 424.4, 415.0, 407.9, 410.4, 415.9, 423.1, 431.1, 439.9, 449.6]
 # 2026-09-20 起每日平均高度中位數（半長軸減地球半徑，km；無 TLE 的日子為 None）；來源：Space-Track 公開 TLE
 _CASE35_ALT_T0 = "2026-09-20"
 _CASE35_ALT = {
-    "COSMOS 2612": [544.3, 544.3, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 575.2, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.6, 590.6, 590.6, 542.8, 542.8, 542.8, 540.5, 542.8, 542.9, 543.0, 545.3, 542.8, 542.8, 542.8, 542.8, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.5, 542.5, 542.2, 542.2, 542.2, 542.1, 542.1, 542.1, 542.1, 542.1, 542.1, 542.1, 542.0, 542.0, 542.0, 542.0, 542.0, 542.0, 541.8, 541.8, None, 541.7, 541.7, 541.7, 541.7],
-    "ICEYE-X36": [543.4, 543.4, 543.4, 543.4, 543.3, 543.3, 543.3, 543.3, 543.3, 543.2, 543.2, 543.2, 543.2, 543.2, 543.2, 543.2, 543.1, 543.1, 543.1, 543.1, 543.1, 543.0, 543.0, 543.0, 542.9, 542.9, 542.9, 542.9, 542.8, 542.8, 542.8, 542.8, 542.8, 542.7, 542.7, 542.7, 542.7, 542.7, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.5, 542.5, 542.5, 542.5, 542.4, 542.4, 542.4, 542.3, 542.3, 542.3, 542.2, 542.2, 542.2, 542.2, 542.1, 542.1, 542.1, 542.1, 542.0, 542.0, 542.0, 542.0, 542.0, 542.0, 541.9, 541.9, 541.9, 541.9, 541.9, 541.9, 541.8],
+    "COSMOS 2612": [544.3, 544.3, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 575.2, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.6, 590.6, 590.6, 542.8, 542.8, 542.8, 540.5, 542.8, 542.9, 543.0, 545.3, 542.8, 542.8, 542.8, 542.8, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.5, 542.5, 542.2, 542.2, 542.2, 542.1, 542.1, 542.1, 542.1, 542.1, 542.1, 542.1, 542.0, 542.0, 542.0, 542.0, 542.0, 542.0, 541.8, 541.8, None, 541.7, 541.7, 541.7, 541.7, 541.7, 541.7, 541.6, 541.6, 541.6, 541.6, 541.7, 541.6, 541.6, 541.6, 541.6, 541.6, 541.6],
+    "ICEYE-X36": [543.4, 543.4, 543.4, 543.4, 543.3, 543.3, 543.3, 543.3, 543.3, 543.2, 543.2, 543.2, 543.2, 543.2, 543.2, 543.2, 543.1, 543.1, 543.1, 543.1, 543.1, 543.0, 543.0, 543.0, 542.9, 542.9, 542.9, 542.9, 542.8, 542.8, 542.8, 542.8, 542.8, 542.7, 542.7, 542.7, 542.7, 542.7, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.5, 542.5, 542.5, 542.5, 542.4, 542.4, 542.4, 542.3, 542.3, 542.3, 542.2, 542.2, 542.2, 542.2, 542.1, 542.1, 542.1, 542.1, 542.0, 542.0, 542.0, 542.0, 542.0, 542.0, 541.9, 541.9, 541.9, 541.9, 541.9, 541.9, 541.8, 541.8, 541.8, 541.7, 541.7, 541.7, 541.7, 541.6, 541.6, 541.6, 541.6, 541.6, 541.5, 541.5],
 }
 
 
@@ -15229,16 +15241,19 @@ def render_storymap_case35():
           ("合計約 5 m/s", "合計約5 m/s", "about 5 m/s in total")],
          [("11-11、11-27", "11-11、11-27", "11 and 27 Nov"),
           ("各降約 0.3、0.23 km，讓距離由變大轉為縮小（見④）", "それぞれ約0.3 km、0.23 km 下げ、距離の拡大を縮小に転じる（④参照）", "Drops of about 0.3 and 0.23 km that turn a widening gap into a closing one (see ④)"),
-          ("各約 0.1–0.2 m/s", "各約0.1〜0.2 m/s", "about 0.1–0.2 m/s each")]],
+          ("各約 0.1–0.2 m/s", "各約0.1〜0.2 m/s", "about 0.1–0.2 m/s each")],
+         [("12-10", "12-10", "10 Dec"),
+          ("升約 0.08 km，在約 400 km 處停止靠近（見⑤後續追蹤）", "約0.08 km 上げ、約400 km で接近を止めた（⑤のその後の追跡参照）", "A climb of about 0.08 km that stopped the approach at about 400 km (see the follow-up under ⑤)"),
+          ("約 0.04 m/s", "約0.04 m/s", "about 0.04 m/s")]],
     )
     _d = pd.date_range(_CASE35_ALT_T0, periods=len(_CASE35_ALT["COSMOS 2612"]), freq="D")
     _fig = go.Figure()
     for _name, _vals in _CASE35_ALT.items():
         _fig.add_trace(go.Scatter(x=_d, y=_vals, mode="lines", name=_name, line=dict(width=2), connectgaps=True))
     _fig.update_layout(height=340, margin=dict(l=10, r=10, t=40, b=10),
-                       title=T3("兩顆的平均高度（2026-09-20 至 12-04）：9-30 至 10-12 的抬升就是調相",
-                                "2機の平均高度（2026-09-20〜12-04）：9-30〜10-12 の上昇が位相調整",
-                                "Mean altitude of the two (20 Sep – 4 Dec 2026): the climb from 30 Sep to 12 Oct is the phasing"),
+                       title=T3("兩顆的平均高度（2026-09-20 至 12-16）：9-30 至 10-12 的抬升就是調相",
+                                "2機の平均高度（2026-09-20〜12-16）：9-30〜10-12 の上昇が位相調整",
+                                "Mean altitude of the two (20 Sep – 16 Dec 2026): the climb from 30 Sep to 12 Oct is the phasing"),
                        yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"), legend=dict(orientation="h", y=-0.2))
     st.plotly_chart(_fig, use_container_width=True)
     st.markdown(T3(
@@ -15278,19 +15293,19 @@ def render_storymap_case35():
     _d2 = pd.date_range(_CASE35_DMIN_T0, periods=len(_CASE35_DMIN), freq="D")
     _fig2 = go.Figure()
     _fig2.add_trace(go.Scatter(x=_d2, y=_CASE35_DMIN, mode="lines", name=T3("每日最近距離", "1日ごとの最接近距離", "Daily closest distance"), line=dict(width=2)))
-    for _x, _lab in [("2026-05-16", "05-16"), ("2026-09-30", "09-30"), ("2026-10-18", "10-18"), ("2026-11-11", "11-11"), ("2026-11-27", "11-27")]:
+    for _x, _lab in [("2026-05-16", "05-16"), ("2026-09-30", "09-30"), ("2026-10-18", "10-18"), ("2026-11-11", "11-11"), ("2026-11-27", "11-27"), ("2026-12-10", "12-10")]:
         _fig2.add_vline(x=pd.Timestamp(_x).timestamp() * 1000, line_dash="dot", line_color="gray", annotation_text=_lab, annotation_position="top")
     _fig2.update_yaxes(type="log", title_text=T3("距離（km，對數尺度）", "距離（km、対数）", "Distance (km, log scale)"))
     _fig2.update_layout(height=380, margin=dict(l=10, r=10, t=60, b=10), showlegend=False,
-                        title=T3("COSMOS 2612 與 ICEYE-X36 的每日最近距離（2026-05-01 至 12-04）；虛線為機動日，低於 1 km 以 1 km 表示",
-                                 "COSMOS 2612 と ICEYE-X36 の1日ごとの最接近距離（2026-05-01〜12-04）。点線は機動日、1 km 未満は 1 km で表示",
-                                 "Daily closest distance between COSMOS 2612 and ICEYE-X36 (1 May – 4 Dec 2026); dotted lines mark maneuver days, values below 1 km shown as 1 km"))
+                        title=T3("COSMOS 2612 與 ICEYE-X36 的每日最近距離（2026-05-01 至 12-16）；虛線為機動日，低於 1 km 以 1 km 表示",
+                                 "COSMOS 2612 と ICEYE-X36 の1日ごとの最接近距離（2026-05-01〜12-16）。点線は機動日、1 km 未満は 1 km で表示",
+                                 "Daily closest distance between COSMOS 2612 and ICEYE-X36 (1 May – 16 Dec 2026); dotted lines mark maneuver days, values below 1 km shown as 1 km"))
     st.plotly_chart(_fig2, use_container_width=True)
     _d3 = pd.date_range(_CASE35_MED_T0, periods=len(_CASE35_MED), freq="D")
     _fig3 = go.Figure()
     _fig3.add_trace(go.Scatter(x=_d3, y=_CASE35_MED, mode="lines+markers", name=T3("每日距離中位數", "1日ごとの距離の中央値", "Daily median distance"), line=dict(width=2)))
     _fig3.update_layout(height=320, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
-                        title=T3("10-13 至 12-04 的每日距離中位數（線性尺度）", "10-13〜12-04 の1日ごとの距離の中央値（線形）", "Daily median distance, 13 Oct – 4 Dec (linear scale)"),
+                        title=T3("10-13 至 12-16 的每日距離中位數（線性尺度）", "10-13〜12-16 の1日ごとの距離の中央値（線形）", "Daily median distance, 13 Oct – 16 Dec (linear scale)"),
                         yaxis_title=T3("距離（km）", "距離（km）", "Distance (km)"))
     st.plotly_chart(_fig3, use_container_width=True)
     st.markdown(T3(
@@ -15314,6 +15329,11 @@ def render_storymap_case35():
         "したがって現在の軌道のままなら、2回目の RPO の準備というより、数百 km 先での随伴の維持に近い。もう一度近距離に接近するなら、その前に TLE 上でより大きな降下（10-15 のような約2 km 級）と、それに続く制動が見えるはずで、これが最も直接的な早期警戒の兆候である。",
         "Extrapolating early-December orbits (this page's inference): COSMOS 2612 is now about 140 m lower than ICEYE-X36 and closing about 20 km a day, but differing drag shrinks the altitude gap by about 6 m a day. Without another maneuver, it would close to about 230–250 km around late December and then drift apart again — the same pattern as after 11 Nov.\n\n"
         "So on current orbits this looks more like sustained shadowing from a few hundred kilometers than preparation for a second RPO. Another close approach should be preceded in the TLEs by a larger drop (about 2 km, as on 15 Oct) followed by a braking burn — the most direct early-warning sign.",
+    ))
+    st.info(T3(
+        "**🆕 後續追蹤（公開 TLE 至 2026-12-16）：沒有第二次 RPO，而是在約 400 km 處煞車**\n- **靠近得比預期快，也停得比預期早**：11-27 之後兩星以每天約 10–20 km 靠近，12-10 每日最近距離約 402 km（中位數約 408 km）。\n- **12-10 一次小機動**：12-10 12:50 至 16:01 UTC 之間，COSMOS 2612 的平均高度由 541.59 km 升到 541.67 km（約 +0.08 km，約 0.04 m/s），變成比 ICEYE-X36 高約 0.03 km，靠近隨即轉為拉開；12-16 最近距離約 441 km（中位數約 450 km）。\n- **和上面的推算比**：若不機動，預估 12 月下旬靠近到約 230–250 km；實際上 COSMOS 2612 在約 400 km 就主動停下。\n\n**判讀**：11-11 降、11-27 降、12-10 升，三次都只有 0.1–0.3 km 等級，卻讓距離一直維持在約 400–690 km 之間——像是有意把伴飛距離控制在一個範圍內，而不是準備第二次近距離接近（本頁推論）。預警訊號不變：若要再做 RPO，TLE 上應先出現公里級的下降。",
+        "**🆕 その後の追跡（公開 TLE、2026-12-16 まで）：2回目の RPO はなく、約400 km で制動**\n- **予想より速く近づき、予想より早く止まった**：11-27 以降、両機は1日約10〜20 km ずつ接近し、12-10 の1日の最接近距離は約402 km（中央値約408 km）。\n- **12-10 の小さな機動**：12-10 12:50〜16:01 UTC の間に COSMOS 2612 の平均高度が 541.59 km から 541.67 km に上がり（約+0.08 km、約0.04 m/s）、ICEYE-X36 より約0.03 km 高くなって接近はすぐに離脱に転じた。12-16 の最接近距離は約441 km（中央値約450 km）。\n- **上の推算との比較**：機動しなければ12月下旬に約230〜250 km まで近づくと見込んだが、実際には COSMOS 2612 は約400 km で自ら止まった。\n\n**判読**：11-11 に下げ、11-27 に下げ、12-10 に上げた。いずれも0.1〜0.3 km 級だが、距離を約400〜690 km の範囲に保ち続けている——2回目の近接に備えるというより、随伴距離を一定の範囲に意図的に制御しているように見える（本ページの推論）。早期警戒の兆候は変わらない：再び RPO を行うなら、TLE 上で先に km 級の降下が現れるはずである。",
+        "**🆕 Follow-up (public TLEs to 2026-12-16): no second RPO — a brake at about 400 km**\n- **Closed faster, and stopped sooner, than projected**: after 27 Nov the pair closed by about 10–20 km a day, reaching a daily closest distance of about 402 km on 10 Dec (median about 408 km).\n- **A small maneuver on 10 Dec**: between 12:50 and 16:01 UTC on 10 Dec, COSMOS 2612's mean altitude went from 541.59 km to 541.67 km (about +0.08 km, roughly 0.04 m/s), leaving it about 0.03 km above ICEYE-X36, and the closing immediately turned to opening; on 16 Dec the closest distance was about 441 km (median about 450 km).\n- **Against the projection above**: without a maneuver we expected a close of about 230–250 km in late December; instead COSMOS 2612 stopped itself at about 400 km.\n\n**Reading**: down on 11 Nov, down on 27 Nov, up on 10 Dec — each only 0.1–0.3 km, yet together they keep the distance between about 400 and 690 km. It looks like deliberate control of the shadowing range rather than preparation for a second close approach (this page's inference). The warning sign is unchanged: another RPO should first show up as a kilometre-class drop in the TLEs.",
     ))
     st.info(T3(
         "**同批的其他衛星**：Military.com 引述 LeoLabs 與 COMSPOC（11 月中）指出，COSMOS 2611 與 2613 正朝另一顆 ICEYE 衛星 ICEYE-X37 漂移，但距離仍約一萬公里，LeoLabs 未看到刻意對準。",
@@ -16889,9 +16909,9 @@ def render_storymap_case41():
             _subs = dict(reversed(list(_subs.items())))
         st.video(_vid, subtitles=_subs)
         st.caption(T3(
-            "🎬 太空態勢感知 SDA 系列 02「遙感五十號：逆行星座補到第四顆」（約 1 分 52 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與星下點動畫以 Space-Track 公開 TLE（至 2026-12-16）計算，與本頁數字相同。",
-            "🎬 宇宙領域把握 SDA シリーズ 02「遥感50号：逆行コンステレーションが4機目に」（約1分52秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図と直下点アニメーションは Space-Track の公開 TLE（2026-12-16まで）による計算で、本ページの数値と同じ。",
-            "🎬 Space Domain Awareness series, episode 02: \"Yaogan-50: the retrograde constellation reaches four\" (about 1:52, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts and ground-track animation computed from public Space-Track TLEs (to 16 Dec 2026), matching the figures on this page.",
+            "🎬 太空態勢感知 SDA 系列 02「遙感五十號：逆行星座補到第四顆」（約 1 分 57 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與星下點動畫以 Space-Track 公開 TLE（至 2026-12-16）計算，與本頁數字相同。",
+            "🎬 宇宙領域把握 SDA シリーズ 02「遥感50号：逆行コンステレーションが4機目に」（約1分57秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図と直下点アニメーションは Space-Track の公開 TLE（2026-12-16まで）による計算で、本ページの数値と同じ。",
+            "🎬 Space Domain Awareness series, episode 02: \"Yaogan-50: the retrograde constellation reaches four\" (about 1:57, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts and ground-track animation computed from public Space-Track TLEs (to 16 Dec 2026), matching the figures on this page.",
         ))
     st.subheader(T3(
         "2026 年 11 月 26 日到 29 日，中國四天內三次發射：西昌的遙感四十九號 01 組、太原的遙感五十號 04 星，以及太原新工位的長征六號丙一箭四星。公開 TLE 能看出它們飛在哪裡、怎麼排列，以及多常經過台灣上空。",
