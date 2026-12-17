@@ -14137,6 +14137,18 @@ def render_storymap_case31():
         "事例三十一：ロシア軍事衛星COSMOS 2612がICEYE-X36に接近——公開TLEで近接遭遇を再構成する",
         "Case 31: Russian Military Satellite COSMOS 2612 Closes In on ICEYE-X36 — Reconstructing a Close Approach from Public TLEs",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda03_case31_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda03_case31_zh-TW.srt"), "English": os.path.join(_vdir, "sda03_case31_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 03「COSMOS 2612 逼近 ICEYE-X36」（約 1 分 49 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 03「COSMOS 2612 の ICEYE-X36 への接近」（約1 分 49 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 03: \"COSMOS 2612 approaches ICEYE-X36\" (about 1 min 49 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+        ))
     st.subheader(T3(
         "2026 年 10 月，俄國衛星 COSMOS 2612 經過數週的軌道調整，接近 ICEYE 營運、美國註冊的雷達成像衛星 ICEYE-X36。只用公開 TLE，能看出多少？",
         "2026年10月、ロシアの衛星COSMOS 2612は数週間にわたる軌道調整を経て、ICEYEが運用する米国登録のレーダー撮像衛星ICEYE-X36に接近した。公開TLEだけで、どこまで見えるのか？",
@@ -14151,6 +14163,11 @@ def render_storymap_case31():
         "**資料口徑**：本頁的高度、距離與機動時點全部由本專案以公開 TLE 自行計算（TLE 資料至 2026-10-22）。外部報導（LeoLabs、RUSI、ICEYE 聲明、CNN）另外標註為他方口徑，本專案未取得其原始資料。",
         "**データの基準**：本ページの高度・距離・機動時刻はすべて、本プロジェクトが公開TLEから独自に計算したものである（TLEは2026年10月22日まで）。外部報道（LeoLabs、RUSI、ICEYEの声明、CNN）は他者の基準として別途明記しており、本プロジェクトはその元データを入手していない。",
         "**Data basis**: every altitude, distance and maneuver time on this page was computed by this project from public TLEs (TLEs through 22 Oct 2026). External reporting (LeoLabs, RUSI, ICEYE's statement, CNN) is labeled separately as third-party figures; this project has no access to their underlying data.",
+    ))
+    st.success(T3(
+        "**🆕 後續追蹤（公開 TLE 至 2026-12-16）**：10/20 之後 COSMOS 2612 再沒有公里級的機動，只在 11/11（−0.30 km）與 11/27（−0.23 km）各有一次小幅降低。兩星距離先從約 475 km 漂到 11/26 約 640 km，11/27 降軌後轉為靠近，12/10 最近約 408 km，之後又慢慢拉開，12/16 約 450 km。兩星平均高度相差不到 0.1 km，相對漂移的方向由很小的高度差決定。第二次接近的分析見案例三十五。",
+        "**🆕 その後の追跡（公開 TLE、2026-12-16 まで）**：10/20 以降、COSMOS 2612 に km 級のマヌーバはなく、11/11（−0.30 km）と 11/27（−0.23 km）に小さな降下があるのみ。両機の距離は約 475 km から 11/26 に約 640 km まで広がり、11/27 の降下後は接近に転じ、12/10 に最小約 408 km、その後ゆっくり離れて 12/16 は約 450 km。両機の平均高度差は 0.1 km 未満で、相対ドリフトの向きはこのわずかな高度差で決まる。2 回目の接近はケース 35 を参照。",
+        "**🆕 Follow-up (public TLE to 2026-12-16)**: after 10/20 COSMOS 2612 made no km-class maneuver, only two small lowerings on 11/11 (−0.30 km) and 11/27 (−0.23 km). The separation drifted from ~475 km to ~640 km on 11/26, turned to closing after the 11/27 lowering, reached a minimum of ~408 km on 12/10, then slowly opened again to ~450 km on 12/16. The two mean altitudes differ by less than 0.1 km, so that tiny difference sets the drift direction. See Case 35 for the second approach.",
     ))
 
     # ── ① 事件經過 ───────────────────────────────────────────────────────────
