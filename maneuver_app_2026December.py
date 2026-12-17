@@ -14373,6 +14373,18 @@ def render_storymap_case32():
         "事例三十二：NOTSO、JCO、CIC と Space ISAC——米宇宙軍は商業衛星事業者と脅威情報をどう共有するか",
         "Case 32: NOTSO, JCO, CIC and Space ISAC — How the US Space Force Shares Threat Information with Commercial Satellite Operators",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda04_case32_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda04_case32_zh-TW.srt"), "English": os.path.join(_vdir, "sda04_case32_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 04「NOTSO、JCO、CIC 與 Space ISAC」（約 2 分 9 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；內容與本頁相同，最新動態整理自公開報導（至 2026-12-16）。",
+            "🎬 宇宙領域把握 SDA シリーズ 04「NOTSO・JCO・CIC と Space ISAC」（約2 分 9 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。内容は本ページと同じで、最新の動きは公開報道（2026-12-16まで）による。",
+            "🎬 Space Domain Awareness series, episode 04: \"NOTSO, JCO, CIC and Space ISAC\" (about 2 min 9 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; content matches this page, and the latest developments come from public reporting (to 2026-12-16).",
+        ))
     st.subheader(T3(
         "商業衛星可能比軍方更早看到異常，也可能成為目標。從單向的非機密通知，到可交換機密資訊的協同圈，這幾個機制各自扮演什麼角色？",
         "商業衛星は軍より早く異常に気づくことがあり、標的にもなりうる。一方向の非機密通知から機密を交換できる協同の輪まで、これらの仕組みはそれぞれ何を担うのか？",
@@ -14387,6 +14399,11 @@ def render_storymap_case32():
         f"**資料口徑**：本頁內容整理自 Elara Nova 的 Podcast「The Elara Edge」第 30 集〈Orbital Watch to Enable Sharing of Classified Threat Information〉（主持人 Scott King，來賓為退役上校 Charlie McGillis；{_CASE32_SRC_URL}），屬他方口徑，本專案未獨立查證。節目頁面未標示刊登日期；Orbital Watch「今年四月」宣布的年份、「超過 900 家公司」的數字，以及對中國、俄羅斯能力與意圖的描述，皆為節目所述。",
         f"**データの基準**：本ページは Elara Nova のポッドキャスト「The Elara Edge」第30回〈Orbital Watch to Enable Sharing of Classified Threat Information〉（司会 Scott King、ゲストは退役大佐 Charlie McGillis；{_CASE32_SRC_URL}）をもとに整理したもので、他者の基準であり本プロジェクトは独自に検証していない。番組ページに公開日はなく、Orbital Watch が「今年4月」に発表された年、「900社超」という数字、中国・ロシアの能力と意図に関する記述はいずれも番組での発言である。",
         f"**Data basis**: this page summarizes Episode 30 of Elara Nova's podcast The Elara Edge, \"Orbital Watch to Enable Sharing of Classified Threat Information\" (host Scott King, guest retired Col. Charlie McGillis; {_CASE32_SRC_URL}). These are third-party statements that this project has not independently verified. The episode page carries no publication date; the year of the April Orbital Watch announcement, the \"over 900 companies\" figure, and the descriptions of Chinese and Russian capabilities and intent all come from the episode.",
+    ))
+    st.info(T3(
+        "**🆕 後續追蹤（公開報導至 2026-12-16）**：\n- **Orbital Watch 的年份**：太空軍官方新聞稿為 2025 年 4 月宣布；2025-03-21 已透過 Front Door 向目錄內超過 900 家商業業者發出第一份非機密威脅簡報。到 12/16 為止，沒有找到第二階段雙向「Commercial Portal」或機密共享已上線的公開消息。\n- **JCO**：太空系統司令部 2026-10-22 宣布 6 份商業增援太空預備（CASR）採購協議，讓業者在需求高峰時為 JCO 提供 SDA 能力。\n- **Space ISAC**：2026-12-04 與澳洲太空產業協會（SIAA）簽署合作，定期舉辦威脅簡報、交流網安風險，串連澳洲、日本與美國的業者。\n\n來源：spaceforce.mil（2025-04）、Via Satellite（2026-10-23、2026-12-04）；皆為他方口徑。",
+        "**🆕 その後の動き（公開報道、2026-12-16 まで）**：\n- **Orbital Watch の年**：宇宙軍の公式発表は 2025 年 4 月。2025-03-21 には Front Door を通じて登録済みの 900 社超へ最初の非機密脅威ブリーフが配信された。12/16 時点で、第 2 段階の双方向「Commercial Portal」や機密共有が稼働したという公開情報は見つからない。\n- **JCO**：宇宙システム軍団は 2026-10-22、需要のピーク時に事業者が JCO へ SDA 能力を提供する商業増強宇宙予備（CASR）購入協定 6 件を発表。\n- **Space ISAC**：2026-12-04、オーストラリア宇宙産業協会（SIAA）と提携し、定期的な脅威ブリーフとサイバーリスクの情報交換を行い、豪・日・米の事業者をつなぐ。\n\n出典：spaceforce.mil（2025-04）、Via Satellite（2026-10-23、2026-12-04）。いずれも他者の基準。",
+        "**🆕 Follow-up (public reporting to 2026-12-16)**:\n- **Orbital Watch year**: the Space Force announced it in April 2025; on 2025-03-21 the Front Door had already sent its first unclassified threat fact sheet to over 900 commercial providers. As of 12/16 we found no public report that the Phase 2 two-way \"Commercial Portal\" or classified sharing has gone live.\n- **JCO**: on 2026-10-22 Space Systems Command announced six Commercial Augmentation Space Reserve (CASR) purchase agreements so providers can deliver SDA capability to JCO during demand surges.\n- **Space ISAC**: on 2026-12-04 it partnered with the Space Industry Association of Australia (SIAA) for regular threat briefings and cyber-risk exchange, linking operators in Australia, Japan and the US.\n\nSources: spaceforce.mil (2025-04), Via Satellite (2026-10-23, 2026-12-04); all third-party statements.",
     ))
 
     # ── ① 為什麼要共享 ───────────────────────────────────────────────────────
