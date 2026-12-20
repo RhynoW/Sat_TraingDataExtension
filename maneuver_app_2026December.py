@@ -2776,6 +2776,35 @@ def load_case5_meme_sawtooth() -> dict:
 
 
 # --- render_storymap_case5 ---
+def _sda_yt_link(yt_id):
+    """SDA 系列影片的 YouTube 連結（頁內影片之外，另給可全螢幕、調速的 YouTube 版）。"""
+    _u = f"https://youtu.be/{yt_id}"
+    st.markdown(T3(
+        f"▶️ [在 YouTube 觀看本集]({_u})",
+        f"▶️ [YouTube でこの回を見る]({_u})",
+        f"▶️ [Watch this episode on YouTube]({_u})",
+    ))
+
+
+def _sda_case_video(ep, case_no, yt_id, title_zh, secs):
+    """在案例頁頂端嵌入 SDA 系列影片（中文旁白，中／英字幕）並附 YouTube 連結。"""
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _base = f"sda{ep:02d}_case{case_no}"
+    _vid = os.path.join(_vdir, _base + "_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, _base + "_zh-TW.srt"), "English": os.path.join(_vdir, _base + "_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        _m, _s = divmod(int(round(secs)), 60)
+        st.caption(T3(
+            f"🎬 太空態勢感知 SDA 系列 {ep:02d}「{title_zh}」（約 {_m} 分 {_s} 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表依本頁資料製作。",
+            f"🎬 宇宙領域把握 SDA シリーズ {ep:02d}（約{_m} 分 {_s} 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページのデータから作成。",
+            f"🎬 Space Domain Awareness series, episode {ep:02d} (about {_m} min {_s} s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts are built from this page's data.",
+        ))
+    _sda_yt_link(yt_id)
+
+
 def render_storymap_case5():
     if st.button(t("storymap_back"), key="back_from_case5"):
         st.session_state["storymap_case"] = None
@@ -2786,6 +2815,7 @@ def render_storymap_case5():
         "事例五：「能動的機動」と「大気抵抗による自然減衰」をどう区別するのか？",
         "Case 5: How Do You Tell Apart an \"Active Maneuver\" from \"Natural Decay Due to Atmospheric Drag\"?",
     ))
+    _sda_case_video(17, 5, "lNQ2c-s5FgE", "704 公里的尖峰，為什麼最後判為零次機動？", 153.17)
     st.subheader(T3(
         "物理阻力殘差模型＋再入守門：四顆真實衛星的對照示範",
         "物理的抵抗残差モデル＋再突入ガード：4機の実在衛星による対照実演",
@@ -3106,6 +3136,7 @@ def render_storymap_case6():
         "事例六：Starlinkのような巨大コンステレーションで、「一度に衛星をまとめて調整する」ことを検知できるのか？",
         "Case 6: Can \"Adjusting an Entire Batch of Satellites at Once\" Be Caught in a Mega-Constellation Like Starlink?",
     ))
+    _sda_case_video(16, 6, "DE-9MVSvJvo", "星鏈一天有 645 顆被標記，能算集體行動嗎？", 119.88)
     st.subheader(T3(
         "軌道面一致性、批量機動、隊形相位——三個角度即時檢驗上萬顆衛星",
         "軌道面の一貫性、一括機動、隊形の位相——3つの角度から数万機の衛星をリアルタイムに検証する",
@@ -3333,6 +3364,7 @@ def render_storymap_case7():
         "事例七：2機の衛星がどれだけ近づけば「危険接近」と言えるのか？Pc／TCAはどう算出されるのか？",
         "Case 7: How Close Do Two Satellites Have to Get to Be a \"Dangerous Approach\"? How Are Pc/TCA Computed?",
     ))
+    _sda_case_video(13, 7, "P6osXouuYsw", "貨運飛船靠近太空站，為什麼會被標成「中度風險」？", 122.92)
     st.subheader(T3(
         "同樣的距離量級，非合作抵近與計畫內對接是完全不同的故事",
         "同じ距離の量級であっても、非協力的な接近と計画的なドッキングとではまったく異なる話になる",
@@ -10006,6 +10038,7 @@ def render_storymap_case17():
         "事例十七：機動がどれだけ小さくなると、システムはもう検知できなくなるのか？",
         "Case 17: How Small Can a Maneuver Be and Still Be Caught?",
     ))
+    _sda_case_video(19, 17, "hAzEsFtvHNc", "把答案放進福衛七號的資料，再讓系統猜：15,775 次軌道試驗", 128.33)
     st.subheader(T3(
         "FORMOSAT-7 合成注入實驗：把「最小可偵測量級」變成一條有信賴區間的法則",
         "FORMOSAT-7合成注入実験：「最小検知可能量級」を信頼区間付きの法則へと変える",
@@ -10220,6 +10253,7 @@ def render_storymap_case18():
         "事例十八：TLEの雑音床は、高度によってどのように異なるのか？",
         "Case 18: What Does the TLE Noise Floor Look Like at Different Altitudes?",
     ))
+    _sda_case_video(20, 18, "ZE3ohlaOvIM", "同一顆衛星，8.80 公尺怎麼變成 0.35？Etalon 與月球攝動", 129.25)
     st.subheader(T3(
         "8顆從不機動的被動測地球體，加上一次差點被誤讀的月球攝動假訊號",
         "一度も機動したことのない8つの受動測地球体、そして誤読されかけた月の摂動による偽信号",
@@ -11421,6 +11455,7 @@ def render_storymap_case22():
         "事例二十二：機動検知の核心構想——TLE差分でこっそり動いた衛星をどう捕まえるか？",
         "Case 22: The Core Concept of Maneuver Detection — How TLE Differencing Catches a Satellite That Quietly Moved",
     ))
+    _sda_case_video(18, 22, "HFMS-fxs1E4", "前一千名有 98.2% 判對，為什麼還會漏掉機動？", 152.79)
     st.subheader(T3(
         "六項改進構想（P1–P6），從一個會被大氣阻力誤導的陽春版本，"
         "走到能在大規模衛星群上可信部署的偵測框架",
@@ -13319,6 +13354,7 @@ def render_storymap_case28():
         "事例二十八：VCMと従来のTLEは、衛星衝突予測において何が違うのか？",
         "Case 28: VCM vs. Classic TLE — What Actually Differs in Satellite Collision Prediction?",
     ))
+    _sda_case_video(14, 28, "l6qT9qdgflI", "同樣相距 300 公尺，為什麼算出的碰撞機率反而下降？", 110.42)
     st.subheader(T3(
         "一句話：TLE 描述的是名義軌道；VCM 同時描述名義軌道與它的不確定性",
         "一言で言えば：TLEは公称軌道を記述し、VCMは公称軌道とその不確実性を同時に記述する",
@@ -13611,6 +13647,7 @@ def render_storymap_case29():
         "事例二十九：実際に行われた手動の回避機動——バングラデシュの衛星が自力計算でインド退役衛星の破片を回避した",
         "Case 29: A Real Manual Collision-Avoidance Maneuver — Bangladesh's Satellite Dodged Indian Debris With Its Own Calculations",
     ))
+    _sda_case_video(12, 29, "Yc_Md8uOE7Y", "「最近只差 852 公尺」從哪裡來？孟加拉衛星避碰報導查核", 101.88)
     st.subheader(T3(
         "沒有 VCM、沒有商用避碰工具，一個小國團隊仍靠公開預警與人工計算躲過碰撞——這呼應案例二十八的資料落差，也呼應本專案的立場：公開資料加上正確方法，仍能做出有意義的判斷",
         "VCMも商用の回避ツールもない中、小国のチームが公開の警告と手計算だけで衝突を回避した——これは事例二十八のデータギャップと響き合い、本プロジェクトの立場とも一致する：公開データに正しい手法を組み合わせれば、意味のある判断は可能である",
@@ -13733,6 +13770,7 @@ def render_storymap_case30():
         "事例三十：負の大気抵抗？——推力がTLEのB\\*パラメータに隠れている",
         "Case 30: Negative Drag? — Thrust Hiding Inside the TLE's B\\* Term",
     ))
+    _sda_case_video(15, 30, "tHG6rWPgFo8", "衛星資料裡的阻力參數 B*，怎麼會是負的？", 143.92)
     st.subheader(T3(
         "大氣阻力只會讓衛星減速，B\\* 照理永遠是正的。但推進中的星系常出現負 B\\*——因為 SGP4 沒有推力項，推力只好被擬合進阻力參數。這件事有多普遍、是不是真的、對本專案的偵測規則又有什麼影響？",
         "大気抵抗は衛星を減速させるだけなので、B\\*は本来常に正のはずである。しかし推進中のコンステレーションでは負のB\\*がよく現れる——SGP4には推力項がないため、推力が抵抗パラメータに押し込まれるからだ。これはどれほど一般的で、本当にそうなのか、そして本プロジェクトの検出規則にどう影響するのか？",
@@ -14149,6 +14187,7 @@ def render_storymap_case31():
             "🎬 宇宙領域把握 SDA シリーズ 03「COSMOS 2612 の ICEYE-X36 への接近」（約2 分 5 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
             "🎬 Space Domain Awareness series, episode 03: \"COSMOS 2612 approaches ICEYE-X36\" (about 2 min 5 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
         ))
+    _sda_yt_link("oNdcqHEavfE")
     st.subheader(T3(
         "2026 年 10 月，俄國衛星 COSMOS 2612 經過數週的軌道調整，接近 ICEYE 營運、美國註冊的雷達成像衛星 ICEYE-X36。只用公開 TLE，能看出多少？",
         "2026年10月、ロシアの衛星COSMOS 2612は数週間にわたる軌道調整を経て、ICEYEが運用する米国登録のレーダー撮像衛星ICEYE-X36に接近した。公開TLEだけで、どこまで見えるのか？",
@@ -14385,6 +14424,7 @@ def render_storymap_case32():
             "🎬 宇宙領域把握 SDA シリーズ 04「NOTSO・JCO・CIC と Space ISAC」（約2 分 26 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。内容は本ページと同じで、最新の動きは公開報道（2026-12-16まで）による。",
             "🎬 Space Domain Awareness series, episode 04: \"NOTSO, JCO, CIC and Space ISAC\" (about 2 min 26 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; content matches this page, and the latest developments come from public reporting (to 2026-12-16).",
         ))
+    _sda_yt_link("mCqeNIBPTHg")
     st.subheader(T3(
         "商業衛星可能比軍方更早看到異常，也可能成為目標。從單向的非機密通知，到可交換機密資訊的協同圈，這幾個機制各自扮演什麼角色？",
         "商業衛星は軍より早く異常に気づくことがあり、標的にもなりうる。一方向の非機密通知から機密を交換できる協同の輪まで、これらの仕組みはそれぞれ何を担うのか？",
@@ -14643,6 +14683,7 @@ def render_storymap_case33():
             "🎬 宇宙領域把握 SDA シリーズ 05「Starlink 約1,000機の制御落下」（約2 分 4 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
             "🎬 Space Domain Awareness series, episode 05: \"Starlink's controlled deorbit of about 1,000 satellites\" (about 2 min 4 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
         ))
+    _sda_yt_link("chjm9yBeyKI")
     st.subheader(T3(
         "SpaceX 要求每顆 Starlink 衛星都必須與地面保持持續聯繫，做不到的約 1,000 顆將分批受控離軌。時間點落在 FCC 核准 100 萬顆 Starmind 之後幾天——哪些是事實，哪些只是推論？",
         "SpaceX はすべての Starlink 衛星に地上との常時接続を求め、満たせない約1,000機を段階的に制御落下させる。FCC が100万機の Starmind を承認した数日後というタイミング——どこまでが事実で、どこからが推論か？",
@@ -14944,6 +14985,7 @@ def render_storymap_case34():
             "🎬 宇宙領域把握 SDA シリーズ 06「SHIYAN 32-02 子衛星の放出と近距離編隊」（約2 分 2 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
             "🎬 Space Domain Awareness series, episode 06: \"SHIYAN 32-02: sub-satellite release and close formation\" (about 2 min 2 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
         ))
+    _sda_yt_link("PsNB5MnIhcw")
     st.subheader(T3(
         "路透社說中國 10 月下旬在低軌測試了一種動能太空武器，卻沒有公布衛星名稱。公開 TLE 能找出哪些可疑軌道？又有哪些事情是 TLE 看不到的？",
         "ロイターは中国が10月下旬に低軌道で運動エネルギー型の宇宙兵器を試験したと報じたが、衛星名は明かしていない。公開 TLE でどの軌道が疑わしいと言えるのか。TLE では何が見えないのか。",
@@ -15185,6 +15227,7 @@ def render_storymap_case35():
             "🎬 宇宙領域把握 SDA シリーズ 07「COSMOS 2612 2回目の RPO は来るか」（約2 分 3 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
             "🎬 Space Domain Awareness series, episode 07: \"COSMOS 2612: is a second RPO coming?\" (about 2 min 3 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
         ))
+    _sda_yt_link("xwkW2NT_3nk")
     st.subheader(T3(
         "2026 年 10 月中旬，俄羅斯國防部的 COSMOS 2612 在未經同意下貼近美國註冊的商用雷達衛星 ICEYE-X36，之後一直留在幾百公里外，還做了兩次修正機動。公開 TLE 能把這半年的布局還原到什麼程度？",
         "2026年10月中旬、ロシア国防省の COSMOS 2612 は同意なしに米国登録の商用レーダー衛星 ICEYE-X36 に接近し、その後も数百 km の距離にとどまり、2回の修正機動を行った。公開 TLE でこの半年の布石をどこまで再現できるか。",
@@ -15454,10 +15497,11 @@ def render_storymap_case36():
             _subs = dict(reversed(list(_subs.items())))
         st.video(_vid, subtitles=_subs)
         st.caption(T3(
-            "🎬 太空態勢感知 SDA 系列 08「PRC TEST SPACECRAFT 4：會離開又回來的子物體」（約 1 分 58 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
-            "🎬 宇宙領域把握 SDA シリーズ 08「PRC TEST SPACECRAFT 4：離れては戻る子物体」（約1 分 58 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
-            "🎬 Space Domain Awareness series, episode 08: \"PRC TEST SPACECRAFT 4: the sub-object that leaves and returns\" (about 1 min 58 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+            "🎬 太空態勢感知 SDA 系列 08「PRC TEST SPACECRAFT 4：會離開又回來的子物體」（約 2 分 10 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 08「PRC TEST SPACECRAFT 4：離れては戻る子物体」（約2 分 10 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 08: \"PRC TEST SPACECRAFT 4: the sub-object that leaves and returns\" (about 2 min 10 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
         ))
+    _sda_yt_link("gg8iZTEXx70")
     st.subheader(T3(
         "2026 年 2 月入軌的中國可重複使用試驗航天器，帶著一個會離開又回來的子物體，9 月還多了一個沒有公開軌道的物體。它和路透社報導的 10 月下旬太空武器測試有關嗎？公開 TLE 能回答到哪裡？",
         "2026年2月に軌道投入された中国の再使用型試験宇宙機は、離れては戻る子物体を伴い、9月には軌道が公開されない物体が加わった。ロイターが報じた10月下旬の宇宙兵器試験と関係があるのか。公開 TLE でどこまで答えられるか。",
@@ -15671,6 +15715,7 @@ def render_storymap_case37():
         "事例三十七：Shiyan-33（試験33号）——ロイターが名指しした宇宙配備迎撃試験の衛星、公開 TLE で何が見えるか",
         "Case 37: Shiyan-33 — The Satellite Reuters Names in a Space-Based Intercept Test, and What Public TLEs Can See",
     ))
+    _sda_case_video(9, 37, "TI3EOoH2img", "SHIYAN-33：衛星軌道高度變了，能證明攔截嗎？", 116.75)
     st.subheader(T3(
         "路透社 12 月 4 日報導：中國 10 月從軌道衛星 Shiyan-33 發射投射物，試圖在飛行途中攔截一枚自地面發射的飛彈。公開軌道資料能佐證到哪裡？",
         "ロイターは12月4日、中国が10月に軌道上の衛星 Shiyan-33 から投射物を発射し、地上から発射されたミサイルを飛行途中で迎撃しようとしたと報じた。公開軌道データでどこまで裏付けられるか。",
@@ -15930,6 +15975,7 @@ def render_storymap_case38():
         "事例三十八：星眼宇宙感知コンステレーション——中国の商業宇宙状況把握の初号機、公開 TLE で何が見えるか",
         "Case 38: The EyeSat Space-Sensing Constellation — China's First Commercial SSA Satellite, and What Public TLEs Can See",
     ))
+    _sda_case_video(10, 38, "-cACMryTBME", "星眼 01 星：5 公分的衛星，拍到了嗎？", 116.79)
     st.subheader(T3(
         "星圖測控計畫在 2030 年前後部署 156 顆衛星，從太空監視低軌目標、識別衛星機動，並以訂閱方式出售碰撞預警。首發的星眼 01 星已在 11 月 7 日入軌。",
         "星図測控は2030年ごろまでに156機の衛星を配備し、宇宙から低軌道の物体を監視して衛星の機動を識別し、衝突警報をサブスクリプションで販売する計画である。初号機の星眼01星は11月7日に軌道に入った。",
@@ -16281,6 +16327,7 @@ def render_storymap_case39():
         "事例三十九：東方紅5号と DFH-X——航空ショーの新しい GEO プラットフォームと、公開 TLE で見える電気推進",
         "Case 39: DFH-5 and DFH-X — New GEO Platforms at the Airshow, and the Electric Propulsion Public TLEs Can See",
     ))
+    _sda_case_video(11, 39, "9GmybAvUQho", "一顆衛星怎麼「搬家」？看懂實踐二十號的 13 個軌道定點", 123.54)
     st.subheader(T3(
         "中國空間技術研究院在第十六屆中國航展展出東方紅五號「全球移動通信衛星」1:2 模型與 DFH-X 小型 GEO 平台。東五平台首飛星實踐二十號已在軌近七年，公開 TLE 記錄了它的每一次搬家。",
         "中国空間技術研究院は第16回中国航空ショーで、東方紅5号の「グローバル移動通信衛星」1:2 模型と DFH-X 小型 GEO プラットフォームを展示した。東方紅5号の初号機・実践20号は軌道上で7年近くになり、公開 TLE はその引っ越しをすべて記録している。",
@@ -16622,6 +16669,7 @@ def render_storymap_case40():
             "🎬 宇宙領域把握 SDA シリーズ 01「実験32号：スターリンク群の中の編隊」（約1分46秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は Space-Track の公開 TLE（2026-12-16まで）による計算、RPO 画面は Formosa SDA「RPO 互動観察」の実録。",
             "🎬 Space Domain Awareness series, episode 01: \"Shiyan-32: a formation inside the Starlink swarm\" (about 1:46, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts computed from public Space-Track TLEs (to 16 Dec 2026); the RPO footage is a recording of Formosa SDA's interactive RPO view.",
         ))
+    _sda_yt_link("ghKnO9J01GY")
     st.subheader(T3(
         "SpaceNews 報導兩顆中國實驗衛星在約 150 顆星鏈共用的軌道走廊裡近距離編隊飛行數週。公開 TLE 可以還原這一年的編隊過程：何時會合、怎麼調相位、何時分開又轉回。",
         "SpaceNews は、2機の中国実験衛星が約150機のスターリンクと共有する軌道回廊で、数週間にわたり近距離編隊飛行をしたと報じた。公開 TLE から、この1年の編隊の経過——いつ会合し、どう位相を合わせ、いつ離れ、また戻ってきたか——を再現できる。",
@@ -16969,6 +17017,7 @@ def render_storymap_case41():
             "🎬 宇宙領域把握 SDA シリーズ 02「遥感50号：逆行コンステレーションが4機目に」（約1分57秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図と直下点アニメーションは Space-Track の公開 TLE（2026-12-16まで）による計算で、本ページの数値と同じ。",
             "🎬 Space Domain Awareness series, episode 02: \"Yaogan-50: the retrograde constellation reaches four\" (about 1:57, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts and ground-track animation computed from public Space-Track TLEs (to 16 Dec 2026), matching the figures on this page.",
         ))
+    _sda_yt_link("7lAbKobwfWQ")
     st.subheader(T3(
         "2026 年 11 月 26 日到 29 日，中國四天內三次發射：西昌的遙感四十九號 01 組、太原的遙感五十號 04 星，以及太原新工位的長征六號丙一箭四星。公開 TLE 能看出它們飛在哪裡、怎麼排列，以及多常經過台灣上空。",
         "2026年11月26日から29日の4日間に、中国は3回打ち上げた：西昌の遥感49号01組、太原の遥感50号04星、そして太原の新しい発射台からの長征6号丙による4機同時打ち上げである。公開 TLE から、どこを飛び、どう並び、どれほど頻繁に台湾上空を通るかが分かる。",
