@@ -1,0 +1,180 @@
+1
+00:00:00,400 --> 00:00:04,042
+The answers the system ranks highest look very accurate:
+
+2
+00:00:04,092 --> 00:00:06,152
+of the top 1,000 candidates, 98.
+
+3
+00:00:06,202 --> 00:00:07,141
+2% are correct.
+
+4
+00:00:07,191 --> 00:00:11,361
+Yet of the maneuvers that actually happened, it finds only some:
+
+5
+00:00:11,411 --> 00:00:12,746
+overall recall is 26.
+
+6
+00:00:12,796 --> 00:00:13,096
+9%.
+
+7
+00:00:12,993 --> 00:00:15,647
+Why are the two percentages so far apart?
+
+8
+00:00:15,697 --> 00:00:18,350
+First, look at what each one is counting.
+
+9
+00:00:19,500 --> 00:00:22,963
+Space Domain Awareness, episode 18.
+
+10
+00:00:23,013 --> 00:00:23,565
+If 98.
+
+11
+00:00:23,615 --> 00:00:30,090
+2% of the top thousand are right, why are maneuvers still missed?
+
+12
+00:00:31,150 --> 00:00:32,965
+First, how the system works.
+
+13
+00:00:33,015 --> 00:00:35,563
+Public TLE records naturally fluctuate;
+
+14
+00:00:35,613 --> 00:00:42,291
+the system subtracts consecutive records and flags changes larger than normal fluctuation for review.
+
+15
+00:00:42,341 --> 00:00:47,820
+The hard part is that decay caused by atmospheric drag looks a lot like a maneuver.
+
+16
+00:00:48,858 --> 00:00:51,822
+To cut false calls we made six attempts;
+
+17
+00:00:51,872 --> 00:00:54,233
+you can pause to read the table.
+
+18
+00:00:54,283 --> 00:00:59,130
+One of them, P3, showed no effect in tests and has been disabled.
+
+19
+00:01:00,192 --> 00:01:03,220
+The same rules on three satellites.
+
+20
+00:01:03,270 --> 00:01:04,803
+First FORMOSAT-3A:
+
+21
+00:01:04,853 --> 00:01:10,081
+of 2,414 records, 0 were flagged by the system as maneuvers.
+
+22
+00:01:10,131 --> 00:01:14,303
+The ISS reboosts often and was flagged 87 times;
+
+23
+00:01:14,353 --> 00:01:19,580
+a Starlink satellite was flagged 4 times out of 406 records.
+
+24
+00:01:20,650 --> 00:01:27,356
+Validation used two test windows, not the before and after of one experiment.
+
+25
+00:01:27,406 --> 00:01:28,234
+The first:
+
+26
+00:01:28,284 --> 00:01:30,866
+30 days and 14,019 satellites,
+
+27
+00:01:30,916 --> 00:01:36,657
+where false positives fell from 68 to 29 and precision rose to 97.
+
+28
+00:01:36,707 --> 00:01:37,007
+5%.
+
+29
+00:01:37,983 --> 00:01:38,734
+The second:
+
+30
+00:01:38,784 --> 00:01:43,685
+54 days and 14,090 satellites, the pair of numbers from the opening.
+
+31
+00:01:43,735 --> 00:01:45,286
+The denominator of 98.
+
+32
+00:01:45,336 --> 00:01:48,271
+2% is the top thousand ranked candidates;
+
+33
+00:01:48,321 --> 00:01:49,873
+the denominator of 26.
+
+34
+00:01:49,923 --> 00:01:52,348
+9% is all labelled real maneuvers.
+
+35
+00:01:52,398 --> 00:01:55,770
+Ranking well does not mean catching everything.
+
+36
+00:01:56,817 --> 00:02:01,217
+We also checked independently against 99 real orbit-shift events.
+
+37
+00:02:01,267 --> 00:02:05,394
+Here we count events, separate from the overall recall above:
+
+38
+00:02:05,444 --> 00:02:06,695
+event recall is 57.
+
+39
+00:02:06,745 --> 00:02:08,955
+6%, with detection on average 24.
+
+40
+00:02:09,005 --> 00:02:09,913
+4 hours early.
+
+41
+00:02:09,963 --> 00:02:12,721
+One negative result is recorded honestly:
+
+42
+00:02:12,771 --> 00:02:18,130
+weak supervision from conjunction warning messages produced no usable evidence.
+
+43
+00:02:18,992 --> 00:02:21,564
+If a report could add just one column,
+
+44
+00:02:21,614 --> 00:02:25,844
+would you rather see fewer false alarms, or miss fewer events?
+
+45
+00:02:25,894 --> 00:02:27,500
+Tell us in the comments.
+

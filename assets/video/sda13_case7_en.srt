@@ -1,0 +1,136 @@
+1
+00:00:00,400 --> 00:00:04,976
+Seeing medium risk, what do you imagine these two objects are?
+
+2
+00:00:05,026 --> 00:00:07,887
+This data comes from a resupply flight:
+
+3
+00:00:07,937 --> 00:00:11,543
+a cargo ship and the International Space Station.
+
+4
+00:00:11,593 --> 00:00:14,080
+A number can describe an approach;
+
+5
+00:00:14,130 --> 00:00:16,990
+can it tell you why the two came close?
+
+6
+00:00:18,500 --> 00:00:21,431
+Space Domain Awareness, episode 13.
+
+7
+00:00:21,481 --> 00:00:24,328
+First, where this data comes from;
+
+8
+00:00:24,378 --> 00:00:27,650
+then another pair that also came close.
+
+9
+00:00:28,692 --> 00:00:31,238
+First, the cargo ship's flight plan.
+
+10
+00:00:31,288 --> 00:00:36,070
+In April 2026 Cygnus NG-24 reached orbit 4,664 km from the station,
+
+11
+00:00:36,120 --> 00:00:40,036
+and in the first two days the gap widened to 13,423 km.
+
+12
+00:00:40,086 --> 00:00:43,137
+The distance then oscillated and converged,
+
+13
+00:00:43,187 --> 00:00:47,032
+and after docking the two orbits essentially coincide.
+
+14
+00:00:47,082 --> 00:00:52,080
+The bottom of the distance curve is the time of closest approach, TCA.
+
+15
+00:00:53,150 --> 00:00:57,005
+Next, another pair in geostationary orbit:
+
+16
+00:00:57,055 --> 00:00:58,586
+TJS-10 and TJS-3.
+
+17
+00:00:58,636 --> 00:01:04,072
+In mid-May 2024 TJS-10 maneuvered west, passed TJS-3 at 15.
+
+18
+00:01:04,122 --> 00:01:08,070
+8 km, then stopped 65 to 85 km to the west:
+
+19
+00:01:08,120 --> 00:01:11,046
+it came close, then pulled away.
+
+20
+00:01:11,096 --> 00:01:14,300
+Its mission has not been disclosed.
+
+21
+00:01:15,358 --> 00:01:16,539
+Back to this card.
+
+22
+00:01:16,589 --> 00:01:20,848
+It is an output of this project's automated screening pipeline:
+
+23
+00:01:20,898 --> 00:01:21,258
+the 3.
+
+24
+00:01:21,308 --> 00:01:23,994
+8 m miss distance is a project estimate;
+
+25
+00:01:24,044 --> 00:01:27,551
+Pc, the model-estimated collision probability, is 0.
+
+26
+00:01:27,601 --> 00:01:30,013
+0005, so it is labelled medium risk.
+
+27
+00:01:30,063 --> 00:01:32,817
+The card's closest approach is on 13 May,
+
+28
+00:01:32,867 --> 00:01:36,510
+not the same moment as the April flight shown earlier.
+
+29
+00:01:37,567 --> 00:01:41,665
+So distance and Pc alone cannot say why two objects came close.
+
+30
+00:01:41,715 --> 00:01:45,024
+Cygnus has public mission records to check against;
+
+31
+00:01:45,074 --> 00:01:47,131
+TJS-10's mission is undisclosed,
+
+32
+00:01:47,181 --> 00:01:51,280
+so only its trajectory and co-location history can be compared.
+
+33
+00:01:52,117 --> 00:01:54,982
+Now, which column of data would you still want?
+
+34
+00:01:55,032 --> 00:01:59,510
+Open the interactive case in the description and tell us in the comments.
+

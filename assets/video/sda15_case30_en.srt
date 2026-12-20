@@ -1,0 +1,160 @@
+1
+00:00:00,400 --> 00:00:01,941
+Look at this blue line.
+
+2
+00:00:01,991 --> 00:00:06,369
+It tracks a parameter in an orbit model that is related to drag.
+
+3
+00:00:06,419 --> 00:00:08,098
+How can it turn negative?
+
+4
+00:00:08,148 --> 00:00:11,488
+Now look at a rocket body near the same altitude:
+
+5
+00:00:11,538 --> 00:00:13,979
+it mostly stays above the zero line.
+
+6
+00:00:14,029 --> 00:00:17,230
+So how much can this minus sign really tell us?
+
+7
+00:00:18,375 --> 00:00:21,282
+Space Domain Awareness, episode 15.
+
+8
+00:00:21,332 --> 00:00:25,930
+How can a drag parameter in satellite data be negative?
+
+9
+00:00:26,983 --> 00:00:31,799
+The parameter is B*, a drag term adjusted when a TLE is fitted;
+
+10
+00:00:31,849 --> 00:00:34,735
+physical drag can only lower an orbit.
+
+11
+00:00:34,785 --> 00:00:37,670
+But the SGP4 model has no thrust term,
+
+12
+00:00:37,720 --> 00:00:42,458
+so effects the model does not describe can also show up in B*:
+
+13
+00:00:42,508 --> 00:00:45,703
+a push upward may look like negative drag,
+
+14
+00:00:45,753 --> 00:00:49,410
+and a push downward may make B* unusually large.
+
+15
+00:00:50,483 --> 00:00:52,998
+First, lock onto 450 to 600 km.
+
+16
+00:00:53,048 --> 00:00:55,646
+Debris shows negative B* only 0.
+
+17
+00:00:55,696 --> 00:00:58,955
+05% of the time and ordinary payloads 0.
+
+18
+00:00:59,005 --> 00:00:59,305
+3%;
+
+19
+00:00:59,254 --> 00:01:00,693
+Starlink shows 14.
+
+20
+00:01:00,743 --> 00:01:02,844
+6%, and Kuiper about half.
+
+21
+00:01:02,894 --> 00:01:08,967
+Move to 800 to 1,300 km and the controls must change to the same altitude:
+
+22
+00:01:09,017 --> 00:01:14,510
+debris about 8%, ordinary payloads about 11%, and OneWeb about 43%.
+
+23
+00:01:15,567 --> 00:01:18,974
+Back to the opening question, now at about 1,200 km.
+
+24
+00:01:19,024 --> 00:01:23,428
+This time, does debris with no propulsion also cross the zero line?
+
+25
+00:01:23,478 --> 00:01:23,959
+It does.
+
+26
+00:01:24,009 --> 00:01:28,347
+The upper atmosphere is thin, so B* is poorly determined up there,
+
+27
+00:01:28,397 --> 00:01:33,200
+and a negative B* in high orbit cannot stand alone as evidence of thrust.
+
+28
+00:01:34,233 --> 00:01:39,640
+Correlation is not causation, so we checked against Starlink's precise ephemerides.
+
+29
+00:01:39,690 --> 00:01:44,636
+In this sample, about 15% of B* values are negative when the orbit is level;
+
+30
+00:01:44,686 --> 00:01:47,200
+while raising orbit, that rises to 58%.
+
+31
+00:01:47,250 --> 00:01:50,224
+This supports an association across the group;
+
+32
+00:01:50,274 --> 00:01:53,380
+it does not mean every negative value is thrust.
+
+33
+00:01:54,442 --> 00:01:58,649
+We had also guessed that debris false alarms were caused by B*;
+
+34
+00:01:58,699 --> 00:01:59,730
+the data say no:
+
+35
+00:01:59,780 --> 00:02:04,257
+they come from noise in the coarser semi-major axis of debris TLEs.
+
+36
+00:02:04,307 --> 00:02:08,784
+What a negative B* can tell us is a group-level sign of propulsion,
+
+37
+00:02:08,834 --> 00:02:12,230
+to be read alongside controls at the same altitude.
+
+38
+00:02:13,075 --> 00:02:15,402
+After seeing the high-altitude debris,
+
+39
+00:02:15,452 --> 00:02:19,279
+how would you rewrite the sentence 'negative B* means thrust'?
+
+40
+00:02:19,329 --> 00:02:20,780
+Tell us in the comments.
+

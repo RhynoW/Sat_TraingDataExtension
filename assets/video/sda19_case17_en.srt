@@ -1,0 +1,148 @@
+1
+00:00:00,400 --> 00:00:03,289
+These two records were identical to begin with.
+
+2
+00:00:03,339 --> 00:00:06,854
+Into one of them we placed a change whose answer we know.
+
+3
+00:00:06,904 --> 00:00:08,605
+Because the answer is known,
+
+4
+00:00:08,655 --> 00:00:12,294
+we can go back and count how often the system got it right.
+
+5
+00:00:12,344 --> 00:00:15,108
+Repeat this more than fifteen thousand times:
+
+6
+00:00:15,158 --> 00:00:18,110
+is the result a single number, or a whole curve?
+
+7
+00:00:19,250 --> 00:00:21,945
+Space Domain Awareness, episode 19.
+
+8
+00:00:21,995 --> 00:00:27,120
+We put the answer into FORMOSAT-7 data, then let the system guess.
+
+9
+00:00:28,150 --> 00:00:33,484
+FORMOSAT-7 provides the real background, and the change is added by hand;
+
+10
+00:00:33,534 --> 00:00:36,066
+this is called synthetic injection.
+
+11
+00:00:36,116 --> 00:00:36,803
+We ran 15,
+
+12
+00:00:36,853 --> 00:00:42,335
+775 synthetic trials drawn from 478 satellite-and-time-window combinations,
+
+13
+00:00:42,385 --> 00:00:44,179
+varying three conditions:
+
+14
+00:00:44,229 --> 00:00:47,940
+change size, data update rate and atmospheric drag.
+
+15
+00:00:48,983 --> 00:00:50,285
+Start with one line.
+
+16
+00:00:50,335 --> 00:00:54,407
+Read across for the condition, how large the added change is;
+
+17
+00:00:54,457 --> 00:00:57,177
+read up for the share answered correctly.
+
+18
+00:00:57,227 --> 00:01:00,961
+When drag is low, 50 metres is caught almost every time.
+
+19
+00:01:01,011 --> 00:01:02,853
+Now add the other two lines:
+
+20
+00:01:02,903 --> 00:01:06,772
+the stronger the drag, the further right the curve shifts;
+
+21
+00:01:06,822 --> 00:01:11,570
+to reach ninety percent, high drag needs about 3 to 4 times the change.
+
+22
+00:01:12,608 --> 00:01:14,595
+Try another set of trials:
+
+23
+00:01:14,645 --> 00:01:19,609
+for the same 50 metres, done all at once the system is right 55.
+
+24
+00:01:19,659 --> 00:01:20,784
+4% of the time;
+
+25
+00:01:20,834 --> 00:01:23,135
+spread over two days, only 26.
+
+26
+00:01:23,185 --> 00:01:23,485
+6%.
+
+27
+00:01:23,420 --> 00:01:27,600
+The longer it is drawn out, the harder it is to catch.
+
+28
+00:01:28,650 --> 00:01:35,489
+So instead of a single threshold we fit a curve and test it on data from another period;
+
+29
+00:01:35,539 --> 00:01:38,856
+the cross-period discrimination is about 0.
+
+30
+00:01:38,906 --> 00:01:39,206
+98.
+
+31
+00:01:39,141 --> 00:01:43,240
+Note that this does not mean 98% of events are found.
+
+32
+00:01:44,275 --> 00:01:46,091
+What did this experiment answer?
+
+33
+00:01:46,141 --> 00:01:50,405
+On this batch of test data, detection performance changes with conditions;
+
+34
+00:01:50,455 --> 00:01:53,670
+it is not a universal specification for every satellite.
+
+35
+00:01:54,533 --> 00:01:58,931
+To judge whether a test was done well, would you first look at the sample,
+
+36
+00:01:58,981 --> 00:02:02,477
+the correct answers, or the score on another batch of data?
+
+37
+00:02:02,527 --> 00:02:03,920
+Tell us in the comments.
+
