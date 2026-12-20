@@ -2796,12 +2796,15 @@ def _sda_case_video(ep, case_no, yt_id, title_zh, secs):
         if _lang() != "zh":
             _subs = dict(reversed(list(_subs.items())))
         st.video(_vid, subtitles=_subs)
-        _m, _s = divmod(int(round(secs)), 60)
-        st.caption(T3(
-            f"🎬 太空態勢感知 SDA 系列 {ep:02d}「{title_zh}」（約 {_m} 分 {_s} 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表依本頁資料製作。",
-            f"🎬 宇宙領域把握 SDA シリーズ {ep:02d}（約{_m} 分 {_s} 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページのデータから作成。",
-            f"🎬 Space Domain Awareness series, episode {ep:02d} (about {_m} min {_s} s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts are built from this page's data.",
-        ))
+    else:
+        # 線上部署不放影片檔，改嵌入 YouTube 播放器（字幕在播放器內切換）
+        st.video(f"https://www.youtube.com/watch?v={yt_id}")
+    _m, _s = divmod(int(round(secs)), 60)
+    st.caption(T3(
+        f"🎬 太空態勢感知 SDA 系列 {ep:02d}「{title_zh}」（約 {_m} 分 {_s} 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表依本頁資料製作。",
+        f"🎬 宇宙領域把握 SDA シリーズ {ep:02d}（約{_m} 分 {_s} 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページのデータから作成。",
+        f"🎬 Space Domain Awareness series, episode {ep:02d} (about {_m} min {_s} s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts are built from this page's data.",
+    ))
     _sda_yt_link(yt_id)
 
 
