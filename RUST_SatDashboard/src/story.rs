@@ -234,7 +234,7 @@ fn story_files(cfg: &Config) -> BTreeMap<String, Vec<u8>> {
     out
 }
 
-fn load_all(cfg: &Config) -> Vec<Value> {
+pub(crate) fn load_all(cfg: &Config) -> Vec<Value> {
     story_files(cfg)
         .into_iter()
         .filter_map(|(name, bytes)| {
@@ -262,7 +262,7 @@ fn load_all(cfg: &Config) -> Vec<Value> {
         .collect()
 }
 
-fn find(cfg: &Config, sid: &str) -> Option<Value> {
+pub(crate) fn find(cfg: &Config, sid: &str) -> Option<Value> {
     if !schema::valid_sid(sid) {
         return None;
     }

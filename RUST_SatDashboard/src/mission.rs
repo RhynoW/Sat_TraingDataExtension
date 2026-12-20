@@ -103,20 +103,64 @@ type WxCache = HashMap<String, (DateTime<Utc>, Value)>; // key → (到期時刻
 static WX_CACHE: once_cell::sync::Lazy<parking_lot::Mutex<WxCache>> =
     once_cell::sync::Lazy::new(|| parking_lot::Mutex::new(HashMap::new()));
 
-/// 一個地點的預報（快取依 Expires；上游失敗時回傳上次的結果並標 stale）
-async fn wx_series(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<Value, String> {
+/// 預報保留天數（離線使用：下載後幾天內仍可查；頁面只顯示未來 3～4 天）
+const WX_KEEP_DAYS: i64 = 10;
+
+/// 磁碟快取 <資料目錄>\cache\wx\<c|f>_<lat>_<lon>_<alt>.json：{"exp", "v"}（離線時讀這裡）
+fn wx_disk_path(lat: f64, lon: f64, alt_m: i64, compact: bool) -> std::path::PathBuf {
+    crate::tiles::data_cache("wx").join(format!("{}_{:.4}_{:.4}_{alt_m}.json", if compact { "c" } else { "f" }, lat + 0.0, lon + 0.0))
+}
+
+fn wx_disk_read(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Option<(DateTime<Utc>, Value)> {
+    let t = std::fs::read_to_string(wx_disk_path(lat, lon, alt_m, compact)).ok()?;
+    let j: Value = serde_json::from_str(&t).ok()?;
+    let exp = j["exp"].as_str().and_then(|s| DateTime::parse_from_rfc3339(s).ok())?.with_timezone(&Utc);
+    Some((exp, j["v"].clone()))
+}
+
+fn wx_disk_write(lat: f64, lon: f64, alt_m: i64, compact: bool, exp: &DateTime<Utc>, v: &Value) {
+    let p = wx_disk_path(lat, lon, alt_m, compact);
+    if let Some(d) = p.parent() {
+        let _ = std::fs::create_dir_all(d);
+    }
+    let tmp = p.with_extension("part");
+    let body = json!({"exp": exp.to_rfc3339(), "v": v}).to_string();
+    if std::fs::write(&tmp, body).is_ok() {
+        let _ = std::fs::rename(&tmp, &p);
+    }
+}
+
+/// 一個地點的預報（快取依 Expires；記憶體 → 磁碟 → 上游；上游失敗時回傳上次的結果並標 stale）
+pub async fn wx_series(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<Value, String> {
+    let (lat, lon) = (lat + 0.0, lon + 0.0);   // -0.0 → 0.0（快取鍵一致）
     let key = format!("{}{lat:.4},{lon:.4},{alt_m}", if compact { "c:" } else { "" });
     let now = Utc::now();
-    let cached = WX_CACHE.lock().get(&key).cloned();
+    let mut cached = WX_CACHE.lock().get(&key).cloned();
     if let Some((exp, v)) = &cached {
         if *exp > now {
             return Ok(v.clone());
         }
     }
+    if cached.is_none() {
+        cached = tokio::task::spawn_blocking(move || wx_disk_read(lat, lon, alt_m, compact)).await.ok().flatten();
+        if let Some((exp, v)) = &cached {
+            if *exp > now {
+                WX_CACHE.lock().insert(key, (*exp, v.clone()));
+                return Ok(v.clone());
+            }
+        }
+    }
     let base = if compact { MET_URL_COMPACT } else { MET_URL };
     let url = format!("{base}?lat={lat:.4}&lon={lon:.4}&altitude={alt_m}");
     let fetched: anyhow::Result<(Value, DateTime<Utc>)> = async {
-        let r = WX_CLIENT.get(&url).send().await?;
+        if crate::tiles::net_offline() {
+            anyhow::bail!("離線（最近連線失敗）");
+        }
+        let r = WX_CLIENT.get(&url).send().await.inspect_err(|e| {
+            if e.is_connect() || e.is_timeout() {
+                crate::tiles::mark_offline();
+            }
+        })?;
         if !r.status().is_success() {
             anyhow::bail!("MET Norway 回應 {}", r.status());
         }
@@ -137,7 +181,7 @@ async fn wx_series(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<Valu
             let mut series = Vec::new();
             for (i, t) in ts.iter().enumerate() {
                 let Some(tt) = t["time"].as_str().and_then(|s| DateTime::parse_from_rfc3339(s).ok()) else { continue };
-                if tt.with_timezone(&Utc) > now + Duration::days(4) {
+                if tt.with_timezone(&Utc) > now + Duration::days(WX_KEEP_DAYS) {
                     break;
                 }
                 let next = ts.get(i + 1).and_then(|n| n["time"].as_str()).and_then(|s| DateTime::parse_from_rfc3339(s).ok());
@@ -164,8 +208,11 @@ async fn wx_series(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<Valu
                 "fields": ["t_unix", "cloud_pct", "low_pct", "mid_pct", "high_pct", "precip_mm", "step_h"],
                 "series": series,
                 "stale": false,
+                "fetched_at": now.to_rfc3339_opts(SecondsFormat::Secs, true),
             });
             WX_CACHE.lock().insert(key, (exp, v.clone()));
+            let (v2, e2) = (v.clone(), exp);
+            tokio::task::spawn_blocking(move || wx_disk_write(lat, lon, alt_m, compact, &e2, &v2));
             Ok(v)
         }
         Err(e) => match cached {
@@ -184,7 +231,16 @@ async fn weather(Query(q): Query<HashMap<String, String>>) -> Response {
     let (lat, lon) = (f("lat", STATIONS[0].lat).clamp(-90.0, 90.0), f("lon", STATIONS[0].lon).clamp(-180.0, 180.0));
     let alt_m = (f("h_km", STATIONS[0].h_km) * 1000.0).round().clamp(-500.0, 9000.0) as i64;
     match wx_series(lat, lon, alt_m, false).await {
-        Ok(v) => Json(v).into_response(),
+        Ok(mut v) => {
+            let now = Utc::now().timestamp();
+            if let Some(rows) = v["series"].as_array_mut() {
+                rows.retain(|r| {
+                    let t0 = r[0].as_i64().unwrap_or(0);
+                    t0 + r[6].as_i64().unwrap_or(1) * 3600 > now && t0 <= now + 4 * 86400
+                });
+            }
+            Json(v).into_response()
+        }
         Err(e) => (StatusCode::BAD_GATEWAY, Json(json!({"error": e}))).into_response(),
     }
 }
@@ -262,6 +318,118 @@ async fn cloud_track(Query(q): Query<HashMap<String, String>>) -> Response {
         "updated_at": updated, "stale": stale, "points": out,
     }))
     .into_response()
+}
+
+// ── 離線準備：雲量預報預先下載 ───────────────────────────────────────────────────────
+// 範圍＝指定衛星（預設 WorldView-1/2/3、GeoEye-1）在每個地面 POI（含過頂預報中心點）的過頂，
+// 地面軌跡兩側 ±4° 的網格格點（與 mission.js bandCells 相同算法，涵蓋所選密度及更粗的密度），
+// 另加每個 POI 本身的單點預報（含低／中／高雲）。
+
+pub const PREFETCH_SATS: [(u32, &str); 4] = [(32060, "WorldView-1"), (35946, "WorldView-2"), (40115, "WorldView-3"), (33331, "GeoEye-1")];
+const GRID_HALF: f64 = 4.0;
+
+/// 一次過頂的地面軌跡兩側網格格點（格點中心為 step 的整數倍；回傳已取到 0.1° 的 (lat, lon)）
+fn band_cells(track: &[(f64, f64)], step: f64, out: &mut std::collections::BTreeSet<(i64, i64)>) {
+    let dk = (step / 2.0).min(0.5);
+    let snap = |x: f64| (x / step).round() * step;
+    for i in 0..track.len() {
+        let (lat, lon) = track[i];
+        let (b, back) = match (track.get(i + 1), i.checked_sub(1).and_then(|j| track.get(j))) {
+            (Some(b), _) => (*b, false),
+            (None, Some(b)) => (*b, true),
+            _ => break,
+        };
+        let cl = lat.to_radians().cos();
+        let dlon = ((b.1 - lon + 540.0) % 360.0) - 180.0;
+        let (mut de, mut dn) = (dlon * cl, b.0 - lat);
+        if back {
+            de = -de;
+            dn = -dn;
+        }
+        let n = de.hypot(dn).max(1e-12);
+        let (pe, pn) = (dn / n, -de / n);
+        let mut k = -GRID_HALF;
+        while k <= GRID_HALF + 1e-9 {
+            let la = snap(lat + k * pn);
+            let mut lo = snap(lon + k * pe / cl.max(0.05));
+            k += dk;
+            if !(-89.0..=89.0).contains(&la) {
+                continue;
+            }
+            lo = ((lo + 540.0) % 360.0) - 180.0;
+            out.insert(((la * 10.0).round() as i64, (lo * 10.0).round() as i64));
+        }
+    }
+}
+
+pub struct WxPlan {
+    pub cells: Vec<(f64, f64)>,
+    pub points: Vec<(f64, f64, i64)>,
+    pub passes: usize,
+    pub missing_sats: Vec<String>,
+}
+
+/// 規劃要下載的格點：targets = [(lat, lon, alt_m)]
+pub fn wx_plan(st: &Arc<AppState>, targets: &[(f64, f64, f64)], days: f64, mask: f64, step: f64) -> WxPlan {
+    let idx = st.index();
+    let start = Utc::now();
+    let steps: Vec<f64> = [0.5, 1.0, 2.0].into_iter().filter(|g| *g >= step - 1e-9).collect();
+    let mut set = std::collections::BTreeSet::new();
+    let mut passes = 0;
+    let mut missing = Vec::new();
+    for (norad, name) in PREFETCH_SATS {
+        let Some(p) = get_prop(&idx, norad) else {
+            missing.push(name.to_string());
+            continue;
+        };
+        for &(lat, lon, alt_m) in targets {
+            let prm = Params { obs: Observer::new(lat, lon, alt_m / 1000.0), lat, lon, h_km: alt_m / 1000.0, mask, start, hours: days * 24.0 };
+            for ps in find_passes(p, &prm) {
+                passes += 1;
+                let mut tr = Vec::new();
+                let mut s = ps.aos;
+                while s <= ps.los {
+                    if let Some((_, _, _, llh)) = look(p, &prm.obs, &ms(&start, s)) {
+                        tr.push((llh[0], llh[1]));
+                    }
+                    s += 5.0;
+                }
+                for &g in &steps {
+                    band_cells(&tr, g, &mut set);
+                }
+            }
+        }
+    }
+    WxPlan {
+        cells: set.into_iter().map(|(a, b)| (a as f64 / 10.0, b as f64 / 10.0)).collect(),
+        points: targets.iter().map(|&(la, lo, h)| (la, lo, h.round().clamp(-500.0, 9000.0) as i64)).collect(),
+        passes,
+        missing_sats: missing,
+    }
+}
+
+#[cfg(test)]
+mod prefetch_tests {
+    use super::*;
+
+    #[test]
+    fn band_cells_grid() {
+        // 由南往北的軌跡：兩側 ±4° 都涵蓋，格點為間距整數倍
+        let tr: Vec<(f64, f64)> = (0..20).map(|i| (20.0 + i as f64 * 0.3, 121.0)).collect();
+        let mut s = std::collections::BTreeSet::new();
+        band_cells(&tr, 1.0, &mut s);
+        assert!(s.contains(&(230, 1170)) && s.contains(&(230, 1250)), "左右各 4°");
+        assert!(s.iter().all(|(a, b)| a % 10 == 0 && b % 10 == 0), "1° 格點");
+        let mut s2 = std::collections::BTreeSet::new();
+        band_cells(&tr, 2.0, &mut s2);
+        assert!(s2.iter().all(|(a, b)| a % 20 == 0 && b % 20 == 0), "2° 格點");
+        // 換日線
+        let tr: Vec<(f64, f64)> = (0..10).map(|i| (0.0 + i as f64 * 0.3, 179.5)).collect();
+        let mut s3 = std::collections::BTreeSet::new();
+        band_cells(&tr, 1.0, &mut s3);
+        assert!(s3.iter().all(|(_, b)| (-1800..=1800).contains(b)));
+        assert!(s3.iter().any(|(_, b)| *b < 0), "跨換日線");
+    }
 }
 
 async fn page() -> Html<String> {

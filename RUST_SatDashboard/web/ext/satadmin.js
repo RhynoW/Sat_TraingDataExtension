@@ -57,6 +57,7 @@
       if (b.dataset.t === 'users') loadUsers();
       if (b.dataset.t === 'audit') loadAudit();
       if (b.dataset.t === 'decay') decayTab();
+      if (b.dataset.t === 'changes' && !CH_LOADED) loadChanges();
       if (b.dataset.t === 'ephem') loadEphem();
     });
   });
@@ -67,13 +68,16 @@
     var tb = document.querySelector('#res tbody');
     if (!rows.length) { tb.innerHTML = '<tr><td colspan="8" class="muted">沒有符合的衛星</td></tr>'; return; }
     tb.innerHTML = rows.map(function (r) {
-      var nm = r.custom ? '<span class="cust" title="自訂名稱（' + esc(r.renamed_by || '') + ' ' + esc(fmtT(r.renamed_at)) + '）">✎ ' + esc(r.name) + '</span>' : esc(r.name);
+      var nm = r.custom ? '<span class="cust" title="自訂名稱（' + esc(r.renamed_by || '') + ' ' + esc(fmtT(r.renamed_at)) + '）">✎ ' + esc(r.name) + '</span>' +
+        (r.name_status && r.name_status !== 'manual' ? ' <span class="muted">[' + esc(r.name_status) + (r.name_confidence ? '/' + esc(r.name_confidence) : '') + ']</span>' : '') : esc(r.name);
       nm += stBadge(r);
       if (r.note) nm += '<div class="muted">' + esc(r.note) + '</div>';
-      var grp = (r.groups || []).map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join('');
+      var grp = (r.groups || []).map(function (g, i) {
+        return '<span class="tag">' + esc(g) + '<button class="tag-x edit-only" title="從此群組移除" onclick="SA.rmFromGroup(' + r.norad_id + ',' + i + ')">✕</button></span>';
+      }).join('');
       var ops = '<button onclick="SA.rename(' + r.norad_id + ')">更名</button> ' +
         (r.custom ? '<button class="dan" onclick="SA.unrename(' + r.norad_id + ')">還原</button> ' : '') +
-        '<button onclick="SA.addToGroup(' + r.norad_id + ')">加入群組</button>';
+        '<button onclick="SA.addToGroup(' + r.norad_id + ')">加入群組</button> <button onclick="SA.loadSuggest([' + r.norad_id + '])">建議名稱</button>';
       return '<tr id="r-' + r.norad_id + '"><td class="num">' + r.norad_id + '</td><td>' + nm + '</td><td>' + esc(r.orig_name || '—') +
         (r.in_catalog ? '' : ' <span class="muted">（不在目前目錄）</span>') + '</td><td>' + esc(r.intl_code || '—') + '</td><td class="num">' +
         esc(fmtT(r.tle_epoch)) + '</td><td>' + esc(r.country || '—') + '／' + esc(r.purpose || '—') + '</td><td>' + grp + '</td><td class="edit-only" style="white-space:nowrap">' + ops + '</td></tr>';
@@ -138,15 +142,90 @@
       .catch(function (e) { msg('q-msg', e.message); });
   }
 
+  function readTextAuto(f) {  // Excel 預設「CSV（逗號分隔）」在中文 Windows 是 Big5：非合法 UTF-8 就改用 Big5 解碼
+    return f.arrayBuffer().then(function (b) {
+      try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { return new TextDecoder('big5').decode(b); }
+    });
+  }
   function importCsv() {
     var f = $('csvfile').files[0];
     if (!f) { msg('csv-msg', '請先選擇 CSV 檔'); return; }
     msg('csv-msg', '匯入中…', true);
-    f.text().then(function (t) { return api('POST', '/api/satadmin/import', t, true); }).then(function (j) {
+    readTextAuto(f).then(function (t) { return api('POST', '/api/satadmin/import', t, true); }).then(function (j) {
       msg('csv-msg', '完成：更名 ' + j.renamed + ' 筆、加入群組 ' + j.grouped + ' 筆、新建群組 ' + j.created_groups + ' 個' +
         (j.errors.length ? '；錯誤 ' + j.errors.length + ' 筆：' + j.errors.slice(0, 3).join('；') : ''), !j.errors.length);
       GROUPS = [];
     }).catch(function (e) { msg('csv-msg', e.message); });
+  }
+
+  // ── 建議名稱 ──
+  var SG = [], SG_STATUS = { official: 'official', inferred: 'inferred', group_inferred: 'group_inferred', conflict: 'conflict', unresolved: 'unresolved' };
+  var CONF_LABEL = { high: '高', medium: '中', low: '低' };
+  var IND_LABEL = { confirmed: '已確認', inferred: '推論', disputed: '有爭議', unconfirmed: '未確認' };
+  function sgChanged(r) {
+    var c = r.custom;
+    if (!c) return '';
+    if (r.name_status === 'official' && c.status !== 'official') return '可升級：Space-Track 已正式命名';
+    if (c.suggest_raw && r.raw_name && c.suggest_raw !== r.raw_name) return '來源名稱已變動：' + c.suggest_raw + ' → ' + r.raw_name;
+    return '';
+  }
+  function renderSuggest() {
+    var f = $('sg-filter').value;
+    var rows = SG.filter(function (r) { return !f || (f === 'upgrade' ? sgChanged(r) : r.name_status === f); });
+    var stc = { official: 'st-ok', inferred: 'st-stale', group_inferred: 'st-stale', conflict: 'st-decayed', unresolved: 'st-no_satcat' };
+    document.querySelector('#sg tbody').innerHTML = rows.map(function (r) {
+      var c = r.custom, ch = sgChanged(r), L = r.layers || {};
+      var mates = (r.mates || []).map(function (m) { return m.intl + ' ' + (m.name || '') + (m.gcat_name ? '（GCAT：' + m.gcat_name + '）' : '') + (m.self ? ' ←' : ''); }).join('\n');
+      var warn = (r.warnings || []).concat(ch ? [ch] : []);
+      return '<tr data-n="' + r.norad_id + '"><td>' + (r.suggest && canEdit() ? '<input type="checkbox" class="sg-chk" value="' + r.norad_id + '"/>' : '') + '</td><td class="num">' + r.norad_id +
+        '<div class="muted">' + esc(r.intl_code || '') + '</div></td><td>' + esc(r.current_name) + (c ? '<div class="cust">✎ ' + esc(c.name) + '</div>' : '') + '</td><td>' +
+        (r.suggest ? '<input class="sg-name" style="width:240px" maxlength="64" value="' + esc(r.suggest) + '"/>' + (r.raw_name && r.raw_name !== r.suggest ? '<div class="muted">原始：' + esc(r.raw_name) + '</div>' : '') : '<span class="muted">（無可靠來源，維持原名）</span>') +
+        '</td><td><span class="st ' + (stc[r.name_status] || '') + '">' + esc(r.name_status) + '</span>' + (r.confidence ? ' <span class="muted">可信度' + CONF_LABEL[r.confidence] + '</span>' : '') +
+        '</td><td title="' + esc(mates) + '">' + esc((L.launch_group || {}).value || '—') + (r.launch_tag ? ' <a href="/launch?tag=' + encodeURIComponent(r.launch_tag) + '" target="_blank" title="一箭多星軌道驗證">🚀</a>' : '') + '<div class="muted">同次發射 ' + (r.mates || []).length + ' 個物體（游標停留看清單）</div></td><td>' +
+        esc((L.candidate_mission || {}).value || '—') + '</td><td>' + esc(IND_LABEL[(L.individual || {}).status] || '—') + '</td><td style="white-space:normal;max-width:280px;color:#e3b341">' +
+        esc(warn.join('；')) + '</td></tr>';
+    }).join('') || '<tr><td colspan="9" class="muted">沒有符合的項目</td></tr>';
+    var all = $('sg-all'); if (all) all.onchange = function () { document.querySelectorAll('.sg-chk').forEach(function (x) { x.checked = all.checked; }); };
+  }
+  function loadSuggest(ids) {
+    msg('sg-msg', '分析中…', true);
+    var url = ids ? '/api/satadmin/suggest?norad=' + ids.join(',') : '/api/satadmin/suggest?scope=objects&limit=2000';
+    api('GET', url).then(function (j) {
+      SG = j.results;
+      if (!j.gcat) msg('sg-msg', '資料庫內尚無 GCAT 資料（每日管線更新後才有逐顆與發射任務名稱）', false);
+      else {
+        var c = j.counts;
+        msg('sg-msg', '共 ' + j.count + ' 顆：official ' + c.official + '、inferred ' + c.inferred + '、group_inferred ' + c.group_inferred + '、conflict ' + c.conflict + '、unresolved ' + c.unresolved + '（GCAT ' + (j.gcat.sat_updated || '') + '）', true);
+      }
+      renderSuggest();
+      if (ids) $('sg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }).catch(function (e) { msg('sg-msg', e.message); });
+  }
+  function sgCheck(mode) {
+    document.querySelectorAll('.sg-chk').forEach(function (x) {
+      var r = SG.find(function (y) { return y.norad_id === +x.value; });
+      x.checked = mode === 'safe' && r && (r.name_status === 'official' || r.name_status === 'inferred') && !(r.warnings || []).length;
+    });
+  }
+  function applySuggest() {
+    var ev = ($('sg-evidence').value.match(/https?:\/\/\S+/g) || []), review = $('sg-review').value, items = [];
+    document.querySelectorAll('.sg-chk:checked').forEach(function (x) {
+      var r = SG.find(function (y) { return y.norad_id === +x.value; }); if (!r) return;
+      var name = x.closest('tr').querySelector('.sg-name').value.trim();
+      var evid = (r.sources || []).map(function (s) { return s.url; }).concat(ev).filter(function (u, i, a) { return u && a.indexOf(u) === i; });
+      items.push({ norad: r.norad_id, name: name, note: r.note + (name !== r.suggest ? '；人工修改建議名稱' : '') + (ev.length ? '；證據：' + ev.join(' ') : ''),
+        status: name !== r.suggest ? 'manual' : r.name_status, confidence: r.confidence || '', evidence: evid, review: review, suggest_raw: r.raw_name || '' });
+    });
+    if (!items.length) { msg('sg-msg', '請先勾選要套用的建議'); return; }
+    api('POST', '/api/satadmin/names_batch', items).then(function (j) {
+      // 只更新已套用的列（不重載整份清單，避免蓋掉訊息）
+      items.forEach(function (it) {
+        var r = SG.find(function (y) { return y.norad_id === it.norad; });
+        if (r) r.custom = { name: it.name, status: it.status, confidence: it.confidence, suggest_raw: it.suggest_raw };
+      });
+      renderSuggest();
+      msg('sg-msg', '已套用 ' + j.applied + ' 筆；地球儀約數秒後套用新名稱' + (j.errors.length ? '；失敗：' + j.errors.slice(0, 3).join('；') : ''), !j.errors.length);
+    }).catch(function (e) { msg('sg-msg', e.message); });
   }
 
   // ── 群組 ──
@@ -195,7 +274,8 @@
     var sensorOpts = Object.keys(SENSOR_LABEL).map(function (k) { return '<option value="' + k + '"' + (k === (g.sensor || '') ? ' selected' : '') + '>' + SENSOR_LABEL[k] + '</option>'; }).join('');
     var mem = (g.members || []).map(function (r) {
       return '<tr><td class="edit-only"><input type="checkbox" class="mchk" value="' + r.norad_id + '"/></td><td class="num">' + r.norad_id + '</td><td>' +
-        (r.custom ? '<span class="cust">✎ ' + esc(r.name) + '</span>' : esc(r.name || '—')) + '</td><td>' + esc(r.orig_name || '—') + '</td><td>' + esc(r.intl_code || '—') +
+        (r.custom ? '<span class="cust">✎ ' + esc(r.name) + '</span>' : esc(r.name || '—')) + (r.note ? '<div class="muted">' + esc(r.note) + '</div>' : '') +
+        '</td><td>' + esc(r.orig_name || '—') + '</td><td>' + esc(r.intl_code || '—') +
         '</td><td class="num">' + esc(fmtT(r.tle_epoch)) + '</td><td>' + esc(r.country || '—') + '</td><td>' + stBadge(r) + (r.in_catalog ? '' : ' <span class="muted">不在目前目錄</span>') + '</td></tr>';
     }).join('');
     box.innerHTML =
@@ -268,6 +348,20 @@
     });
   }
 
+  // 查詢結果的群組標籤 ✕：從該群組移除（標籤是群組路徑，依路徑找群組 id）
+  function rmFromGroup(nid, i) {
+    var row = LAST_ROWS.find(function (r) { return r.norad_id === nid; });
+    var path = row && (row.groups || [])[i];
+    if (!path) return;
+    if (!confirm('把 ' + nid + ' 從群組「' + path + '」移除？')) return;
+    api('GET', '/api/satadmin/groups?members=0').then(function (j) {
+      GROUPS = j.groups;
+      var g = GROUPS.find(function (x) { return x.path === path; });
+      if (!g) throw new Error('找不到群組「' + path + '」，請重新查詢');
+      return api('POST', '/api/satadmin/groups/' + g.id + '/members', { remove: [nid] });
+    }).then(function () { GROUPS = []; relookup(); }).catch(function (e) { alert(e.message); });
+  }
+
   // ── 衛星失能（DECAY）──
   function decayTab() {
     var p = GROUPS.length ? Promise.resolve() : api('GET', '/api/satadmin/groups?members=0').then(function (j) { GROUPS = j.groups; });
@@ -310,6 +404,71 @@
       msg('dr-msg', '共 ' + j.rows.length + ' 筆', true);
     }).catch(function (e) { msg('dr-msg', e.message); });
   }
+
+  // ── SATCAT 每日異動 ──
+  var CH = [], CH_SHOWN = [], CH_LOADED = false;
+  var KIND_LABEL = { new: '新編目', named: '正式命名', renamed: '更名', decayed: '再入', decay_fix: '再入日期修正', type: '類型變更', other: '其他欄位' };
+  var KIND_CLS = { new: 'st-no_satcat', named: 'st-ok', renamed: 'st-stale', decayed: 'st-decayed', decay_fix: 'st-decayed', type: 'st-stale', other: 'st-no_satcat' };
+  var FIELD_LABEL = { catalog: '編目', name: '名稱', intl: '國際編號', owner: '國家', launch: '發射日', decay: 'DECAY', object_type: '類型' };
+  function chMine(r) { return !!r.custom || (r.groups || []).length > 0; }
+  function chNotes(r) {
+    var out = [], c = r.custom;
+    if (r.upgrade) out.push('可升級：已套用推論名稱「' + c.name + '」，Space-Track 已正式命名為 ' + r.current);
+    else if (c && (r.kind === 'named' || r.kind === 'renamed')) out.push('已自訂名稱「' + c.name + '」');
+    if (r.catalog_stale) out.push('TLE 目錄仍顯示 ' + r.catalog_name);
+    if (r.kind === 'decayed' && (r.groups || []).length) out.push('群組內衛星再入');
+    return out;
+  }
+  function changeText(r) {
+    if (r.field === 'catalog') return '新編目：' + (r.current || '—');
+    return (FIELD_LABEL[r.field] || r.field) + '：' + (r.previous || '（空）') + ' → ' + (r.current || '（空）');
+  }
+  function renderChanges() {
+    var k = $('ch-kind').value, mine = $('ch-mine').checked, q = $('ch-q').value.trim().toUpperCase();
+    CH_SHOWN = CH.filter(function (r) {
+      return (!k || r.kind === k) && (!mine || chMine(r)) &&
+        (!q || q === String(r.norad_id) || [r.name, r.intl, r.previous, r.current].some(function (s) { return (s || '').toUpperCase().indexOf(q) >= 0; }));
+    });
+    var lim = 2000;
+    document.querySelector('#ch tbody').innerHTML = CH_SHOWN.slice(0, lim).map(function (r) {
+      var c = r.custom, notes = chNotes(r);
+      return '<tr><td class="num">' + esc(r.change_made) + '</td><td class="num">' + r.norad_id + '</td><td>' + esc(r.name) +
+        (c ? '<div class="cust">✎ ' + esc(c.name) + '</div>' : '') + (r.groups || []).map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join('') +
+        '</td><td><span class="st ' + (KIND_CLS[r.kind] || '') + '">' + esc(KIND_LABEL[r.kind] || r.kind) + '</span></td><td>' + esc(changeText(r)) +
+        '</td><td>' + esc(r.intl || '—') + '</td><td class="muted">' + esc(r.source === 'spacetrack' ? 'Space-Track' : '快照比對') +
+        '</td><td style="white-space:normal;max-width:300px;color:#e3b341">' + esc(notes.join('；')) +
+        (r.kind === 'named' || r.kind === 'renamed' ? ' <button onclick="SA.chSuggest(' + r.norad_id + ')">建議名稱</button>' : '') + '</td></tr>';
+    }).join('') || '<tr><td colspan="8" class="muted">沒有符合的異動</td></tr>';
+    msg('ch-msg', '顯示 ' + Math.min(CH_SHOWN.length, lim) + ' / ' + CH_SHOWN.length + ' 筆' + (CH_SHOWN.length > lim ? '（請縮小範圍；CSV 含全部）' : ''), true);
+  }
+  function loadChanges() {
+    CH_LOADED = true;
+    msg('ch-msg', '載入中…', true);
+    api('GET', '/api/satadmin/changes?days=' + $('ch-days').value).then(function (j) {
+      CH = j.results;
+      var m = j.meta;
+      if (!m) { $('ch-sum').innerHTML = '<span style="color:#d29922">資料庫內尚無 SATCAT 異動資料（每日管線更新後才有）</span>'; }
+      else {
+        $('ch-sum').innerHTML = '近 ' + j.days + ' 天：' + Object.keys(KIND_LABEL).map(function (k) {
+          return '<a href="#" class="ch-k" data-k="' + k + '">' + KIND_LABEL[k] + ' <b>' + (j.counts[k] || 0) + '</b></a>';
+        }).join('・') + '　|　Space-Track satcat_change 取得於 ' + esc(fmtT(m.fetched_at)) + ' UTC（保留 ' + m.days + ' 天，共 ' + m.count.toLocaleString() + ' 筆）';
+        $('ch-sum').querySelectorAll('.ch-k').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); $('ch-kind').value = a.dataset.k; renderChanges(); }; });
+      }
+      renderChanges();
+    }).catch(function (e) { msg('ch-msg', e.message); });
+  }
+  function changesCsv() {
+    var q = function (s) { s = String(s == null ? '' : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    var out = '\ufeffchange_made,norad_id,name,custom_name,kind,field,previous,current,intl,source,groups,notes\n' + CH_SHOWN.map(function (r) {
+      return [r.change_made, r.norad_id, q(r.name), q(r.custom ? r.custom.name : ''), KIND_LABEL[r.kind] || r.kind, FIELD_LABEL[r.field] || r.field, q(r.previous), q(r.current), q(r.intl),
+        r.source, q((r.groups || []).join(' | ')), q(chNotes(r).join('；'))].join(',');
+    }).join('\n') + '\n';
+    var d = new Date(), st = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '_' + ('0' + d.getHours()).slice(-2) + ('0' + d.getMinutes()).slice(-2);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([out], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'satcat_change_' + st + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function chSuggest(n) { document.querySelector('#tabs button[data-t="names"]').click(); loadSuggest([n]); }
 
   // ── 星歷資料 ──
   var EP_TIMER = null;
@@ -367,7 +526,8 @@
     if (!ME.auth_enabled) {
       if (ME.can_setup) {
         box.innerHTML = '<div class="card"><h2>建立第一個管理者帳號</h2><div class="muted" style="margin-bottom:10px">建立後，所有頁面與 API 都需要登入；之後可新增「檢視者」「編輯者」「管理者」帳號。帳號存在本機 <code>user_private\\accounts.json</code>（密碼以 Argon2 雜湊）。</div>' +
-          '<div class="grid2"><label>帳號</label><input id="su-u" autocomplete="username"/><label>顯示名稱</label><input id="su-d" placeholder="可空白"/>' +
+          '<div class="grid2"><label>一次性代碼</label><input id="su-c" placeholder="執行程式的主控台視窗顯示的 XXXXX-XXXXX" autocomplete="off"/>' +
+          '<label>帳號</label><input id="su-u" autocomplete="username"/><label>顯示名稱</label><input id="su-d" placeholder="可空白"/>' +
           '<label>密碼</label><input id="su-p" type="password" autocomplete="new-password" placeholder="至少 8 字元"/><label>確認密碼</label><input id="su-p2" type="password" autocomplete="new-password"/></div>' +
           '<div class="row" style="margin-top:10px"><button class="pri" onclick="SA.setup()">建立並登入</button><span id="su-msg" class="msg"></span></div></div>';
       } else {
@@ -402,7 +562,7 @@
   function setup() {
     var p = $('su-p').value;
     if (p !== $('su-p2').value) { msg('su-msg', '兩次密碼不一致'); return; }
-    api('POST', '/api/auth/setup', { username: $('su-u').value.trim(), password: p, display: $('su-d').value })
+    api('POST', '/api/auth/setup', { setup_code: $('su-c').value.trim(), username: $('su-u').value.trim(), password: p, display: $('su-d').value })
       .then(function () { location.reload(); }).catch(function (e) { msg('su-msg', e.message); });
   }
   function addUser() {
@@ -441,8 +601,12 @@
   }
 
   $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') lookup(); });
-  window.SA = { lookup: lookup, rename: rename, unrename: unrename, loadDup: loadDup, loadNamed: loadNamed, importCsv: importCsv, newGroup: newGroup,
-    saveGroup: saveGroup, delGroup: delGroup, addMembers: function () { addMembers(); }, removeChecked: removeChecked, addToGroup: addToGroup,
+  $('sg-filter').addEventListener('change', renderSuggest);
+  ['ch-kind', 'ch-mine'].forEach(function (id) { $(id).addEventListener('change', renderChanges); });
+  $('ch-days').addEventListener('change', loadChanges);
+  $('ch-q').addEventListener('keydown', function (e) { if (e.key === 'Enter') renderChanges(); });
+  window.SA = { loadChanges: loadChanges, changesCsv: changesCsv, chSuggest: chSuggest, loadSuggest: loadSuggest, sgCheck: sgCheck, applySuggest: applySuggest, lookup: lookup, rename: rename, unrename: unrename, loadDup: loadDup, loadNamed: loadNamed, importCsv: importCsv, newGroup: newGroup,
+    saveGroup: saveGroup, delGroup: delGroup, addMembers: function () { addMembers(); }, removeChecked: removeChecked, addToGroup: addToGroup, rmFromGroup: rmFromGroup,
     setup: setup, addUser: addUser, toggleUser: toggleUser, resetPw: resetPw, delUser: delUser, showPw: showPw, logout: logout, loadAudit: loadAudit,
     loadDecay: loadDecay, loadRecent: loadRecent, refresh: refresh, saveCred: saveCred, delCred: delCred };
   loadMe().then(function () {

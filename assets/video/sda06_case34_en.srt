@@ -1,0 +1,28 @@
+1
+00:00:00,500 --> 00:00:15,540
+Reuters says China tested a space weapon in low orbit in late October but named no satellite. In public data, one pair of Chinese experimental satellites stands out.
+
+2
+00:00:16,525 --> 00:00:33,480
+Space Domain Awareness, episode 6. Citing anonymous sources, Reuters called it part of a kinetic system able to strike satellites, with no debris field; a follow-up on 4 December named Shiyan-33.
+
+3
+00:00:34,483 --> 00:00:51,920
+This episode is about SHIYAN 32-02. On 17 December 2025 LeoLabs' radar in New Zealand saw it release a sub-satellite; public orbit data show it then climbing about 20 km to open the distance.
+
+4
+00:00:52,942 --> 00:01:10,060
+It flies in the same plane as its sibling 32-03. In late October the two closed to about 90 km, then separated; in mid-November they fired together, and by 25 November the gap was down to about 0.6 km.
+
+5
+00:01:11,067 --> 00:01:35,150
+They then flew within a few kilometres for over a week. From 4 December an altitude offset of only 0.1 to 0.2 km changed their orbital periods, letting them drift along-track to about 55 km apart and back to about 8 km. This is a deliberately maintained formation.
+
+6
+00:01:36,150 --> 00:01:50,790
+Public data show repeated practice: approach, hold close, separate, approach again. They cannot show the geometry within a few kilometres, or the purpose. It is not the satellite Reuters named, but it is worth watching.
+
+7
+00:01:51,575 --> 00:02:00,610
+The interactive case is linked on screen and in the description. Try the charts yourself, and let's read space with public data.
+

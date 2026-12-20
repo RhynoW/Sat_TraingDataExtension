@@ -18,6 +18,7 @@ mod debris_engine;
 mod ephemeris;
 mod forecast;
 mod games_debris;
+mod games_mega;
 mod games_war;
 mod index;
 mod lab;
@@ -27,9 +28,16 @@ mod orbit_history;
 mod phase2;
 mod physics;
 mod starlink;
+mod stkdata;
 mod story;
 mod rpo;
 mod satadmin;
+mod seo;
+mod suggest;
+mod changes;
+mod obs;
+mod offline;
+mod launch;
 mod state;
 mod tiles;
 mod update;
@@ -37,15 +45,20 @@ mod userdata;
 
 use std::net::SocketAddr;
 
-use tower_http::cors::{Any, CorsLayer};
 use tracing_subscriber::EnvFilter;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
+    // Windows 10 舊版主控台（conhost）預設不解讀 ANSI 色碼，會印出「←[2m」之類亂碼：
+    // 先嘗試開啟虛擬終端處理，失敗就改用無色輸出。
+    #[cfg(windows)]
+    let ansi_ok = nu_ansi_term::enable_ansi_support().is_ok();
+    #[cfg(not(windows))]
+    let ansi_ok = true;
     tracing_subscriber::fmt()
         .with_env_filter(EnvFilter::try_from_env("LOG_LEVEL").unwrap_or_else(|_| EnvFilter::new("info")))
         .with_target(false)
-        .with_ansi(std::io::IsTerminal::is_terminal(&std::io::stdout()))
+        .with_ansi(ansi_ok && std::io::IsTerminal::is_terminal(&std::io::stdout()))
         .init();
 
     let cfg = config::Config::from_args()?;
@@ -78,7 +91,10 @@ async fn main() -> anyhow::Result<()> {
 
     update::spawn_first_run(state.clone());
     update::spawn_auto_check(state.clone());
-    let app = api::router(state).layer(CorsLayer::new().allow_origin(Any));
+    stkdata::spawn_auto(state.clone());
+    // 前端與 API 同源，不設 CORS（資安檢測 H-2）
+    let setup_code = (!state.auth.enabled()).then(|| state.auth.setup_code());
+    let app = api::router(state);
 
     // 埠被占用時往後找
     let host: std::net::IpAddr = cfg.host.parse()?;
@@ -112,6 +128,9 @@ async fn main() -> anyhow::Result<()> {
     };
     let url = format!("http://{shown}:{}/", addr.port());
     println!("\n  ▶ 儀表板網址：{url}");
+    if let Some(code) = setup_code {
+        println!("  尚未建立帳號。在「衛星管理 → 帳號管理」建立第一個管理者時，請輸入一次性代碼：{code}");
+    }
     println!("  （關閉此視窗或按 Ctrl+C 結束）\n");
     if cfg.open_browser {
         if let Err(e) = open::that_detached(&url) {

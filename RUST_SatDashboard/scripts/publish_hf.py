@@ -26,7 +26,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import zstandard
@@ -49,17 +49,54 @@ def sha256(p: Path) -> str:
     return h.hexdigest()
 
 
-def url_of(repo: str, path: str) -> str:
-    return f"https://huggingface.co/datasets/{repo}/resolve/main/{path}"
+def url_of(repo: str, path: str, rev: str = "main") -> str:
+    return f"https://huggingface.co/datasets/{repo}/resolve/{rev}/{path}"
 
 
-def remote_manifest(repo: str) -> dict | None:
-    import urllib.request
+def head_sha(api, repo: str) -> str | None:
+    """dataset 目前的 commit；repo 還不存在（第一次發布）回傳 None。"""
+    from huggingface_hub.utils import RepositoryNotFoundError
     try:
-        with urllib.request.urlopen(url_of(repo, "manifest.json"), timeout=30) as r:
-            return json.loads(r.read())
-    except Exception:  # noqa: BLE001  第一次發布時還沒有
+        return api.repo_info(repo, repo_type="dataset").sha
+    except RepositoryNotFoundError:
         return None
+
+
+def is_conflict(e: Exception) -> bool:
+    """create_commit 指定 parent_commit 後，若期間有人推了新 commit，HF 回 412（或 409）。"""
+    resp = getattr(e, "response", None)
+    return getattr(resp, "status_code", None) in (409, 412)
+
+
+def remote_manifest(repo: str, rev: str = "main") -> dict | None:
+    """線上 manifest（沿用沒有變更的 db／app 區塊）。必須通過 ed25519 驗章才採用（資安檢測 H-4）：
+    否則取得 HF 寫入權限、但沒有私鑰的攻擊者可以竄改 manifest，再由本腳本以真私鑰重新簽章洗白。
+    只有線上確實沒有 manifest（404，第一次發布）才回傳 None；網路錯誤、缺簽章或驗章失敗一律中止。
+    rev 指定 commit sha 時讀的是那個 commit 的內容（避免 CDN 快取，並與 parent_commit 對齊）。"""
+    import urllib.error
+    import urllib.request
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+    def get(path: str) -> bytes:
+        with urllib.request.urlopen(url_of(repo, path, rev), timeout=30) as r:
+            return r.read()
+    try:
+        body = get("manifest.json")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise SystemExit(f"無法取得線上 manifest（HTTP {e.code}），中止發布")
+    except Exception as e:  # noqa: BLE001
+        raise SystemExit(f"無法取得線上 manifest：{e}，中止發布")
+    try:
+        sig = bytes.fromhex(get("manifest.json.sig").decode("ascii").strip())
+        Ed25519PublicKey.from_public_bytes(bytes.fromhex(PUB.read_text(encoding="ascii").strip())).verify(sig, body)
+    except InvalidSignature:
+        raise SystemExit("線上 manifest 簽章驗證失敗：可能遭竄改。請先檢查 HF dataset，不可沿用，中止發布")
+    except Exception as e:  # noqa: BLE001
+        raise SystemExit(f"線上 manifest 簽章無法驗證（{e}），中止發布")
+    return json.loads(body)
 
 
 def latest_manual() -> Path | None:
@@ -196,15 +233,42 @@ def main() -> int:
     ap.add_argument("--local", help="只輸出到此資料夾（manifest 的下載網址改用相對路徑），不上傳")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-squash", action="store_true", help="不壓縮 dataset 歷史")
+    ap.add_argument("--expires-days", type=int, default=30,
+                    help="manifest 有效天數（1–90，預設 30）。客戶端拒絕過期的 manifest（防凍結攻擊）；每日 DB 排程會重簽延長")
     a = ap.parse_args()
 
+    if not 1 <= a.expires_days <= 90:
+        raise SystemExit("--expires-days 需介於 1–90（客戶端拒絕有效期超過 90 天的 manifest）")
     key = signer()
-    old = None if a.local else remote_manifest(a.repo)
+
+    def check_clock(m: dict | None) -> datetime:
+        # 複測 R-3：客戶端拒絕比上次接受的更舊的 manifest；線上那份若在未來（時鐘錯誤時誤簽），新發布會被所有客戶端拒絕
+        t = datetime.now(timezone.utc)
+        if m and m.get("generated"):
+            prev = datetime.fromisoformat(str(m["generated"]).replace("Z", "+00:00"))
+            if prev > t:
+                raise SystemExit(f"線上 manifest 時間 {m['generated']} 晚於本機現在 {t:%Y-%m-%dT%H:%M:%SZ}：請先確認本機時鐘，"
+                                 "新 manifest 若早於它會被所有客戶端拒絕")
+        return t
+
+    # 防並行覆蓋：記下讀 manifest 時的 dataset commit（base），上傳時以 parent_commit=base 送出。
+    # 期間若有另一個發布（例如每日 DB 排程）先推了 commit，HF 會拒絕，這裡重讀最新 manifest、
+    # 只保留自己這次真正發布的區塊，其他區塊改用線上最新版，再重試。
+    api = base = None
+    if not a.local:
+        from huggingface_hub import HfApi
+        api = HfApi()
+        base = head_sha(api, a.repo)
+    old = None if a.local or base is None else remote_manifest(a.repo, base)
+    now = check_clock(old)
     stage = Path(a.local) if a.local else Path(tempfile.mkdtemp(prefix="satdash_hf_"))
     stage.mkdir(parents=True, exist_ok=True)
     src = (lambda p: p) if a.local else (lambda p: url_of(a.repo, p))
     uploads: list[str] = []
-    manifest = {"schema": 1, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    own_db = False          # 這次是否上傳了新資料庫
+    reused: dict[str, str] = {}  # 沿用線上檔案的 exe：arch → sha256
+    manifest = {"schema": 1, "generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "expires": (now + timedelta(days=a.expires_days)).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "db": old.get("db") if old else None, "app": old.get("app") if old else None,
                 "contact": "https://www.linkedin.com/in/rhyno-wu-6b766771/"}
     try:
@@ -229,6 +293,7 @@ def main() -> int:
                                   "packed": {"format": "zstd", "size": psize, "sha256": sha256(packed) if psize else ""},
                                   "sources": [{"type": "hf", "url": src("db/" + DB_NAME + ".zst")}]}
                 uploads.append("db/" + DB_NAME + ".zst")
+                own_db = True
                 print(f"  資料庫版本 {version}：{db.stat().st_size / 1e6:.0f} MB → {psize / 1e6:.0f} MB")
 
         # ── 執行檔 ──
@@ -245,6 +310,7 @@ def main() -> int:
                 prev_asset = (prev.get("assets") or {}).get(arch)
                 if prev_asset and prev_asset["sha256"] == h:
                     assets[arch] = prev_asset
+                    reused[arch] = h
                     print(f"{name} 沒有變更，不重傳")
                     continue
                 (stage / "exe").mkdir(parents=True, exist_ok=True)
@@ -259,18 +325,23 @@ def main() -> int:
 
         if not manifest["db"] and not manifest["app"]:
             raise SystemExit("沒有任何內容可發布")
-        body = json.dumps(manifest, ensure_ascii=False, indent=1).encode("utf-8")
-        (stage / "manifest.json").write_bytes(body)
-        (stage / "manifest.json.sig").write_text(key.sign(body).hex() + "\n", encoding="ascii")
-        (stage / "README.md").write_text(render_readme(manifest), encoding="utf-8")
-        uploads += ["manifest.json", "manifest.json.sig", "README.md"]
         manual = latest_manual()
         if manual:
             shutil.copy2(manual, stage / "MANUAL.md")
             uploads.append("MANUAL.md")
             print(f"操作手冊：{manual.name}")
+        uploads += ["manifest.json", "manifest.json.sig", "README.md"]
         print("檔案：", ", ".join(uploads))
 
+        def stage_manifest(t: datetime) -> None:
+            manifest["generated"] = t.strftime("%Y-%m-%dT%H:%M:%SZ")
+            manifest["expires"] = (t + timedelta(days=a.expires_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            body = json.dumps(manifest, ensure_ascii=False, indent=1).encode("utf-8")
+            (stage / "manifest.json").write_bytes(body)
+            (stage / "manifest.json.sig").write_text(key.sign(body).hex() + "\n", encoding="ascii")
+            (stage / "README.md").write_text(render_readme(manifest), encoding="utf-8")
+
+        stage_manifest(now)
         if a.local:
             print(f"已輸出到 {stage}；測試：SatDashboard.exe --update-manifest {stage / 'manifest.json'}")
             return 0
@@ -278,14 +349,38 @@ def main() -> int:
             print("--dry-run：沒有上傳")
             return 0
 
-        from huggingface_hub import CommitOperationAdd, HfApi
-        api = HfApi()
+        from huggingface_hub import CommitOperationAdd
         api.create_repo(a.repo, repo_type="dataset", private=False, exist_ok=True)
-        # manifest 放在同一個 commit：客戶端不會看到「manifest 已更新、檔案還沒到」的中間狀態
-        ops = [CommitOperationAdd(path_in_repo=p, path_or_fileobj=str(stage / p)) for p in uploads]
-        info = api.create_commit(a.repo, repo_type="dataset", operations=ops,
-                                 commit_message=f"update: db {manifest['db'] and manifest['db']['version']}, "
-                                                f"app {manifest['app'] and manifest['app']['version']}")
+        tries = 4
+        for attempt in range(1, tries + 1):
+            # manifest 放在同一個 commit：客戶端不會看到「manifest 已更新、檔案還沒到」的中間狀態
+            ops = [CommitOperationAdd(path_in_repo=p, path_or_fileobj=str(stage / p)) for p in uploads]
+            try:
+                info = api.create_commit(a.repo, repo_type="dataset", operations=ops, parent_commit=base,
+                                         commit_message=f"update: db {manifest['db'] and manifest['db']['version']}, "
+                                                        f"app {manifest['app'] and manifest['app']['version']}")
+                break
+            except Exception as e:  # noqa: BLE001
+                if not is_conflict(e) or attempt == tries:
+                    raise
+            # 期間有其他發布：重讀最新 manifest，別人負責的區塊改用線上最新版
+            base = head_sha(api, a.repo)
+            fresh = remote_manifest(a.repo, base) if base else None
+            print(f"線上 dataset 在發布期間被更新（第 {attempt} 次），合併最新 manifest 後重試")
+            if fresh:
+                if not own_db and fresh.get("db"):
+                    manifest["db"] = fresh["db"]
+                    print(f"  資料庫改用線上最新版 {fresh['db'].get('version')}")
+                if a.skip_exe and fresh.get("app"):
+                    manifest["app"] = fresh["app"]
+                    print(f"  程式改用線上最新版 v{fresh['app'].get('version')}")
+                elif reused:
+                    # 沿用的 exe 指向線上檔案；若對方換過該檔，manifest 雜湊會對不上，不能硬寫
+                    fa = ((fresh.get("app") or {}).get("assets") or {})
+                    bad = [arch for arch, h in reused.items() if (fa.get(arch) or {}).get("sha256") != h]
+                    if bad:
+                        raise SystemExit(f"線上 {', '.join(bad)} 執行檔在發布期間被換過，與本機不同：請重新執行本腳本")
+            stage_manifest(check_clock(fresh))
         print("已上傳：", getattr(info, "commit_url", info))
         if not a.no_squash:
             api.super_squash_history(repo_id=a.repo, repo_type="dataset")

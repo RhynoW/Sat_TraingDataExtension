@@ -1,4 +1,4 @@
-//! `/orbit`（軌道要素歷史：Spiral Polar、SMA 圓形圖、雙星比較）與 `/track`（單顆衛星 2D 地面軌跡）頁，
+//! `/orbit`（軌道要素歷史：Spiral Polar、SMA 圓形圖、雙星比較）、`/track`（單顆衛星 2D 地面軌跡）與 `/tracker`（單顆衛星 3D 追蹤畫面）頁，
 //! 以及 `/api/orbit/history`（Python 版 scenario04/api/orbit_history.py 的移植）。
 //!
 //! 與 Python 版的差異：只讀本機資料庫的 raw_tle_archive（每日取最後一筆）。
@@ -28,8 +28,11 @@ const ELEMS: [&str; 4] = ["sma_km", "inclination_deg", "raan_deg", "argp_deg"];
 pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
     r.route("/orbit", get(|| async { page("templates/orbit.html") }))
         .route("/track", get(|| async { page("templates/track.html") }))
+        .route("/tracker", get(|| async { page("ext/tracker.html") }))   // 單顆衛星追蹤畫面（web/ext/tracker.js）
         .route("/orbit-tuner", get(|| async { page("templates/orbit_tuner.html") }))
         .route("/manual", get(|| async { page("templates/manual.html") }))
+        // 操作手冊 PDF 版（線上版 tools/build_manual_pdf.py 產生，複製到 web/assets/docs/ 內嵌）
+        .route("/manual.pdf", get(|| async { crate::assets::serve("assets/docs/SatDashboard_manual.pdf", 3600) }))
         .route("/api/orbit/history", get(history))
         .route("/api/orbit/limits", get(limits))
 }

@@ -6,7 +6,8 @@
  *    Python 版同步來的 globe.js、taipei.js、rpo3d.js、cable.html 以 Viewer 的 imageryProvider 選項指定底圖，
  *    CesiumJS 1.104 起已移除該選項（內附 1.114），而且 Viewer 看到 imageryProvider 會把 baseLayer 設成 false，
  *    結果沒有任何影像圖層（一片藍）。這裡在每個 Scene 第一次繪製時，沒有影像圖層就放上地形+海底地形 5.4K。
- * 5. 線上更新（/api/update/*）：資料庫與程式的新版提示、更新按鈕、進度與重新啟動 */
+ * 5. 線上更新（/api/update/*）：資料庫與程式的新版提示、更新按鈕、進度與重新啟動
+ * 6. 啟動時的 AGI 星曆提示（agi_notice.js，只在地球儀主頁） */
 (function () {
   "use strict";
   // 以台灣（約 121°E、23.7°N）為中心、正上方俯視；範圍約東亞至西太平洋
@@ -156,4 +157,10 @@
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () { if (location.pathname === "/" || document.getElementById("about-slot")) about(); });
   } else if (wantAbout) about();
+  // 6. 啟動時的 AGI 星曆提示（agi_notice.js）：地球儀主頁載入
+  if (location.pathname === "/") {
+    var sc = document.createElement("script");
+    sc.src = "/ext/agi_notice.js";
+    (document.head || document.documentElement).appendChild(sc);
+  }
 })();

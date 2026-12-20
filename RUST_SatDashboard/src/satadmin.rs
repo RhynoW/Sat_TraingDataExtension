@@ -38,6 +38,21 @@ pub struct NameRec {
     pub by: String,
     #[serde(default)]
     pub at: String,
+    /// 名稱證據等級：official／inferred／group_inferred／conflict／manual（人工輸入）
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub status: String,
+    /// high／medium／low
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub confidence: String,
+    /// 證據連結（來源網址、SeeSat-L 討論串等）
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub evidence: Vec<String>,
+    /// 複核狀態：unreviewed／accepted／disputed／superseded
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub review: String,
+    /// 套用時的原始建議名稱（日後來源變動可比對）
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub suggest_raw: String,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -82,6 +97,77 @@ pub struct Data {
     pub groups: Vec<Group>,
     #[serde(default)]
     pub audit: Vec<AuditRec>,
+    /// 已套用的預設群組版本（空白＝從未套用；套用過就不再自動建立，使用者刪光群組也不會重建）
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub preset: String,
+}
+
+/// PRC 衛星預設群組：由 prc_maneuver/build_prc_db.py 依 prc_groups.json 產生（與「PRC衛星基本資料」CHM／PDF 同一套分組）
+pub const PRC_PRESET_JSON: &str = include_str!("../config/prc_default_groups.json");
+
+#[derive(Deserialize)]
+struct PresetFile {
+    version: String,
+    #[serde(default)]
+    source: String,
+    groups: Vec<PresetGroup>,
+}
+#[derive(Deserialize)]
+struct PresetGroup {
+    path: Vec<String>,
+    #[serde(default)]
+    color: String,
+    #[serde(default)]
+    sensor: String,
+    #[serde(default)]
+    note: String,
+    #[serde(default)]
+    members: Vec<u32>,
+}
+
+/// 套用預設群組：只新增群組與成員，不改動、不刪除既有群組；新建群組才寫入顏色／感測器／備註。
+/// 回傳 (版本, 新建群組數, 新增成員數)
+pub fn apply_preset(d: &mut Data, json_text: &str, by: &str) -> Result<(String, usize, usize), String> {
+    let p: PresetFile = serde_json::from_str(json_text).map_err(|e| format!("預設群組檔格式錯誤：{e}"))?;
+    let (mut created, mut added) = (0usize, 0usize);
+    for g in &p.groups {
+        let mut parent: Option<String> = None;
+        for (i, name) in g.path.iter().enumerate() {
+            check_name(name, "群組名稱")?;
+            let found = d.groups.iter().find(|x| x.parent == parent && &x.name == name).map(|x| x.id.clone());
+            let id = match found {
+                Some(id) => id,
+                None => {
+                    let id = d.new_id();
+                    let last = i + 1 == g.path.len();
+                    d.groups.push(Group {
+                        id: id.clone(),
+                        name: name.clone(),
+                        parent: parent.clone(),
+                        color: if last { norm_color(&g.color) } else { String::new() },
+                        sensor: if last && SENSORS.contains(&g.sensor.as_str()) { g.sensor.clone() } else { String::new() },
+                        note: if last { g.note.clone() } else { String::new() },
+                        by: by.into(),
+                        at: now_iso(),
+                        ..Default::default()
+                    });
+                    created += 1;
+                    id
+                }
+            };
+            parent = Some(id);
+        }
+        let gid = parent.ok_or("預設群組路徑空白")?;
+        let grp = d.group_mut(&gid).unwrap();
+        for &n in &g.members {
+            if !grp.members.contains(&n) {
+                grp.members.push(n);
+                added += 1;
+            }
+        }
+    }
+    d.push_audit(by, "套用預設群組", &format!("{}（{}）：新建群組 {created} 個、加入成員 {added} 筆", p.source, p.version));
+    Ok((p.version, created, added))
 }
 
 impl Data {
@@ -272,7 +358,31 @@ impl Store {
         let exists = path.exists();
         let d = read_data(&path);
         let broken = exists && d.is_none();
-        Self { path, data: Mutex::new(d.unwrap_or_default()), broken, rebuild_pending: AtomicBool::new(false) }
+        let s = Self { path, data: Mutex::new(d.unwrap_or_default()), broken, rebuild_pending: AtomicBool::new(false) };
+        s.seed_preset();
+        s
+    }
+
+    /// 首次啟動（沒有任何群組、也從未套用過預設）時自動建立 PRC 預設群組
+    fn seed_preset(&self) {
+        if self.broken {
+            return;
+        }
+        {
+            let d = self.data.lock();
+            if !d.groups.is_empty() || !d.preset.is_empty() {
+                return;
+            }
+        }
+        let r = self.edit(|d| {
+            let (ver, c, a) = apply_preset(d, PRC_PRESET_JSON, "系統預設")?;
+            d.preset = ver;
+            Ok((c, a))
+        });
+        match r {
+            Ok((c, a)) => tracing::info!("已建立 PRC 預設群組：{c} 個群組、{a} 個成員"),
+            Err(e) => tracing::warn!("建立 PRC 預設群組失敗：{e}"),
+        }
     }
 
     pub fn snapshot(&self) -> Data {
@@ -350,6 +460,9 @@ fn sat_json(idx: &SatIndex, d: &Data, groups_of: &HashMap<u32, Vec<String>>, sc:
         "note": rec.map(|r| r.note.clone()).unwrap_or_default(),
         "renamed_by": rec.map(|r| r.by.clone()),
         "renamed_at": rec.map(|r| r.at.clone()),
+        "name_status": rec.map(|r| r.status.clone()).filter(|s| !s.is_empty()),
+        "name_confidence": rec.map(|r| r.confidence.clone()).filter(|s| !s.is_empty()),
+        "evidence": rec.map(|r| r.evidence.clone()).unwrap_or_default(),
         "in_catalog": s.is_some(),
         "intl_code": s.map(|s| intl_code(&s.line1)),
         "tle_epoch": s.and_then(|s| tle_epoch(&s.line1)).map(|t| t.to_rfc3339_opts(chrono::SecondsFormat::Secs, true)),
@@ -391,6 +504,7 @@ pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
         .route("/api/satadmin/duplicates", get(api_duplicates))
         .route("/api/satadmin/names", get(api_names))
         .route("/api/satadmin/names/{nid}", put(api_rename).delete(api_unrename))
+        .route("/api/satadmin/names_batch", post(api_rename_batch))
         .route("/api/satadmin/groups", get(api_groups).post(api_group_create))
         .route("/api/satadmin/groups/{id}", put(api_group_update).delete(api_group_delete))
         .route("/api/satadmin/groups/{id}/members", post(api_group_members))
@@ -479,15 +593,46 @@ struct RenameReq {
     name: String,
     #[serde(default)]
     note: String,
+    #[serde(default)]
+    status: String,
+    #[serde(default)]
+    confidence: String,
+    #[serde(default)]
+    evidence: Vec<String>,
+    #[serde(default)]
+    review: String,
+    #[serde(default)]
+    suggest_raw: String,
+}
+
+const STATUSES: [&str; 6] = ["", "manual", "official", "inferred", "group_inferred", "conflict"];
+const REVIEWS: [&str; 5] = ["", "unreviewed", "accepted", "disputed", "superseded"];
+
+/// 驗證並組成更名紀錄
+fn make_rec(b: &RenameReq, orig: String, by: &str) -> Result<NameRec, String> {
+    let name = b.name.trim().to_string();
+    check_name(&name, "名稱")?;
+    if !STATUSES.contains(&b.status.as_str()) || !REVIEWS.contains(&b.review.as_str()) || !["", "high", "medium", "low"].contains(&b.confidence.as_str()) {
+        return Err("status／confidence／review 值不正確".into());
+    }
+    let evidence: Vec<String> = b.evidence.iter().map(|e| e.trim().to_string()).filter(|e| e.starts_with("http://") || e.starts_with("https://")).take(10).collect();
+    Ok(NameRec {
+        name,
+        orig,
+        note: b.note.trim().chars().take(500).collect(),
+        by: by.into(),
+        at: now_iso(),
+        status: if b.status.is_empty() { "manual".into() } else { b.status.clone() },
+        confidence: b.confidence.clone(),
+        evidence,
+        review: if b.review.is_empty() { "unreviewed".into() } else { b.review.clone() },
+        suggest_raw: b.suggest_raw.chars().take(200).collect(),
+    })
 }
 
 async fn api_rename(State(st): St, Extension(c): Extension<Caller>, Path(nid): Path<u32>, Json(b): Json<RenameReq>) -> Response {
     if !c.can_edit() {
         return forbid_edit();
-    }
-    let name = b.name.trim().to_string();
-    if let Err(e) = check_name(&name, "名稱") {
-        return json_err(StatusCode::BAD_REQUEST, e);
     }
     let idx = st.index();
     let cur = idx.sats.get(&nid).map(|s| s.name.clone());
@@ -498,8 +643,9 @@ async fn api_rename(State(st): St, Extension(c): Extension<Caller>, Path(nid): P
             _ => cur.clone().unwrap_or_default(),
         };
         let prev = d.names.get(&nid).map(|r| r.name.clone()).unwrap_or(orig.clone());
-        d.names.insert(nid, NameRec { name: name.clone(), orig: orig.clone(), note: b.note.trim().into(), by: by.clone(), at: now_iso() });
-        d.push_audit(&by, "更名", &format!("NORAD {nid}：{prev} → {name}"));
+        let rec = make_rec(&b, orig, &by)?;
+        d.push_audit(&by, "更名", &format!("NORAD {nid}：{prev} → {}（{}）", rec.name, rec.status));
+        d.names.insert(nid, rec);
         Ok(())
     });
     match res {
@@ -507,7 +653,57 @@ async fn api_rename(State(st): St, Extension(c): Extension<Caller>, Path(nid): P
             st.satadmin.schedule_rebuild(st.clone());
             Json(json!({"ok": true, "in_catalog": cur.is_some()})).into_response()
         }
-        Err(e) => json_err(StatusCode::INTERNAL_SERVER_ERROR, e),
+        Err(e) => json_err(StatusCode::BAD_REQUEST, e),
+    }
+}
+
+#[derive(Deserialize)]
+struct BatchItem {
+    norad: u32,
+    #[serde(flatten)]
+    req: RenameReq,
+}
+
+/// 批次更名（建議名稱「套用勾選」）：一次寫檔、一筆操作紀錄
+async fn api_rename_batch(State(st): St, Extension(c): Extension<Caller>, Json(items): Json<Vec<BatchItem>>) -> Response {
+    if !c.can_edit() {
+        return forbid_edit();
+    }
+    if items.is_empty() || items.len() > 3000 {
+        return json_err(StatusCode::BAD_REQUEST, "一次 1–3000 筆");
+    }
+    let idx = st.index();
+    let by = c.name();
+    let res = st.satadmin.edit(|d| {
+        let mut errs = Vec::new();
+        let mut n = 0;
+        let mut stat: HashMap<String, usize> = HashMap::new();
+        for it in &items {
+            let orig = match d.names.get(&it.norad) {
+                Some(r) if !r.orig.is_empty() => r.orig.clone(),
+                _ => idx.sats.get(&it.norad).map(|s| s.name.clone()).unwrap_or_default(),
+            };
+            match make_rec(&it.req, orig, &by) {
+                Ok(rec) => {
+                    *stat.entry(rec.status.clone()).or_default() += 1;
+                    d.names.insert(it.norad, rec);
+                    n += 1;
+                }
+                Err(e) => errs.push(format!("NORAD {}：{e}", it.norad)),
+            }
+        }
+        let mut s: Vec<String> = stat.iter().map(|(k, v)| format!("{k} {v}")).collect();
+        s.sort();
+        d.push_audit(&by, "批次更名（建議名稱）", &format!("{n} 筆（{}）：{}", s.join("、"), short_list(&items.iter().map(|i| i.norad).collect::<Vec<_>>())));
+        errs.truncate(50);
+        Ok(json!({"ok": true, "applied": n, "errors": errs}))
+    });
+    match res {
+        Ok(v) => {
+            st.satadmin.schedule_rebuild(st.clone());
+            Json(v).into_response()
+        }
+        Err(e) => json_err(StatusCode::BAD_REQUEST, e),
     }
 }
 
@@ -874,9 +1070,11 @@ pub fn import_csv(d: &mut Data, text: &str, by: &str, cur_names: &HashMap<u32, S
                     Some(x) if !x.orig.is_empty() => x.orig.clone(),
                     _ => cur_names.get(&nid).cloned().unwrap_or_default(),
                 };
+                // note 空白＝保留原備註（避免只想改名時清掉英文名稱等備註）
+                let note = if note.is_empty() { d.names.get(&nid).map(|x| x.note.clone()).unwrap_or_default() } else { note.clone() };
                 let changed = d.names.get(&nid).map_or(true, |x| x.name != name || x.note != note);
                 if changed {
-                    d.names.insert(nid, NameRec { name: name.clone(), orig, note: note.clone(), by: by.into(), at: now_iso() });
+                    d.names.insert(nid, NameRec { name: name.clone(), orig, note: note.clone(), by: by.into(), at: now_iso(), status: "manual".into(), review: "unreviewed".into(), ..Default::default() });
                     renamed += 1;
                 }
             }
@@ -901,6 +1099,16 @@ pub fn import_csv(d: &mut Data, text: &str, by: &str, cur_names: &HashMap<u32, S
     Ok(json!({"ok": true, "renamed": renamed, "grouped": grouped, "created_groups": created, "errors": errors}))
 }
 
+/// CSV 位元組轉文字：先嚴格 UTF-8（去 BOM），失敗再以 Big5 解碼（中文 Windows Excel 預設存檔）；
+/// 兩者都不合法則回 None。
+pub fn decode_csv(b: &[u8]) -> Option<String> {
+    if let Ok(t) = std::str::from_utf8(b) {
+        return Some(t.trim_start_matches('\u{feff}').to_string());
+    }
+    let (t, had_errors) = encoding_rs::BIG5.decode_without_bom_handling(b);
+    (!had_errors).then(|| t.into_owned())
+}
+
 async fn api_import(State(st): St, Extension(c): Extension<Caller>, body: Bytes) -> Response {
     if !c.can_edit() {
         return forbid_edit();
@@ -908,9 +1116,9 @@ async fn api_import(State(st): St, Extension(c): Extension<Caller>, body: Bytes)
     if body.len() > 8 << 20 {
         return json_err(StatusCode::PAYLOAD_TOO_LARGE, "CSV 檔超過 8 MB");
     }
-    let text = match String::from_utf8(body.to_vec()) {
-        Ok(t) => t,
-        Err(_) => return json_err(StatusCode::BAD_REQUEST, "CSV 需為 UTF-8 編碼（Excel 請另存為「CSV UTF-8」）"),
+    let text = match decode_csv(&body) {
+        Some(t) => t,
+        None => return json_err(StatusCode::BAD_REQUEST, "無法辨識 CSV 編碼：請用 Excel 存成「CSV（逗號分隔）」或「CSV UTF-8」"),
     };
     let idx = st.index();
     let cur: HashMap<u32, String> = idx.sats.iter().map(|(k, s)| (*k, s.name.clone())).collect();
@@ -935,6 +1143,17 @@ async fn api_audit(State(st): St, Query(q): Q) -> Json<Value> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn decode_csv_utf8_bom_big5() {
+        let s = "norad_id,name,group\n62079,高景二號03星,PRC衛星/光學\n";
+        assert_eq!(super::decode_csv(s.as_bytes()).as_deref(), Some(s));
+        let bom = [&[0xEF, 0xBB, 0xBF][..], s.as_bytes()].concat();
+        assert_eq!(super::decode_csv(&bom).as_deref(), Some(s));
+        let (b5, _, _) = encoding_rs::BIG5.encode(s);
+        assert_eq!(super::decode_csv(&b5).as_deref(), Some(s));
+        assert_eq!(super::decode_csv(&[0x80, 0xFF, 0xFF]), None);
+    }
+
     use super::*;
 
     #[test]
@@ -977,6 +1196,13 @@ mod tests {
         let v = import_csv(&mut d, "40003,新名字\n", "ed", &cur).unwrap();
         assert_eq!(v["renamed"], 1);
         assert!(d.audit.len() >= 2);
+        // note 空白保留原備註；有填才取代
+        let v = import_csv(&mut d, "norad_id,name,note\n40001,遙感三十號A,\n", "ed", &cur).unwrap();
+        assert_eq!(v["renamed"], 1);
+        assert_eq!(d.names[&40001].name, "遙感三十號A");
+        assert_eq!(d.names[&40001].note, "測試", "備註空白不清掉原備註");
+        import_csv(&mut d, "norad_id,name,note\n40001,遙感三十號A,Yaogan-30A\n", "ed", &cur).unwrap();
+        assert_eq!(d.names[&40001].note, "Yaogan-30A");
     }
 
     #[test]
@@ -998,5 +1224,34 @@ mod tests {
         let s3 = Store::load(p.clone());
         assert!(s3.edit(|_| Ok(())).is_err(), "壞檔拒絕覆寫");
         assert_eq!(std::fs::read(&p).unwrap(), b"{broken");
+    }
+
+    #[test]
+    fn prc_preset_seed() {
+        // 內嵌預設群組可解析、可重複套用（第二次不新增）
+        let mut d = Data::default();
+        let (ver, c, a) = apply_preset(&mut d, PRC_PRESET_JSON, "t").unwrap();
+        assert!(!ver.is_empty() && c > 10 && a > 1000, "群組 {c}、成員 {a}");
+        let (_, c2, a2) = apply_preset(&mut d, PRC_PRESET_JSON, "t").unwrap();
+        assert_eq!((c2, a2), (0, 0));
+        let root = d.groups.iter().find(|g| g.parent.is_none()).unwrap().id.clone();
+        assert_eq!(d.all_members(&root).len(), a, "成員不重複");
+        assert!(d.groups.iter().all(|g| !g.name.contains(['/', '>', '／', '＞'])), "群組名稱不可含分層符號");
+        // 首次啟動自動建立；使用者刪光群組後不重建；已有自訂群組的舊資料檔不套用
+        let dir = std::env::temp_dir().join(format!("satadmin_preset_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let p = dir.join("sat_custom.json");
+        let s = Store::load(p.clone());
+        assert_eq!(s.snapshot().preset, ver);
+        assert!(!s.snapshot().groups.is_empty());
+        s.edit(|d| { d.groups.clear(); Ok(()) }).unwrap();
+        assert!(Store::load(p.clone()).snapshot().groups.is_empty());
+        let mut old = Data::default();
+        old.ensure_path("我的群組", "u").unwrap();
+        std::fs::write(&p, serde_json::to_vec(&old).unwrap()).unwrap();
+        let s3 = Store::load(p.clone());
+        assert_eq!(s3.snapshot().groups.len(), 1);
+        assert!(s3.snapshot().preset.is_empty());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

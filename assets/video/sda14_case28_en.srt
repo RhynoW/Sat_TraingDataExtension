@@ -1,0 +1,120 @@
+1
+00:00:00,400 --> 00:00:03,402
+The predicted distance between two satellites stays the same;
+
+2
+00:00:03,452 --> 00:00:05,854
+we only widen the uncertainty in their positions.
+
+3
+00:00:05,904 --> 00:00:08,206
+The computed collision probability rises first.
+
+4
+00:00:08,256 --> 00:00:10,607
+Widen it further, and what do you think happens?
+
+5
+00:00:10,657 --> 00:00:14,110
+The number gets smaller, yet we are actually less sure where they are.
+
+6
+00:00:15,500 --> 00:00:17,929
+Space Domain Awareness, episode 14.
+
+7
+00:00:17,979 --> 00:00:20,407
+With the same 300-metre separation,
+
+8
+00:00:20,457 --> 00:00:24,090
+why does the computed collision probability go down?
+
+9
+00:00:25,150 --> 00:00:27,490
+Start with the same predicted position.
+
+10
+00:00:27,540 --> 00:00:30,861
+A VCM comes with an error distribution, the covariance,
+
+11
+00:00:30,911 --> 00:00:33,497
+telling you how uncertain that position is;
+
+12
+00:00:33,547 --> 00:00:36,194
+a public TLE has only mean orbital elements,
+
+13
+00:00:36,244 --> 00:00:40,607
+with typical errors of one to two kilometres, and no error distribution.
+
+14
+00:00:40,657 --> 00:00:45,020
+NASA notes that TLEs are not sufficient for formal collision assessment.
+
+15
+00:00:46,067 --> 00:00:48,417
+Same distance, three assumed errors:
+
+16
+00:00:48,467 --> 00:00:52,351
+at VCM grade the collision probability is practically zero;
+
+17
+00:00:52,401 --> 00:00:56,685
+if a fresh TLE had error information, about four in ten thousand;
+
+18
+00:00:56,735 --> 00:01:01,486
+with a TLE several days old it drops to about six in a hundred thousand.
+
+19
+00:01:01,536 --> 00:01:04,020
+These are outputs of a worked example.
+
+20
+00:01:05,067 --> 00:01:06,937
+That is probability dilution.
+
+21
+00:01:06,987 --> 00:01:10,380
+Left of the peak, a wider error raises the estimate;
+
+22
+00:01:10,430 --> 00:01:14,089
+right of the peak, widening further lowers the estimate,
+
+23
+00:01:14,139 --> 00:01:16,671
+but that really means more uncertainty.
+
+24
+00:01:16,721 --> 00:01:22,300
+Reading only a smaller estimate can make a truly dangerous conjunction look harmless.
+
+25
+00:01:23,358 --> 00:01:26,024
+So in practice there are two steps:
+
+26
+00:01:26,074 --> 00:01:28,973
+screen for close approaches with TLEs,
+
+27
+00:01:29,023 --> 00:01:33,473
+then assess with precise data and decide whether to dodge.
+
+28
+00:01:33,523 --> 00:01:38,750
+At the same 300 metres, a smaller estimate is not necessarily safer.
+
+29
+00:01:39,617 --> 00:01:43,778
+Open the interactive page in the description, adjust the error yourself,
+
+30
+00:01:43,828 --> 00:01:47,170
+see how the estimate changes, and tell us in the comments.
+

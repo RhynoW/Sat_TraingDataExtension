@@ -22,6 +22,10 @@ COPY --chown=user requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
+# SEO：改寫 Streamlit 內建 index.html 的 title／meta／靜態介紹（見 seo_patch_index.py）
+COPY --chown=user seo_patch_index.py .
+RUN python seo_patch_index.py
+
 COPY --chown=user . .
 
 EXPOSE 7860

@@ -1,0 +1,140 @@
+1
+00:00:00,400 --> 00:00:04,927
+From the same launch, the catalogue gained an object called J.
+
+2
+00:00:04,977 --> 00:00:06,108
+It has a number;
+
+3
+00:00:06,158 --> 00:00:09,873
+yet in this public data, its orbit cannot be found.
+
+4
+00:00:09,923 --> 00:00:12,973
+Another object, H, has a curve to look at,
+
+5
+00:00:13,023 --> 00:00:16,590
+but can its two spikes be read as the same thing?
+
+6
+00:00:17,800 --> 00:00:20,315
+Space Domain Awareness, episode 8.
+
+7
+00:00:20,365 --> 00:00:25,670
+This is the fourth mission of China's reusable experimental spacecraft.
+
+8
+00:00:26,700 --> 00:00:31,824
+As of 16 December 2026, the fourth mission had reached 312 days,
+
+9
+00:00:31,874 --> 00:00:33,846
+the longest on the chart.
+
+10
+00:00:33,896 --> 00:00:37,565
+Officially it is only technology verification;
+
+11
+00:00:37,615 --> 00:00:41,850
+its orbit, shape and payload have not been published.
+
+12
+00:00:42,908 --> 00:00:43,921
+First, altitude:
+
+13
+00:00:43,971 --> 00:00:48,569
+the vehicle climbed to about 592 km in February and then barely moved;
+
+14
+00:00:48,619 --> 00:00:54,015
+the light blue line is object H, and the September dip is also H, not the vehicle.
+
+15
+00:00:54,065 --> 00:00:56,140
+Next, how far apart the two are.
+
+16
+00:00:57,200 --> 00:00:59,132
+H's distance chart has two spikes.
+
+17
+00:00:59,182 --> 00:01:00,765
+The first, in June and July:
+
+18
+00:01:00,815 --> 00:01:04,438
+the computed distance rose and then fell, up to about 1,700 km.
+
+19
+00:01:04,488 --> 00:01:06,246
+The second, in early September:
+
+20
+00:01:06,296 --> 00:01:08,986
+back from thousands of kilometres within a day,
+
+21
+00:01:09,036 --> 00:01:11,143
+a data anomaly of undetermined cause;
+
+22
+00:01:11,193 --> 00:01:15,050
+this project infers the catalogue may have mixed in another object.
+
+23
+00:01:15,100 --> 00:01:19,947
+Since 13 September the public records have given the two one shared set of elements,
+
+24
+00:01:19,997 --> 00:01:24,670
+and any distance under 1 km is drawn on this line, still the case on 16 December.
+
+25
+00:01:25,700 --> 00:01:26,889
+Back to OBJECT J.
+
+26
+00:01:26,939 --> 00:01:30,680
+Among the Chinese objects in this project's archive,
+
+27
+00:01:30,730 --> 00:01:34,034
+18 have no public orbit and no reentry record;
+
+28
+00:01:34,084 --> 00:01:37,897
+only one of them is listed in low orbit, and it is J.
+
+29
+00:01:37,947 --> 00:01:43,292
+It was catalogued around 10 to 15 September, close in time to H's anomaly;
+
+30
+00:01:43,342 --> 00:01:47,010
+how the two are related still needs other evidence.
+
+31
+00:01:48,075 --> 00:01:53,231
+The reports cited here did not link this mission to the test.
+
+32
+00:01:53,281 --> 00:01:58,180
+The next verifiable signal is the day it returns to Earth.
+
+33
+00:01:59,042 --> 00:02:04,768
+Open the interactive chart in the description and look at the note beside the September spike.
+
+34
+00:02:04,818 --> 00:02:06,795
+How would you caption that spike?
+
+35
+00:02:06,845 --> 00:02:08,270
+Tell us in the comments.
+

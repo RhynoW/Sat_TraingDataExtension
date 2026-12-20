@@ -68,6 +68,7 @@ pub fn router(state: Arc<AppState>) -> Router {
     }
     let r = crate::api_phase2::extend(r);
     let r = crate::tiles::extend(r);
+    let r = crate::offline::extend(r);
     let r = crate::mission::extend(r);
     let r = crate::games::extend(r);
     let r = crate::orbit_history::extend(r);
@@ -80,8 +81,15 @@ pub fn router(state: Arc<AppState>) -> Router {
     let r = crate::satadmin::extend(r);
     let r = crate::ephemeris::extend(r);
     let r = crate::forecast::extend(r);
+    let r = crate::suggest::extend(r);
+    let r = crate::changes::extend(r);
+    let r = crate::obs::extend(r);
+    let r = crate::launch::extend(r);
+    let r = crate::seo::extend(r);
+    let r = crate::stkdata::extend(r);
     r.fallback(fallback)
         .layer(axum::middleware::from_fn_with_state(state.clone(), crate::auth::guard))
+        .layer(axum::middleware::from_fn_with_state(state.clone(), crate::seo::inject))
         .with_state(state)
 }
 
@@ -844,8 +852,9 @@ async fn api_layer_ssn(State(st): St) -> Resp {
 }
 
 /// 內建向量圖層（資料目錄 geojson\ 沒有同名檔時使用；scripts/sync_web.py 自 Python 版同步）
-const EMBED_GEOJSON: [&str; 3] = [
+const EMBED_GEOJSON: [&str; 4] = [
     "Taiwan-admin-ploygon.geojson",
+    "Taiwan-main-island-admin.geojson",
     "openflights-airports.geojson",
     "submarine-cables.geojson",
 ];

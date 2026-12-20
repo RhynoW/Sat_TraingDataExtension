@@ -39,6 +39,8 @@ th{color:var(--tx2);font-weight:600;background:#11161d;position:sticky;top:0}
 tr:hover td{background:#11161d}
 td.num{font-variant-numeric:tabular-nums}
 .tag{display:inline-block;padding:1px 6px;border-radius:9px;background:#1f2a37;color:#9cc5ff;font-size:11px;margin:1px 2px 1px 0}
+.tag-x{background:none;border:0;color:#8b949e;font-size:10px;padding:0 0 0 4px;cursor:pointer;line-height:1}
+.tag-x:hover{color:#f85149}
 .cust{color:var(--warn)}
 .tw{max-height:520px;overflow:auto;border:1px solid var(--bd2);border-radius:6px}
 #gwrap{display:grid;grid-template-columns:320px 1fr;gap:14px}
@@ -64,13 +66,17 @@ body.ro .edit-only{display:none!important}
   <span id="who"></span>
   <button id="btn-pw" style="display:none" onclick="SA.showPw()">變更密碼</button>
   <button id="btn-logout" style="display:none" onclick="SA.logout()">登出</button>
+  <a class="btn" href="/obs" target="_blank">🔭 觀測與身分驗證</a>
+  <a class="btn" href="/launch" target="_blank">🚀 一箭多星</a>
   <a class="btn" href="/forecast" target="_blank">📅 過頂預報</a>
+  <a class="btn" href="/offline" target="_blank">📦 離線準備</a>
   <a class="btn" href="/">← 3D 地球儀</a>
 </div>
 <div id="tabs">
   <button data-t="names" class="on">衛星更名</button>
   <button data-t="groups">群組分類</button>
   <button data-t="decay">衛星失能（DECAY）</button>
+  <button data-t="changes">SATCAT 異動</button>
   <button data-t="ephem">星歷資料</button>
   <button data-t="users">帳號管理</button>
   <button data-t="audit">操作紀錄</button>
@@ -91,9 +97,26 @@ body.ro .edit-only{display:none!important}
       <div id="dup" style="display:none" class="card"></div>
       <div class="tw"><table id="res"><thead><tr><th>NORAD</th><th>目前名稱</th><th>Space-Track 原名</th><th>國際編號</th><th>TLE 曆元（UTC）</th><th>國別／用途</th><th>群組</th><th class="edit-only">操作</th></tr></thead><tbody></tbody></table></div>
     </div>
+    <div class="card">
+      <h2>建議名稱（OBJECT A/B/C…）</h2>
+      <div class="muted" style="margin-bottom:8px">依可靠度：<b>official</b> Space-Track 已正式命名 ＞ <b>inferred</b> GCAT 逐顆判讀或單一酬載發射 ＞ <b>group_inferred</b> 只能確認發射群組（不指派 A/B/C 個體）；<b>conflict</b> 來源矛盾。推論名稱一律加「（推論）」，只作為候選，需勾選才套用；依據、日期與注意事項會寫進備註。任務類型與用途一律不自動歸因。</div>
+      <div class="row">
+        <button class="pri" onclick="SA.loadSuggest()">列出目錄中所有 OBJECT x 的建議</button>
+        <label class="muted">狀態</label><select id="sg-filter"><option value="">全部</option><option value="official">official</option><option value="inferred">inferred</option><option value="group_inferred">group_inferred</option><option value="conflict">conflict</option><option value="unresolved">unresolved</option><option value="upgrade">可升級／有變動（已自訂）</option></select>
+        <span id="sg-msg" class="msg"></span>
+      </div>
+      <div class="row edit-only">
+        <input id="sg-evidence" style="width:420px;max-width:100%" placeholder="額外證據連結（選填，例如 SeeSat-L 討論串、SatTrackCam 文章），多個以空白分隔"/>
+        <label class="muted">複核狀態</label><select id="sg-review"><option value="unreviewed">未複核</option><option value="accepted">已接受</option><option value="disputed">有爭議</option></select>
+        <button onclick="SA.sgCheck('safe')">勾選 official／inferred</button><button onclick="SA.sgCheck('none')">全部取消</button>
+        <button class="pri" onclick="SA.applySuggest()">套用勾選的建議</button>
+      </div>
+      <div class="tw"><table id="sg"><thead><tr><th><input type="checkbox" id="sg-all"/></th><th>NORAD</th><th>目前名稱</th><th>建議名稱（可修改）</th><th>狀態／可信度</th><th>發射群組</th><th>候選任務</th><th>個體對應</th><th>注意</th></tr></thead><tbody></tbody></table></div>
+      <div class="muted" style="margin-top:6px">GCAT 資料：Jonathan C. McDowell, General Catalog of Artificial Space Objects（planet4589.org，CC BY 4.0）。</div>
+    </div>
     <div class="card edit-only">
       <h2>批次匯入／匯出（CSV）</h2>
-      <div class="muted" style="margin-bottom:8px">欄位：<code>norad_id,name,group,note</code>。name 空白＝不改名；group 以「/」分層（例：<code>PRC偵察衛星/光學</code>），沒有的群組會自動建立。Excel 請另存為「CSV UTF-8」。</div>
+      <div class="muted" style="margin-bottom:8px">欄位：<code>norad_id,name,group,note</code>。只需列出要修改的衛星，依 NORAD 編號套用。name 空白＝不改名；note 空白＝保留原備註；group 只會加入、不會從原群組移除（移除請用查詢結果群組標籤的 ✕ 或「群組分類」）；group 以「/」分層（例：<code>PRC偵察衛星/光學</code>），沒有的群組會自動建立。Excel 存成「CSV（逗號分隔）」或「CSV UTF-8」皆可（自動辨識 Big5／UTF-8）。</div>
       <div class="row">
         <input type="file" id="csvfile" accept=".csv,text/csv"/>
         <button class="pri" onclick="SA.importCsv()">匯入</button>
@@ -140,6 +163,25 @@ body.ro .edit-only{display:none!important}
       <div class="row"><label class="muted">近</label><input id="dc-days" type="number" min="1" max="3650" value="30" style="width:70px"/><span class="muted">天</span>
         <button onclick="SA.loadRecent()">列出</button><span id="dr-msg" class="msg"></span></div>
       <div class="tw"><table id="dr"><thead><tr><th>NORAD</th><th>名稱</th><th>國際編號</th><th>DECAY 日期</th><th>發射日期</th><th>在軌天數</th><th>類型／擁有者</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ── SATCAT 每日異動 ── -->
+  <section class="tab" id="t-changes">
+    <div class="card">
+      <h2>SATCAT 每日異動</h2>
+      <div class="muted" style="margin-bottom:8px">以 Space-Track <code>satcat_change</code> 為準（名稱、國際編號、國家、發射日、DECAY 的異動與異動時間），再以每日 SATCAT 快照比對補上物體類型變更。<b>正式命名</b>＝OBJECT x 被 Space-Track 命名；已套用推論名稱的衛星若已正式命名，會標「可升級」。資料隨資料庫每日更新。</div>
+      <div class="row">
+        <label class="muted">近</label><select id="ch-days"><option value="1">1</option><option value="3">3</option><option value="7" selected>7</option><option value="14">14</option><option value="30">30</option><option value="60">60</option><option value="90">90</option></select><span class="muted">天</span>
+        <label class="muted">類別</label><select id="ch-kind"><option value="">全部</option><option value="named">正式命名</option><option value="renamed">更名</option><option value="decayed">再入</option><option value="decay_fix">再入日期修正</option><option value="new">新編目</option><option value="type">類型變更</option><option value="other">其他欄位</option></select>
+        <label class="muted"><input type="checkbox" id="ch-mine"/> 只看已更名或群組內的衛星</label>
+        <input id="ch-q" style="width:200px" placeholder="NORAD／名稱／國際編號"/>
+        <button class="pri" onclick="SA.loadChanges()">列出</button>
+        <button onclick="SA.changesCsv()">匯出 CSV</button>
+        <span id="ch-msg" class="msg"></span>
+      </div>
+      <div id="ch-sum" class="muted" style="margin-bottom:8px"></div>
+      <div class="tw"><table id="ch"><thead><tr><th>異動時間（UTC）</th><th>NORAD</th><th>名稱</th><th>類別</th><th>異動內容</th><th>國際編號</th><th>來源</th><th>注意</th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
 

@@ -257,6 +257,12 @@ fn init_props(sats: &mut BTreeMap<u32, SatInfo>) {
     });
 }
 
+/// 資料庫中每顆衛星最新 TLE 的 line1（啟動提示比較 AGI 與資料庫的資料年齡用）
+pub fn db_line1s(cfg: &Config) -> anyhow::Result<Vec<String>> {
+    let db = cfg.resolve_db().ok_or_else(|| anyhow::anyhow!("找不到資料庫"))?;
+    Ok(query_latest_tles(&db, None)?.into_iter().filter_map(|r| r.line1).collect())
+}
+
 /// 指定時刻之歷史索引：每顆取 epoch ≤ ts 之最新 TLE（不併入使用者自訂資料，同 Python 版）
 pub fn build_index_at(cfg: &Config, rules: &Rules, ts: DateTime<Utc>) -> anyhow::Result<SatIndex> {
     let db = cfg.resolve_db().ok_or_else(|| anyhow::anyhow!("找不到資料庫"))?;
@@ -289,11 +295,59 @@ pub fn build_index(cfg: &Config, rules: &Rules) -> SatIndex {
         tracing::info!("尚未有衛星資料庫（資料目錄：{}）；目前只有使用者自訂 TLE", cfg.home.display());
     }
 
-    // 一鍵重抓星歷的覆蓋層（user_private\ephemeris\gp_latest.tle）：只採用比 DB 新的曆元
-    let overlay = crate::ephemeris::load_overlay(cfg);
-    if !overlay.is_empty() {
-        let (upd, add) = merge_tles(rules, &mut sats, overlay, false);
-        tracing::info!("重抓星歷覆蓋層：更新 {upd} 顆、新增 {add} 顆");
+    // TLE 來源＝AGI 星曆：TLE 一律改用 AGI（名稱、國別沿用資料庫；AGI 才有的衛星用 AGI 的名稱與擁有者），
+    // 資料庫有、AGI 沒有的衛星不列入；不套用一鍵重抓覆蓋層，以免兩種來源混用
+    let agi_mode = crate::stkdata::load_settings(cfg).tle_source == "agi";
+    let mut agi_used = false;
+    if agi_mode {
+        match crate::stkdata::agi_catalog(cfg) {
+            Ok((id, agi)) if !agi.is_empty() => {
+                let before = sats.len();
+                let mut out: BTreeMap<u32, SatInfo> = BTreeMap::new();
+                let mut added = 0;
+                for (nid, a) in agi {
+                    match sats.remove(&nid) {
+                        Some(mut s) => {
+                            s.line1 = a.line1;
+                            s.line2 = a.line2;
+                            out.insert(nid, s);
+                        }
+                        None => {
+                            added += 1;
+                            let name = if a.name.is_empty() { format!("OBJECT {nid}") } else { a.name };
+                            out.insert(nid, SatInfo {
+                                norad_id: nid,
+                                country: rules.classify_country(Some(a.owner.as_str()).filter(|x| !x.is_empty())),
+                                purpose: classify::classify_purpose(&name),
+                                era: classify::classify_era(None, Some(a.intl.as_str()).filter(|x| !x.is_empty())),
+                                constellation: rules.classify_constellation(&name),
+                                name,
+                                line1: a.line1,
+                                line2: a.line2,
+                                name_zh: String::new(),
+                                operator: String::new(),
+                                notes: String::new(),
+                                user_defined: false,
+                                prop: None,
+                            });
+                        }
+                    }
+                }
+                tracing::info!("TLE 來源＝AGI 星曆（DataUpdate {id}）：{} 顆（AGI 才有 {added} 顆；資料庫有、AGI 沒有 {} 顆不列入，原 {before} 顆）", out.len(), sats.len());
+                sats = out;
+                agi_used = true;
+            }
+            Ok(_) => tracing::warn!("AGI 星曆內沒有 TLE，暫用資料庫"),
+            Err(e) => tracing::warn!("無法讀取 AGI 星曆（{e:#}），暫用資料庫"),
+        }
+    }
+    if !agi_used {
+        // 一鍵重抓星歷的覆蓋層（user_private\ephemeris\gp_latest.tle）：只採用比 DB 新的曆元
+        let overlay = crate::ephemeris::load_overlay(cfg);
+        if !overlay.is_empty() {
+            let (upd, add) = merge_tles(rules, &mut sats, overlay, false);
+            tracing::info!("重抓星歷覆蓋層：更新 {upd} 顆、新增 {add} 顆");
+        }
     }
     merge_user_defined(cfg, rules, &mut sats);
     crate::satadmin::apply_names(cfg, &mut sats);

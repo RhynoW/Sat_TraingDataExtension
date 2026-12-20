@@ -1,0 +1,180 @@
+1
+00:00:00,400 --> 00:00:05,882
+This geodetic satellite has no thrusters, yet its number looks especially large:
+
+2
+00:00:05,932 --> 00:00:06,232
+8.
+
+3
+00:00:06,071 --> 00:00:06,712
+80 metres.
+
+4
+00:00:06,762 --> 00:00:11,069
+The same data, after processing, leaves less than half a metre.
+
+5
+00:00:11,119 --> 00:00:14,457
+There is a rhythm in the data close to one month.
+
+6
+00:00:14,507 --> 00:00:16,670
+Can you guess what was left out?
+
+7
+00:00:17,833 --> 00:00:21,259
+Space Domain Awareness, episode 20.
+
+8
+00:00:21,309 --> 00:00:22,351
+How does 8.
+
+9
+00:00:22,401 --> 00:00:24,238
+80 metres become 0.
+
+10
+00:00:24,288 --> 00:00:26,820
+35 for the same satellite?
+
+11
+00:00:27,858 --> 00:00:34,148
+It is called Etalon, a geodetic satellite whose surface carries laser reflectors.
+
+12
+00:00:34,198 --> 00:00:39,392
+It has no thrusters and never maneuvers, so it serves as a control:
+
+13
+00:00:39,442 --> 00:00:42,836
+how much a TLE jitters when nothing happens.
+
+14
+00:00:42,886 --> 00:00:45,810
+We used eight satellites of this kind.
+
+15
+00:00:46,858 --> 00:00:50,944
+Start with Etalon at the top right, about 6 to 8 metres.
+
+16
+00:00:50,994 --> 00:00:55,818
+The noise floor here is the residual statistic used in this video,
+
+17
+00:00:55,868 --> 00:00:58,846
+not the satellite's positioning accuracy.
+
+18
+00:00:58,896 --> 00:01:01,505
+Now light up the low-orbit controls:
+
+19
+00:01:01,555 --> 00:01:02,022
+only 0.
+
+20
+00:01:02,072 --> 00:01:02,613
+17 to 0.
+
+21
+00:01:02,663 --> 00:01:03,351
+46 metres.
+
+22
+00:01:03,401 --> 00:01:07,930
+Compared across altitudes, Etalon looks 30 to 40 times larger.
+
+23
+00:01:08,983 --> 00:01:15,161
+Modelling Etalon's residuals for lunar perturbation gives a main period of about 27.
+
+24
+00:01:15,211 --> 00:01:17,459
+5 days, close to the Moon's 27.
+
+25
+00:01:17,509 --> 00:01:19,387
+32-day orbit around Earth.
+
+26
+00:01:19,437 --> 00:01:21,018
+Follow Etalon-2 first:
+
+27
+00:01:21,068 --> 00:01:23,909
+removing the main lunar period takes 8.
+
+28
+00:01:23,959 --> 00:01:24,873
+80 down to 0.
+
+29
+00:01:24,923 --> 00:01:25,223
+50;
+
+30
+00:01:25,145 --> 00:01:27,542
+removing a sub-harmonic leaves 0.
+
+31
+00:01:27,592 --> 00:01:28,283
+35 metres.
+
+32
+00:01:28,333 --> 00:01:30,433
+Etalon-1 is the same, from 7.
+
+33
+00:01:30,483 --> 00:01:31,397
+42 down to 0.
+
+34
+00:01:31,447 --> 00:01:32,139
+89 metres.
+
+35
+00:01:32,189 --> 00:01:35,549
+This chart starts from a whole-series detrend,
+
+36
+00:01:35,599 --> 00:01:39,330
+a slightly different measure from the scatter plot.
+
+37
+00:01:40,400 --> 00:01:42,064
+On the left, the raw scatter;
+
+38
+00:01:42,114 --> 00:01:44,309
+on the right, Etalon after processing.
+
+39
+00:01:44,359 --> 00:01:45,195
+In this sample,
+
+40
+00:01:45,245 --> 00:01:49,213
+the big gap mostly comes from the predictable influence of the Moon;
+
+41
+00:01:49,263 --> 00:01:51,399
+when a number looks abnormally large,
+
+42
+00:01:51,449 --> 00:01:54,590
+first ask whether a known physical effect was removed.
+
+43
+00:01:55,450 --> 00:01:58,265
+If you had only seen the first scatter plot,
+
+44
+00:01:58,315 --> 00:02:02,237
+would you have blamed altitude first, or looked for a period?
+
+45
+00:02:02,287 --> 00:02:03,800
+Tell us in the comments.
+

@@ -11,8 +11,8 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Segoe UI',Tahoma
 #hdr{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--pn);border-bottom:1px solid var(--bd2);flex-wrap:wrap}
 #hdr h1{font-size:16px;color:var(--hi);margin:0;font-weight:600}
 #hdr .sp{flex:1}
-a.btn,button{color:var(--ac);font-size:12px;text-decoration:none;border:1px solid var(--bd);border-radius:5px;padding:5px 10px;background:#21262d;cursor:pointer;font-family:inherit}
-button:hover,a.btn:hover{background:#30363d}
+a.btn,label.btn,button{color:var(--ac);font-size:12px;text-decoration:none;border:1px solid var(--bd);border-radius:5px;padding:5px 10px;background:#21262d;cursor:pointer;font-family:inherit}
+button:hover,a.btn:hover,label.btn:hover{background:#30363d}
 button.pri{background:#238636;color:#fff;border-color:#2ea043}
 button.pri:hover{background:#2ea043}
 button.dan{color:var(--bad)}
@@ -36,7 +36,7 @@ td.num{font-variant-numeric:tabular-nums;text-align:right}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
 .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 10px;align-items:center}
 #groups label{display:block;padding:2px 0}
-.yes{color:var(--ok)}.no{color:var(--tx2)}
+.yes{color:var(--ok)}.no{color:var(--tx2)}.warn{color:#d29922}.bad{color:var(--bad)}td.mono{font-family:Consolas,monospace;font-size:11.5px}
 .bar{height:8px;background:#21262d;border-radius:4px;overflow:hidden;margin:6px 0}
 .bar>div{height:100%;background:#2ea043;width:0}
 </style>
@@ -46,6 +46,7 @@ td.num{font-variant-numeric:tabular-nums;text-align:right}
   <h1>🛰 過頂預報</h1>
   <span class="muted">多中心點・偵照角度・日照・歷史誤差估算，輸出 CSV</span>
   <span class="sp"></span>
+  <a class="btn" href="/stkdata" target="_blank" title="每天保存 AGI 發布的 STK DataUpdate.zip">🗄 STK 資料更新</a>
   <a class="btn" href="/satadmin" target="_blank">🗂 衛星管理</a>
   <a class="btn" href="/">← 3D 地球儀</a>
 </div>
@@ -55,11 +56,39 @@ td.num{font-variant-numeric:tabular-nums;text-align:right}
     <div class="tw" style="max-height:260px"><table id="sites"><thead><tr><th>名稱</th><th>緯度</th><th>經度</th><th>高度 m</th><th>範圍半徑 km</th><th>備註</th><th></th></tr></thead><tbody></tbody></table></div>
     <div class="row" style="margin-top:8px">
       <button onclick="FC.addSite()">＋ 新增中心點</button>
-      <button id="btn-save-sites" onclick="FC.saveSites()">儲存為常用中心點</button>
+      <select id="poi-sel" style="max-width:260px"></select><button onclick="FC.addPoi()">從地面 POI 加入</button>
+      <button id="btn-save-sites" onclick="FC.saveSites()" title="依名稱寫回地面 POI：同名更新、新名稱新增為關注地點">儲存為常用中心點（寫入地面 POI）</button>
       <span id="site-msg" class="msg"></span>
     </div>
     <div class="muted">半徑 0＝只看中心點（用中心點的實際仰角與離天底角判定）；半徑 &gt; 0＝衛星偵照範圍與該圓形區域有交集就算可偵照。</div>
   </div>
+  <div class="card">
+    <h2>自訂範圍（多邊形區域）</h2>
+    <div class="tw" style="max-height:220px"><table id="areas"><thead><tr><th>使用</th><th>名稱</th><th>點數</th><th>範圍（西, 南, 東, 北）</th><th>備註</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:8px">
+      <button onclick="FC.areas.draw()">✏ 在地圖上繪製</button>
+      <label class="btn">📂 匯入 GeoJSON／Shapefile<input type="file" multiple accept=".geojson,.json,.shp,.dbf,.prj,.cpg,.zip" style="display:none" onchange="FC.areas.importFiles(this)"/></label>
+      <select id="country-sel" style="max-width:260px"><option value="">載入國界中…</option></select><button onclick="FC.areas.addCountry()">加入國界範圍</button>
+      <button id="btn-save-areas" onclick="FC.areas.save()">儲存範圍清單</button>
+      <span id="area-msg" class="msg"></span>
+    </div>
+    <div id="area-pick"></div>
+    <div class="muted">勾選「使用」的範圍與上方中心點一起計算：衛星偵照範圍（或可見範圍）與多邊形有交集就算過頂／可偵照；仰角、方位、日照以範圍中心計。
+      Shapefile 請一起選 .shp、.dbf、.prj（或打包成 .zip），GeoJSON 選 .geojson／.json；座標須為 WGS84 經緯度。點數過多時自動簡化到 3,000 點以下。</div>
+  </div>
+  <details class="card" id="attr-card">
+    <summary style="cursor:pointer;font-size:14px;font-weight:600;color:var(--hi)">衛星屬性（簡要版輸出用：衛星隸屬、解析度）<span id="attr-count" class="muted"></span></summary>
+    <div class="muted" style="margin:8px 0">簡要版檔案 A 的「衛星隸屬」「解析度」取自此表；隸屬空白＝依 SATCAT 國別（中國顯示為「中共」）。「國際名稱」用目前顯示名稱，可到「衛星管理」更名。
+      CSV 欄位：NORAD,名稱,衛星隸屬,解析度,備註（匯入時依 NORAD 合併，名稱欄忽略）。存在本機資料目錄（user_private），不上傳。</div>
+    <div class="tw" style="max-height:300px"><table id="attrs"><thead><tr><th>NORAD</th><th>名稱</th><th>衛星隸屬</th><th>解析度</th><th>備註</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:8px">
+      <button onclick="FC.addAttr()">＋ 新增</button>
+      <label class="btn">匯入 CSV<input type="file" accept=".csv,text/csv" style="display:none" onchange="FC.importAttrs(this)"/></label>
+      <button onclick="FC.exportAttrs()">匯出 CSV</button>
+      <button id="btn-save-attrs" class="pri" onclick="FC.saveAttrs()">儲存屬性表</button>
+      <span id="attr-msg" class="msg"></span>
+    </div>
+  </details>
   <div class="grid">
     <div class="card">
       <h2>衛星</h2>
@@ -70,8 +99,9 @@ td.num{font-variant-numeric:tabular-nums;text-align:right}
     <div class="card">
       <h2>時間與判定條件</h2>
       <div class="kv">
-        <label>開始時間</label><div><input type="datetime-local" id="start"/> <span class="muted">（依下方時區；空白＝現在）</span></div>
-        <label>預報天數</label><div><input type="number" id="days" min="1" max="62" value="31"/> <span class="muted">最多 62 天</span></div>
+        <label>開始時間</label><div><input type="date" id="start-d"/> <input id="start-t" class="hhmm" placeholder="HH:MM" maxlength="5" inputmode="numeric" style="width:64px"/> <span class="muted">（日期空白＝現在）</span></div>
+        <label>結束時間</label><div><input type="date" id="end-d"/> <input id="end-t" class="hhmm" placeholder="HH:MM" maxlength="5" inputmode="numeric" style="width:64px" value="00:00"/> <span id="span-info" class="muted"></span></div>
+        <label></label><div class="muted">時間為 24 小時制（例：08:00、23:30），依下方時區；期間最長 62 天。</div>
         <label>時區（CSV 顯示）</label><div><select id="tz"><option value="8">UTC+8（台灣）</option><option value="0">UTC</option><option value="9">UTC+9</option><option value="7">UTC+7</option></select></div>
         <label>仰角門檻（°）</label><div><input type="number" id="mask" min="-5" max="89" step="1" value="10"/> <span class="muted">中心點看衛星的最低仰角</span></div>
         <label>偵照角度（°）</label><div><input type="number" id="look" min="1" max="70" step="0.5" value="30"/>
@@ -94,12 +124,30 @@ td.num{font-variant-numeric:tabular-nums;text-align:right}
       <a class="btn" id="dl-passes" href="#">⬇ 過頂清單 CSV</a>
       <a class="btn" id="dl-sun" href="#">⬇ 日出日落 CSV</a>
       <a class="btn" id="dl-err" href="#">⬇ 歷史誤差 CSV</a>
+      <a class="btn" id="dl-fresh" href="#" title="每顆衛星使用的 TLE 曆元（UTC，到毫秒）、分析當下的資料年齡與新鮮度，最舊的排前面">⬇ 資料新鮮度 CSV</a>
+      <a class="btn" id="dl-brief-a" href="#" title="經過日期、衛星隸屬、衛星種類、國際名稱、解析度、開始／結束時間（可偵照時段）">⬇ 簡要版 A CSV</a>
+      <a class="btn" id="dl-brief-b" href="#" title="經過日期、國際名稱、過頂時間 HHMM-HHMM、種類">⬇ 簡要版 B CSV</a>
+      <a class="btn" id="dl-tle" href="#" title="本次預報實際使用的 TLE（三行格式），匯入 STK 後兩邊用的是同一組 TLE">⬇ TLE（STK 匯入用）</a>
       <span class="muted">（表格只顯示前 300 筆，完整資料請下載 CSV）</span>
     </div>
+    <div class="row" id="brief-opt" style="margin-top:6px">
+      <span class="muted">簡要版選項：</span>
+      <label title="只輸出經過日期、國際名稱、過頂時間、種類"><input type="checkbox" id="bo-compact"> 簡要版 B 只輸出 4 欄（不含 NORAD、中心點）</label>
+      <span class="muted" style="margin-left:10px">種類：</span>
+      <label><input type="checkbox" class="bo-type" value="電子偵察" checked> 電子偵察</label>
+      <label><input type="checkbox" class="bo-type" value="光學" checked> 光學</label>
+      <label><input type="checkbox" class="bo-type" value="雷達" checked> 雷達</label>
+      <label><input type="checkbox" class="bo-type" value="其他" checked> 其他</label>
+    </div>
+    <div class="muted" style="margin-top:6px">TLE 匯入 STK：Insert → Satellite → From File（或 Satellite 的 Basic → Orbit 選 SGP4、Use TLE File）指定下載的 .tle 檔；過頂時間與本頁相差應在 1 秒內。</div>
+    <div id="freshbox"></div>
     <div id="errbox"></div>
     <div class="tw"><table id="pv"><thead><tr><th>中心點</th><th>NORAD</th><th>名稱</th><th>群組</th><th>開始</th><th>TCA</th><th>結束</th><th>最高仰角</th><th>最小離天底角</th><th>偵照角度</th><th>可偵照時段</th><th>日照</th><th>太陽仰角</th><th>預估誤差 s</th></tr></thead><tbody></tbody></table></div>
   </div>
 </main>
+<script src="/ext/forecast_i18n.js?v=__BUILD__"></script>
+<script src="/ext/forecast_areas.js?v=__BUILD__"></script>
 <script src="/ext/forecast.js?v=__BUILD__"></script>
+<script src="/ext/agi_notice.js?v=__BUILD__"></script>
 </body>
 </html>

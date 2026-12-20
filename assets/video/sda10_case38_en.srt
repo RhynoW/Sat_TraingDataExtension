@@ -1,0 +1,120 @@
+1
+00:00:00,400 --> 00:00:03,646
+Only five centimetres, and still photographed?
+
+2
+00:00:03,696 --> 00:00:07,730
+EyeSat's operator says it captured this pocket satellite.
+
+3
+00:00:07,780 --> 00:00:09,377
+Look at this low point:
+
+4
+00:00:09,427 --> 00:00:13,390
+by public orbit data, the two satellites did come close.
+
+5
+00:00:13,440 --> 00:00:15,324
+What did the camera record?
+
+6
+00:00:15,374 --> 00:00:18,190
+This chart can only answer the distance.
+
+7
+00:00:19,500 --> 00:00:21,756
+Space Domain Awareness, episode 10.
+
+8
+00:00:21,806 --> 00:00:29,069
+EyeSat-01 is the first satellite of China's first commercial constellation built around space domain awareness,
+
+9
+00:00:29,119 --> 00:00:30,650
+in orbit since November.
+
+10
+00:00:31,692 --> 00:00:32,987
+As of 16 December,
+
+11
+00:00:33,037 --> 00:00:37,919
+the public catalog still lists this launch only as OBJECTs A to D.
+
+12
+00:00:37,969 --> 00:00:43,972
+Novosti Kosmonavtiki provisionally matches OBJECT D, number 101294, to EyeSat-01;
+
+13
+00:00:44,022 --> 00:00:48,680
+the distance chart that follows uses this provisional identity.
+
+14
+00:00:49,733 --> 00:00:51,915
+Back to the distance chart.
+
+15
+00:00:51,965 --> 00:00:56,295
+The lower the line, the closer the computed distance.
+
+16
+00:00:56,345 --> 00:01:00,757
+In this period the two came close about every 12 days:
+
+17
+00:01:00,807 --> 00:01:06,790
+about 38 km on 19 November, 52 km on 1 December and 31 km on 13 December.
+
+18
+00:01:06,840 --> 00:01:09,600
+The operator posted on 2 December.
+
+19
+00:01:10,650 --> 00:01:16,182
+The operator hopes to update its catalog every half hour once the full constellation is built.
+
+20
+00:01:16,232 --> 00:01:16,954
+In this case,
+
+21
+00:01:17,004 --> 00:01:21,527
+public orbit data were released at a median interval of about 10 to 11 hours;
+
+22
+00:01:21,577 --> 00:01:26,040
+the first satellite's own update performance has not been publicly measured.
+
+23
+00:01:27,108 --> 00:01:30,137
+So public data support that the two came close;
+
+24
+00:01:30,187 --> 00:01:35,575
+whether the camera recorded a point of light, and how much detail it could resolve,
+
+25
+00:01:35,625 --> 00:01:38,589
+depends on the raw images and instrument data.
+
+26
+00:01:38,639 --> 00:01:39,309
+For Taiwan,
+
+27
+00:01:39,359 --> 00:01:45,140
+what matters is that China is building a low-orbit catalog independent of US public data.
+
+28
+00:01:45,992 --> 00:01:48,660
+Open the interactive chart in the description,
+
+29
+00:01:48,710 --> 00:01:52,205
+count how many times the red line dips into the shaded band,
+
+30
+00:01:52,255 --> 00:01:53,860
+and tell us in the comments.
+

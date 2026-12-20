@@ -1,0 +1,120 @@
+1
+00:00:00,400 --> 00:00:02,098
+Look at this blue line.
+
+2
+00:00:02,148 --> 00:00:07,190
+The flat part is the satellite staying at about the same longitude.
+
+3
+00:00:07,240 --> 00:00:10,458
+Here it changes position, then stops again.
+
+4
+00:00:10,508 --> 00:00:11,902
+This is Shijian-20;
+
+5
+00:00:11,952 --> 00:00:15,550
+over nearly seven years it has moved many times.
+
+6
+00:00:16,900 --> 00:00:19,752
+Space Domain Awareness, episode 11.
+
+7
+00:00:19,802 --> 00:00:24,561
+China's airshow displayed a model of a new DFH-5 platform;
+
+8
+00:00:24,611 --> 00:00:28,458
+to see how this platform behaves once in orbit,
+
+9
+00:00:28,508 --> 00:00:32,770
+we can look back at its first satellite, Shijian-20.
+
+10
+00:00:33,800 --> 00:00:37,326
+Plot seven years of longitude together:
+
+11
+00:00:37,376 --> 00:00:43,836
+since 2020 it has occupied 13 stations between 27 and 125 degrees east,
+
+12
+00:00:43,886 --> 00:00:45,670
+relocating 12 times.
+
+13
+00:00:46,800 --> 00:00:49,602
+It also left an electric-propulsion trace.
+
+14
+00:00:49,652 --> 00:00:54,696
+From mid-June to mid-July 2021 its inclination fell only a little each day;
+
+15
+00:00:54,746 --> 00:00:56,733
+successive TLEs barely differ,
+
+16
+00:00:56,783 --> 00:01:00,536
+so detection that looks only for single jumps misses it.
+
+17
+00:01:00,586 --> 00:01:04,068
+Over the five weeks the inclination fell by about 0.
+
+18
+00:01:04,118 --> 00:01:05,290
+38 degrees in all;
+
+19
+00:01:05,340 --> 00:01:10,180
+this gradual decline is consistent with sustained low-thrust adjustment.
+
+20
+00:01:10,230 --> 00:01:15,070
+The steep drop on the right is a separate, larger adjustment on 18 July.
+
+21
+00:01:16,300 --> 00:01:19,551
+The latest move came in November 2026:
+
+22
+00:01:19,601 --> 00:01:24,330
+from about 40 degrees east, it drifted west at about 0.
+
+23
+00:01:24,380 --> 00:01:28,934
+95 degrees a day from 4 November and settled near 27.
+
+24
+00:01:28,984 --> 00:01:35,450
+5 degrees east around 19 November, with only routine station-keeping since.
+
+25
+00:01:36,508 --> 00:01:42,185
+So watching the geostationary belt means tracking relocations and drift continuously,
+
+26
+00:01:42,235 --> 00:01:47,171
+and using multi-day trends to catch gradual electric-propulsion maneuvers.
+
+27
+00:01:47,221 --> 00:01:48,855
+We can see when it moves;
+
+28
+00:01:48,905 --> 00:01:51,820
+why it moves, public data cannot yet answer.
+
+29
+00:01:52,708 --> 00:01:57,315
+Open the link in the description, explore this orbit data yourself,
+
+30
+00:01:57,365 --> 00:02:02,180
+find the station where it stayed longest, and tell us in the comments.
+

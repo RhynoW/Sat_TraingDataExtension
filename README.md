@@ -1,5 +1,14 @@
 # LEO Satellite Orbital Maneuver Detection Pipeline
 
+> **Live demo:** [Satellite Maneuver Detection Dashboard on Hugging Face Spaces](https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n)
+> (Traditional Chinese / Japanese / English).
+> Search any satellite by NORAD ID or name, see detected orbital maneuvers from public TLE data,
+> and browse 40+ space situational awareness (SSA) case studies, such as the Yaogan-50 retrograde
+> constellation over Taiwan, Starlink fleet-wide orbit lowering and COSMOS 2612 proximity operations.
+>
+> **線上展示：** [衛星軌道機動偵測儀表板（Hugging Face Space）](https://huggingface.co/spaces/RhynoWu/maneuver-detection-i18n)：
+> 以公開 TLE 偵測衛星軌道機動，並收錄 40 多個太空態勢感知案例。
+
 A two-paper research pipeline for detecting and classifying orbital maneuvers in Low Earth Orbit (LEO) satellites using publicly available TLE (Two-Line Element) data.
 
 ---

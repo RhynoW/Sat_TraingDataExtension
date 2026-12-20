@@ -1,0 +1,168 @@
+1
+00:00:00,400 --> 00:00:02,561
+This spike reaches 704 kilometres.
+
+2
+00:00:02,611 --> 00:00:05,226
+Would you read it as an orbital maneuver?
+
+3
+00:00:05,276 --> 00:00:09,778
+The record comes from a satellite that was re-entering the atmosphere.
+
+4
+00:00:09,828 --> 00:00:12,704
+What 704 kilometres measures is a difference;
+
+5
+00:00:12,754 --> 00:00:16,670
+to explain it, we first need to know what the model expected.
+
+6
+00:00:17,833 --> 00:00:20,804
+Space Domain Awareness, episode 17.
+
+7
+00:00:20,854 --> 00:00:26,500
+Why was a 704-kilometre spike finally judged to be zero maneuvers?
+
+8
+00:00:27,567 --> 00:00:28,633
+In everyday terms:
+
+9
+00:00:28,683 --> 00:00:33,224
+a low-orbit satellite is pulled down a little by the atmosphere every day,
+
+10
+00:00:33,274 --> 00:00:36,449
+and the drop alone cannot tell drag from a maneuver.
+
+11
+00:00:36,499 --> 00:00:39,241
+So first we estimate how much it should drop,
+
+12
+00:00:39,291 --> 00:00:43,025
+then see how much more the measurement dropped than expected;
+
+13
+00:00:43,075 --> 00:00:45,010
+that difference is the residual.
+
+14
+00:00:45,060 --> 00:00:49,600
+The expected drop is estimated with the NRLMSIS atmospheric density model.
+
+15
+00:00:50,650 --> 00:00:54,132
+Start with FORMOSAT-3A, which has no propulsion.
+
+16
+00:00:54,182 --> 00:00:56,045
+Look at the vertical axis:
+
+17
+00:00:56,095 --> 00:00:57,664
+it tops out at just 0.
+
+18
+00:00:57,714 --> 00:00:58,620
+1 kilometres;
+
+19
+00:00:58,670 --> 00:01:02,520
+the residual hugs zero, with zero maneuvers detected.
+
+20
+00:01:03,567 --> 00:01:09,049
+Now the International Space Station, where the axis goes to 4 kilometres.
+
+21
+00:01:09,099 --> 00:01:11,701
+It raises its orbit with thrusters;
+
+22
+00:01:11,751 --> 00:01:14,960
+each red cross is one detection, 25 in all.
+
+23
+00:01:16,025 --> 00:01:20,370
+Back to the four-panel overview, where every panel has a different scale.
+
+24
+00:01:20,420 --> 00:01:23,620
+Starlink uses electric propulsion, with 30 detections;
+
+25
+00:01:23,670 --> 00:01:27,292
+the re-entering Van Allen A has an axis above 600 kilometres.
+
+26
+00:01:27,342 --> 00:01:31,566
+Without a re-entry guard, it would be called the biggest maneuver ever;
+
+27
+00:01:31,616 --> 00:01:35,660
+the guard declares natural re-entry, and the maneuver count is zero.
+
+28
+00:01:36,692 --> 00:01:38,555
+Another issue is sampling time.
+
+29
+00:01:38,605 --> 00:01:40,406
+TLEs come about every 8 hours;
+
+30
+00:01:40,456 --> 00:01:43,862
+if you only look at the start and end, what do you miss?
+
+31
+00:01:43,912 --> 00:01:49,169
+SpaceX's public MEME ephemerides have one point per minute and include planned thrust.
+
+32
+00:01:49,219 --> 00:01:51,884
+Averaging once per orbit reveals a sawtooth:
+
+33
+00:01:51,934 --> 00:01:56,080
+drag pulls the orbit down while coasting, and thrust pushes it back.
+
+34
+00:01:57,150 --> 00:01:59,752
+Turning it around to check the model:
+
+35
+00:01:59,802 --> 00:02:02,261
+in the sample of new V3 satellites,
+
+36
+00:02:02,311 --> 00:02:06,060
+the model is close to the MEME reference, within 23%;
+
+37
+00:02:06,110 --> 00:02:09,930
+for mature satellites it underestimates about 9 times,
+
+38
+00:02:09,980 --> 00:02:13,299
+and a residual near zero is only right by luck.
+
+39
+00:02:13,349 --> 00:02:18,460
+A large residual needs explaining, and one near zero needs checking too.
+
+40
+00:02:19,325 --> 00:02:22,539
+What did you first think 704 kilometres was?
+
+41
+00:02:22,589 --> 00:02:25,729
+Now, what would you name the vertical axis?
+
+42
+00:02:25,779 --> 00:02:27,510
+Tell us in the comments.
+

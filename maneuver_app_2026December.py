@@ -82,9 +82,9 @@ R_E = 6378.137
 LANG_LABELS = {"zh": "中文", "ja": "日本語", "en": "English"}
 L: dict[str, dict[str, str]] = {
     # ── 頁面 / 標題 ──────────────────────────────────────────────────────────
-    "page_title": {"zh": "機動偵測儀表板（2026 年 12 月版）",
-                   "ja": "マヌーバ検知ダッシュボード（2026年12月版）",
-                   "en": "Maneuver Detection Dashboard (December 2026)"},
+    "page_title": {"zh": "衛星軌道機動偵測儀表板｜太空態勢感知 SSA 案例（2026 年 12 月版）",
+                   "ja": "衛星軌道マヌーバ検知ダッシュボード｜宇宙状況把握 SSA 事例（2026年12月版）",
+                   "en": "Satellite Maneuver Detection Dashboard | SSA Case Studies (December 2026)"},
     "app_title": {"zh": "🛰️ 機動偵測儀表板（2026 年 12 月版）",
                   "ja": "🛰️ マヌーバ検知ダッシュボード（2026年12月版）",
                   "en": "🛰️ Maneuver Detection Dashboard (December 2026)"},
@@ -285,6 +285,30 @@ L: dict[str, dict[str, str]] = {
     "storymap_case32_card_desc": {"zh": "從 Orbital Watch 的單向非機密簡報，到 JCO 發布的 NOTSO、邀請制可含機密的 CIC，以及付費會員制的 Space ISAC——比較四者的參與門檻、資訊等級與角色，並說明 TraCSS 與它們的差異、機密共享的制度難題，以及公開 TLE 機動偵測在「非機密早期預警」層的位置與限制。",
                                   "ja": "Orbital Watch の一方向の非機密ブリーフから、JCO が出す NOTSO、招待制で機密を含みうる CIC、有料会員制の Space ISAC まで——4 つの参加条件・情報区分・役割を比べ、TraCSS との違い、機密共有の制度的課題、そして公開 TLE による機動検出が「非機密の早期警戒」層で占める位置と限界を説明する。",
                                   "en": "From Orbital Watch's one-way unclassified briefings to JCO's NOTSOs, the invitation-only and possibly classified CIC, and the paid-membership Space ISAC — comparing entry bars, classification levels and roles, how TraCSS differs, the institutional hurdles of classified sharing, and where public-TLE maneuver detection fits (and falls short) in the unclassified early-warning layer."},
+    "storymap_case41_card_title": {"zh": "案例四十一：遙感五十號與遙感四十九號——逆行偵察星座補到第四顆，新的三星組入軌",
+                                   "ja": "事例四十一：遥感50号と遥感49号——逆行偵察コンステレーションが4機目に、新しい3機組が軌道へ",
+                                   "en": "Case 41: Yaogan-50 and Yaogan-49 — A Fourth Retrograde Reconnaissance Satellite and a New Triplet"},
+    "storymap_case41_card_desc": {"zh": "11 月 26–29 日中國四天三次發射，報導把其中兩次寫成一件：第四顆逆行偵察星是長征六號改發射的遙感五十號 04 星（142°），長征六號丙新工位的四星則在太陽同步軌道。142° 與 35° 的軌道把衛星集中在台灣所在的緯度帶，每顆遙感五十號每天約 7 次經過台灣上空；遙感五十號 02 星 7 月中旬碎裂，已編目 77 塊碎片；遙感四十九號 01 組三星正在散開。",
+                                  "ja": "11月26〜29日、中国は4日間で3回打ち上げ、報道はそのうち2回を1つにまとめた。4機目の逆行偵察衛星は長征6号改で打ち上げた遥感50号04星（142°）で、長征6号丙の新発射台からの4機は太陽同期軌道にある。142° と35° の軌道は衛星を台湾のある緯度帯に集め、遥感50号は1機あたり1日約7回台湾上空を通る。遥感50号02星は7月中旬に破砕し、破片77個が登録済みで、遥感49号01組の3機は広がり始めている。",
+                                  "en": "China launched three times in four days (26–29 Nov), and reports merged two of them: the fourth retrograde reconnaissance satellite is Yaogan-50 04 (142°) on a modified Long March 6, while the Long March 6C's four from a new pad are sun-synchronous. Orbits at 142° and 35° concentrate satellites over Taiwan's latitudes — each Yaogan-50 passes over Taiwan about seven times a day; Yaogan-50 02 broke up in mid-July, with 77 debris pieces catalogued; and Yaogan-49 group 01's three satellites are spreading out."},
+    "storymap_case40_card_title": {"zh": "案例四十：實驗三十二號——星鏈軌道殼層裡的中國衛星編隊",
+                                   "ja": "事例四十：実験32号——スターリンクの軌道殻の中の中国衛星編隊",
+                                   "en": "Case 40: Shiyan-32 — A Chinese Satellite Formation Inside a Starlink Shell"},
+    "storymap_case40_card_desc": {"zh": "SpaceNews 報導兩顆中國實驗衛星在約 150 顆星鏈共用的走廊編隊數週。公開 TLE 還原了實驗三十二號 02、03 星近一年的過程：2 月起 100–300 km 鬆散編隊、11 月先調相位再同步小點火，11/26–12/2 收到約 1.4–5 km，12/3 起分開到約 70 km，12/7 起又轉回、12/16 約 15 km；01 星一年沒機動。與星鏈最近約 7 km，「11 km」可重現，「559 m」與「數十公尺」無法以公開 TLE 確認。",
+                                  "ja": "SpaceNews は、2機の中国実験衛星が約150機のスターリンクと共有する回廊で数週間編隊を組んだと報じた。公開 TLE から実験32号02星・03星の約1年の経過を再現：2月から100〜300 km のゆるい編隊、11月に位相調整と同期した小さな噴射、11/26〜12/2 に約1.4〜5 km、12/3 から約70 km まで離れ、12/7 から再び近づき12/16 に約15 km。01星は1年間機動なし。スターリンクとの最接近は約7 km で、「11 km」は再現でき、「559 m」と「数十メートル」は公開 TLE では確認できない。",
+                                  "en": "SpaceNews reported two Chinese experimental satellites flying in formation for weeks in a corridor shared with about 150 Starlinks. Public TLEs reconstruct Shiyan-32 02 and 03's year: a loose 100–300 km formation from February, phasing and synchronized small burns in November, about 1.4–5 km from 26 Nov to 2 Dec, separating to about 70 km from 3 Dec, then closing again to about 15 km by 16 Dec; 01 never maneuvered. Closest Starlink pass about 7 km; the \"11 km\" pass reproduces, while \"559 m\" and \"tens of metres\" cannot be confirmed from public TLEs."},
+    "storymap_case39_card_title": {"zh": "案例三十九：東方紅五號與 DFH-X——航展上的 GEO 新平台，以及公開 TLE 看得到的電推進",
+                                   "ja": "事例三十九：東方紅5号と DFH-X——航空ショーの新しい GEO プラットフォームと、公開 TLE で見える電気推進",
+                                   "en": "Case 39: DFH-5 and DFH-X — New GEO Platforms at the Airshow, and the Electric Propulsion Public TLEs Can See"},
+    "storymap_case39_card_desc": {"zh": "第十六屆中國航展展出東方紅五號「全球移動通信衛星」1:2 模型與 DFH-X 小型 GEO 平台，但沒有公布衛星名稱與時程。公開 TLE 能檢驗的是東五首飛星實踐二十號：2020 年以來在 27°E–125°E 間換了 13 個定點，首個定點也與官方說的東經 105.5° 不符；2021 年夏天還留下傾角連續五週下降的電推進痕跡，正是只看相鄰 TLE 跳變的偵測容易漏掉的類型。",
+                                  "ja": "第16回中国航空ショーでは、東方紅5号の「グローバル移動通信衛星」1:2 模型と DFH-X 小型 GEO プラットフォームが展示されたが、衛星名と日程は公表されていない。公開 TLE で検証できるのは東方紅5号の初号機・実践20号で、2020年以降27°E〜125°E の間で13か所の定点を移り、最初の定点も公式の東経105.5° と合わない。2021年夏には傾斜角が5週間連続で下がる電気推進の痕跡も残っており、隣り合う TLE の跳びだけを見る検出では見逃しやすい種類である。",
+                                  "en": "The 16th China Airshow showed a 1:2 model of a DFH-5 \"global mobile communications satellite\" and the DFH-X small-GEO platform, with no satellite names or schedules. What public TLEs can test is Shijian-20, the first DFH-5 satellite: since 2020 it has used 13 stations between 27°E and 125°E, its first station does not match the official 105.5°E, and in summer 2021 it left a five-week steady inclination decline typical of electric propulsion — exactly what detectors comparing consecutive TLEs tend to miss."},
+    "storymap_case38_card_title": {"zh": "案例三十八：星眼太空感知星座——中國商業太空態勢感知的首發星，公開 TLE 看得到什麼",
+                                   "ja": "事例三十八：星眼宇宙感知コンステレーション——中国の商業宇宙状況把握の初号機、公開 TLE で何が見えるか",
+                                   "en": "Case 38: The EyeSat Space-Sensing Constellation — China's First Commercial SSA Satellite, and What Public TLEs Can See"},
+    "storymap_case38_card_desc": {"zh": "星圖測控規劃 2030 年前後部署 156 顆衛星，從太空編目低軌目標、識別衛星機動，並以訂閱方式出售碰撞預警；首發星眼 01 星 2026-11-07 入軌，暫定對應 NORAD 101294。業者稱它拍到德國 5 公分級口袋衛星 ERMINAZ-2U；本頁以公開 TLE 推算兩者曾接近到約 38–52 km，並對照星眼「30 分鐘更新、90 分鐘重新定軌」的規劃目標與公開 TLE 約半天一次的更新。",
+                                  "ja": "星図測控は2030年ごろまでに156機を配備し、宇宙から低軌道の物体をカタログ化して衛星の機動を識別し、衝突警報をサブスクリプションで販売する計画である。初号機の星眼01星は2026-11-07 に軌道に入り、暫定的に NORAD 101294 に対応する。事業者はドイツの5 cm 級ポケット衛星 ERMINAZ-2U を捉えたとしており、本ページは公開 TLE で両者が約38〜52 km まで接近したことを推算し、星眼の「30分更新、90分で軌道再決定」という計画目標と、約半日に1回という公開 TLE の更新を比べる。",
+                                  "en": "Geovis Insighter plans 156 satellites by around 2030 to catalogue low-orbit objects from space, identify satellite maneuvers and sell collision warnings by subscription. The first, EyeSat-01, reached orbit on 7 Nov 2026 and is provisionally NORAD 101294. The operator says it captured the German 5 cm-class pocket satellite ERMINAZ-2U; this page uses public TLEs to show the two came within about 38–52 km, and sets EyeSat's planned 30-minute updates and 90-minute re-determination against public TLEs that update about twice a day."},
     "storymap_case37_card_title": {"zh": "案例三十七：Shiyan-33（試驗三十三號）——路透社點名的天基攔截試驗衛星，公開 TLE 看得到什麼",
                                    "ja": "事例三十七：Shiyan-33（試験33号）——ロイターが名指しした宇宙配備迎撃試験の衛星、公開 TLE で何が見えるか",
                                    "en": "Case 37: Shiyan-33 — The Satellite Reuters Names in a Space-Based Intercept Test, and What Public TLEs Can See"},
@@ -1955,7 +1979,7 @@ def render_storymap_landing():
             st.session_state["storymap_case"] = "case13"
             st.rerun()
 
-    for _n in range(14, 38):
+    for _n in range(14, 42):
         _card = st.container(border=True)
         with _card:
             st.subheader(t(f"storymap_case{_n}_card_title"))
@@ -2752,6 +2776,38 @@ def load_case5_meme_sawtooth() -> dict:
 
 
 # --- render_storymap_case5 ---
+def _sda_yt_link(yt_id):
+    """SDA 系列影片的 YouTube 連結（頁內影片之外，另給可全螢幕、調速的 YouTube 版）。"""
+    _u = f"https://youtu.be/{yt_id}"
+    st.markdown(T3(
+        f"▶️ [在 YouTube 觀看本集]({_u})",
+        f"▶️ [YouTube でこの回を見る]({_u})",
+        f"▶️ [Watch this episode on YouTube]({_u})",
+    ))
+
+
+def _sda_case_video(ep, case_no, yt_id, title_zh, secs):
+    """在案例頁頂端嵌入 SDA 系列影片（中文旁白，中／英字幕）並附 YouTube 連結。"""
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _base = f"sda{ep:02d}_case{case_no}"
+    _vid = os.path.join(_vdir, _base + "_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, _base + "_zh-TW.srt"), "English": os.path.join(_vdir, _base + "_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+    else:
+        # 線上部署不放影片檔，改嵌入 YouTube 播放器（字幕在播放器內切換）
+        st.video(f"https://www.youtube.com/watch?v={yt_id}")
+    _m, _s = divmod(int(round(secs)), 60)
+    st.caption(T3(
+        f"🎬 太空態勢感知 SDA 系列 {ep:02d}「{title_zh}」（約 {_m} 分 {_s} 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表依本頁資料製作。",
+        f"🎬 宇宙領域把握 SDA シリーズ {ep:02d}（約{_m} 分 {_s} 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページのデータから作成。",
+        f"🎬 Space Domain Awareness series, episode {ep:02d} (about {_m} min {_s} s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts are built from this page's data.",
+    ))
+    _sda_yt_link(yt_id)
+
+
 def render_storymap_case5():
     if st.button(t("storymap_back"), key="back_from_case5"):
         st.session_state["storymap_case"] = None
@@ -2762,6 +2818,7 @@ def render_storymap_case5():
         "事例五：「能動的機動」と「大気抵抗による自然減衰」をどう区別するのか？",
         "Case 5: How Do You Tell Apart an \"Active Maneuver\" from \"Natural Decay Due to Atmospheric Drag\"?",
     ))
+    _sda_case_video(17, 5, "lNQ2c-s5FgE", "704 公里的尖峰，為什麼最後判為零次機動？", 153.17)
     st.subheader(T3(
         "物理阻力殘差模型＋再入守門：四顆真實衛星的對照示範",
         "物理的抵抗残差モデル＋再突入ガード：4機の実在衛星による対照実演",
@@ -3082,6 +3139,7 @@ def render_storymap_case6():
         "事例六：Starlinkのような巨大コンステレーションで、「一度に衛星をまとめて調整する」ことを検知できるのか？",
         "Case 6: Can \"Adjusting an Entire Batch of Satellites at Once\" Be Caught in a Mega-Constellation Like Starlink?",
     ))
+    _sda_case_video(16, 6, "DE-9MVSvJvo", "星鏈一天有 645 顆被標記，能算集體行動嗎？", 119.88)
     st.subheader(T3(
         "軌道面一致性、批量機動、隊形相位——三個角度即時檢驗上萬顆衛星",
         "軌道面の一貫性、一括機動、隊形の位相——3つの角度から数万機の衛星をリアルタイムに検証する",
@@ -3309,6 +3367,7 @@ def render_storymap_case7():
         "事例七：2機の衛星がどれだけ近づけば「危険接近」と言えるのか？Pc／TCAはどう算出されるのか？",
         "Case 7: How Close Do Two Satellites Have to Get to Be a \"Dangerous Approach\"? How Are Pc/TCA Computed?",
     ))
+    _sda_case_video(13, 7, "P6osXouuYsw", "貨運飛船靠近太空站，為什麼會被標成「中度風險」？", 122.92)
     st.subheader(T3(
         "同樣的距離量級，非合作抵近與計畫內對接是完全不同的故事",
         "同じ距離の量級であっても、非協力的な接近と計画的なドッキングとではまったく異なる話になる",
@@ -9982,6 +10041,7 @@ def render_storymap_case17():
         "事例十七：機動がどれだけ小さくなると、システムはもう検知できなくなるのか？",
         "Case 17: How Small Can a Maneuver Be and Still Be Caught?",
     ))
+    _sda_case_video(19, 17, "hAzEsFtvHNc", "把答案放進福衛七號的資料，再讓系統猜：15,775 次軌道試驗", 128.33)
     st.subheader(T3(
         "FORMOSAT-7 合成注入實驗：把「最小可偵測量級」變成一條有信賴區間的法則",
         "FORMOSAT-7合成注入実験：「最小検知可能量級」を信頼区間付きの法則へと変える",
@@ -10196,6 +10256,7 @@ def render_storymap_case18():
         "事例十八：TLEの雑音床は、高度によってどのように異なるのか？",
         "Case 18: What Does the TLE Noise Floor Look Like at Different Altitudes?",
     ))
+    _sda_case_video(20, 18, "ZE3ohlaOvIM", "同一顆衛星，8.80 公尺怎麼變成 0.35？Etalon 與月球攝動", 129.25)
     st.subheader(T3(
         "8顆從不機動的被動測地球體，加上一次差點被誤讀的月球攝動假訊號",
         "一度も機動したことのない8つの受動測地球体、そして誤読されかけた月の摂動による偽信号",
@@ -11397,6 +11458,7 @@ def render_storymap_case22():
         "事例二十二：機動検知の核心構想——TLE差分でこっそり動いた衛星をどう捕まえるか？",
         "Case 22: The Core Concept of Maneuver Detection — How TLE Differencing Catches a Satellite That Quietly Moved",
     ))
+    _sda_case_video(18, 22, "HFMS-fxs1E4", "前一千名有 98.2% 判對，為什麼還會漏掉機動？", 152.79)
     st.subheader(T3(
         "六項改進構想（P1–P6），從一個會被大氣阻力誤導的陽春版本，"
         "走到能在大規模衛星群上可信部署的偵測框架",
@@ -13295,6 +13357,7 @@ def render_storymap_case28():
         "事例二十八：VCMと従来のTLEは、衛星衝突予測において何が違うのか？",
         "Case 28: VCM vs. Classic TLE — What Actually Differs in Satellite Collision Prediction?",
     ))
+    _sda_case_video(14, 28, "l6qT9qdgflI", "同樣相距 300 公尺，為什麼算出的碰撞機率反而下降？", 110.42)
     st.subheader(T3(
         "一句話：TLE 描述的是名義軌道；VCM 同時描述名義軌道與它的不確定性",
         "一言で言えば：TLEは公称軌道を記述し、VCMは公称軌道とその不確実性を同時に記述する",
@@ -13587,6 +13650,7 @@ def render_storymap_case29():
         "事例二十九：実際に行われた手動の回避機動——バングラデシュの衛星が自力計算でインド退役衛星の破片を回避した",
         "Case 29: A Real Manual Collision-Avoidance Maneuver — Bangladesh's Satellite Dodged Indian Debris With Its Own Calculations",
     ))
+    _sda_case_video(12, 29, "Yc_Md8uOE7Y", "「最近只差 852 公尺」從哪裡來？孟加拉衛星避碰報導查核", 101.88)
     st.subheader(T3(
         "沒有 VCM、沒有商用避碰工具，一個小國團隊仍靠公開預警與人工計算躲過碰撞——這呼應案例二十八的資料落差，也呼應本專案的立場：公開資料加上正確方法，仍能做出有意義的判斷",
         "VCMも商用の回避ツールもない中、小国のチームが公開の警告と手計算だけで衝突を回避した——これは事例二十八のデータギャップと響き合い、本プロジェクトの立場とも一致する：公開データに正しい手法を組み合わせれば、意味のある判断は可能である",
@@ -13709,6 +13773,7 @@ def render_storymap_case30():
         "事例三十：負の大気抵抗？——推力がTLEのB\\*パラメータに隠れている",
         "Case 30: Negative Drag? — Thrust Hiding Inside the TLE's B\\* Term",
     ))
+    _sda_case_video(15, 30, "tHG6rWPgFo8", "衛星資料裡的阻力參數 B*，怎麼會是負的？", 143.92)
     st.subheader(T3(
         "大氣阻力只會讓衛星減速，B\\* 照理永遠是正的。但推進中的星系常出現負 B\\*——因為 SGP4 沒有推力項，推力只好被擬合進阻力參數。這件事有多普遍、是不是真的、對本專案的偵測規則又有什麼影響？",
         "大気抵抗は衛星を減速させるだけなので、B\\*は本来常に正のはずである。しかし推進中のコンステレーションでは負のB\\*がよく現れる——SGP4には推力項がないため、推力が抵抗パラメータに押し込まれるからだ。これはどれほど一般的で、本当にそうなのか、そして本プロジェクトの検出規則にどう影響するのか？",
@@ -14113,6 +14178,19 @@ def render_storymap_case31():
         "事例三十一：ロシア軍事衛星COSMOS 2612がICEYE-X36に接近——公開TLEで近接遭遇を再構成する",
         "Case 31: Russian Military Satellite COSMOS 2612 Closes In on ICEYE-X36 — Reconstructing a Close Approach from Public TLEs",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda03_case31_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda03_case31_zh-TW.srt"), "English": os.path.join(_vdir, "sda03_case31_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 03「COSMOS 2612 逼近 ICEYE-X36」（約 2 分 5 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 03「COSMOS 2612 の ICEYE-X36 への接近」（約2 分 5 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 03: \"COSMOS 2612 approaches ICEYE-X36\" (about 2 min 5 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+        ))
+    _sda_yt_link("oNdcqHEavfE")
     st.subheader(T3(
         "2026 年 10 月，俄國衛星 COSMOS 2612 經過數週的軌道調整，接近 ICEYE 營運、美國註冊的雷達成像衛星 ICEYE-X36。只用公開 TLE，能看出多少？",
         "2026年10月、ロシアの衛星COSMOS 2612は数週間にわたる軌道調整を経て、ICEYEが運用する米国登録のレーダー撮像衛星ICEYE-X36に接近した。公開TLEだけで、どこまで見えるのか？",
@@ -14127,6 +14205,11 @@ def render_storymap_case31():
         "**資料口徑**：本頁的高度、距離與機動時點全部由本專案以公開 TLE 自行計算（TLE 資料至 2026-10-22）。外部報導（LeoLabs、RUSI、ICEYE 聲明、CNN）另外標註為他方口徑，本專案未取得其原始資料。",
         "**データの基準**：本ページの高度・距離・機動時刻はすべて、本プロジェクトが公開TLEから独自に計算したものである（TLEは2026年10月22日まで）。外部報道（LeoLabs、RUSI、ICEYEの声明、CNN）は他者の基準として別途明記しており、本プロジェクトはその元データを入手していない。",
         "**Data basis**: every altitude, distance and maneuver time on this page was computed by this project from public TLEs (TLEs through 22 Oct 2026). External reporting (LeoLabs, RUSI, ICEYE's statement, CNN) is labeled separately as third-party figures; this project has no access to their underlying data.",
+    ))
+    st.success(T3(
+        "**🆕 後續追蹤（公開 TLE 至 2026-12-16）**：10/20 之後 COSMOS 2612 再沒有公里級的機動，只在 11/11（−0.30 km）與 11/27（−0.23 km）各有一次小幅降低，12/10 又小幅升高約 0.08 km。兩星距離先從約 475 km 漂到 11/26 約 640 km，11/27 降軌後轉為靠近，12/10 最近約 408 km，當天的小幅升高讓它停止靠近、慢慢拉開，12/16 約 450 km。兩星平均高度相差不到 0.1 km，相對漂移的方向由很小的高度差決定。第二次接近的分析見案例三十五。",
+        "**🆕 その後の追跡（公開 TLE、2026-12-16 まで）**：10/20 以降、COSMOS 2612 に km 級のマヌーバはなく、11/11（−0.30 km）と 11/27（−0.23 km）に小さな降下があり、12/10 に約0.08 km のわずかな上昇があるのみ。両機の距離は約 475 km から 11/26 に約 640 km まで広がり、11/27 の降下後は接近に転じ、12/10 に最小約 408 km、同日のわずかな上昇で接近が止まり、ゆっくり離れて 12/16 は約 450 km。両機の平均高度差は 0.1 km 未満で、相対ドリフトの向きはこのわずかな高度差で決まる。2 回目の接近はケース 35 を参照。",
+        "**🆕 Follow-up (public TLE to 2026-12-16)**: after 10/20 COSMOS 2612 made no km-class maneuver, only two small lowerings on 11/11 (−0.30 km) and 11/27 (−0.23 km) and a small raise of about 0.08 km on 12/10. The separation drifted from ~475 km to ~640 km on 11/26, turned to closing after the 11/27 lowering, reached a minimum of ~408 km on 12/10, when that small raise stopped the approach, then slowly opened again to ~450 km on 12/16. The two mean altitudes differ by less than 0.1 km, so that tiny difference sets the drift direction. See Case 35 for the second approach.",
     ))
 
     # ── ① 事件經過 ───────────────────────────────────────────────────────────
@@ -14332,6 +14415,19 @@ def render_storymap_case32():
         "事例三十二：NOTSO、JCO、CIC と Space ISAC——米宇宙軍は商業衛星事業者と脅威情報をどう共有するか",
         "Case 32: NOTSO, JCO, CIC and Space ISAC — How the US Space Force Shares Threat Information with Commercial Satellite Operators",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda04_case32_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda04_case32_zh-TW.srt"), "English": os.path.join(_vdir, "sda04_case32_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 04「NOTSO、JCO、CIC 與 Space ISAC」（約 2 分 26 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；內容與本頁相同，最新動態整理自公開報導（至 2026-12-16）。",
+            "🎬 宇宙領域把握 SDA シリーズ 04「NOTSO・JCO・CIC と Space ISAC」（約2 分 26 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。内容は本ページと同じで、最新の動きは公開報道（2026-12-16まで）による。",
+            "🎬 Space Domain Awareness series, episode 04: \"NOTSO, JCO, CIC and Space ISAC\" (about 2 min 26 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; content matches this page, and the latest developments come from public reporting (to 2026-12-16).",
+        ))
+    _sda_yt_link("mCqeNIBPTHg")
     st.subheader(T3(
         "商業衛星可能比軍方更早看到異常，也可能成為目標。從單向的非機密通知，到可交換機密資訊的協同圈，這幾個機制各自扮演什麼角色？",
         "商業衛星は軍より早く異常に気づくことがあり、標的にもなりうる。一方向の非機密通知から機密を交換できる協同の輪まで、これらの仕組みはそれぞれ何を担うのか？",
@@ -14346,6 +14442,11 @@ def render_storymap_case32():
         f"**資料口徑**：本頁內容整理自 Elara Nova 的 Podcast「The Elara Edge」第 30 集〈Orbital Watch to Enable Sharing of Classified Threat Information〉（主持人 Scott King，來賓為退役上校 Charlie McGillis；{_CASE32_SRC_URL}），屬他方口徑，本專案未獨立查證。節目頁面未標示刊登日期；Orbital Watch「今年四月」宣布的年份、「超過 900 家公司」的數字，以及對中國、俄羅斯能力與意圖的描述，皆為節目所述。",
         f"**データの基準**：本ページは Elara Nova のポッドキャスト「The Elara Edge」第30回〈Orbital Watch to Enable Sharing of Classified Threat Information〉（司会 Scott King、ゲストは退役大佐 Charlie McGillis；{_CASE32_SRC_URL}）をもとに整理したもので、他者の基準であり本プロジェクトは独自に検証していない。番組ページに公開日はなく、Orbital Watch が「今年4月」に発表された年、「900社超」という数字、中国・ロシアの能力と意図に関する記述はいずれも番組での発言である。",
         f"**Data basis**: this page summarizes Episode 30 of Elara Nova's podcast The Elara Edge, \"Orbital Watch to Enable Sharing of Classified Threat Information\" (host Scott King, guest retired Col. Charlie McGillis; {_CASE32_SRC_URL}). These are third-party statements that this project has not independently verified. The episode page carries no publication date; the year of the April Orbital Watch announcement, the \"over 900 companies\" figure, and the descriptions of Chinese and Russian capabilities and intent all come from the episode.",
+    ))
+    st.info(T3(
+        "**🆕 後續追蹤（公開報導至 2026-12-16）**：\n- **Orbital Watch 的年份**：太空軍官方新聞稿為 2025 年 4 月宣布；2025-03-21 已透過 Front Door 向目錄內超過 900 家商業業者發出第一份非機密威脅簡報。到 12/16 為止，沒有找到第二階段雙向「Commercial Portal」或機密共享已上線的公開消息。\n- **JCO**：太空系統司令部 2026-10-22 宣布 6 份商業增援太空預備（CASR）採購協議，讓業者在需求高峰時為 JCO 提供 SDA 能力。\n- **Space ISAC**：2026-12-04 與澳洲太空產業協會（SIAA）簽署合作，定期舉辦威脅簡報、交流網安風險，串連澳洲、日本與美國的業者。\n\n來源：spaceforce.mil（2025-04）、Via Satellite（2026-10-23、2026-12-04）；皆為他方口徑。",
+        "**🆕 その後の動き（公開報道、2026-12-16 まで）**：\n- **Orbital Watch の年**：宇宙軍の公式発表は 2025 年 4 月。2025-03-21 には Front Door を通じて登録済みの 900 社超へ最初の非機密脅威ブリーフが配信された。12/16 時点で、第 2 段階の双方向「Commercial Portal」や機密共有が稼働したという公開情報は見つからない。\n- **JCO**：宇宙システム軍団は 2026-10-22、需要のピーク時に事業者が JCO へ SDA 能力を提供する商業増強宇宙予備（CASR）購入協定 6 件を発表。\n- **Space ISAC**：2026-12-04、オーストラリア宇宙産業協会（SIAA）と提携し、定期的な脅威ブリーフとサイバーリスクの情報交換を行い、豪・日・米の事業者をつなぐ。\n\n出典：spaceforce.mil（2025-04）、Via Satellite（2026-10-23、2026-12-04）。いずれも他者の基準。",
+        "**🆕 Follow-up (public reporting to 2026-12-16)**:\n- **Orbital Watch year**: the Space Force announced it in April 2025; on 2025-03-21 the Front Door had already sent its first unclassified threat fact sheet to over 900 commercial providers. As of 12/16 we found no public report that the Phase 2 two-way \"Commercial Portal\" or classified sharing has gone live.\n- **JCO**: on 2026-10-22 Space Systems Command announced six Commercial Augmentation Space Reserve (CASR) purchase agreements so providers can deliver SDA capability to JCO during demand surges.\n- **Space ISAC**: on 2026-12-04 it partnered with the Space Industry Association of Australia (SIAA) for regular threat briefings and cyber-risk exchange, linking operators in Australia, Japan and the US.\n\nSources: spaceforce.mil (2025-04), Via Satellite (2026-10-23, 2026-12-04); all third-party statements.",
     ))
 
     # ── ① 為什麼要共享 ───────────────────────────────────────────────────────
@@ -14573,6 +14674,19 @@ def render_storymap_case33():
         "事例三十三：Starlink が約1,000機の衛星に制御落下を自ら指示——安全基準の引き上げか、別の狙いか？",
         "Case 33: Starlink Orders About 1,000 Satellites into Controlled Deorbit — A Higher Safety Bar, or Something More?",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda05_case33_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda05_case33_zh-TW.srt"), "English": os.path.join(_vdir, "sda05_case33_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 05「Starlink 約 1,000 顆受控離軌」（約 2 分 4 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 05「Starlink 約1,000機の制御落下」（約2 分 4 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 05: \"Starlink's controlled deorbit of about 1,000 satellites\" (about 2 min 4 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+        ))
+    _sda_yt_link("chjm9yBeyKI")
     st.subheader(T3(
         "SpaceX 要求每顆 Starlink 衛星都必須與地面保持持續聯繫，做不到的約 1,000 顆將分批受控離軌。時間點落在 FCC 核准 100 萬顆 Starmind 之後幾天——哪些是事實，哪些只是推論？",
         "SpaceX はすべての Starlink 衛星に地上との常時接続を求め、満たせない約1,000機を段階的に制御落下させる。FCC が100万機の Starmind を承認した数日後というタイミング——どこまでが事実で、どこからが推論か？",
@@ -14797,6 +14911,11 @@ def render_storymap_case33():
         "- **Data gaps**: Space-Track's last day (December 2) had only about 6,100 satellites, so the last row of the weekly table is incomplete; the SupGP archive now includes December 3 (one of that day's four scheduled pulls, in UTC, is missing).\n\n"
         "The most direct indicators to track remain weekly new reentries (the DECAY field in SATCAT) and whether the count of SupGP satellites below 350 km rises; as of December 3, the first shows no jump and the second has risen slightly (222 → 227).",
     ))
+    st.info(T3(
+        "**🆕 後續追蹤（Space-Track 公開 TLE 與 SATCAT，至 2026-12-16）**\n- **仍在下降的顆數緩慢減少**：本專案以 Space-Track GP 歷史約每 4 天取一次全體 Starlink 快照，計算以超過 1 km/天下降的顆數：11/28→12/02 為 778 顆，之後依序 732、683、677，12/14→12/16 為 608 顆。沒有出現新一波大量下降。\n- **仍以舊衛星為主，但比例下降**：12 月上旬 2020–2023 年發射占 92–95%；12/10 之後降到約 80%，2024 年發射的增加（12/10–14 有 122 顆）。不過以 12/10–16 整段計算，持續下降的 2024 年衛星只有 28 顆，多數像是短期調整，目前無法判定為離軌（本頁推論）。\n- **下降速度沒變**：中位下降速率維持每天約 3.1–3.3 km。\n- **再入沒有加快**：SATCAT 記錄 12/01–12/16 共 35 顆 Starlink 再入；12 月前兩週各 14、16 顆，與 9–11 月每週 4–18 顆同一範圍（12/14 那週因登錄延遲尚不完整）。\n\n**判讀**：約 600–800 顆仍在往下走，但再入的節奏沒有加快。依目前的公開資料，「約 1,000 顆」的離軌是以月計的過程，不是一次性事件。",
+        "**🆕 その後の追跡（Space-Track 公開 TLE と SATCAT、2026-12-16 まで）**\n- **降下中の機数はゆっくり減少**：Space-Track の GP 履歴から約4日ごとに Starlink 全機のスナップショットを取り、1日1 km超で降下中の機数を数えた：11/28→12/02 は778機、以後732、683、677、12/14→12/16 は608機。新たな大量降下の波はない。\n- **依然として古い衛星が中心だが比率は低下**：12月上旬は2020〜2023年打ち上げが92〜95%。12/10 以降は約80%に下がり、2024年打ち上げが増えた（12/10〜14 に122機）。ただし 12/10〜16 の全期間で見ると降下を続けた2024年打ち上げ機は28機のみで、多くは短期的な調整とみられ、現時点で軌道離脱とは判断できない（本ページの推論）。\n- **降下速度は不変**：降下速度の中央値は1日約3.1〜3.3 km。\n- **再突入は加速していない**：SATCAT では 12/01〜12/16 に Starlink 35機が再突入。12月最初の2週は各14機、16機で、9〜11月の週4〜18機と同じ範囲（12/14 の週は登録遅れで不完全）。\n\n**判読**：約600〜800機がなお降下中だが、再突入のペースは速まっていない。現時点の公開データでは、「約1,000機」の軌道離脱は月単位で進む過程であり、一度きりの出来事ではない。",
+        "**🆕 Follow-up (public Space-Track TLEs and SATCAT, to 2026-12-16)**\n- **The number still descending is slowly falling**: taking a snapshot of the whole Starlink fleet from Space-Track GP history about every 4 days, the count descending faster than 1 km/day was 778 for 11/28→12/02, then 732, 683, 677, and 608 for 12/14→12/16. No new wave of mass descents has appeared.\n- **Still mostly older satellites, but less so**: in early December 92–95% were launched in 2020–2023; after 12/10 that fell to about 80% as 2024 launches rose (122 in 12/10–14). Over the whole 12/10–16 span, however, only 28 of the 2024 satellites kept descending, so most look like short adjustments and cannot yet be called deorbits (this page's inference).\n- **Same descent speed**: the median rate stays about 3.1–3.3 km per day.\n- **Reentries have not sped up**: SATCAT logs 35 Starlink reentries from 12/01 to 12/16; the first two weeks of December had 14 and 16, the same range as the 4–18 a week in September–November (the week of 12/14 is incomplete because of logging delays).\n\n**Reading**: some 600–800 satellites are still coming down, but the reentry pace has not increased. On current public data, the deorbit of \"about 1,000\" is a process measured in months, not a one-off event.",
+    ))
 
     # ── ⑦ 意義 ───────────────────────────────────────────────────────────────
     st.header(T3("⑦ 重點", "⑦ 要点", "⑦ Takeaways"))
@@ -14837,12 +14956,12 @@ _CASE34_DEC_ALT = {
 }
 # 2026-10-10 起每日 SHIYAN 32-02 與 32-03 的最近距離（km；SGP4、每 2 分鐘取樣、各取當時最新 TLE）
 _CASE34_OCT_T0 = "2026-10-10"
-_CASE34_OCT_DMIN = [207.8, 196.1, 189.6, 186.8, 187.2, 190.0, 197.0, 266.2, 265.8, 267.2, 271.6, 263.0, 247.8, 233.9, 222.6, 212.2, 202.4, 193.9, 186.8, 151.5, 117.5, 90.2, 922.3, 2131.2, 3384.5, 2897.0, 1980.3, 1404.7, 932.3, 427.6, 128.4, 264.7, 221.1, 183.3]
+_CASE34_OCT_DMIN = [207.8, 196.1, 189.6, 186.8, 187.2, 190.0, 197.0, 266.2, 265.8, 267.2, 271.6, 263.0, 247.8, 233.9, 222.6, 212.2, 202.4, 193.9, 186.8, 151.5, 117.5, 90.2, 922.3, 2131.2, 3384.5, 2897.0, 1980.3, 1404.7, 932.3, 427.6, 128.4, 264.7, 221.1, 183.3, 150.2, 102.9, 90.6, 86.1, 77.3, 70.1, 23.9, 20.6, 22.5, 29.4, 25.1, 11.1, 0.6, 3.6, 2.9, 2.9, 2.4, 2.6, 1.4, 1.4, 3.0, 8.4, 17.9, 33.4, 55.2, 51.9, 39.5, 30.7, 25.8, 24.4, 16.1, 8.2, 11.8, 14.3]
 # 2026-10-08 起每日平均高度（km）
 _CASE34_OCT_ALT_T0 = "2026-10-08"
 _CASE34_OCT_ALT = {
-    "SHIYAN 32-02": [439.5, 439.3, 439.6, 439.4, 439.3, 439.2, 439.1, 439.0, 442.0, 442.0, 441.9, 441.8, 441.7, 441.8, 441.7, 441.7, 441.6, 441.6, 441.5, 441.5, 441.4, 441.6, 441.5, 441.4, 441.4, 441.3, 449.0, 452.5, 456.0, 453.1, 453.0, 452.9, 449.7, 449.6, 449.5],
-    "SHIYAN 32-03": [439.7, 439.6, 439.5, 439.4, 439.3, 439.2, 439.1, 439.1, 442.0, 441.9, 441.9, 441.8, 441.8, 441.7, 441.6, 441.6, 441.5, 441.5, 441.5, 441.4, 441.4, 441.3, 441.3, 445.6, 449.9, 449.9, 449.8, 449.8, 449.7, 449.6, 449.5, 449.4, 449.4, 449.3, 449.2],
+    "SHIYAN 32-02": [439.5, 439.3, 439.6, 439.4, 439.3, 439.2, 439.1, 439.0, 442.0, 442.0, 441.9, 441.8, 441.7, 441.8, 441.7, 441.7, 441.6, 441.6, 441.5, 441.5, 441.4, 441.6, 441.5, 441.4, 441.4, 441.3, 449.0, 452.5, 456.0, 453.1, 453.0, 452.9, 449.7, 449.6, 449.5, 449.4, 449.3, 449.1, 449.7, 449.6, 449.9, 449.8, 449.0, 449.1, 449.3, 449.3, 449.2, 449.2, 449.2, 449.2, 449.1, 449.1, 449.1, 449.0, 448.9, 448.9, 448.8, 448.7, 448.6, 448.4, 448.3, 448.5, 448.4, 448.3, 448.2, 448.1, 448.3, 448.2, 448.2, 448.1],
+    "SHIYAN 32-03": [439.7, 439.6, 439.5, 439.4, 439.3, 439.2, 439.1, 439.1, 442.0, 441.9, 441.9, 441.8, 441.8, 441.7, 441.6, 441.6, 441.5, 441.5, 441.5, 441.4, 441.4, 441.3, 441.3, 445.6, 449.9, 449.9, 449.8, 449.8, 449.7, 449.6, 449.5, 449.4, 449.4, 449.3, 449.2, 449.1, 449.1, 448.8, 449.5, 449.4, 449.9, 449.8, 448.9, 449.1, 449.3, 449.2, 449.2, 449.2, 449.1, 449.2, 449.1, 449.1, 449.1, 449.0, 448.9, 448.9, 448.8, 448.8, 448.7, 448.6, 448.5, 448.4, 448.3, 448.2, 448.2, 448.1, 448.2, 448.2, 448.2, 448.1],
 }
 
 
@@ -14857,6 +14976,19 @@ def render_storymap_case34():
         "事例三十四：SHIYAN 32-02——子衛星を放出した中国の実験衛星と、ロイターが報じた宇宙兵器試験",
         "Case 34: SHIYAN 32-02 — A Chinese Experimental Satellite That Released a Sub-Satellite, and Reuters' Space-Weapon Report",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda06_case34_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda06_case34_zh-TW.srt"), "English": os.path.join(_vdir, "sda06_case34_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 06「SHIYAN 32-02 釋放子衛星與近距編隊」（約 2 分 2 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 06「SHIYAN 32-02 子衛星の放出と近距離編隊」（約2 分 2 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 06: \"SHIYAN 32-02: sub-satellite release and close formation\" (about 2 min 2 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+        ))
+    _sda_yt_link("PsNB5MnIhcw")
     st.subheader(T3(
         "路透社說中國 10 月下旬在低軌測試了一種動能太空武器，卻沒有公布衛星名稱。公開 TLE 能找出哪些可疑軌道？又有哪些事情是 TLE 看不到的？",
         "ロイターは中国が10月下旬に低軌道で運動エネルギー型の宇宙兵器を試験したと報じたが、衛星名は明かしていない。公開 TLE でどの軌道が疑わしいと言えるのか。TLE では何が見えないのか。",
@@ -14971,22 +15103,27 @@ def render_storymap_case34():
     _fig2.add_vrect(x0="2026-10-20", x1="2026-11-01", fillcolor="orange", opacity=0.12, line_width=0)
     _fig2.update_yaxes(type="log", title_text=T3("距離（km，對數尺度）", "距離（km、対数）", "Distance (km, log scale)"))
     _fig2.update_layout(height=360, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
-                        title=T3("SHIYAN 32-02 與 32-03 的每日最近距離（2026-10-10 至 11-12）；橘色為路透社所說的「10 月下旬」",
-                                 "SHIYAN 32-02 と 32-03 の1日ごとの最接近距離（2026-10-10〜11-12）。橙色はロイターの言う「10月下旬」",
-                                 "Daily closest distance between SHIYAN 32-02 and 32-03 (10 Oct – 12 Nov 2026); orange marks Reuters' \"late October\""))
+                        title=T3("SHIYAN 32-02 與 32-03 的每日最近距離（2026-10-10 至 12-16）；橘色為路透社所說的「10 月下旬」",
+                                 "SHIYAN 32-02 と 32-03 の1日ごとの最接近距離（2026-10-10〜12-16）。橙色はロイターの言う「10月下旬」",
+                                 "Daily closest distance between SHIYAN 32-02 and 32-03 (10 Oct – 16 Dec 2026); orange marks Reuters' \"late October\""))
     st.plotly_chart(_fig2, use_container_width=True)
-    _d2 = pd.date_range(_CASE34_OCT_ALT_T0, periods=35, freq="D")
+    _d2 = pd.date_range(_CASE34_OCT_ALT_T0, periods=70, freq="D")
     _fig3 = go.Figure()
     for _name, _vals in _CASE34_OCT_ALT.items():
         _fig3.add_trace(go.Scatter(x=_d2[:len(_vals)], y=_vals, mode="lines", name=_name, line=dict(width=2)))
     _fig3.update_layout(height=320, margin=dict(l=10, r=10, t=40, b=10),
-                        title=T3("兩顆的平均高度（2026-10-08 至 11-11）", "2機の平均高度（2026-10-08〜11-11）", "Mean altitude of the two (8 Oct – 11 Nov 2026)"),
+                        title=T3("兩顆的平均高度（2026-10-08 至 12-16）", "2機の平均高度（2026-10-08〜12-16）", "Mean altitude of the two (8 Oct – 16 Dec 2026)"),
                         yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"), legend=dict(orientation="h", y=-0.25))
     st.plotly_chart(_fig3, use_container_width=True)
     st.caption(T3(
         "計算方式：Space-Track 公開 TLE（本專案存檔），以 SGP4 每 2 分鐘取樣、各取當時最新的 TLE，求每日最近距離；高度為半長軸減地球半徑的每日中位數。TLE 位置誤差約為公里級，距離小於數公里時不可靠。",
         "計算方法：Space-Track の公開 TLE（本プロジェクトのアーカイブ）を SGP4 で2分ごとに伝播し、各時点で最新の TLE を用いて1日ごとの最接近距離を求めた。高度は軌道長半径から地球半径を引いた日ごとの中央値。TLE の位置誤差は km 級で、数 km 未満の距離は信頼できない。",
         "Method: public Space-Track TLEs (this project's archive), propagated with SGP4 every 2 minutes using the latest TLE at each time, to get the daily closest distance; altitude is the daily median of semi-major axis minus Earth radius. TLE position errors are on the order of a kilometer, so distances below a few km are unreliable.",
+    ))
+    st.info(T3(
+        "**🆕 後續追蹤（公開 TLE 至 2026-12-16）：32-02 與 32-03 進入近距編隊**\n- **同步點火**：11/15、11/17、11/19 兩顆在同一時刻各做一次小機動（+0.6／+0.7、+0.4／+0.5、−0.8／−0.9 km），幅度幾乎相同。\n- **距離一路縮短**：每日最近距離從 11/9 約 128 km、11/19 約 24 km，到 11/25 約 0.6 km；11/25 至 12/3 都在約 1–4 km 內，已低於公開 TLE 的精度，只能說「非常接近」，看不出實際距離與相對幾何。\n- **拉開又靠回**：12/4 起 32-02 比 32-03 低約 0.1–0.2 km，兩星漂開到 12/7 約 55 km；12/8 高度差反轉，又開始靠近，12/14 約 8 km、12/16 約 14 km。高度差每次只有 0.1–0.2 km，低於本專案的機動門檻，卻能決定靠近或分開——這是刻意維持的編隊（本頁判讀）。\n- **32-01** 沒有類似動作，只有兩次約 0.3–0.4 km 的小幅降低，12/16 約 384 km。\n\n**判讀**：一對共平面衛星反覆練習「靠近、貼近、分開、再靠近」，和 10 月下旬的接近屬於同一類行為，而且更近。它的用途（編隊、檢查、對接或其他在軌操作試驗）公開資料看不出來，仍屬推論。路透社點名的試驗衛星是 Shiyan-33（見案例三十七），不是本頁的 32-02。",
+        "**🆕 その後の追跡（公開 TLE、2026-12-16 まで）：32-02 と 32-03 が近接編隊に**\n- **同時噴射**：11/15、11/17、11/19 に2機が同じ時刻にそれぞれ小さな機動を行った（+0.6／+0.7、+0.4／+0.5、−0.8／−0.9 km）。幅はほぼ同じ。\n- **距離は縮まり続けた**：1日ごとの最接近距離は 11/9 の約128 km、11/19 の約24 km から、11/25 には約0.6 km。11/25〜12/3 は約1〜4 km 以内で、公開 TLE の精度を下回るため「非常に近い」としか言えず、実際の距離や相対幾何は見えない。\n- **離れて、また近づく**：12/4 から 32-02 が 32-03 より約0.1〜0.2 km 低くなり、12/7 には約55 km まで離れた。12/8 に高度差が反転して再び接近し、12/14 は約8 km、12/16 は約14 km。高度差は毎回0.1〜0.2 km で本プロジェクトの機動しきい値を下回るが、接近か離脱かを決めている——意図的に維持された編隊である（本ページの判読）。\n- **32-01** には同様の動きはなく、約0.3〜0.4 km の小さな降下が2回あるのみで、12/16 は約384 km。\n\n**判読**：同一軌道面の2機が「接近・密着・離脱・再接近」を繰り返しており、10月下旬の接近と同じ種類の行動で、しかもより近い。その用途（編隊、点検、ドッキング、その他の軌道上運用試験）は公開データでは分からず、推論にとどまる。ロイターが名指しした試験衛星は Shiyan-33（事例三十七）で、本ページの 32-02 ではない。",
+        "**🆕 Follow-up (public TLEs to 2026-12-16): 32-02 and 32-03 move into close formation**\n- **Synchronized burns**: on 11/15, 11/17 and 11/19 both made a small maneuver at the same moment (+0.6/+0.7, +0.4/+0.5, −0.8/−0.9 km), almost identical in size.\n- **Distance kept shrinking**: the daily closest distance went from about 128 km on 11/9 and about 24 km on 11/19 to about 0.6 km on 11/25; from 11/25 to 12/3 it stayed within about 1–4 km, below public TLE accuracy, so all we can say is \"very close\" — the actual range and geometry are not visible.\n- **Apart, then back**: from 12/4 32-02 sat about 0.1–0.2 km lower than 32-03 and the pair drifted to about 55 km on 12/7; on 12/8 the altitude difference reversed and they closed again, about 8 km on 12/14 and 14 km on 12/16. Each altitude offset was only 0.1–0.2 km, below this project's maneuver threshold, yet it decides whether they close or open — a deliberately maintained formation (this page's reading).\n- **32-01** shows nothing similar, only two small lowerings of about 0.3–0.4 km, at about 384 km on 12/16.\n\n**Reading**: a coplanar pair is repeatedly rehearsing \"approach, hold close, separate, approach again\" — the same kind of behavior as the late-October approach, but closer. Its purpose (formation flying, inspection, docking or another on-orbit test) cannot be seen in public data and remains inference. The test satellite Reuters named is Shiyan-33 (Case 37), not this page's 32-02.",
     ))
 
     # ── ⑤ 事實與推論 ─────────────────────────────────────────────────────────
@@ -15058,15 +15195,15 @@ _CASE35_SRC = {
 }
 # 2026-05-01 起每日最近距離（km；SGP4、每 20 分鐘取樣、各取當時最新 TLE；低於 1 km 以 1.0 表示，TLE 無法分辨）
 _CASE35_DMIN_T0 = "2026-05-01"
-_CASE35_DMIN = [4268.3, 4169.0, 4065.5, 3961.5, 3864.3, 3770.8, 3671.0, 3578.2, 3482.7, 3390.7, 3305.6, 3220.5, 3133.3, 3053.2, 2975.0, 2896.7, 2831.0, 2769.4, 2702.4, 2643.0, 2590.2, 2529.9, 2477.1, 2425.0, 2374.0, 2329.2, 2282.6, 2233.0, 2188.0, 2142.8, 2093.1, 2049.1, 2006.5, 1960.1, 1919.6, 1881.8, 1839.7, 1804.5, 1767.5, 1735.3, 1708.5, 1678.2, 1650.8, 1627.4, 1600.3, 1576.5, 1557.0, 1535.6, 1518.0, 1504.0, 1489.5, 1479.1, 1471.4, 1464.8, 1461.9, 1460.6, 1460.3, 1462.0, 1464.9, 1468.6, 1475.3, 1481.4, 1488.3, 1499.3, 1508.9, 1518.8, 1533.8, 1547.7, 1565.5, 1587.6, 1608.2, 1635.0, 1665.3, 1694.4, 1730.3, 1768.5, 1805.2, 1848.6, 1892.8, 1936.9, 1987.8, 2040.1, 2093.9, 2150.3, 2205.9, 2266.0, 2327.2, 2388.7, 2456.6, 2522.4, 2590.4, 2663.2, 2731.2, 2803.7, 2880.4, 2955.9, 3034.0, 3108.5, 3186.3, 3265.3, 3340.8, 3421.0, 3500.1, 3578.0, 3661.1, 3741.4, 3822.2, 3908.2, 3993.2, 4079.8, 4165.0, 4248.4, 4337.9, 4425.3, 4511.2, 4603.8, 4692.7, 4781.3, 4877.2, 4968.7, 5060.6, 5161.0, 5260.5, 5360.7, 5460.5, 5554.8, 5655.4, 5755.4, 5849.6, 5950.6, 6050.3, 6146.1, 6248.9, 6350.2, 6448.3, 6553.4, 6660.6, 6765.0, 6872.7, 6973.1, 7079.0, 7185.9, 7286.4, 7391.8, 7496.5, 7597.1, 7702.5, 7806.1, 7908.6, 8016.5, 8127.8, 8236.0, 8343.1, 11367.9, 13060.9, 9371.0, 3537.6, 71.4, 3205.6, 9120.4, 12950.1, 11575.4, 6678.8, 251.1, 75.2, 453.9, 426.7, 108.1, 1.0, 1.0, 1.0, 174.3, 477.1, 475.0, 475.1, 475.5, 477.2, 480.5, 484.0, 488.6, 494.2, 500.4, 507.7, 515.5, 524.7, 534.2, 545.4, 557.9, 570.4, 584.4, 599.6, 616.7, 637.1, 658.5, 680.4, 666.0, 654.0, 644.8, 635.1, 628.4, 623.0, 618.9, 616.9, 616.3, 616.2, 617.1, 619.1, 621.7, 625.9, 630.4, 620.1, 594.0, 570.5, 548.6, 526.6, 506.7, 486.3, 476.7]
+_CASE35_DMIN = [4268.3, 4169.0, 4065.5, 3961.5, 3864.3, 3770.8, 3671.0, 3578.2, 3482.7, 3390.7, 3305.6, 3220.5, 3133.3, 3053.2, 2975.0, 2896.7, 2831.0, 2769.4, 2702.4, 2643.0, 2590.2, 2529.9, 2477.1, 2425.0, 2374.0, 2329.2, 2282.6, 2233.0, 2188.0, 2142.8, 2093.1, 2049.1, 2006.5, 1960.1, 1919.6, 1881.8, 1839.7, 1804.5, 1767.5, 1735.3, 1708.5, 1678.2, 1650.8, 1627.4, 1600.3, 1576.5, 1557.0, 1535.6, 1518.0, 1504.0, 1489.5, 1479.1, 1471.4, 1464.8, 1461.9, 1460.6, 1460.3, 1462.0, 1464.9, 1468.6, 1475.3, 1481.4, 1488.3, 1499.3, 1508.9, 1518.8, 1533.8, 1547.7, 1565.5, 1587.6, 1608.2, 1635.0, 1665.3, 1694.4, 1730.3, 1768.5, 1805.2, 1848.6, 1892.8, 1936.9, 1987.8, 2040.1, 2093.9, 2150.3, 2205.9, 2266.0, 2327.2, 2388.7, 2456.6, 2522.4, 2590.4, 2663.2, 2731.2, 2803.7, 2880.4, 2955.9, 3034.0, 3108.5, 3186.3, 3265.3, 3340.8, 3421.0, 3500.1, 3578.0, 3661.1, 3741.4, 3822.2, 3908.2, 3993.2, 4079.8, 4165.0, 4248.4, 4337.9, 4425.3, 4511.2, 4603.8, 4692.7, 4781.3, 4877.2, 4968.7, 5060.6, 5161.0, 5260.5, 5360.7, 5460.5, 5554.8, 5655.4, 5755.4, 5849.6, 5950.6, 6050.3, 6146.1, 6248.9, 6350.2, 6448.3, 6553.4, 6660.6, 6765.0, 6872.7, 6973.1, 7079.0, 7185.9, 7286.4, 7391.8, 7496.5, 7597.1, 7702.5, 7806.1, 7908.6, 8016.5, 8127.8, 8236.0, 8343.1, 11367.9, 13060.9, 9371.0, 3537.6, 71.4, 3205.6, 9120.4, 12950.1, 11575.4, 6678.8, 251.1, 75.2, 453.9, 426.7, 108.1, 1.0, 1.0, 1.0, 174.3, 477.1, 475.0, 475.1, 475.5, 477.2, 480.5, 484.0, 488.6, 494.2, 500.4, 507.7, 515.5, 524.7, 534.2, 545.4, 557.9, 570.4, 584.4, 599.6, 616.7, 637.1, 658.5, 680.4, 666.0, 654.0, 644.8, 635.1, 628.4, 623.0, 618.9, 616.9, 616.3, 616.2, 617.1, 619.1, 621.7, 625.9, 630.4, 620.1, 594.0, 570.5, 548.6, 526.6, 506.7, 486.3, 476.7, 451.8, 437.6, 425.8, 415.7, 407.1, 402.1, 404.6, 409.4, 415.7, 423.8, 432.0, 441.2]
 # 2026-10-13 起每日距離中位數（km）
 _CASE35_MED_T0 = "2026-10-13"
-_CASE35_MED = [467.6, 439.7, 413.2, 12.5, 1.4, 8.7, 356.5, 481.9, 478.4, 477.5, 478.5, 480.9, 484.3, 488.6, 493.7, 499.8, 506.6, 514.1, 522.5, 531.7, 542.2, 554.3, 566.0, 580.6, 593.9, 610.8, 629.5, 650.2, 674.1, 690.2, 675.9, 664.1, 652.0, 643.0, 635.3, 629.2, 624.9, 621.9, 620.7, 620.9, 622.4, 624.5, 628.0, 632.1, 637.1, 638.0, 610.4, 585.9, 562.3, 540.8, 519.4, 499.5, 483.9]
+_CASE35_MED = [467.6, 439.7, 413.2, 12.5, 1.4, 8.7, 356.5, 481.9, 478.4, 477.5, 478.5, 480.9, 484.3, 488.6, 493.7, 499.8, 506.6, 514.1, 522.5, 531.7, 542.2, 554.3, 566.0, 580.6, 593.9, 610.8, 629.5, 650.2, 674.1, 690.2, 675.9, 664.1, 652.0, 643.0, 635.3, 629.2, 624.9, 621.9, 620.7, 620.9, 622.4, 624.5, 628.0, 632.1, 637.1, 638.0, 610.4, 585.9, 562.3, 540.8, 519.4, 499.5, 483.9, 462.7, 448.0, 435.3, 424.4, 415.0, 407.9, 410.4, 415.9, 423.1, 431.1, 439.9, 449.6]
 # 2026-09-20 起每日平均高度中位數（半長軸減地球半徑，km；無 TLE 的日子為 None）；來源：Space-Track 公開 TLE
 _CASE35_ALT_T0 = "2026-09-20"
 _CASE35_ALT = {
-    "COSMOS 2612": [544.3, 544.3, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 575.2, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.6, 590.6, 590.6, 542.8, 542.8, 542.8, 540.5, 542.8, 542.9, 543.0, 545.3, 542.8, 542.8, 542.8, 542.8, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.5, 542.5, 542.2, 542.2, 542.2, 542.1, 542.1, 542.1, 542.1, 542.1, 542.1, 542.1, 542.0, 542.0, 542.0, 542.0, 542.0, 542.0, 541.8, 541.8, None, 541.7, 541.7, 541.7, 541.7],
-    "ICEYE-X36": [543.4, 543.4, 543.4, 543.4, 543.3, 543.3, 543.3, 543.3, 543.3, 543.2, 543.2, 543.2, 543.2, 543.2, 543.2, 543.2, 543.1, 543.1, 543.1, 543.1, 543.1, 543.0, 543.0, 543.0, 542.9, 542.9, 542.9, 542.9, 542.8, 542.8, 542.8, 542.8, 542.8, 542.7, 542.7, 542.7, 542.7, 542.7, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.5, 542.5, 542.5, 542.5, 542.4, 542.4, 542.4, 542.3, 542.3, 542.3, 542.2, 542.2, 542.2, 542.2, 542.1, 542.1, 542.1, 542.1, 542.0, 542.0, 542.0, 542.0, 542.0, 542.0, 541.9, 541.9, 541.9, 541.9, 541.9, 541.9, 541.8],
+    "COSMOS 2612": [544.3, 544.3, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 544.2, 575.2, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.7, 590.6, 590.6, 590.6, 542.8, 542.8, 542.8, 540.5, 542.8, 542.9, 543.0, 545.3, 542.8, 542.8, 542.8, 542.8, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.7, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.5, 542.5, 542.2, 542.2, 542.2, 542.1, 542.1, 542.1, 542.1, 542.1, 542.1, 542.1, 542.0, 542.0, 542.0, 542.0, 542.0, 542.0, 541.8, 541.8, None, 541.7, 541.7, 541.7, 541.7, 541.7, 541.7, 541.6, 541.6, 541.6, 541.6, 541.7, 541.6, 541.6, 541.6, 541.6, 541.6, 541.6],
+    "ICEYE-X36": [543.4, 543.4, 543.4, 543.4, 543.3, 543.3, 543.3, 543.3, 543.3, 543.2, 543.2, 543.2, 543.2, 543.2, 543.2, 543.2, 543.1, 543.1, 543.1, 543.1, 543.1, 543.0, 543.0, 543.0, 542.9, 542.9, 542.9, 542.9, 542.8, 542.8, 542.8, 542.8, 542.8, 542.7, 542.7, 542.7, 542.7, 542.7, 542.6, 542.6, 542.6, 542.6, 542.6, 542.6, 542.5, 542.5, 542.5, 542.5, 542.4, 542.4, 542.4, 542.3, 542.3, 542.3, 542.2, 542.2, 542.2, 542.2, 542.1, 542.1, 542.1, 542.1, 542.0, 542.0, 542.0, 542.0, 542.0, 542.0, 541.9, 541.9, 541.9, 541.9, 541.9, 541.9, 541.8, 541.8, 541.8, 541.7, 541.7, 541.7, 541.7, 541.6, 541.6, 541.6, 541.6, 541.6, 541.5, 541.5],
 }
 
 
@@ -15081,6 +15218,19 @@ def render_storymap_case35():
         "事例三十五：COSMOS 2612——ロシア軍事衛星が ICEYE-X36 レーダー衛星に接近、2回目の RPO は来るのか？",
         "Case 35: COSMOS 2612 — A Russian Military Satellite Shadows the ICEYE-X36 Radar Satellite. Is a Second RPO Coming?",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda07_case35_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda07_case35_zh-TW.srt"), "English": os.path.join(_vdir, "sda07_case35_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 07「COSMOS 2612 第二次 RPO 來了嗎？」（約 2 分 3 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 07「COSMOS 2612 2回目の RPO は来るか」（約2 分 3 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 07: \"COSMOS 2612: is a second RPO coming?\" (about 2 min 3 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+        ))
+    _sda_yt_link("xwkW2NT_3nk")
     st.subheader(T3(
         "2026 年 10 月中旬，俄羅斯國防部的 COSMOS 2612 在未經同意下貼近美國註冊的商用雷達衛星 ICEYE-X36，之後一直留在幾百公里外，還做了兩次修正機動。公開 TLE 能把這半年的布局還原到什麼程度？",
         "2026年10月中旬、ロシア国防省の COSMOS 2612 は同意なしに米国登録の商用レーダー衛星 ICEYE-X36 に接近し、その後も数百 km の距離にとどまり、2回の修正機動を行った。公開 TLE でこの半年の布石をどこまで再現できるか。",
@@ -15161,16 +15311,19 @@ def render_storymap_case35():
           ("合計約 5 m/s", "合計約5 m/s", "about 5 m/s in total")],
          [("11-11、11-27", "11-11、11-27", "11 and 27 Nov"),
           ("各降約 0.3、0.23 km，讓距離由變大轉為縮小（見④）", "それぞれ約0.3 km、0.23 km 下げ、距離の拡大を縮小に転じる（④参照）", "Drops of about 0.3 and 0.23 km that turn a widening gap into a closing one (see ④)"),
-          ("各約 0.1–0.2 m/s", "各約0.1〜0.2 m/s", "about 0.1–0.2 m/s each")]],
+          ("各約 0.1–0.2 m/s", "各約0.1〜0.2 m/s", "about 0.1–0.2 m/s each")],
+         [("12-10", "12-10", "10 Dec"),
+          ("升約 0.08 km，在約 400 km 處停止靠近（見⑤後續追蹤）", "約0.08 km 上げ、約400 km で接近を止めた（⑤のその後の追跡参照）", "A climb of about 0.08 km that stopped the approach at about 400 km (see the follow-up under ⑤)"),
+          ("約 0.04 m/s", "約0.04 m/s", "about 0.04 m/s")]],
     )
     _d = pd.date_range(_CASE35_ALT_T0, periods=len(_CASE35_ALT["COSMOS 2612"]), freq="D")
     _fig = go.Figure()
     for _name, _vals in _CASE35_ALT.items():
         _fig.add_trace(go.Scatter(x=_d, y=_vals, mode="lines", name=_name, line=dict(width=2), connectgaps=True))
     _fig.update_layout(height=340, margin=dict(l=10, r=10, t=40, b=10),
-                       title=T3("兩顆的平均高度（2026-09-20 至 12-04）：9-30 至 10-12 的抬升就是調相",
-                                "2機の平均高度（2026-09-20〜12-04）：9-30〜10-12 の上昇が位相調整",
-                                "Mean altitude of the two (20 Sep – 4 Dec 2026): the climb from 30 Sep to 12 Oct is the phasing"),
+                       title=T3("兩顆的平均高度（2026-09-20 至 12-16）：9-30 至 10-12 的抬升就是調相",
+                                "2機の平均高度（2026-09-20〜12-16）：9-30〜10-12 の上昇が位相調整",
+                                "Mean altitude of the two (20 Sep – 16 Dec 2026): the climb from 30 Sep to 12 Oct is the phasing"),
                        yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"), legend=dict(orientation="h", y=-0.2))
     st.plotly_chart(_fig, use_container_width=True)
     st.markdown(T3(
@@ -15210,19 +15363,19 @@ def render_storymap_case35():
     _d2 = pd.date_range(_CASE35_DMIN_T0, periods=len(_CASE35_DMIN), freq="D")
     _fig2 = go.Figure()
     _fig2.add_trace(go.Scatter(x=_d2, y=_CASE35_DMIN, mode="lines", name=T3("每日最近距離", "1日ごとの最接近距離", "Daily closest distance"), line=dict(width=2)))
-    for _x, _lab in [("2026-05-16", "05-16"), ("2026-09-30", "09-30"), ("2026-10-18", "10-18"), ("2026-11-11", "11-11"), ("2026-11-27", "11-27")]:
+    for _x, _lab in [("2026-05-16", "05-16"), ("2026-09-30", "09-30"), ("2026-10-18", "10-18"), ("2026-11-11", "11-11"), ("2026-11-27", "11-27"), ("2026-12-10", "12-10")]:
         _fig2.add_vline(x=pd.Timestamp(_x).timestamp() * 1000, line_dash="dot", line_color="gray", annotation_text=_lab, annotation_position="top")
     _fig2.update_yaxes(type="log", title_text=T3("距離（km，對數尺度）", "距離（km、対数）", "Distance (km, log scale)"))
     _fig2.update_layout(height=380, margin=dict(l=10, r=10, t=60, b=10), showlegend=False,
-                        title=T3("COSMOS 2612 與 ICEYE-X36 的每日最近距離（2026-05-01 至 12-04）；虛線為機動日，低於 1 km 以 1 km 表示",
-                                 "COSMOS 2612 と ICEYE-X36 の1日ごとの最接近距離（2026-05-01〜12-04）。点線は機動日、1 km 未満は 1 km で表示",
-                                 "Daily closest distance between COSMOS 2612 and ICEYE-X36 (1 May – 4 Dec 2026); dotted lines mark maneuver days, values below 1 km shown as 1 km"))
+                        title=T3("COSMOS 2612 與 ICEYE-X36 的每日最近距離（2026-05-01 至 12-16）；虛線為機動日，低於 1 km 以 1 km 表示",
+                                 "COSMOS 2612 と ICEYE-X36 の1日ごとの最接近距離（2026-05-01〜12-16）。点線は機動日、1 km 未満は 1 km で表示",
+                                 "Daily closest distance between COSMOS 2612 and ICEYE-X36 (1 May – 16 Dec 2026); dotted lines mark maneuver days, values below 1 km shown as 1 km"))
     st.plotly_chart(_fig2, use_container_width=True)
     _d3 = pd.date_range(_CASE35_MED_T0, periods=len(_CASE35_MED), freq="D")
     _fig3 = go.Figure()
     _fig3.add_trace(go.Scatter(x=_d3, y=_CASE35_MED, mode="lines+markers", name=T3("每日距離中位數", "1日ごとの距離の中央値", "Daily median distance"), line=dict(width=2)))
     _fig3.update_layout(height=320, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
-                        title=T3("10-13 至 12-04 的每日距離中位數（線性尺度）", "10-13〜12-04 の1日ごとの距離の中央値（線形）", "Daily median distance, 13 Oct – 4 Dec (linear scale)"),
+                        title=T3("10-13 至 12-16 的每日距離中位數（線性尺度）", "10-13〜12-16 の1日ごとの距離の中央値（線形）", "Daily median distance, 13 Oct – 16 Dec (linear scale)"),
                         yaxis_title=T3("距離（km）", "距離（km）", "Distance (km)"))
     st.plotly_chart(_fig3, use_container_width=True)
     st.markdown(T3(
@@ -15246,6 +15399,11 @@ def render_storymap_case35():
         "したがって現在の軌道のままなら、2回目の RPO の準備というより、数百 km 先での随伴の維持に近い。もう一度近距離に接近するなら、その前に TLE 上でより大きな降下（10-15 のような約2 km 級）と、それに続く制動が見えるはずで、これが最も直接的な早期警戒の兆候である。",
         "Extrapolating early-December orbits (this page's inference): COSMOS 2612 is now about 140 m lower than ICEYE-X36 and closing about 20 km a day, but differing drag shrinks the altitude gap by about 6 m a day. Without another maneuver, it would close to about 230–250 km around late December and then drift apart again — the same pattern as after 11 Nov.\n\n"
         "So on current orbits this looks more like sustained shadowing from a few hundred kilometers than preparation for a second RPO. Another close approach should be preceded in the TLEs by a larger drop (about 2 km, as on 15 Oct) followed by a braking burn — the most direct early-warning sign.",
+    ))
+    st.info(T3(
+        "**🆕 後續追蹤（公開 TLE 至 2026-12-16）：沒有第二次 RPO，而是在約 400 km 處煞車**\n- **靠近得比預期快，也停得比預期早**：11-27 之後兩星以每天約 10–20 km 靠近，12-10 每日最近距離約 402 km（中位數約 408 km）。\n- **12-10 一次小機動**：12-10 12:50 至 16:01 UTC 之間，COSMOS 2612 的平均高度由 541.59 km 升到 541.67 km（約 +0.08 km，約 0.04 m/s），變成比 ICEYE-X36 高約 0.03 km，靠近隨即轉為拉開；12-16 最近距離約 441 km（中位數約 450 km）。\n- **和上面的推算比**：若不機動，預估 12 月下旬靠近到約 230–250 km；實際上 COSMOS 2612 在約 400 km 就主動停下。\n\n**判讀**：11-11 降、11-27 降、12-10 升，三次都只有 0.1–0.3 km 等級，卻讓距離一直維持在約 400–690 km 之間——像是有意把伴飛距離控制在一個範圍內，而不是準備第二次近距離接近（本頁推論）。預警訊號不變：若要再做 RPO，TLE 上應先出現公里級的下降。",
+        "**🆕 その後の追跡（公開 TLE、2026-12-16 まで）：2回目の RPO はなく、約400 km で制動**\n- **予想より速く近づき、予想より早く止まった**：11-27 以降、両機は1日約10〜20 km ずつ接近し、12-10 の1日の最接近距離は約402 km（中央値約408 km）。\n- **12-10 の小さな機動**：12-10 12:50〜16:01 UTC の間に COSMOS 2612 の平均高度が 541.59 km から 541.67 km に上がり（約+0.08 km、約0.04 m/s）、ICEYE-X36 より約0.03 km 高くなって接近はすぐに離脱に転じた。12-16 の最接近距離は約441 km（中央値約450 km）。\n- **上の推算との比較**：機動しなければ12月下旬に約230〜250 km まで近づくと見込んだが、実際には COSMOS 2612 は約400 km で自ら止まった。\n\n**判読**：11-11 に下げ、11-27 に下げ、12-10 に上げた。いずれも0.1〜0.3 km 級だが、距離を約400〜690 km の範囲に保ち続けている——2回目の近接に備えるというより、随伴距離を一定の範囲に意図的に制御しているように見える（本ページの推論）。早期警戒の兆候は変わらない：再び RPO を行うなら、TLE 上で先に km 級の降下が現れるはずである。",
+        "**🆕 Follow-up (public TLEs to 2026-12-16): no second RPO — a brake at about 400 km**\n- **Closed faster, and stopped sooner, than projected**: after 27 Nov the pair closed by about 10–20 km a day, reaching a daily closest distance of about 402 km on 10 Dec (median about 408 km).\n- **A small maneuver on 10 Dec**: between 12:50 and 16:01 UTC on 10 Dec, COSMOS 2612's mean altitude went from 541.59 km to 541.67 km (about +0.08 km, roughly 0.04 m/s), leaving it about 0.03 km above ICEYE-X36, and the closing immediately turned to opening; on 16 Dec the closest distance was about 441 km (median about 450 km).\n- **Against the projection above**: without a maneuver we expected a close of about 230–250 km in late December; instead COSMOS 2612 stopped itself at about 400 km.\n\n**Reading**: down on 11 Nov, down on 27 Nov, up on 10 Dec — each only 0.1–0.3 km, yet together they keep the distance between about 400 and 690 km. It looks like deliberate control of the shadowing range rather than preparation for a second close approach (this page's inference). The warning sign is unchanged: another RPO should first show up as a kilometre-class drop in the TLEs.",
     ))
     st.info(T3(
         "**同批的其他衛星**：Military.com 引述 LeoLabs 與 COMSPOC（11 月中）指出，COSMOS 2611 與 2613 正朝另一顆 ICEYE 衛星 ICEYE-X37 漂移，但距離仍約一萬公里，LeoLabs 未看到刻意對準。",
@@ -15315,12 +15473,12 @@ _CASE36_SRC = {
 }
 # 2026-06-22 起 PRC TEST SPACECRAFT 4 與 OBJECT H 的每日最大距離（km；SGP4、每 30 分鐘取樣、各取當時最新 TLE；低於 1 km 以 1.0 表示）
 _CASE36_SEP_T0 = "2026-06-22"
-_CASE36_SEP = [12.9, 21.9, 31.8, 34.8, 35.2, 541.1, 921.3, 1268.4, 1569.9, 1681.3, 1344.9, 1624.0, 1248.5, 1088.3, 1025.2, 884.4, 63.1, 13.1, 8.3, 4.3, 1.0, 163.1, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 228.8, 296.3, 364.6, 434.0, 485.6, 1394.2, 1313.3, 4619.9, 6924.0, 8846.1, 3.5, 5.7, 11.1, 14.6, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+_CASE36_SEP = [12.9, 21.9, 31.8, 34.8, 35.2, 541.1, 921.3, 1268.4, 1569.9, 1681.3, 1344.9, 1624.0, 1248.5, 1088.3, 1025.2, 884.4, 63.1, 13.1, 8.3, 4.3, 1.0, 163.1, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 228.8, 296.3, 364.6, 434.0, 485.6, 1394.2, 1313.3, 4619.9, 6924.0, 8846.1, 3.5, 5.7, 11.1, 14.6, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
 # 每日平均高度中位數（半長軸減地球半徑，km；無 TLE 的日子為 None）；來源：Space-Track 公開 TLE
 _CASE36_ALT_T0 = "2026-02-07"
-_CASE36_ALT_A = [467.9, 467.8, 470.2, 470.1, 470.1, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, None, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.5, 592.5, 592.5, 592.5, 592.5, 592.5, 592.3, 592.3, 592.2, 592.2, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.6, 592.6, 592.6, 592.6, 592.6, 592.7, 592.7, 592.7, 592.6, 592.6, 592.6, 591.5, 591.5, 591.4, 591.4, 591.4, 591.4, 591.4, 591.4, 591.4, 591.4, 591.3, 591.2, 591.2, 591.2, 591.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.1, 592.1, 592.1, 592.1, 592.2, 591.6, 591.7, 591.3, 591.3, 591.3, 591.5, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, None, 591.8, 591.8, 591.8, 591.8]
+_CASE36_ALT_A = [467.9, 467.8, 470.2, 470.1, 470.1, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, None, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.5, 592.5, 592.5, 592.5, 592.5, 592.5, 592.3, 592.3, 592.2, 592.2, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.1, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.6, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.7, 592.6, 592.6, 592.6, 592.6, 592.6, 592.7, 592.7, 592.7, 592.6, 592.6, 592.6, 591.5, 591.5, 591.4, 591.4, 591.4, 591.4, 591.4, 591.4, 591.4, 591.4, 591.3, 591.2, 591.2, 591.2, 591.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.1, 592.1, 592.1, 592.1, 592.2, 591.6, 591.7, 591.3, 591.3, 591.3, 591.5, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.7, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, None, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.7]
 _CASE36_ALT_H_T0 = "2026-06-22"
-_CASE36_ALT_H = [592.6, None, 592.6, 592.6, 592.6, 589.0, 589.0, 589.0, 583.7, 592.2, 599.1, 592.3, 592.9, 592.1, 592.5, 593.2, 591.3, 591.3, 591.3, 591.3, 591.3, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.1, 592.1, 592.1, 592.1, 592.2, 591.6, 591.7, 591.3, 591.3, 591.3, 591.3, 591.2, 591.2, 591.2, 591.2, 588.1, 591.7, 573.8, 573.8, 573.8, 591.8, 591.8, None, 591.8, 591.8, 591.8, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, None, 591.8, 591.8, 591.8, 591.8]
+_CASE36_ALT_H = [592.6, None, 592.6, 592.6, 592.6, 589.0, 589.0, 589.0, 583.7, 592.2, 599.1, 592.3, 592.9, 592.1, 592.5, 593.2, 591.3, 591.3, 591.3, 591.3, 591.3, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.2, 592.1, 592.1, 592.1, 592.1, 592.2, 591.6, 591.7, 591.3, 591.3, 591.3, 591.3, 591.2, 591.2, 591.2, 591.2, 588.1, 591.7, 573.8, 573.8, 573.8, 591.8, 591.8, None, 591.8, 591.8, 591.8, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.9, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, None, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.8, 591.7, 591.7]
 
 
 def render_storymap_case36():
@@ -15334,6 +15492,19 @@ def render_storymap_case36():
         "事例三十六：PRC TEST SPACECRAFT 4——中国の再使用型試験宇宙機、単独飛行する子物体、軌道が公開されない OBJECT J",
         "Case 36: PRC TEST SPACECRAFT 4 — China's Reusable Experimental Spacecraft, a Free-Flying Sub-Object, and an OBJECT J With No Public Orbit",
     ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda08_case36_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda08_case36_zh-TW.srt"), "English": os.path.join(_vdir, "sda08_case36_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 08「PRC TEST SPACECRAFT 4：會離開又回來的子物體」（約 2 分 10 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與本頁相同，最新追蹤以 Space-Track 公開 TLE（至 2026-12-16）計算。",
+            "🎬 宇宙領域把握 SDA シリーズ 08「PRC TEST SPACECRAFT 4：離れては戻る子物体」（約2 分 10 秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は本ページと同じで、最新の追跡は Space-Track の公開 TLE（2026-12-16まで）による計算。",
+            "🎬 Space Domain Awareness series, episode 08: \"PRC TEST SPACECRAFT 4: the sub-object that leaves and returns\" (about 2 min 10 s, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts match this page, and the latest tracking is computed from public Space-Track TLEs (to 2026-12-16).",
+        ))
+    _sda_yt_link("gg8iZTEXx70")
     st.subheader(T3(
         "2026 年 2 月入軌的中國可重複使用試驗航天器，帶著一個會離開又回來的子物體，9 月還多了一個沒有公開軌道的物體。它和路透社報導的 10 月下旬太空武器測試有關嗎？公開 TLE 能回答到哪裡？",
         "2026年2月に軌道投入された中国の再使用型試験宇宙機は、離れては戻る子物体を伴い、9月には軌道が公開されない物体が加わった。ロイターが報じた10月下旬の宇宙兵器試験と関係があるのか。公開 TLE でどこまで答えられるか。",
@@ -15374,7 +15545,7 @@ def render_storymap_case36():
           ("至少 1 個，可能是小衛星或監測用飛行器", "少なくとも1個、小型衛星か監視用の機体の可能性", "At least one, possibly a small satellite or monitoring craft")],
          [("第三次", "3回目", "3rd"), ("2023-12-14", "2023-12-14", "14 Dec 2023"), ("約 266–268 天", "約266〜268日", "about 266–268"),
           ("至少 7 個", "少なくとも7個", "At least seven")],
-         [("第四次（本頁）", "4回目（本ページ）", "4th (this page)"), ("2026-02-07", "2026-02-07", "7 Feb 2026"), ("仍在軌", "軌道上で継続中", "Still in orbit"),
+         [("第四次（本頁）", "4回目（本ページ）", "4th (this page)"), ("2026-02-07", "2026-02-07", "7 Feb 2026"), ("仍在軌（至 12-16 已 312 天，四次中最久）", "軌道上で継続中（12-16 時点で312日、4回中最長）", "Still in orbit (312 days on 16 Dec, the longest of the four)"),
           ("官方未提；公開編目有 OBJECT H、OBJECT J（見③④）", "公式には言及なし。公開カタログに OBJECT H、OBJECT J（③④参照）", "None announced; the public catalog lists OBJECT H and OBJECT J (see ③ and ④)")]],
     )
     st.markdown(T3(
@@ -15397,9 +15568,9 @@ def render_storymap_case36():
     _fig.add_trace(go.Scatter(x=_dh, y=_CASE36_ALT_H, mode="lines", name="OBJECT H", line=dict(width=2), connectgaps=True))
     _fig.update_yaxes(range=[560, 605])
     _fig.update_layout(height=340, margin=dict(l=10, r=10, t=40, b=10),
-                       title=T3("平均高度（2026-02-07 至 12-03；縱軸自 560 km 起，2 月入軌時的約 470 km 未顯示）",
-                                "平均高度（2026-02-07〜12-03。縦軸は560 km から、2月投入時の約470 km は非表示）",
-                                "Mean altitude (7 Feb – 3 Dec 2026; axis starts at 560 km, so the ~470 km insertion in February is off-scale)"),
+                       title=T3("平均高度（2026-02-07 至 12-16；縱軸自 560 km 起，2 月入軌時的約 470 km 未顯示）",
+                                "平均高度（2026-02-07〜12-16。縦軸は560 km から、2月投入時の約470 km は非表示）",
+                                "Mean altitude (7 Feb – 16 Dec 2026; axis starts at 560 km, so the ~470 km insertion in February is off-scale)"),
                        yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"), legend=dict(orientation="h", y=-0.2))
     st.plotly_chart(_fig, use_container_width=True)
 
@@ -15415,7 +15586,7 @@ def render_storymap_case36():
           ("Space-Track 給兩者發布同一組根數（同一 epoch、同樣的平均運動與平近點角），表示近到地面追蹤無法分辨", "Space-Track は両者に同じ軌道要素（同じ元期、同じ平均運動と平均近点角）を公開。地上追跡で区別できないほど近いことを示す", "Space-Track publishes identical elements for both (same epoch, mean motion and mean anomaly), meaning they are too close for ground tracking to tell apart")],
          [("08-31 至 09-12", "08-31〜09-12", "31 Aug – 12 Sep"),
           ("再度離開：9 月 6 日降到約 574 km，與本體相距數千公里；9 月 9 日的根數卻突然回到本體旁約 4 km，物理上不可能一天內做到", "再び離れる。9月6日に約574 km へ下がり、本体から数千 km 離れた。ところが9月9日の要素は突然本体の約4 km 横に戻っており、1日で行うことは物理的に不可能", "Leaves again: drops to about 574 km on 6 Sep, thousands of km from the main vehicle; yet the 9 Sep elements suddenly put it about 4 km from the main vehicle, physically impossible in one day")],
-         [("09-13 至 12-03", "09-13〜12-03", "13 Sep – 3 Dec"),
+         [("09-13 至 12-16", "09-13〜12-16", "13 Sep – 16 Dec"),
           ("幾乎全程同一組根數；10 月下旬也一樣，看不到分離", "ほぼ全期間で同じ軌道要素。10月下旬も同様で、分離は見えない", "Identical elements almost throughout, including late October; no separation visible")]],
     )
     _d2 = pd.date_range(_CASE36_SEP_T0, periods=len(_CASE36_SEP), freq="D")
@@ -15424,14 +15595,19 @@ def render_storymap_case36():
     _fig2.add_vrect(x0="2026-10-20", x1="2026-11-01", fillcolor="orange", opacity=0.12, line_width=0)
     _fig2.update_yaxes(type="log", title_text=T3("距離（km，對數尺度）", "距離（km、対数）", "Distance (km, log scale)"))
     _fig2.update_layout(height=360, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
-                        title=T3("本體與 OBJECT H 的每日最大距離（2026-06-22 至 12-03；低於 1 km 以 1 km 表示；橘色為「10 月下旬」）",
-                                 "本体と OBJECT H の1日ごとの最大距離（2026-06-22〜12-03。1 km 未満は 1 km で表示。橙色は「10月下旬」）",
-                                 "Daily maximum distance between the main vehicle and OBJECT H (22 Jun – 3 Dec 2026; below 1 km shown as 1 km; orange marks \"late October\")"))
+                        title=T3("本體與 OBJECT H 的每日最大距離（2026-06-22 至 12-16；低於 1 km 以 1 km 表示；橘色為「10 月下旬」）",
+                                 "本体と OBJECT H の1日ごとの最大距離（2026-06-22〜12-16。1 km 未満は 1 km で表示。橙色は「10月下旬」）",
+                                 "Daily maximum distance between the main vehicle and OBJECT H (22 Jun – 16 Dec 2026; below 1 km shown as 1 km; orange marks \"late October\")"))
     st.plotly_chart(_fig2, use_container_width=True)
     st.caption(T3(
         "計算方式：Space-Track 公開 TLE，以 SGP4 每 30 分鐘取樣、各取當時最新的 TLE。9 月 6–9 日的數千公里距離與隨後的突然歸位，可能是編目把兩個不同物體的觀測混在 OBJECT H 名下（本頁推論，見④）。",
         "計算方法：Space-Track の公開 TLE を SGP4 で30分ごとに伝播し、各時点で最新の TLE を使用。9月6〜9日の数千 km の距離とその後の突然の復帰は、カタログが異なる2物体の観測を OBJECT H の名で混ぜた可能性がある（本ページの推論、④参照）。",
         "Method: public Space-Track TLEs propagated with SGP4 every 30 minutes, using the latest TLE at each time. The thousands-of-km distances on 6–9 Sep and the sudden return afterwards may mean the catalog mixed observations of two different objects under the OBJECT H label (this page's inference; see ④).",
+    ))
+    st.info(T3(
+        "**🆕 後續追蹤（公開 TLE 與 SATCAT，至 2026-12-16）**\n- **本體仍在軌**：至 12-16 已 312 天，超過第二次任務的 276 天，是四次中最久的一次；平均高度約 591.7 km，12 月沒有機動。\n- **OBJECT H 仍與本體同位**：12-03 至 12-16 每日最大距離都在 1 km 以內（TLE 無法分辨），沒有再次分離。\n- **OBJECT J 仍沒有公開軌道**：SATCAT 仍列為酬載，沒有任何根數，也沒有再入紀錄。\n\n**判讀**：10 月下旬至今，這組物體在公開資料上看不到分離，也看不到接近其他衛星；和路透社所說的測試仍連不起來（路透社 12-04 點名的是 Shiyan-33，見案例三十七）。下一個可驗證的訊號是返回：若本體降落，SATCAT 會出現再入日期。",
+        "**🆕 その後の追跡（公開 TLE と SATCAT、2026-12-16 まで）**\n- **本体はなお軌道上**：12-16 時点で312日となり、2回目の276日を超えて4回中最長。平均高度は約591.7 km で、12月に機動はない。\n- **OBJECT H は本体と同位置のまま**：12-03〜12-16 の1日の最大距離はすべて1 km 以内（TLE で区別できない）で、再び離れてはいない。\n- **OBJECT J はなお公開軌道なし**：SATCAT ではペイロードのままで、軌道要素も再突入記録もない。\n\n**判読**：10月下旬以降、この物体群には公開データ上で分離も他の衛星への接近も見えない。ロイターの言う試験とは依然として結びつかない（ロイターが12-04 に名指ししたのは Shiyan-33、事例三十七参照）。次に検証できる兆候は帰還である。本体が着陸すれば SATCAT に再突入日が記載される。",
+        "**🆕 Follow-up (public TLEs and SATCAT, to 2026-12-16)**\n- **The vehicle is still in orbit**: 312 days on 16 Dec, past the second mission's 276 days and the longest of the four; mean altitude about 591.7 km, no maneuvers in December.\n- **OBJECT H is still co-located**: the daily maximum distance stayed within 1 km from 3 to 16 Dec (below what TLEs can resolve); no new separation.\n- **OBJECT J still has no public orbit**: SATCAT still lists it as a payload, with no elements and no reentry record.\n\n**Reading**: since late October these objects show no separation and no approach to other satellites in public data, so they still cannot be tied to the test Reuters described (on 4 Dec Reuters named Shiyan-33; see Case 37). The next verifiable signal is the return: if the vehicle lands, SATCAT will show a reentry date.",
     ))
 
     # ── ④ OBJECT J ──────────────────────────────────────────────────────────
@@ -15526,7 +15702,7 @@ _CASE37_SRC = {
 }
 # Shiyan-33 每日平均高度中位數（半長軸減地球半徑，km；無 TLE 的日子為 None）與 10/1–11/15 每組 TLE 的平均高度；來源：Space-Track 公開 TLE
 _CASE37_ALT_T0 = "2026-03-28"
-_CASE37_ALT = [495.07, None, 495.75, 496.31, 496.26, 496.21, 496.15, 496.09, 496.05, 496.0, 495.98, 495.95, 495.91, 495.88, 495.85, 495.84, 495.82, 495.8, 495.79, 495.77, 495.75, 495.74, 495.7, 495.68, 495.65, 495.63, 495.61, 495.58, 495.54, 495.5, 495.47, 495.43, 495.4, 495.37, 495.33, 495.29, 495.26, 495.23, 495.19, 495.16, 495.14, 495.11, 495.09, 495.07, 495.05, 495.03, 495.01, 495.0, 494.98, 494.96, 494.94, 494.91, 494.9, 494.87, 494.85, 494.83, 494.81, 494.77, 494.75, 494.72, 494.68, 494.64, 494.6, 494.56, 494.51, 494.48, 494.44, 494.41, 494.38, 494.34, 494.31, 494.29, 494.25, 494.23, 494.21, 494.18, 494.15, 494.12, 494.09, 494.06, 494.04, 494.02, 494.0, 493.98, 493.96, None, 493.91, 493.89, 493.87, 493.83, 493.8, 493.76, 493.74, 493.71, 493.68, 493.65, 493.62, 493.58, 493.54, 493.52, 493.49, 493.46, 493.44, 493.43, 493.41, 493.39, 493.37, 493.35, 493.34, 493.32, 493.31, 493.29, 493.28, 493.26, 493.24, 493.21, 493.19, 493.16, 493.12, 493.09, 493.06, 493.03, 492.99, 492.96, 492.94, 492.9, 492.87, 492.85, 492.81, 492.79, 492.77, 492.75, 492.74, 492.72, 492.71, 492.68, 492.67, 492.66, 492.64, 492.63, 492.61, 492.59, 492.56, 492.53, 492.5, 492.47, 491.96, 491.94, 491.69, 491.67, 491.54, 491.41, 486.35, 484.07, 484.04, 484.01, 483.98, 483.79, 483.7, 483.58, 483.56, 483.62, 483.61, 487.24, 488.09, 488.08, 488.08, 488.06, 488.04, 488.02, 488.0, 487.97, 488.08, 488.09, 487.93, 487.91, 487.89, 487.91, 487.89, 487.87, 487.84, 487.82, 487.79, 487.77, 487.75, 487.97, 488.13, 488.11, 488.1, 488.08, 488.06, 488.03, 488.01, 487.99, 487.96, 487.93, 487.91, 487.85, 487.82, 487.79, 487.75, 487.72, 488.2, 488.17, 488.14, 488.12, 488.1, 488.07, 488.03, 488.0, 487.98, 488.05, 488.09, 488.1, 488.08, 488.06, 488.04, 488.06, 488.07, 488.05, 488.02, 488.0, 487.95, 487.92, 487.87, 487.82, 487.76, 487.72, 487.68, 487.64, 487.59, 487.55, 487.51, 487.47, 487.44, 487.39, 487.35, 487.31, 487.29, 487.26, 487.24, 487.22, 487.2, 487.18, 487.16, 487.14, 487.11, 487.09, 487.06, 487.04, 487.35]
+_CASE37_ALT = [495.07, None, 495.75, 496.31, 496.26, 496.21, 496.15, 496.09, 496.05, 496.0, 495.98, 495.95, 495.91, 495.88, 495.85, 495.84, 495.82, 495.8, 495.79, 495.77, 495.75, 495.74, 495.7, 495.68, 495.65, 495.63, 495.61, 495.58, 495.54, 495.5, 495.47, 495.43, 495.4, 495.37, 495.33, 495.29, 495.26, 495.23, 495.19, 495.16, 495.14, 495.11, 495.09, 495.07, 495.05, 495.03, 495.01, 495.0, 494.98, 494.96, 494.94, 494.91, 494.9, 494.87, 494.85, 494.83, 494.81, 494.77, 494.75, 494.72, 494.68, 494.64, 494.6, 494.56, 494.51, 494.48, 494.44, 494.41, 494.38, 494.34, 494.31, 494.29, 494.25, 494.23, 494.21, 494.18, 494.15, 494.12, 494.09, 494.06, 494.04, 494.02, 494.0, 493.98, 493.96, None, 493.91, 493.89, 493.87, 493.83, 493.8, 493.76, 493.74, 493.71, 493.68, 493.65, 493.62, 493.58, 493.54, 493.52, 493.49, 493.46, 493.44, 493.43, 493.41, 493.39, 493.37, 493.35, 493.34, 493.32, 493.31, 493.29, 493.28, 493.26, 493.24, 493.21, 493.19, 493.16, 493.12, 493.09, 493.06, 493.03, 492.99, 492.96, 492.94, 492.9, 492.87, 492.85, 492.81, 492.79, 492.77, 492.75, 492.74, 492.72, 492.71, 492.68, 492.67, 492.66, 492.64, 492.63, 492.61, 492.59, 492.56, 492.53, 492.5, 492.47, 491.96, 491.94, 491.69, 491.67, 491.54, 491.41, 486.35, 484.07, 484.04, 484.01, 483.98, 483.79, 483.7, 483.58, 483.56, 483.62, 483.61, 487.24, 488.09, 488.08, 488.08, 488.06, 488.04, 488.02, 488.0, 487.97, 488.08, 488.09, 487.93, 487.91, 487.89, 487.91, 487.89, 487.87, 487.84, 487.82, 487.79, 487.77, 487.75, 487.97, 488.13, 488.11, 488.1, 488.08, 488.06, 488.03, 488.01, 487.99, 487.96, 487.93, 487.91, 487.85, 487.82, 487.79, 487.75, 487.72, 488.2, 488.17, 488.14, 488.12, 488.1, 488.07, 488.03, 488.0, 487.98, 488.05, 488.09, 488.1, 488.08, 488.06, 488.04, 488.06, 488.07, 488.05, 488.02, 488.0, 487.95, 487.92, 487.87, 487.82, 487.76, 487.72, 487.68, 487.64, 487.59, 487.55, 487.51, 487.47, 487.44, 487.39, 487.35, 487.31, 487.29, 487.26, 487.24, 487.22, 487.2, 487.18, 487.16, 487.14, 487.11, 487.09, 487.06, 487.04, 487.35, 487.32, 487.29, 487.24, 487.2, 487.17, 487.13, 487.1, 487.07, 487.05, 487.03, 487.0, 486.98, 486.96]
 _CASE37_OCT_T = ['2026-10-01T03:49', '2026-10-01T14:50', '2026-10-01T17:59', '2026-10-01T22:42', '2026-10-02T06:35', '2026-10-02T12:52', '2026-10-02T20:44', '2026-10-02T22:19', '2026-10-03T06:11', '2026-10-03T14:03', '2026-10-03T18:47', '2026-10-03T23:30', '2026-10-04T07:22', '2026-10-04T13:40', '2026-10-04T21:32', '2026-10-04T23:06', '2026-10-05T06:58', '2026-10-05T14:51', '2026-10-05T17:59', '2026-10-05T22:43', '2026-10-06T06:35', '2026-10-06T14:27', '2026-10-06T17:36', '2026-10-06T22:19', '2026-10-07T06:11', '2026-10-07T15:38', '2026-10-07T18:47', '2026-10-07T21:56', '2026-10-08T07:22', '2026-10-08T15:14', '2026-10-08T23:06', '2026-10-09T06:59', '2026-10-09T16:25', '2026-10-09T22:43', '2026-10-10T06:35', '2026-10-10T14:27', '2026-10-10T17:36', '2026-10-10T22:19', '2026-10-11T06:11', '2026-10-11T14:04', '2026-10-11T17:12', '2026-10-11T23:30', '2026-10-12T07:22', '2026-10-12T19:58', '2026-10-12T23:07', '2026-10-13T06:59', '2026-10-13T14:51', '2026-10-13T18:00', '2026-10-13T22:43', '2026-10-14T06:35', '2026-10-14T14:27', '2026-10-15T06:11', '2026-10-15T15:38', '2026-10-15T17:12', '2026-10-15T23:30', '2026-10-16T01:04', '2026-10-16T13:40', '2026-10-16T18:23', '2026-10-16T23:07', '2026-10-17T06:59', '2026-10-17T18:00', '2026-10-17T22:43', '2026-10-18T06:35', '2026-10-18T14:27', '2026-10-18T17:36', '2026-10-18T22:20', '2026-10-19T06:12', '2026-10-19T23:30', '2026-10-20T07:23', '2026-10-20T23:07', '2026-10-21T06:59', '2026-10-21T14:51', '2026-10-21T22:43', '2026-10-22T06:36', '2026-10-22T14:28', '2026-10-22T22:20', '2026-10-23T06:12', '2026-10-23T21:56', '2026-10-24T07:23', '2026-10-25T14:51', '2026-10-25T22:44', '2026-10-26T06:36', '2026-10-26T17:37', '2026-10-26T22:20', '2026-10-27T06:12', '2026-10-27T17:13', '2026-10-27T23:31', '2026-10-28T13:41', '2026-10-28T23:07', '2026-10-29T07:00', '2026-10-29T22:44', '2026-10-30T06:36', '2026-10-30T12:54', '2026-10-30T22:20', '2026-10-31T04:38', '2026-10-31T21:57', '2026-11-01T05:49', '2026-11-01T18:24', '2026-11-01T23:08', '2026-11-02T14:52', '2026-11-02T22:44', '2026-11-03T22:21', '2026-11-04T06:13', '2026-11-04T21:57', '2026-11-05T23:08', '2026-11-06T14:52', '2026-11-06T22:44', '2026-11-07T06:37', '2026-11-07T22:21', '2026-11-08T07:47', '2026-11-08T21:57', '2026-11-09T05:49', '2026-11-09T15:16', '2026-11-09T16:50', '2026-11-09T23:08', '2026-11-10T07:00', '2026-11-10T14:52', '2026-11-10T22:44', '2026-11-11T06:37', '2026-11-11T14:29', '2026-11-11T22:21', '2026-11-12T06:13', '2026-11-12T21:57', '2026-11-13T07:24', '2026-11-13T15:16', '2026-11-13T16:50', '2026-11-13T23:08', '2026-11-14T07:00', '2026-11-14T18:01', '2026-11-14T22:44', '2026-11-15T06:36', '2026-11-15T17:37', '2026-11-15T22:20']
 _CASE37_OCT_A = [488.123, 488.115, 488.113, 488.109, 488.105, 488.102, 488.095, 488.094, 488.09, 488.082, 488.079, 488.076, 488.071, 488.062, 488.05, 488.048, 488.039, 488.036, 488.032, 488.027, 488.018, 488.012, 488.009, 488.004, 487.997, 487.989, 487.986, 487.982, 487.974, 487.962, 487.953, 487.948, 487.933, 487.927, 487.916, 487.91, 487.906, 487.885, 487.878, 487.857, 487.852, 487.85, 487.84, 487.822, 487.818, 487.807, 487.795, 487.791, 487.785, 487.777, 487.72, 487.7, 487.724, 487.724, 487.713, 487.712, 488.204, 488.201, 488.192, 488.179, 488.166, 488.158, 488.149, 488.138, 488.133, 488.129, 488.121, 488.113, 488.105, 488.086, 488.073, 488.067, 488.056, 488.04, 488.033, 488.02, 488.01, 487.991, 487.98, 487.992, 488.105, 488.102, 488.089, 488.085, 488.079, 488.1, 488.095, 488.083, 488.076, 488.068, 488.054, 488.047, 488.04, 488.032, 488.025, 488.104, 488.088, 488.075, 488.07, 488.052, 488.045, 488.019, 488.009, 487.988, 487.955, 487.925, 487.912, 487.891, 487.856, 487.829, 487.806, 487.787, 487.767, 487.763, 487.753, 487.736, 487.72, 487.706, 487.692, 487.678, 487.665, 487.651, 487.626, 487.607, 487.594, 487.591, 487.583, 487.567, 487.546, 487.539, 487.524, 487.507, 487.501]
 
@@ -15542,6 +15718,7 @@ def render_storymap_case37():
         "事例三十七：Shiyan-33（試験33号）——ロイターが名指しした宇宙配備迎撃試験の衛星、公開 TLE で何が見えるか",
         "Case 37: Shiyan-33 — The Satellite Reuters Names in a Space-Based Intercept Test, and What Public TLEs Can See",
     ))
+    _sda_case_video(9, 37, "TI3EOoH2img", "SHIYAN-33：衛星軌道高度變了，能證明攔截嗎？", 116.75)
     st.subheader(T3(
         "路透社 12 月 4 日報導：中國 10 月從軌道衛星 Shiyan-33 發射投射物，試圖在飛行途中攔截一枚自地面發射的飛彈。公開軌道資料能佐證到哪裡？",
         "ロイターは12月4日、中国が10月に軌道上の衛星 Shiyan-33 から投射物を発射し、地上から発射されたミサイルを飛行途中で迎撃しようとしたと報じた。公開軌道データでどこまで裏付けられるか。",
@@ -15639,9 +15816,9 @@ def render_storymap_case37():
     _fig.add_trace(go.Scatter(x=_d, y=_CASE37_ALT, mode="lines", name="SHIYAN-33", line=dict(width=2), connectgaps=True))
     _fig.add_vrect(x0="2026-10-01", x1="2026-11-01", fillcolor="orange", opacity=0.12, line_width=0)
     _fig.update_layout(height=340, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
-                       title=T3("Shiyan-33 每日平均高度（2026-03-28 至 12-03；橘色為 10 月）",
-                                "Shiyan-33 の1日ごとの平均高度（2026-03-28〜12-03。橙色は10月）",
-                                "Shiyan-33 daily mean altitude (28 Mar – 3 Dec 2026; orange marks October)"),
+                       title=T3("Shiyan-33 每日平均高度（2026-03-28 至 12-16；橘色為 10 月）",
+                                "Shiyan-33 の1日ごとの平均高度（2026-03-28〜12-16。橙色は10月）",
+                                "Shiyan-33 daily mean altitude (28 Mar – 16 Dec 2026; orange marks October)"),
                        yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"))
     st.plotly_chart(_fig, use_container_width=True)
 
@@ -15677,6 +15854,11 @@ def render_storymap_case37():
         "計算方式：平均高度＝由平均運動換算的半長軸減地球赤道半徑；Δv 以近圓軌道 Δv ≈ v·Δa／(2a) 粗估。TLE 只標出機動落在哪兩組根數之間，實際點火時間可能在區間內任何時刻。",
         "計算方法：平均高度＝平均運動から換算した軌道長半径から地球の赤道半径を引いた値。Δv はほぼ円軌道として Δv ≈ v·Δa／(2a) で概算。TLE は機動がどの2つの要素の間にあるかを示すだけで、実際の噴射時刻はその区間内のどこでもありうる。",
         "Method: mean altitude = semi-major axis from mean motion minus Earth's equatorial radius; Δv is estimated for a near-circular orbit as Δv ≈ v·Δa/(2a). TLEs only show which two element sets a maneuver falls between; the actual burn could be anywhere in that interval.",
+    ))
+    st.info(T3(
+        "**🆕 後續追蹤（公開 TLE 與報導，至 2026-12-16）**\n- **軌道**：12-03 抬升約 0.34 km 之後，到 12-16 沒有新的機動，平均高度每天約衰減 0.025 km，12-16 約 487.0 km。依過去每 2–3 週一次的節奏，下一次維持抬升可能落在 12 月下旬（本頁推論）。同一次發射仍只有編目這 1 個物體。\n- **報導**：[The Aviationist](https://theaviationist.com/2026/12/06/chinas-shiyan-33-reportedly-fired-an-interceptor-at-a-missile/)（12-06）整理指出，攔截是否成功仍不清楚，10-31 太原的發射與 Shiyan-33 之間沒有直接證據，唯一的旁證是兩者路徑重疊。[Boston Globe 轉載 New York Times](https://www.bostonglobe.com/2026/12/08/world/new-images-attack-satellite-highlight-chinas-rapid-space-advances/)（12-08）刊出 Vantor 新影像，描述它呈三角形、有可轉向推進器，並寫美方官員已證實中國在 10 月以它攔截一枚地面發射的彈道飛彈；兩者對「是否證實」的說法不一致。\n\n**判讀**：12 月的公開軌道資料仍只看到例行的維持抬升，沒有新的異常動作；報導端多了影像與美方說法，但都不是可公開核對的軌道證據。",
+        "**🆕 その後の追跡（公開 TLE と報道、2026-12-16 まで）**\n- **軌道**：12-03 の約0.34 km の上昇以降、12-16 まで新たな機動はなく、平均高度は1日約0.025 km ずつ減衰し、12-16 は約487.0 km。これまでの2〜3週間ごとのペースなら、次の維持上昇は12月下旬になりうる（本ページの推論）。同じ打ち上げでカタログ化された物体は依然この1個のみ。\n- **報道**：[The Aviationist](https://theaviationist.com/2026/12/06/chinas-shiyan-33-reportedly-fired-an-interceptor-at-a-missile/)（12-06）は、迎撃の成否はなお不明で、10-31 の太原からの発射と Shiyan-33 を結ぶ直接の証拠はなく、唯一の状況証拠は経路の重なりだと整理した。[Boston Globe 転載の New York Times](https://www.bostonglobe.com/2026/12/08/world/new-images-attack-satellite-highlight-chinas-rapid-space-advances/)（12-08）は Vantor の新画像を掲載し、三角形で可動式スラスターを持つと描写し、米当局者が中国は10月にこれで地上発射の弾道ミサイルを迎撃したと確認したと書いている。「確認済みか」について両者の記述は一致しない。\n\n**判読**：12月の公開軌道データには定例の維持上昇しか見えず、新たな異常はない。報道側には画像と米側の発言が加わったが、いずれも公開で照合できる軌道の証拠ではない。",
+        "**🆕 Follow-up (public TLEs and reporting, to 2026-12-16)**\n- **Orbit**: after the ~0.34 km climb on 3 Dec there was no new maneuver through 16 Dec; mean altitude decays about 0.025 km a day and was about 487.0 km on 16 Dec. At its usual pace of one climb every two to three weeks, the next station-keeping climb could come in late December (this page's inference). The launch still has only this one catalogued object.\n- **Reporting**: [The Aviationist](https://theaviationist.com/2026/12/06/chinas-shiyan-33-reportedly-fired-an-interceptor-at-a-missile/) (6 Dec) notes that whether the intercept succeeded is still unknown, that there is no direct evidence linking the 31 Oct Taiyuan launch to Shiyan-33, and that the only circumstantial link is their overlapping paths. [The Boston Globe, reprinting The New York Times](https://www.bostonglobe.com/2026/12/08/world/new-images-attack-satellite-highlight-chinas-rapid-space-advances/) (8 Dec), runs new Vantor images, describes the satellite as triangular with steerable thrusters, and says US officials confirmed China used it to intercept a ground-launched ballistic missile in October; the two accounts differ on whether this is confirmed.\n\n**Reading**: December's public orbit data still show only routine station-keeping climbs and nothing unusual; the reporting adds images and US statements, but none of it is orbit evidence that can be checked publicly.",
     ))
 
     # ── ⑤ 10/31 太原 ─────────────────────────────────────────────────────────
@@ -15753,6 +15935,1431 @@ def render_storymap_case37():
     ))
 
 
+# --- render_storymap_case38 ---
+_CASE38_SRC = {
+    "eyesat_si": "https://www.spaceinsighter.com/eyesat_1218_384",
+    "eyesat_gv": "https://www.geovis.com.cn/products/detail/42",
+    "launch21": "https://m.21jingji.com/article/20261107/herald/2ea01568625dd738cdfdb23bca89b389.html",
+    "ifeng": "https://news.ifeng.com/c/8xundZ9ctIk",
+    "sina": "https://finance.sina.com.cn/tech/roll/2025-11-28/doc-infyxmrf9340053.shtml",
+    "cas": "https://www.cas.cn/cm/202512/t20251204_5091489.shtml",
+    "annual": "https://stock.stockstar.com/notice/SN2026032000041855.shtml",
+    "eastmoney": "https://finance.eastmoney.com/a/202609103870847768.html",
+    "nk": "https://novosti-kosmonavtiki.ru/articles/213617/",
+    "jsr": "https://planet4589.org/space/jsr/late.html",
+    "cis": "https://www.china-in-space.com/p/ceres-2-returns-to-launch-customer",
+    "pocket_if": "https://feng.ifeng.com/c/8yaJxUFLcl6",
+    "pocket_em": "https://caifuhao.eastmoney.com/news/20261202165005499515720",
+}
+# 101294（暫定為星眼 01 星）與 ERMINAZ-2U、Reason-1 的最近距離；本專案以 Space-Track 公開 TLE 與 SGP4 推算（10 秒步長）
+_CASE38_CA = [
+    ("ERMINAZ-2U（101098）", "2026-11-19 06:33", 38),
+    ("ERMINAZ-2U（101098）", "2026-12-01 15:13", 52),
+    ("Reason-1（100903）", "2026-11-18 20:13", 42),
+    ("Reason-1（100903）", "2026-12-01 16:01", 46),
+]
+# 2026-250A–D 每組 TLE 的平均高度（半長軸減地球赤道半徑，km）；來源：Space-Track 公開 TLE（GP 歷史，至 2026-12-06）
+_CASE38_SER = {
+    "OBJECT A": (['2026-11-07T07:03', '2026-11-08T22:49', '2026-11-09T06:47', '2026-11-09T14:44', '2026-11-09T17:56', '2026-11-10T22:36', '2026-11-11T06:34', '2026-11-11T12:56', '2026-11-11T17:43', '2026-11-12T06:28', '2026-11-12T23:59', '2026-11-13T06:21', '2026-11-13T14:19', '2026-11-14T14:13', '2026-11-15T06:08', '2026-11-15T22:04', '2026-11-16T06:02', '2026-11-16T10:49', '2026-11-17T23:27', '2026-11-18T12:11', '2026-11-18T23:20', '2026-11-19T23:14', '2026-11-20T07:12', '2026-11-20T10:23', '2026-11-20T23:07', '2026-11-21T00:43', '2026-11-21T11:52', '2026-11-21T23:01', '2026-11-22T22:55', '2026-11-23T19:40', '2026-11-24T00:27', '2026-11-27T18:02', '2026-11-30T00:26', '2026-11-30T06:50', '2026-11-30T18:02', '2026-12-01T06:50', '2026-12-01T18:02', '2026-12-02T06:50', '2026-12-02T22:50', '2026-12-03T02:02', '2026-12-03T11:38', '2026-12-03T22:50', '2026-12-04T00:26', '2026-12-04T22:50', '2026-12-05T00:26', '2026-12-05T13:14', '2026-12-05T22:50', '2026-12-06T13:14', '2026-12-06T22:50'], [538.6, 539.04, 539.04, 539.03, 543.4, 543.38, 543.38, 543.38, 543.38, 543.37, 543.37, 543.36, 543.36, 543.35, 543.34, 543.34, 543.34, 543.34, 543.31, 543.3, 543.3, 543.29, 543.28, 543.28, 543.37, 543.37, 543.37, 543.37, 543.36, 555.84, 555.84, 563.95, 563.94, 563.94, 563.94, 563.93, 563.93, 563.93, 563.92, 563.92, 563.92, 563.92, 563.92, 563.91, 563.91, 563.9, 563.9, 563.89, 563.89]),
+    "OBJECT B": (['2026-11-07T07:03', '2026-11-08T21:14', '2026-11-09T06:47', '2026-11-09T11:33', '2026-11-09T22:41', '2026-11-11T00:09', '2026-11-11T06:31', '2026-11-11T14:28', '2026-11-11T22:25', '2026-11-12T06:23', '2026-11-12T19:07', '2026-11-13T07:50', '2026-11-13T14:12', '2026-11-14T06:07', '2026-11-14T14:04', '2026-11-15T01:12', '2026-11-15T21:54', '2026-11-16T02:40', '2026-11-16T10:37', '2026-11-16T23:21', '2026-11-17T12:05', '2026-11-17T23:13', '2026-11-18T11:57', '2026-11-18T23:05', '2026-11-19T11:49', '2026-11-19T22:57', '2026-11-20T06:54', '2026-11-20T11:41', '2026-11-20T22:49', '2026-11-21T06:46', '2026-11-21T11:33', '2026-11-21T22:41', '2026-11-22T00:16', '2026-11-22T11:25', '2026-11-23T00:08', '2026-11-23T22:25', '2026-11-24T09:33', '2026-11-26T06:06', '2026-11-26T10:53', '2026-11-26T23:36', '2026-11-27T10:45', '2026-11-27T23:28', '2026-11-28T07:26', '2026-11-28T18:34', '2026-11-29T10:29', '2026-11-30T07:10', '2026-11-30T11:56', '2026-12-01T07:02', '2026-12-01T22:56', '2026-12-02T06:54', '2026-12-02T22:48', '2026-12-03T11:32', '2026-12-03T22:40', '2026-12-04T00:16', '2026-12-04T22:32', '2026-12-05T14:27', '2026-12-05T22:24', '2026-12-06T11:08'], [538.48, 538.42, 538.41, 538.41, 538.41, 538.39, 538.38, 538.38, 538.37, 538.37, 538.36, 538.35, 538.34, 538.33, 538.33, 538.32, 538.3, 538.3, 538.3, 538.29, 538.27, 538.27, 538.25, 538.24, 538.23, 538.22, 538.22, 538.22, 538.21, 538.2, 538.2, 538.2, 538.2, 538.19, 538.19, 538.18, 538.18, 538.17, 538.16, 538.16, 538.15, 538.15, 538.14, 538.14, 538.13, 538.12, 538.12, 538.11, 538.1, 538.1, 538.09, 538.08, 538.07, 538.07, 538.05, 538.08, 538.07, 538.07]),
+    "OBJECT C": (['2026-11-07T07:02', '2026-11-08T18:02', '2026-11-09T06:46', '2026-11-09T08:21', '2026-11-09T19:30', '2026-11-10T22:32', '2026-11-11T06:30', '2026-11-11T14:27', '2026-11-12T00:00', '2026-11-12T06:21', '2026-11-12T22:16', '2026-11-13T01:27', '2026-11-13T14:10', '2026-11-13T23:43', '2026-11-14T06:05', '2026-11-14T23:35', '2026-11-15T01:10', '2026-11-15T23:27', '2026-11-16T13:46', '2026-11-16T23:18', '2026-11-17T07:16', '2026-11-17T23:10', '2026-11-18T11:54', '2026-11-18T23:02', '2026-11-19T11:45', '2026-11-19T22:53', '2026-11-20T06:51', '2026-11-20T11:37', '2026-11-20T21:10', '2026-11-21T06:42', '2026-11-21T14:40', '2026-11-21T22:37', '2026-11-22T06:34', '2026-11-22T11:20', '2026-11-23T00:04', '2026-11-23T22:20', '2026-11-24T23:47', '2026-11-25T01:23', '2026-11-25T14:06', '2026-11-25T23:39', '2026-11-26T13:58', '2026-11-27T05:53', '2026-11-27T20:12', '2026-11-28T05:44', '2026-11-28T23:14', '2026-11-29T23:06', '2026-11-30T07:03', '2026-11-30T11:49', '2026-11-30T22:58', '2026-12-01T06:55', '2026-12-01T22:49', '2026-12-02T06:46', '2026-12-02T19:30', '2026-12-03T11:24', '2026-12-04T00:08', '2026-12-05T00:00', '2026-12-05T14:19', '2026-12-05T23:51', '2026-12-06T12:35', '2026-12-06T14:10'], [538.43, 537.58, 537.56, 537.56, 537.55, 537.52, 537.52, 537.51, 537.5, 537.5, 537.48, 537.48, 537.47, 537.46, 537.46, 537.44, 537.44, 537.41, 537.4, 537.39, 537.38, 537.37, 537.35, 537.34, 537.32, 537.31, 537.3, 537.3, 537.29, 537.29, 537.28, 537.28, 537.27, 537.27, 537.27, 537.26, 537.25, 537.25, 537.24, 537.24, 537.23, 537.23, 537.22, 537.22, 537.2, 537.18, 537.18, 537.18, 537.17, 537.16, 537.15, 537.14, 537.14, 537.12, 537.12, 537.09, 537.08, 537.07, 537.06, 537.06]),
+    "OBJECT D": (['2026-11-07T22:57', '2026-11-08T06:54', '2026-11-08T10:05', '2026-11-09T22:40', '2026-11-10T06:37', '2026-11-10T22:32', '2026-11-11T06:29', '2026-11-11T22:24', '2026-11-12T06:21', '2026-11-12T22:15', '2026-11-13T07:48', '2026-11-13T10:59', '2026-11-14T06:04', '2026-11-14T10:51', '2026-11-15T21:50', '2026-11-15T23:26', '2026-11-16T10:34', '2026-11-16T23:17', '2026-11-17T07:15', '2026-11-17T12:01', '2026-11-17T23:09', '2026-11-18T11:53', '2026-11-18T23:01', '2026-11-19T11:44', '2026-11-19T22:52', '2026-11-20T02:03', '2026-11-20T13:11', '2026-11-20T22:44', '2026-11-21T06:41', '2026-11-21T11:28', '2026-11-21T22:36', '2026-11-22T06:33', '2026-11-22T11:19', '2026-11-22T22:27', '2026-11-23T14:22', '2026-11-24T23:46', '2026-11-25T06:08', '2026-11-25T23:38', '2026-11-26T10:46', '2026-11-26T23:29', '2026-11-27T05:51', '2026-11-27T10:37', '2026-11-27T23:21', '2026-11-28T10:29', '2026-11-29T18:18', '2026-11-30T11:48', '2026-11-30T22:56', '2026-12-01T06:53', '2026-12-01T22:47', '2026-12-02T06:45', '2026-12-02T19:28', '2026-12-03T11:23', '2026-12-04T00:06', '2026-12-04T06:28', '2026-12-05T14:17', '2026-12-05T23:49', '2026-12-06T12:33', '2026-12-06T23:41'], [537.3, 537.29, 537.29, 537.26, 537.26, 537.25, 537.24, 537.23, 537.23, 537.22, 537.21, 537.21, 537.2, 537.2, 537.17, 537.17, 537.16, 537.16, 537.15, 537.15, 537.14, 537.13, 537.12, 537.11, 537.1, 537.1, 537.09, 537.09, 537.09, 537.08, 537.08, 537.08, 537.07, 537.07, 537.07, 537.06, 537.06, 537.05, 537.05, 537.05, 537.04, 537.04, 537.04, 537.03, 537.02, 537.01, 537.01, 537.0, 537.0, 536.99, 536.98, 536.97, 536.97, 536.96, 536.94, 536.94, 536.93, 536.93]),
+}
+
+
+def render_storymap_case38():
+    if st.button(t("storymap_back"), key="back_from_case38"):
+        st.session_state["storymap_case"] = None
+        st.rerun()
+    S = _CASE38_SRC
+
+    st.title(T3(
+        "案例三十八：星眼太空感知星座——中國商業太空態勢感知的首發星，公開 TLE 看得到什麼",
+        "事例三十八：星眼宇宙感知コンステレーション——中国の商業宇宙状況把握の初号機、公開 TLE で何が見えるか",
+        "Case 38: The EyeSat Space-Sensing Constellation — China's First Commercial SSA Satellite, and What Public TLEs Can See",
+    ))
+    _sda_case_video(10, 38, "-cACMryTBME", "星眼 01 星：5 公分的衛星，拍到了嗎？", 116.79)
+    st.subheader(T3(
+        "星圖測控計畫在 2030 年前後部署 156 顆衛星，從太空監視低軌目標、識別衛星機動，並以訂閱方式出售碰撞預警。首發的星眼 01 星已在 11 月 7 日入軌。",
+        "星図測控は2030年ごろまでに156機の衛星を配備し、宇宙から低軌道の物体を監視して衛星の機動を識別し、衝突警報をサブスクリプションで販売する計画である。初号機の星眼01星は11月7日に軌道に入った。",
+        "Geovis Insighter plans to field 156 satellites by around 2030 to watch low-orbit objects from space, identify satellite maneuvers and sell collision warnings by subscription. The first one, EyeSat-01, reached orbit on 7 November.",
+    ))
+    st.warning(T3(
+        "**先講結論**：星眼要做的事——空間目標編目、短弧快速定軌、衛星「異動」（機動）識別——正是本專案以公開 TLE 在做的事，只是它用自己的衛星觀測，不依賴美國的公開編目。官方指標是「每 30 分鐘更新一次、變軌後 90 分鐘內重新定軌」，但這是 156 顆全部組網後的**規劃目標**，不是首發星現在的能力。公開資料方面：Space-Track 仍只把這次發射編為 OBJECT A–D；俄羅斯《航天新聞》把**星眼 01 星暫定對應到 NORAD 101294（2026-250D）**，原文註明「有待確認」，與 TLE 行為相符。12 月初業者稱星眼 01 星拍到德國 5 公分級「口袋衛星」ERMINAZ-2U；**本專案以公開 TLE 推算，兩者 11/19 與 12/1 曾接近到約 38–52 km**，這個距離下目標應只是一個光點，屬於偵測而非成像（推論）。公開 TLE 中位數約 10–11 小時才更新一次。價格與具名客戶都沒有公開。",
+        "**結論から**：星眼が行おうとしていること——宇宙物体のカタログ化、短弧からの迅速な軌道決定、衛星の「異動」（機動）の識別——は、本プロジェクトが公開 TLE で行っていることそのものである。違いは、自前の衛星で観測し、米国の公開カタログに頼らない点にある。公式の指標は「30分ごとに更新、軌道変更後90分以内に軌道を再決定」だが、これは156機すべての配備後の**計画目標**であり、初号機の現在の能力ではない。公開データでは、Space-Track はこの打ち上げをなお OBJECT A〜D としか登録していない。ロシアの『宇宙ニュース』は**星眼01星を NORAD 101294（2026-250D）に暫定的に対応づけ**ており、原文は「要確認」と注記しているが、TLE の挙動とは整合する。12月初め、事業者は星眼01星がドイツの5 cm 級「ポケット衛星」ERMINAZ-2U を捉えたと発表した。**本プロジェクトが公開 TLE で推算すると、両者は11/19 と12/1 に約38〜52 km まで接近しており**、この距離では目標は光点にしかならず、撮像ではなく検出にあたる（推論）。公開 TLE の更新は中央値で約10〜11時間に1回である。価格も名指しの顧客も公開されていない。",
+        "**Bottom line first**: what EyeSat sets out to do — cataloguing space objects, fast orbit determination from short arcs, and identifying satellite \"anomalous movements\" (maneuvers) — is exactly what this project does with public TLEs, except that EyeSat observes with its own satellites and does not rely on the US public catalog. The official figures, \"updates every 30 minutes, a new orbit within 90 minutes of a maneuver\", are **planned targets** for the full 156-satellite constellation, not what the first satellite can do now. In public data, Space-Track still lists the launch only as OBJECT A–D; Russia's Novosti Kosmonavtiki **provisionally matches EyeSat-01 to NORAD 101294 (2026-250D)**, explicitly \"subject to refinement\", which fits the TLE behaviour. In early December the operator said EyeSat-01 had captured the German 5 cm-class \"pocket satellite\" ERMINAZ-2U; **this project's propagation of public TLEs puts the two within about 38–52 km of each other on 19 Nov and 1 Dec**, a range at which the target would be a single point of light — detection rather than imaging (inference). Public TLEs update only about every 10–11 hours (median). Neither prices nor named customers have been published.",
+    ))
+
+    st.info(T3(
+        "**本頁引用來源說明**\n"
+        f"- **星圖測控、中科星圖官方產品頁**（[星圖測控]({S['eyesat_si']})、[中科星圖]({S['eyesat_gv']})）：星座定位、兩期部署、30 分鐘與 90 分鐘指標、載荷與地面平台、三大應用。\n"
+        f"- **21 世紀經濟報道**（[2026-11-07]({S['launch21']})）：發射時間地點、谷神星二號遙三、同一次發射的 4 顆衛星、535 km 太陽同步軌道；「鈞天一號 06A 衛星（星眼 01 星）」由星圖測控設計、鈞天航宇研製，主要驗證空間目標監測、AI 智能計算、星地鏈路與新一代衛星平台。本專案已讀過原文。\n"
+        f"- **鳳凰網／央廣網**（[報導]({S['ifeng']})）：首批資料識別 109 個有效目標。\n"
+        f"- **俄羅斯《航天新聞》**（[2026-11-10]({S['nk']})）：4 顆衛星與 NORAD 101291–101294 的暫定對應（原文：「對應關係為暫定，有待確認」）、別名（無為號、桂航一號）、觀瀾試驗星的工作高度 590 km。本專案已讀過原文。\n"
+        f"- **Jonathan McDowell《JSR》**（[2026-12-01]({S['jsr']})）、**China in Space**（[2026-11-07]({S['cis']})）：發射時間與 4 顆衛星名稱；兩者都沒有逐一對應 NORAD 編號。本專案已讀過原文。\n"
+        f"- **鳳凰網（大風號）**（[2026-12-04]({S['pocket_if']})）、**東方財富財富號**（[2026-12-02]({S['pocket_em']})）：星眼 01 星以「普掃模式」拍到 ERMINAZ-2U；兩篇都沒有寫觀測時間、距離或解析度。本專案已讀過原文。\n"
+        f"- **快科技／新浪財經**（[2025-11-28]({S['sina']})）、**科技日報／中科院**（[2025-12-04]({S['cas']})）：星座計畫發布。\n"
+        f"- **星圖測控 2025 年年報摘要**（[連結]({S['annual']})）、**東方財富**（[2026-09-10]({S['eastmoney']})）：商業模式、既有客戶、從項目制轉向訂閱制。\n"
+        "- 未註明「已讀過原文」的說法取自使用者提供的整理（2026-12-07），**本專案未逐一回查原文**；它們都是官方或中國媒體的自述，不是獨立驗證。\n"
+        "- **本專案分析**：③④⑤的編目狀態、高度變化、Δv、最近距離與 TLE 更新間隔，是本專案以 Space-Track 公開 SATCAT 與 TLE（GP 歷史，至 2026-12-06）所做的計算。",
+        "**本ページの引用元**\n"
+        f"- **星図測控・中科星図の公式製品ページ**（[星図測控]({S['eyesat_si']})、[中科星図]({S['eyesat_gv']})）：コンステレーションの位置づけ、2期の配備、30分と90分の指標、ペイロードと地上プラットフォーム、3つの用途。\n"
+        f"- **21世紀経済報道**（[2026-11-07]({S['launch21']})）：打ち上げ日時と場所、穀神星2号遥3、同じ打ち上げの4機の衛星、535 km の太陽同期軌道。「鈞天1号06A 衛星（星眼01星）」は星図測控が設計し鈞天航宇が製造し、主に宇宙物体の監視、AI 計算、衛星・地上間リンク、新世代衛星プラットフォームを検証する。本プロジェクトは原文を確認済み。\n"
+        f"- **鳳凰網／央広網**（[報道]({S['ifeng']})）：最初のデータで有効な目標109個を識別。\n"
+        f"- **ロシア『宇宙ニュース』**（[2026-11-10]({S['nk']})）：4機と NORAD 101291〜101294 の暫定的な対応（原文：「対応は暫定的で、要確認」）、別名（無為号、桂航1号）、観瀾試験星の運用高度590 km。本プロジェクトは原文を確認済み。\n"
+        f"- **Jonathan McDowell『JSR』**（[2026-12-01]({S['jsr']})）、**China in Space**（[2026-11-07]({S['cis']})）：打ち上げ時刻と4機の名称。いずれも NORAD 番号との個別対応は示していない。本プロジェクトは原文を確認済み。\n"
+        f"- **鳳凰網（大風号）**（[2026-12-04]({S['pocket_if']})）、**東方財富 財富号**（[2026-12-02]({S['pocket_em']})）：星眼01星が「スキャンモード」で ERMINAZ-2U を捉えた。どちらも観測時刻、距離、分解能は書いていない。本プロジェクトは原文を確認済み。\n"
+        f"- **快科技／新浪財経**（[2025-11-28]({S['sina']})）、**科技日報／中国科学院**（[2025-12-04]({S['cas']})）：コンステレーション計画の発表。\n"
+        f"- **星図測控 2025年年次報告の要約**（[リンク]({S['annual']})）、**東方財富**（[2026-09-10]({S['eastmoney']})）：ビジネスモデル、既存顧客、プロジェクト型からサブスクリプション型への転換。\n"
+        "- 「原文を確認済み」と記していないものは、利用者が提供したまとめ（2026-12-07）によるもので、**本プロジェクトは原文を個別に確認していない**。いずれも公式または中国メディアの自己説明であり、独立した検証ではない。\n"
+        "- **本プロジェクトの分析**：③④⑤のカタログ状況、高度変化、Δv、最接近距離、TLE の更新間隔は、Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-06 まで）による本プロジェクトの計算である。",
+        "**Sources used on this page**\n"
+        f"- **Official product pages of Geovis Insighter and Geovis** ([Geovis Insighter]({S['eyesat_si']}), [Geovis]({S['eyesat_gv']})): the constellation's purpose, two-phase deployment, the 30-minute and 90-minute figures, payloads and ground platforms, and the three applications.\n"
+        f"- **21st Century Business Herald** ([7 Nov 2026]({S['launch21']})): launch time and site, the Ceres-2 Y3 rocket, the four satellites on the launch, the 535 km sun-synchronous orbit, and that \"Juntian-1 06A (EyeSat-01)\" was designed by Geovis Insighter and built by Juntian Hangyu, mainly to verify space-object monitoring, AI computing, space-ground links and a new satellite platform. This project has read the original.\n"
+        f"- **ifeng / CNR** ([report]({S['ifeng']})): 109 valid targets identified in the first batch of data.\n"
+        f"- **Novosti Kosmonavtiki** (Russia, [10 Nov 2026]({S['nk']})): a provisional match of the four satellites to NORAD 101291–101294 (in its words, \"provisional and subject to refinement\"), the aliases Wuwei and Guihang-1, and Guanlan's 590 km operating altitude. This project has read the original.\n"
+        f"- **Jonathan McDowell, JSR** ([1 Dec 2026]({S['jsr']})) and **China in Space** ([7 Nov 2026]({S['cis']})): launch time and the four satellite names; neither gives a per-object NORAD mapping. This project has read the originals.\n"
+        f"- **ifeng (Dafeng)** ([4 Dec 2026]({S['pocket_if']})) and **East Money Caifuhao** ([2 Dec 2026]({S['pocket_em']})): EyeSat-01 captured ERMINAZ-2U in \"sweep mode\"; neither gives the observation time, range or resolution. This project has read the originals.\n"
+        f"- **Mydrivers / Sina Finance** ([28 Nov 2025]({S['sina']})) and **Science and Technology Daily / CAS** ([4 Dec 2025]({S['cas']})): announcement of the constellation plan.\n"
+        f"- **Geovis Insighter 2025 annual report summary** ([link]({S['annual']})) and **East Money** ([10 Sep 2026]({S['eastmoney']})): business model, existing customers, and the shift from project contracts to subscriptions.\n"
+        "- Claims not marked as read in the original come from a compilation supplied by the user (7 Dec 2026); **this project has not re-checked each original**. All are official or Chinese-media self-descriptions, not independent verification.\n"
+        "- **This project's analysis**: the catalog status, altitude changes, Δv, closest-approach distances and TLE update intervals in ③–⑤ are this project's calculations from public Space-Track SATCAT and TLEs (GP history, through 6 Dec 2026).",
+    ))
+
+    # ── ① 星座 ───────────────────────────────────────────────────────────────
+    st.header(T3("① 星眼星座要做什麼", "① 星眼コンステレーションは何をするのか", "① What the EyeSat constellation is meant to do"))
+    _case32_table(
+        [("項目", "項目", "Item"), ("官方說法", "公式の説明", "Official description")],
+        [[("業者", "事業者", "Operator"), ("中科星圖測控技術股份有限公司（星圖測控，Geovis Insighter）", "中科星図測控技術股份有限公司（星図測控、Geovis Insighter）", "Zhongke Xingtu Measurement and Control Technology (Geovis Insighter)")],
+         [("定位", "位置づけ", "Purpose"), ("低軌太空態勢感知、太空交通管理、碎片監測、碰撞預警與避碰決策支援；兼顧高軌重點區域按需觀測", "低軌道の宇宙状況把握、宇宙交通管理、デブリ監視、衝突警報と回避判断の支援。静止軌道など高軌道の重点区域もオンデマンドで観測", "Low-orbit space situational awareness, space traffic management, debris monitoring, collision warning and avoidance support; on-demand observation of key high-orbit regions")],
+         [("一期", "第1期", "Phase 1"), ("12 顆「高性能感知骨幹星座」：短弧快速定軌、衛星異動識別", "12機の「高性能感知基幹コンステレーション」：短弧からの迅速な軌道決定、衛星の異動識別", "12 \"high-performance backbone\" satellites: fast short-arc orbit determination, identifying anomalous satellite movements")],
+         [("二期", "第2期", "Phase 2"), ("144 顆「低成本感知增強星座」：載荷與平台一體化降本，聚焦機動變軌目標與剛入軌目標的快速編目", "144機の「低コスト感知増強コンステレーション」：ペイロードとバスの一体化でコストを下げ、機動・軌道変更した物体と軌道投入直後の物体の迅速なカタログ化に重点", "144 \"low-cost augmentation\" satellites: cheaper integrated payload-and-bus design, focused on quickly cataloguing maneuvering and newly launched objects")],
+         [("完成時間", "完成時期", "Completion"), ("2030 年前後完成 156 顆全球組網", "2030年ごろに156機で全球ネットワークを完成", "156 satellites in a global network by around 2030")],
+         [("性能指標（規劃）", "性能指標（計画）", "Performance (planned)"), ("空間目標資料每 30 分鐘更新一次；目標變軌後 90 分鐘內完成重新定軌", "宇宙物体データを30分ごとに更新。物体が軌道を変えてから90分以内に軌道を再決定", "Space-object data updated every 30 minutes; a new orbit within 90 minutes after a target maneuvers")],
+         [("星上載荷", "搭載機器", "Payloads"), ("寬視場、紅外、成像、多光譜相機；電磁監視設備；算力單元與智慧處理軟體", "広視野・赤外・撮像・マルチスペクトルのカメラ、電磁監視装置、計算ユニットと知能処理ソフトウェア", "Wide-field, infrared, imaging and multispectral cameras; electromagnetic monitoring equipment; computing units and onboard processing software")],
+         [("地面", "地上", "Ground"), ("「洞察者」空間資訊分析平台、「太空雲」太空管理服務平台、AI 預警與自動化避碰", "「洞察者」空間情報分析基盤、「太空雲」宇宙管理サービス基盤、AI 警報と自動衝突回避", "The \"Insighter\" spatial-information platform, the \"Space Cloud\" space-management service platform, AI warning and automated collision avoidance")]],
+    )
+    st.caption(T3(
+        "官方把星眼比喻為「太空交警」或「太空交通信號燈」；實際指的是目標編目與碰撞預警能力，不是實體交通管制設施，也沒有對其他衛星的管制權。",
+        "公式は星眼を「宇宙の交通警察」「宇宙の信号機」にたとえているが、実際にはカタログ化と衝突警報の能力を指し、物理的な交通管制設備でも、他の衛星に対する管制権限でもない。",
+        "Officially EyeSat is likened to a \"space traffic cop\" or \"space traffic light\"; in practice that means cataloguing and collision-warning capability, not a physical control facility or any authority over other satellites.",
+    ))
+
+    # ── ② 首發星 ─────────────────────────────────────────────────────────────
+    st.header(T3("② 首發星：星眼 01 星與同一次發射", "② 初号機：星眼01星と同じ打ち上げ", "② The first satellite: EyeSat-01 and its launch"))
+    _case32_table(
+        [("項目", "項目", "Item"), ("內容", "内容", "Detail"), ("出處", "出典", "Source")],
+        [[("發射", "打ち上げ", "Launch"), ("2026-11-07 07:37 北京時間（11-06 23:37 UTC），酒泉，谷神星二號遙三（星河動力）", "2026-11-07 07:37 北京時間（11-06 23:37 UTC）、酒泉、穀神星2号遥3（星河動力）", "07:37 Beijing time on 7 Nov 2026 (23:37 UTC on 6 Nov), Jiuquan, Ceres-2 Y3 (Galactic Energy)"), ("21 世紀經濟報道", "21世紀経済報道", "21st Century Business Herald")],
+         [("同一次發射", "同じ打ち上げ", "Launch manifest"), ("一箭四星：觀瀾試驗星、雲遙一號 28 星、中北大學一號、鈞天一號 06A（星眼 01 星）", "1機で4衛星：観瀾試験星、雲遥1号28星、中北大学1号、鈞天1号06A（星眼01星）", "Four satellites: Guanlan test satellite, Yunyao-1 28, Zhongbei University-1, and Juntian-1 06A (EyeSat-01)"), ("21 世紀經濟報道", "21世紀経済報道", "21st Century Business Herald")],
+         [("軌道", "軌道", "Orbit"), ("公布為 535 km 太陽同步軌道（另有整理寫「約 500 km」）", "535 km の太陽同期軌道と発表（別のまとめでは「約500 km」）", "Announced as a 535 km sun-synchronous orbit (one compilation says \"about 500 km\")"), ("21 世紀經濟報道", "21世紀経済報道", "21st Century Business Herald")],
+         [("製造", "製造", "Builder"), ("星圖測控設計、鈞天航宇研製", "星図測控が設計、鈞天航宇が製造", "Designed by Geovis Insighter, built by Juntian Hangyu"), ("21 世紀經濟報道", "21世紀経済報道", "21st Century Business Herald")],
+         [("別名", "別名", "Other names"), ("鈞天一號 06A、無為號、桂航一號；英文常作 Xingyan-01", "鈞天1号06A、無為号、桂航1号。英語では Xingyan-01 とも", "Juntian-1 06A, Wuwei, Guihang-1; often Xingyan-01 in English"), ("《航天新聞》、China in Space", "『宇宙ニュース』、China in Space", "Novosti Kosmonavtiki, China in Space")],
+         [("類別", "分類", "Category"), ("中國報導稱搭載「高精度光學感測器」；McDowell《JSR》把鈞天一號 06A 列為「Radar」（雷達）衛星，兩者不一致，原因不明", "中国の報道は「高精度光学センサー」を搭載とする。McDowell『JSR』は鈞天1号06A を「Radar」（レーダー）衛星としており、食い違う。理由は不明", "Chinese reports credit a \"high-precision optical sensor\"; McDowell's JSR lists Juntian-1 06A as a \"Radar\" satellite. The two disagree, for unknown reasons"), ("鳳凰網、東方財富；JSR", "鳳凰網、東方財富、JSR", "ifeng, East Money; JSR")],
+         [("任務", "任務", "Mission"), ("驗證空間目標監測、AI 智能計算、星地鏈路與新一代衛星平台；平台、載荷與地面系統協同", "宇宙物体の監視、AI 計算、衛星・地上間リンク、新世代バスの検証。バス、ペイロード、地上系の連携", "Verify space-object monitoring, AI computing, space-ground links and a new satellite platform, and how bus, payload and ground system work together"), ("21 世紀經濟報道；官方", "21世紀経済報道、公式", "21st Century Business Herald; official")],
+         [("首批成果", "最初の成果", "First results"), ("首批資料識別 109 個有效目標：碎片 55、在軌衛星 43、火箭箭體 11", "最初のデータで有効な目標109個を識別：デブリ55、運用中などの衛星43、ロケット機体11", "109 valid targets in the first batch of data: 55 debris, 43 satellites, 11 rocket bodies"), ("鳳凰網／央廣網（業者自述，未獨立查證）", "鳳凰網／央広網（事業者の自己申告、未検証）", "ifeng / CNR (operator's claim, not independently verified)")]],
+    )
+    st.markdown(T3(
+        "「109 個目標」是業者自述，沒有公布觀測時間、目標清單或與公開編目的比對，本專案無法驗證。作為對照：低軌已編目物體以萬計，109 個比較像是驗證「看得到、認得出」，還不是編目規模（推論）。",
+        "「109個の目標」は事業者の自己申告で、観測時刻、目標リスト、公開カタログとの照合は公表されておらず、本プロジェクトは検証できない。比較すると、低軌道のカタログ化済み物体は万単位であり、109個は「見えて識別できる」ことの検証に近く、まだカタログ化の規模ではない（推論）。",
+        "The \"109 targets\" figure is the operator's own claim, with no observation times, target list or comparison against the public catalog, so this project cannot verify it. For scale, catalogued objects in low orbit number in the tens of thousands; 109 looks more like a demonstration that the satellite can see and recognise objects than a catalog (inference).",
+    ))
+
+    # ── ③ 公開編目 ───────────────────────────────────────────────────────────
+    st.header(T3("③ 公開編目裡的星眼 01 星：暫定為 101294（OBJECT D）", "③ 公開カタログの星眼01星：暫定的に 101294（OBJECT D）", "③ EyeSat-01 in the public catalog: provisionally 101294 (OBJECT D)"))
+    st.markdown(T3(
+        "Space-Track 把這次發射編為 **2026-250**，4 個物體都列為酬載、雷達截面「中」，到 12 月 6 日仍只叫 **OBJECT A–D**，也沒有編目火箭箭體。俄羅斯《航天新聞》依序對應為：101291 觀瀾試驗星、101292 雲遙一號 28 星、101293 中北大學一號、**101294 鈞天一號 06A（星眼 01 星）**，並註明「對應關係為暫定，有待確認」。McDowell《JSR》與 China in Space 沒有逐一對應，但也沒有矛盾。其他追蹤網站列出的 101294，可能沿用同一來源，不能算作獨立確認。\n\n"
+        "**公開 TLE 和這個對應相符**：《航天新聞》說觀瀾試驗星在 590 km 工作，而 4 個物體中只有 101291（OBJECT A）在往上爬，已到約 564 km。依此對應，**星眼 01 星（101294）入軌後沒有可見機動**，一直留在約 527 × 547 km。以下表格的衛星名稱都是暫定。",
+        "Space-Track はこの打ち上げを **2026-250** とし、4物体はいずれもペイロード、レーダー断面積「中」とされ、12月6日時点でもなお **OBJECT A〜D** という名前のままで、ロケット機体もカタログ化されていない。ロシアの『宇宙ニュース』は順に、101291 観瀾試験星、101292 雲遥1号28星、101293 中北大学1号、**101294 鈞天1号06A（星眼01星）** と対応づけ、「対応は暫定的で、要確認」と注記している。McDowell『JSR』と China in Space は個別の対応を示していないが、矛盾もしない。ほかの追跡サイトが挙げる101294 は同じ情報源を引き継いでいる可能性があり、独立した確認とはいえない。\n\n"
+        "**公開 TLE はこの対応と整合する**：『宇宙ニュース』は観瀾試験星が590 km で運用されるとしており、4物体のうち上昇しているのは101291（OBJECT A）だけで、すでに約564 km に達している。この対応に従えば、**星眼01星（101294）は投入後に目に見える機動をしておらず**、約527 × 547 km にとどまっている。以下の表の衛星名はすべて暫定である。",
+        "Space-Track catalogues this launch as **2026-250**: four objects, all payloads with a \"medium\" radar cross-section, still named only **OBJECT A–D** as of 6 December, with no rocket body catalogued. Russia's Novosti Kosmonavtiki matches them in order as 101291 Guanlan, 101292 Yunyao-1 28, 101293 Zhongbei Daxue-1 and **101294 Juntian-1 06A (EyeSat-01)**, noting that the match is \"provisional and subject to refinement\". McDowell's JSR and China in Space give no per-object mapping, but nothing that contradicts it. Other tracking sites listing 101294 may be repeating the same source, so they do not count as independent confirmation.\n\n"
+        "**Public TLEs fit this mapping**: Novosti says Guanlan operates at 590 km, and of the four objects only 101291 (OBJECT A) is climbing, now at about 564 km. On this mapping, **EyeSat-01 (101294) has made no visible maneuver since insertion** and remains at about 527 × 547 km. Satellite names in the tables below are provisional.",
+    ))
+    _case32_table(
+        [("物體（暫定衛星）", "物体（暫定の衛星）", "Object (provisional satellite)"), ("NORAD", "NORAD", "NORAD"), ("首組 TLE 的近地點 × 遠地點", "最初の TLE の近地点 × 遠地点", "Perigee × apogee, first TLE"), ("12-06 的近地點 × 遠地點", "12-06 の近地点 × 遠地点", "Perigee × apogee, 6 Dec"), ("變化", "変化", "Change")],
+        [[("OBJECT A（觀瀾試驗星）", "OBJECT A（観瀾試験星）", "OBJECT A (Guanlan)"), ("101291", "101291", "101291"), ("約 530 × 548 km", "約530 × 548 km", "about 530 × 548 km"), ("**約 562 × 566 km**", "**約562 × 566 km**", "**about 562 × 566 km**"), ("**分三段爬升約 25 km 並接近圓軌道**", "**3段階で約25 km 上昇し、ほぼ円軌道に**", "**Climbed about 25 km in three steps, nearly circular**")],
+         [("OBJECT B（雲遙一號 28 星）", "OBJECT B（雲遥1号28星）", "OBJECT B (Yunyao-1 28)"), ("101292", "101292", "101292"), ("約 530 × 547 km", "約530 × 547 km", "about 530 × 547 km"), ("約 529 × 548 km", "約529 × 548 km", "about 529 × 548 km"), ("沒有可見機動", "目に見える機動なし", "No visible maneuver")],
+         [("OBJECT C（中北大學一號）", "OBJECT C（中北大学1号）", "OBJECT C (Zhongbei Daxue-1)"), ("101293", "101293", "101293"), ("約 529 × 548 km", "約529 × 548 km", "about 529 × 548 km"), ("約 527 × 547 km", "約527 × 547 km", "about 527 × 547 km"), ("沒有可見機動（首日的跳動是初期定軌誤差）", "目に見える機動なし（初日の変動は初期の軌道決定誤差）", "No visible maneuver (the first-day jump is early orbit-determination error)")],
+         [("**OBJECT D（星眼 01 星）**", "**OBJECT D（星眼01星）**", "**OBJECT D (EyeSat-01)**"), ("101294", "101294", "101294"), ("約 528 × 546 km", "約528 × 546 km", "about 528 × 546 km"), ("約 527 × 547 km", "約527 × 547 km", "about 527 × 547 km"), ("沒有可見機動", "目に見える機動なし", "No visible maneuver")]],
+    )
+    _lbl = {"OBJECT A": T3("OBJECT A（觀瀾）", "OBJECT A（観瀾）", "OBJECT A (Guanlan)"),
+            "OBJECT B": T3("OBJECT B（雲遙 28）", "OBJECT B（雲遥28）", "OBJECT B (Yunyao-1 28)"),
+            "OBJECT C": T3("OBJECT C（中北一號）", "OBJECT C（中北1号）", "OBJECT C (Zhongbei-1)"),
+            "OBJECT D": T3("OBJECT D（星眼 01）", "OBJECT D（星眼01）", "OBJECT D (EyeSat-01)")}
+    _fig = go.Figure()
+    for _nm, (_tt, _aa) in _CASE38_SER.items():
+        _fig.add_trace(go.Scatter(x=pd.to_datetime(_tt), y=_aa, mode="lines+markers", name=_lbl[_nm], line=dict(width=2), marker=dict(size=6)))
+    _fig.update_layout(height=380, margin=dict(l=10, r=10, t=40, b=10),
+                       legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+                       title=T3("2026-250A–D 每一組 TLE 的平均高度（2026-11-07 至 12-06；括號內為暫定衛星名稱）",
+                                "2026-250A〜D の TLE ごとの平均高度（2026-11-07〜12-06。括弧内は暫定の衛星名）",
+                                "Mean altitude of each TLE for 2026-250A–D (7 Nov – 6 Dec 2026; satellite names provisional)"),
+                       yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"))
+    st.plotly_chart(_fig, use_container_width=True)
+    _case32_table(
+        [("OBJECT A：TLE 之間（UTC）", "OBJECT A：TLE の間（UTC）", "OBJECT A: between TLEs (UTC)"), ("平均高度變化", "平均高度の変化", "Mean-altitude change"), ("近地點 × 遠地點（之後）", "近地点 × 遠地点（後）", "Perigee × apogee (after)"), ("粗估 Δv", "Δv の概算", "Rough Δv")],
+        [[("11-09 14:45 → 17:56", "11-09 14:45 → 17:56", "9 Nov 14:45 → 17:56"), ("+4.4 km", "+4.4 km", "+4.4 km"), ("約 539 × 548 km（抬高近地點）", "約539 × 548 km（近地点を上げる）", "about 539 × 548 km (perigee raised)"), ("約 2.4 m/s", "約2.4 m/s", "about 2.4 m/s")],
+         [("11-22 22:55 → 11-23 19:40", "11-22 22:55 → 11-23 19:40", "22 Nov 22:55 → 23 Nov 19:40"), ("+12.5 km", "+12.5 km", "+12.5 km"), ("約 555 × 557 km", "約555 × 557 km", "about 555 × 557 km"), ("約 6.8 m/s", "約6.8 m/s", "about 6.8 m/s")],
+         [("11-24 00:28 → 11-27 18:02", "11-24 00:28 → 11-27 18:02", "24 Nov 00:28 → 27 Nov 18:02"), ("+8.1 km", "+8.1 km", "+8.1 km"), ("約 562 × 566 km", "約562 × 566 km", "about 562 × 566 km"), ("約 4.5 m/s（前後 TLE 相隔約 90 小時）", "約4.5 m/s（前後の TLE の間隔は約90時間）", "about 4.5 m/s (the TLEs either side are about 90 hours apart)")]],
+    )
+    st.markdown(T3(
+        "OBJECT A 共爬升約 25 km、合計約 14 m/s，之後停在約 564 km；另外 3 個物體一直留在約 537 km 的入軌高度。依暫定對應，OBJECT A 是觀瀾試驗星，若要到報導的 590 km 還差約 26 km（推論）。星眼 01 星（101294）則沒有可見機動：截至 12 月 6 日，公開 TLE 看不出它帶推進或使用過推進。",
+        "OBJECT A は合計約25 km、約14 m/s 上昇し、その後は約564 km にとどまっている。ほかの3物体は投入高度の約537 km のままである。暫定的な対応では OBJECT A は観瀾試験星で、報道の590 km まではあと約26 km ある（推論）。星眼01星（101294）には目に見える機動がなく、12月6日時点の公開 TLE からは、推進系を持つか、使ったかは分からない。",
+        "OBJECT A climbed about 25 km in total, about 14 m/s, and has stayed at about 564 km since; the other three objects have remained at the insertion altitude of about 537 km. On the provisional mapping OBJECT A is Guanlan, still about 26 km short of its reported 590 km (inference). EyeSat-01 (101294) shows no visible maneuver: as of 6 December, public TLEs give no sign that it has, or has used, propulsion.",
+    ))
+    st.caption(T3(
+        "計算方式：平均高度＝由平均運動換算的半長軸減地球赤道半徑；Δv 以近圓軌道 Δv ≈ v·Δa／(2a) 粗估，三段合計與霍曼轉移估算（約 13.8 m/s）相近。TLE 只標出機動落在哪兩組根數之間。",
+        "計算方法：平均高度＝平均運動から換算した軌道長半径から地球の赤道半径を引いた値。Δv はほぼ円軌道として Δv ≈ v·Δa／(2a) で概算し、3段階の合計はホーマン遷移の見積もり（約13.8 m/s）に近い。TLE は機動がどの2つの要素の間にあるかを示すだけである。",
+        "Method: mean altitude = semi-major axis from mean motion minus Earth's equatorial radius; Δv is estimated for a near-circular orbit as Δv ≈ v·Δa/(2a), and the three steps together are close to a Hohmann-transfer estimate (about 13.8 m/s). TLEs only show which two element sets a maneuver falls between.",
+    ))
+
+    # ── ④ 口袋衛星 ───────────────────────────────────────────────────────────
+    st.header(T3("④ 抓拍 5 公分「口袋衛星」：公開 TLE 推算的距離", "④ 5 cm の「ポケット衛星」の捕捉：公開 TLE で推算した距離", "④ Catching a 5 cm \"pocket satellite\": the range from public TLEs"))
+    st.markdown(T3(
+        "**業者說法**（東方財富財富號 12-02、鳳凰網 12-04）：星眼 01 星以「普掃模式」、靠「高精度光學感測器」觀測到德國業餘無線電組織 AMSAT-DL 的 **ERMINAZ-2U**，並稱其軌道與 SpaceX Stargaze 公布的追蹤結果吻合。ERMINAZ-2U 是 1P 口袋衛星（5 × 5 × 5 cm、約 250 g），2026-10-01 隨 Transporter-18 發射，在約 510 km 太陽同步軌道；同一組畫面還提到同次發射的 Reason-1。**兩篇都沒有寫觀測時間、距離或解析度**。\n\n"
+        "本專案用公開 TLE 推算 101294（暫定為星眼 01 星）與這兩顆衛星在 11/7–12/6 間的最近距離：",
+        "**事業者の説明**（東方財富 財富号 12-02、鳳凰網 12-04）：星眼01星は「スキャンモード」と「高精度光学センサー」で、ドイツのアマチュア無線団体 AMSAT-DL の **ERMINAZ-2U** を観測し、その軌道は SpaceX の Stargaze が公表した追跡結果と一致したという。ERMINAZ-2U は1P のポケット衛星（5 × 5 × 5 cm、約250 g）で、2026-10-01 に Transporter-18 で打ち上げられ、約510 km の太陽同期軌道にある。同じ一連の画像では、同じ打ち上げの Reason-1 にも触れている。**どちらの記事も観測時刻、距離、分解能を書いていない**。\n\n"
+        "本プロジェクトは公開 TLE で、101294（暫定的に星眼01星）とこの2機の11/7〜12/6 の最接近距離を推算した。",
+        "**The operator's account** (East Money Caifuhao, 2 Dec; ifeng, 4 Dec): EyeSat-01, in \"sweep mode\" and using a \"high-precision optical sensor\", observed **ERMINAZ-2U**, a satellite of the German amateur-radio group AMSAT-DL, and its orbit matched tracking published by SpaceX's Stargaze. ERMINAZ-2U is a 1P pocket satellite (5 × 5 × 5 cm, about 250 g) launched on Transporter-18 on 1 Oct 2026 into a sun-synchronous orbit at about 510 km; the same set of images also mentions Reason-1 from the same launch. **Neither article gives the observation time, range or resolution**.\n\n"
+        "Using public TLEs, this project computed the closest approaches between 101294 (provisionally EyeSat-01) and these two satellites from 7 Nov to 6 Dec:",
+    ))
+    _case32_table(
+        [("目標", "目標", "Target"), ("最近距離時刻（UTC）", "最接近時刻（UTC）", "Closest approach (UTC)"), ("距離", "距離", "Distance")],
+        [[(_n, _n, _n.replace("（", " (").replace("）", ")")), (_t, _t, _t), (f"約 {_d} km", f"約{_d} km", f"about {_d} km")] for _n, _t, _d in _CASE38_CA],
+    )
+    st.markdown(T3(
+        "- **距離約 40–50 km**：11/7–12/6 間，兩顆目標各只有兩天進到 60 km 內，都在 11/18–19 與 12/1；12/1 是財富號 12/2 發文的前一天。把觀測時間定在 12/1 前後是推論，業者沒有公布。這個距離和 Vantor 從約 50 km 外拍攝 Shiyan-33（[案例三十七](?mode=storymap&case=case37)）屬同一等級。\n"
+        "- **不是靠機動靠近**：101294 沒有可見機動，兩次接近相隔約 12 天，是兩條相近的太陽同步軌道自然的週期性交會。\n"
+        "- **偵測，不是成像**：5 cm 的物體在 40 km 外的張角約 1.3 微弧度（約 0.27 角秒），遠小於寬視場相機的單一像素，畫面上應只是一個反光的光點；能做的是偵測、量測位置並與編目比對，看不到外形（推論）。業者用「抓拍」與「5 厘米級」，容易讓人以為拍到了外形。\n"
+        "- **一個小疑點**：SATCAT 把 ERMINAZ-2U 的雷達截面列為「中」（0.1–1 m²），比 5 cm 立方體預期的大；原因不明，可能與天線或分類方式有關。\n"
+        "- **意義**：業者展示的是「能從太空發現並認出很小的目標」。這需要目標被照亮、背景夠暗、相對距離近，一次成功不代表能穩定編目小目標（推論）。",
+        "- **距離は約40〜50 km**：11/7〜12/6 の間に、2つの目標がそれぞれ60 km 以内に入ったのは2日だけで、いずれも11/18〜19 と12/1 である。12/1 は財富号の12/2 の記事の前日にあたる。観測時刻を12/1 前後とみるのは推論で、事業者は公表していない。この距離は、Vantor が約50 km から Shiyan-33 を撮影した例（[事例三十七](?mode=storymap&case=case37&lang=ja)）と同程度である。\n"
+        "- **機動して近づいたのではない**：101294 には目に見える機動がなく、2回の接近は約12日間隔で、近い2つの太陽同期軌道が周期的に自然に近づいたものである。\n"
+        "- **撮像ではなく検出**：5 cm の物体を40 km 先から見ると張角は約1.3マイクロラジアン（約0.27秒角）で、広視野カメラの1画素よりはるかに小さい。画像上では反射光の1点にすぎず、できるのは検出、位置の測定、カタログとの照合で、形は見えない（推論）。事業者の「撮影」「5 cm 級」という表現は、形まで写ったような印象を与えやすい。\n"
+        "- **小さな疑問点**：SATCAT は ERMINAZ-2U のレーダー断面積を「中」（0.1〜1 m²）としており、5 cm の立方体から予想されるより大きい。理由は不明で、アンテナや分類方法と関係する可能性がある。\n"
+        "- **意味**：事業者が示したのは「宇宙からごく小さな目標を見つけて識別できる」ことである。それには目標が太陽に照らされ、背景が十分に暗く、相対距離が近いことが必要で、1回の成功は小さな目標を安定してカタログ化できることを意味しない（推論）。",
+        "- **A range of about 40–50 km**: between 7 Nov and 6 Dec, each target came within 60 km on only two days, both times on 18–19 Nov and 1 Dec; 1 Dec is the day before the 2 Dec Caifuhao post. Placing the observation around 1 Dec is inference; the operator has not said when it was. That range is in the same class as Vantor imaging Shiyan-33 from about 50 km ([Case 37](?mode=storymap&case=case37&lang=en)).\n"
+        "- **Not a maneuver to get close**: 101294 shows no visible maneuver, and the two approaches, about 12 days apart, are the natural periodic meetings of two similar sun-synchronous orbits.\n"
+        "- **Detection, not imaging**: a 5 cm object at 40 km subtends about 1.3 microradians (about 0.27 arcseconds), far smaller than one pixel of a wide-field camera, so it would appear as a single point of reflected light. What can be done is detect it, measure its position and match it to the catalog, not see its shape (inference). The operator's wording — a \"snapshot\" of a \"5 cm-class\" satellite — invites the impression that its shape was captured.\n"
+        "- **One oddity**: SATCAT lists ERMINAZ-2U's radar cross-section as \"medium\" (0.1–1 m²), larger than a 5 cm cube would suggest; the reason is unknown and may involve antennas or how the category is assigned.\n"
+        "- **What it shows**: the operator is demonstrating that it can find and recognise a very small object from space. That needs a sunlit target, a dark enough background and a short range; one success does not mean small objects can be catalogued reliably (inference).",
+    ))
+    st.caption(T3(
+        "計算方式：以 Space-Track 公開 TLE（每個時刻用最近一組前序 TLE）與 SGP4 傳播，10 秒步長求兩物體距離的極小值；TLE 本身有公里級誤差，距離為近似值。",
+        "計算方法：Space-Track の公開 TLE（各時刻に直前の最新の TLE を使用）を SGP4 で伝播し、10秒刻みで2物体間の距離の極小値を求めた。TLE 自体に km 級の誤差があり、距離は近似値である。",
+        "Method: public Space-Track TLEs (the latest preceding set at each time) propagated with SGP4 at 10-second steps to find minima of the distance between the two objects; TLEs carry kilometre-level errors, so distances are approximate.",
+    ))
+    st.info(T3(
+        "**🆕 後續追蹤（公開 SATCAT 與 TLE，至 2026-12-16）**\n- **編目**：Space-Track 仍只把 2026-250 列為 OBJECT A–D，沒有命名；星眼 01 星＝101294 仍是《航天新聞》的暫定對應。\n- **星眼 01 星（101294）**：到 12-16 仍沒有可見機動，平均高度隨阻力從約 537.0 km（12-01）緩降到約 536.8 km，近地點 × 遠地點約 526 × 547 km。\n- **OBJECT A（暫定觀瀾試驗星）**：11-27 第三段爬升之後一直停在約 564 km（約 562 × 566 km），沒有繼續往報導的 590 km 爬升。\n- **再次接近 ERMINAZ-2U**：同樣以公開 TLE 推算，101294 與 ERMINAZ-2U 在 **12-13 最近約 31 km**，與 11-19（約 38 km）、12-01（約 52 km）相隔都是約 12 天，證實這是兩條太陽同步軌道週期性的自然交會；Reason-1 在 12-14 約 70 km。業者沒有公布 12-13 前後是否再次觀測。\n- **更新頻率**：4 個物體相鄰 TLE 的間隔中位數仍約 10–11 小時。\n\n**判讀**：星眼 01 星仍是一顆不機動的驗證星；公開資料看得到的，是它每約 12 天就和這些小衛星在數十公里內交會一次，這也是業者「抓拍」得以發生的幾何條件（推論）。",
+        "**🆕 その後の追跡（公開 SATCAT と TLE、2026-12-16 まで）**\n- **カタログ**：Space-Track は 2026-250 を依然 OBJECT A〜D とするのみで命名していない。星眼01星＝101294 は『航天新聞』の暫定対応のまま。\n- **星眼01星（101294）**：12-16 まで目に見える機動はなく、平均高度は抵抗により約537.0 km（12-01）から約536.8 km へ緩やかに低下、近地点 × 遠地点は約526 × 547 km。\n- **OBJECT A（暫定で観瀾試験星）**：11-27 の第3段の上昇以降、約564 km（約562 × 566 km）にとどまり、報道の590 km へは上昇を続けていない。\n- **ERMINAZ-2U への再接近**：同じく公開 TLE による推算で、101294 と ERMINAZ-2U は **12-13 に最接近約31 km**。11-19（約38 km）、12-01（約52 km）とはいずれも約12日間隔で、2本の太陽同期軌道の周期的な自然の会合であることが裏付けられた。Reason-1 は12-14 に約70 km。12-13 前後に再観測したかは事業者が公表していない。\n- **更新頻度**：4物体の隣り合う TLE の間隔の中央値は依然約10〜11時間。\n\n**判読**：星眼01星は依然として機動しない実証機である。公開データで見えるのは、約12日ごとにこれらの小型衛星と数十 km 以内で会合していることで、これが事業者の「撮影」を可能にした幾何条件である（推論）。",
+        "**🆕 Follow-up (public SATCAT and TLEs, to 2026-12-16)**\n- **Catalog**: Space-Track still lists 2026-250 only as OBJECT A–D, unnamed; EyeSat-01 = 101294 remains Novosti Kosmonavtiki's provisional match.\n- **EyeSat-01 (101294)**: still no visible maneuver through 16 Dec; mean altitude has decayed from about 537.0 km (1 Dec) to about 536.8 km, perigee × apogee about 526 × 547 km.\n- **OBJECT A (provisionally Guanlan)**: since its third climb on 27 Nov it has stayed at about 564 km (about 562 × 566 km) and has not continued toward the reported 590 km.\n- **Another pass by ERMINAZ-2U**: from the same public TLEs, 101294 and ERMINAZ-2U came within **about 31 km on 13 Dec**, about 12 days after 1 Dec (about 52 km) and 19 Nov (about 38 km), confirming a periodic natural encounter between two sun-synchronous orbits; Reason-1 came within about 70 km on 14 Dec. The operator has not said whether it observed again around 13 Dec.\n- **Update rate**: the median gap between successive TLEs for the four objects is still about 10–11 hours.\n\n**Reading**: EyeSat-01 is still a non-maneuvering demonstrator; what public data do show is that it meets these small satellites within tens of kilometres about every 12 days, which is the geometry that made the operator's \"capture\" possible (inference).",
+    ))
+
+    # ── ⑤ 指標對照 ───────────────────────────────────────────────────────────
+    st.header(T3("⑤ 30 分鐘與 90 分鐘：和公開 TLE 對照", "⑤ 30分と90分：公開 TLE との比較", "⑤ 30 minutes and 90 minutes, set against public TLEs"))
+    _case32_table(
+        [("項目", "項目", "Item"), ("星眼規劃目標（156 顆組網後）", "星眼の計画目標（156機配備後）", "EyeSat planned target (full 156)"), ("公開 TLE 的實際情況（2026-250A–D）", "公開 TLE の実態（2026-250A〜D）", "Public TLEs in practice (2026-250A–D)")],
+        [[("資料更新", "データ更新", "Data updates"), ("每 30 分鐘", "30分ごと", "Every 30 minutes"), ("相鄰兩組 TLE 的間隔中位數約 9.5–11.2 小時，最長 35–90 小時", "隣り合う TLE の間隔は中央値約9.5〜11.2時間、最長35〜90時間", "Median gap between TLEs about 9.5–11.2 hours; longest 35–90 hours")],
+         [("發布延遲", "公開の遅れ", "Publication lag"), ("—", "—", "—"), ("TLE 的建立時間比其曆元晚約 5–6 小時（中位數）", "TLE の作成時刻はエポックより約5〜6時間遅い（中央値）", "A TLE is created about 5–6 hours after its epoch (median)")],
+         [("變軌後重新定軌", "軌道変更後の再決定", "New orbit after a maneuver"), ("90 分鐘內", "90分以内", "Within 90 minutes"), ("OBJECT A 11-23 的變軌在下一組 TLE 就反映；但 11-24 到 11-27 之間約 90 小時沒有新 TLE，第三段變軌在那段空窗內", "OBJECT A の11-23 の軌道変更は次の TLE に反映された。ただし11-24〜11-27 は約90時間新しい TLE がなく、3段目の変更はその空白の中にある", "OBJECT A's 23 Nov maneuver showed up in the next TLE, but there was no new TLE for about 90 hours from 24 to 27 Nov, and the third step fell inside that gap")],
+         [("可偵測的機動大小", "検出できる機動の大きさ", "Smallest detectable maneuver"), ("未公布", "未公表", "Not published"), ("本專案以公開 TLE 可靠偵測約 2 km 等級；案例三十七的 0.1–0.5 km 抬升須靠逐組比對才看得出", "本プロジェクトが公開 TLE で確実に検出できるのは約2 km 級。事例三十七の0.1〜0.5 km の上昇は TLE ごとに比べてようやく見える", "This project detects about 2 km-class maneuvers reliably from public TLEs; the 0.1–0.5 km climbs in Case 37 only show up by comparing each TLE")]],
+    )
+    st.markdown(T3(
+        f"30 分鐘與 90 分鐘是整個星座完成後的目標，一顆驗證星做不到，也不應拿來和現有公開資料直接比較能力高低。這張表的意義在於：**公開 TLE 的時間解析度是「半天」等級**，如果星眼真的達到規劃指標，中國將擁有比美國公開編目快一個數量級、而且不受美方發布政策左右的低軌目錄。2030 年能否達成，要看⑨列出的指標。商業太空情報反方向的例子，見[案例三十七](?mode=storymap&case=case37)：美國的 Vantor 從約 50 km 外拍攝中國的 Shiyan-33。",
+        f"30分と90分はコンステレーション完成後の目標であり、実証機1機では達成できず、既存の公開データと能力を直接比べるべきものでもない。この表の意味は、**公開 TLE の時間分解能が「半日」単位である**という点にある。星眼が計画どおりの指標を達成すれば、中国は米国の公開カタログより1桁速く、しかも米国の公開方針に左右されない低軌道カタログを持つことになる。2030年に達成できるかは⑨の指標で見る。逆方向の商業宇宙情報の例は[事例三十七](?mode=storymap&case=case37&lang=ja)を参照：米国の Vantor が約50 km から中国の Shiyan-33 を撮影した。",
+        f"The 30-minute and 90-minute figures are goals for the finished constellation; one demonstration satellite cannot meet them, and they should not be compared head-to-head with today's public data. What the table shows is that **public TLEs have a time resolution of about half a day**. If EyeSat does reach its planned figures, China would have a low-orbit catalog an order of magnitude faster than the US public catalog, and independent of US release policy. Whether that happens by 2030 is what the indicators in ⑨ track. For commercial space intelligence running the other way, see [Case 37](?mode=storymap&case=case37&lang=en): the US company Vantor imaging China's Shiyan-33 from about 50 km.",
+    ))
+    st.caption(T3(
+        "計算方式：更新間隔取每個物體相鄰 TLE 曆元的差；發布延遲取 Space-Track 的 CREATION_DATE 減 EPOCH。資料期間 2026-11-07 至 12-06，4 個物體共 240 組 TLE。",
+        "計算方法：更新間隔は各物体の隣り合う TLE エポックの差、公開の遅れは Space-Track の CREATION_DATE から EPOCH を引いた値。対象期間は2026-11-07〜12-06、4物体で計240組の TLE。",
+        "Method: update interval = difference between consecutive TLE epochs for each object; publication lag = Space-Track CREATION_DATE minus EPOCH. Period 7 Nov – 6 Dec 2026, 240 TLEs across the four objects.",
+    ))
+
+    # ── ⑥ 商業模式 ───────────────────────────────────────────────────────────
+    st.header(T3("⑥ 怎麼賺錢、賣給誰", "⑥ どう稼ぎ、誰に売るのか", "⑥ How it makes money, and who buys"))
+    _case32_table(
+        [("類型", "種類", "Type"), ("交付內容", "提供内容", "What is delivered"), ("公開價格", "公開価格", "Published price")],
+        [[("直接資料服務", "直接データサービス", "Direct data"), ("軌道、碎片、在軌衛星資訊與觀測編目資料", "軌道、デブリ、運用中衛星の情報と観測・カタログデータ", "Orbit, debris and satellite information; observation and catalog data"), ("未公開", "未公開", "Not published")],
+         [("增值服務", "付加価値サービス", "Value-added services"), ("碰撞預警、定軌、軌控支援、態勢分析、AI 安全分析；太空交通管理以訂閱方式提供", "衝突警報、軌道決定、軌道制御の支援、状況分析、AI 安全分析。宇宙交通管理はサブスクリプションで提供", "Collision warning, orbit determination, maneuver support, situational analysis, AI safety analysis; space traffic management sold as a subscription"), ("未公開", "未公開", "Not published")],
+         [("客製化開發", "カスタム開発", "Custom development"), ("特定觀測需求、專用分析模型、系統整合", "特定の観測要求、専用の分析モデル、システム統合", "Specific observation needs, dedicated models, system integration"), ("未公開", "未公開", "Not published")]],
+    )
+    st.markdown(T3(
+        "- **三大應用**（官網）：發射窗口優化（發射彈道碰撞安全分析）、資料服務（太空交通管理訂閱）、保險與風險評估（量化碰撞機率）。\n"
+        "- **價格**：沒有公布價目表、訂閱年費或 API 報價。網路流傳的「在軌管理年費 50–100 萬元人民幣／顆」「火箭測控單次 1,500–3,000 萬元」不是星眼的官方報價，來源不足，不宜引用。官方只說公司正從特種航天的項目制，轉向商業航天的標準化產品與訂閱制。\n"
+        "- **客戶**：星眼尚未公布具名客戶。整理資料把雲遙一號 28 星、中北大學一號（測控服務）與谷神星二號遙三（全程資料保障）列為星圖測控的既有客戶——**這三者正是星眼 01 星同一次發射的火箭與共乘衛星**，所以它們反映的是同一個任務的合作關係，不是三個獨立的星眼客戶（推論）。中國星網與星圖測控在衛星仿真、健康管理上有合作，是高關聯的潛在客戶，但沒有採購星眼服務的公開紀錄。\n"
+        "- **特種航天**：星圖測控既有軍事航天部隊及其下屬單位等特種航天客戶，以客製化系統開發為主；官方沒有把它們列為星眼客戶。",
+        "- **3つの用途**（公式サイト）：打ち上げウィンドウの最適化（打ち上げ弾道の衝突安全性分析）、データサービス（宇宙交通管理のサブスクリプション）、保険とリスク評価（衝突確率の定量化）。\n"
+        "- **価格**：価格表、年間サブスクリプション料、API の見積もりは公表されていない。ネットで出回る「軌道上管理の年間料金1機あたり50万〜100万人民元」「ロケット追跡管制1回1,500万〜3,000万元」は星眼の公式価格ではなく、出典が不十分で引用すべきでない。公式には、特殊宇宙分野のプロジェクト型から、商業宇宙の標準化製品とサブスクリプション型へ移行中とだけ述べている。\n"
+        "- **顧客**：星眼は名指しの顧客をまだ公表していない。まとめ資料は雲遥1号28星、中北大学1号（追跡管制サービス）と穀神星2号遥3（全行程のデータ支援）を星図測控の既存顧客として挙げているが、**この3者は星眼01星と同じ打ち上げのロケットと相乗り衛星そのもの**である。したがって同じ任務での協力関係を示すもので、3つの独立した星眼の顧客ではない（推論）。中国星網は衛星シミュレーションやヘルス管理で星図測控と協力しており、関連の深い潜在顧客だが、星眼サービスを購入した公開記録はない。\n"
+        "- **特殊宇宙分野**：星図測控には軍の宇宙部隊とその下部組織などの特殊宇宙分野の顧客があり、主にカスタムのシステム開発を行っている。公式はこれらを星眼の顧客としては挙げていない。",
+        "- **Three applications** (official site): launch-window optimisation (collision-safety analysis of launch trajectories), data services (space-traffic-management subscriptions), and insurance and risk assessment (quantifying collision probability).\n"
+        "- **Prices**: no price list, annual subscription fee or API quote has been published. Figures circulating online — \"CNY 0.5–1 million a year per satellite for on-orbit management\" and \"CNY 15–30 million per rocket TT&C campaign\" — are not official EyeSat prices and are too poorly sourced to cite. Officially, the company says only that it is moving from project contracts in military space to standardised products and subscriptions in commercial space.\n"
+        "- **Customers**: EyeSat has not named any customers. The compilation lists Yunyao-1 28 and Zhongbei University-1 (TT&C services) and Ceres-2 Y3 (full data support) as existing Geovis Insighter customers — **but these are the very rocket and co-passengers of EyeSat-01's launch**, so they reflect working relationships on a single mission, not three independent EyeSat customers (inference). China SatNet works with Geovis Insighter on satellite simulation and health management and is a closely related prospect, but there is no public record of it buying EyeSat services.\n"
+        "- **Military space**: Geovis Insighter already serves military space units and their subordinate organisations, mainly with custom systems; the company does not list them as EyeSat customers.",
+    ))
+
+    # ── ⑦ 對台灣 ─────────────────────────────────────────────────────────────
+    st.header(T3("⑦ 對台灣的意涵", "⑦ 台湾にとっての意味", "⑦ What it means for Taiwan"))
+    st.markdown(T3(
+        "- **中國將有自己的低軌目錄**：目前全世界最常用的公開低軌編目來自美國 Space-Track。星眼若照規劃組網，中國的商業業者就能獨立編目、追蹤包括台灣衛星在內的低軌目標，不必依賴美方公開資料（推論）。\n"
+        "- **「異動識別」就是機動偵測**：星眼把「衛星異動識別」和「變軌目標快速編目」列為核心能力。這和本專案以公開 TLE 偵測機動是同一件事，只是時間解析度可能差一個數量級以上。台灣衛星的軌道調整，未來可能在數小時內就被對方重新定軌（推論，取決於⑨的指標是否達成）。\n"
+        "- **軍民兩用**：業者既有特種航天客戶，載荷清單也包含「電磁監視設備」；商業太空態勢感知資料可以直接服務軍事需求。官方沒有說明星眼資料是否提供給軍方，這點無法從公開資料判斷。\n"
+        "- **公開 TLE 的時間解析度不夠**：本頁 2026-250 的例子顯示，公開編目半天才更新一次，新發射物體一個月後仍未命名，變軌期間也可能出現數天空窗。台灣若要掌握中國衛星的即時動態，需要自有或盟友的觀測資料，不能只靠公開 TLE。",
+        "- **中国が独自の低軌道カタログを持つ**：現在、世界で最もよく使われる公開の低軌道カタログは米国の Space-Track である。星眼が計画どおり配備されれば、中国の商業事業者が台湾の衛星を含む低軌道物体を独自にカタログ化・追跡でき、米国の公開データに頼る必要がなくなる（推論）。\n"
+        "- **「異動識別」は機動検出である**：星眼は「衛星の異動識別」と「軌道変更した物体の迅速なカタログ化」を中核能力に挙げている。これは本プロジェクトが公開 TLE で機動を検出しているのと同じことだが、時間分解能は1桁以上違う可能性がある。台湾の衛星の軌道調整は、将来は数時間以内に相手側で軌道を再決定されうる（推論、⑨の指標が達成されるかによる）。\n"
+        "- **軍民両用**：事業者には特殊宇宙分野の顧客があり、ペイロードには「電磁監視装置」も含まれる。商業の宇宙状況把握データは軍事需要にもそのまま使える。星眼のデータが軍に提供されるかは公式に説明されておらず、公開データからは判断できない。\n"
+        "- **公開 TLE の時間分解能は足りない**：本ページの2026-250 の例のように、公開カタログは半日に1回しか更新されず、新しい打ち上げ物体は1か月後も名前がなく、軌道変更の最中に数日の空白が生じることもある。台湾が中国の衛星の動きをリアルタイムで把握するには、自前または同盟国の観測データが必要で、公開 TLE だけでは足りない。",
+        "- **China gets its own low-orbit catalog**: today the most widely used public low-orbit catalog comes from the US Space-Track. If EyeSat is fielded as planned, a Chinese commercial operator could independently catalogue and track low-orbit objects, Taiwan's satellites included, without depending on US public data (inference).\n"
+        "- **\"Anomalous-movement identification\" is maneuver detection**: EyeSat lists identifying anomalous satellite movements and quickly cataloguing maneuvering objects as core capabilities. That is the same job this project does with public TLEs, possibly at a time resolution more than an order of magnitude finer. Orbit adjustments by Taiwan's satellites could in future be re-tracked by the other side within hours (inference, depending on whether the targets in ⑨ are met).\n"
+        "- **Dual use**: the operator already has military space customers, and its payload list includes \"electromagnetic monitoring equipment\"; commercial space-situational-awareness data can serve military needs directly. Whether EyeSat data goes to the military is not stated officially and cannot be determined from public data.\n"
+        "- **Public TLEs are too coarse in time**: as the 2026-250 example on this page shows, the public catalog updates about twice a day, new objects can go unnamed for a month, and multi-day gaps can open during maneuvers. To follow Chinese satellites in near real time, Taiwan needs its own or allied observations, not public TLEs alone.",
+    ))
+
+    # ── ⑧ 事實與推論 ─────────────────────────────────────────────────────────
+    st.header(T3("⑧ 已證實的事實 vs 推論", "⑧ 確認された事実と推論", "⑧ Established facts vs inferences"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("目前狀態", "現状", "Status"), ("依據", "根拠", "Basis")],
+        [[("2026-11-06 23:37 UTC 酒泉發射，4 個物體在約 527–566 km 的太陽同步軌道", "2026-11-06 23:37 UTC に酒泉から打ち上げ、4物体が約527〜566 km の太陽同期軌道にある", "Launched from Jiuquan at 23:37 UTC on 6 Nov 2026; four objects in sun-synchronous orbits at about 527–566 km"),
+          ("✅ 公開資料", "✅ 公開データ", "✅ Public data"), ("SATCAT、公開 TLE；與報導的發射時間相符", "SATCAT、公開 TLE。報道の打ち上げ時刻と一致", "SATCAT, public TLEs; matches the reported launch time")],
+         [("星眼 01 星是鈞天一號 06A，由星圖測控設計", "星眼01星は鈞天1号06A で、星図測控が設計", "EyeSat-01 is Juntian-1 06A, designed by Geovis Insighter"),
+          ("✅ 媒體報導", "✅ メディア報道", "✅ Media report"), ("21 世紀經濟報道", "21世紀経済報道", "21st Century Business Herald")],
+         [("OBJECT A 在 11 月爬升約 25 km（約 14 m/s）", "OBJECT A は11月に約25 km 上昇（約14 m/s）", "OBJECT A climbed about 25 km in November (about 14 m/s)"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"), ("公開 TLE；本專案計算", "公開 TLE、本プロジェクトの計算", "Public TLEs; this project's calculation")],
+         [("星眼 01 星是 NORAD 101294（2026-250D）", "星眼01星は NORAD 101294（2026-250D）である", "EyeSat-01 is NORAD 101294 (2026-250D)"),
+          ("🟡 暫定，與 TLE 相符", "🟡 暫定、TLE と整合", "🟡 Provisional; fits the TLEs"), ("只有《航天新聞》給出對應且自註暫定；Space-Track 仍未命名；觀瀾試驗星的 590 km 目標與 OBJECT A 的爬升相符", "対応を示すのは『宇宙ニュース』だけで、自ら暫定と注記。Space-Track はまだ命名していない。観瀾試験星の590 km という目標は OBJECT A の上昇と合う", "Only Novosti gives a mapping, and calls it provisional; Space-Track has not named the objects; Guanlan's 590 km target fits OBJECT A's climb")],
+         [("星眼 01 星拍到 5 cm 的 ERMINAZ-2U", "星眼01星が5 cm の ERMINAZ-2U を捉えた", "EyeSat-01 captured the 5 cm ERMINAZ-2U"),
+          ("🟡 業者自述", "🟡 事業者の自己申告", "🟡 Operator's claim"), ("沒有公布時間、距離與原始資料", "時刻、距離、生データは公表されていない", "No time, range or raw data published")],
+         [("兩者 11/19 與 12/1 曾接近到約 38–52 km", "両者は11/19 と12/1 に約38〜52 km まで接近した", "The two came within about 38–52 km on 19 Nov and 1 Dec"),
+          ("📈 公開資料推算", "📈 公開データで推算", "📈 Computed from public data"), ("公開 TLE＋SGP4；依 101294 的暫定對應", "公開 TLE＋SGP4。101294 の暫定的な対応による", "Public TLEs + SGP4; relies on the provisional 101294 mapping")],
+         [("觀測發生在 12/1 前後，且只是點狀偵測", "観測は12/1 前後で、点としての検出にとどまる", "The observation was around 1 Dec and was a point detection only"),
+          ("🟡 推論", "🟡 推論", "🟡 Inference"), ("接近時間與發文日期、5 cm 在 40 km 外約 0.27 角秒", "接近時刻と記事の日付、40 km 先の5 cm は約0.27秒角", "Approach timing vs post date; 5 cm at 40 km is about 0.27 arcsec")],
+         [("首批資料識別 109 個目標", "最初のデータで目標109個を識別", "109 targets identified in the first data"),
+          ("🟡 業者自述", "🟡 事業者の自己申告", "🟡 Operator's claim"), ("沒有公布清單或比對方法", "リストも照合方法も公表されていない", "No list or method published")],
+         [("組網後每 30 分鐘更新、變軌後 90 分鐘重新定軌", "配備後は30分ごとに更新、軌道変更後90分で再決定", "Updates every 30 minutes and new orbits within 90 minutes once fielded"),
+          ("🟡 規劃目標", "🟡 計画目標", "🟡 Planned target"), ("2030 年前後才可能檢驗", "検証できるのは2030年ごろ", "Testable only around 2030")],
+         [("年費 50–100 萬元人民幣／顆等價格", "1機あたり年50万〜100万人民元などの価格", "Prices such as CNY 0.5–1 million a year per satellite"),
+          ("❌ 非官方，來源不足", "❌ 非公式、出典不十分", "❌ Unofficial, poorly sourced"), ("官方未公布價格", "公式は価格を公表していない", "No official prices published")],
+         [("星眼資料會提供給軍方", "星眼のデータは軍に提供される", "EyeSat data will go to the military"),
+          ("🟡 推論，無法判斷", "🟡 推論、判断できない", "🟡 Inference; cannot tell"), ("業者有特種航天客戶，但官方未說明星眼的資料流向", "事業者には特殊宇宙分野の顧客があるが、星眼のデータの行き先は公式に説明されていない", "The operator has military space customers, but EyeSat's data flows are not stated")]],
+    )
+
+    # ── ⑨ 重點 ───────────────────────────────────────────────────────────────
+    st.header(T3("⑨ 重點與後續追蹤", "⑨ 要点と今後の追跡", "⑨ Takeaways and what to watch"))
+    st.success(T3(
+        "星眼是中國第一個以「太空態勢感知」為主業、規劃上百顆衛星的商業星座。它要賣的東西——編目、快速定軌、機動識別、碰撞預警——和本專案以公開 TLE 做的事相同，差別在於自有感測器與時間解析度。目前能證實的只有首發星已經入軌；性能、客戶與價格都還停在官方規劃或自述。Space-Track 至今沒有命名，星眼 01 星是 101294 只是暫定對應。業者展示的「5 公分口袋衛星」，以公開 TLE 推算是在約 40–50 km 的近距離交會時的點狀偵測，證明能「看見」小目標，還不能證明能穩定編目。\n\n"
+        "對台灣而言，值得注意的不是「太空交警」的比喻，而是中國正在建立一份不依賴美國公開資料、可快速發現衛星機動的低軌目錄。台灣衛星的軌道行為，未來可能被更快、更完整地看見。",
+        "星眼は、「宇宙状況把握」を本業とし、100機超を計画する中国初の商業コンステレーションである。売ろうとしているもの——カタログ化、迅速な軌道決定、機動の識別、衝突警報——は、本プロジェクトが公開 TLE で行っていることと同じで、違いは自前のセンサーと時間分解能にある。現時点で確認できるのは初号機が軌道に入ったことだけで、性能、顧客、価格は公式の計画や自己申告にとどまる。Space-Track はまだ命名しておらず、星眼01星を101294 とするのは暫定的な対応にすぎない。事業者が示した「5 cm のポケット衛星」は、公開 TLE で推算すると約40〜50 km の近距離での会合時の点としての検出であり、小さな目標を「見られる」ことは示しても、安定してカタログ化できることまでは示していない。\n\n"
+        "台湾にとって注目すべきは「宇宙の交通警察」というたとえではなく、中国が米国の公開データに頼らず、衛星の機動を素早く見つけられる低軌道カタログを築きつつあることである。台湾の衛星の軌道上の行動は、将来より速く、より完全に見られるようになるかもしれない。",
+        "EyeSat is China's first commercial constellation built around space situational awareness and planned at more than a hundred satellites. What it means to sell — cataloguing, fast orbit determination, maneuver identification, collision warning — is what this project does with public TLEs; the difference is its own sensors and its time resolution. All that can be confirmed now is that the first satellite is in orbit; performance, customers and prices remain official plans or claims. Space-Track has not named the objects, and EyeSat-01 = 101294 is only a provisional match. The \"5 cm pocket satellite\" the operator showed was, by public-TLE propagation, a point detection during a close pass at about 40–50 km: it shows the satellite can see small objects, not that it can catalogue them reliably.\n\n"
+        "For Taiwan, the point is not the \"space traffic cop\" metaphor but that China is building a low-orbit catalog that does not depend on US public data and can spot satellite maneuvers quickly. Taiwan's satellites may in future be watched faster and more completely.",
+    ))
+    st.markdown(T3(
+        "**後續追蹤指標**\n"
+        "- Space-Track 何時為 2026-250A–D 命名，能否證實星眼 01 星是 101294；OBJECT A（暫定觀瀾試驗星）是否續升到 590 km；101294 日後是否出現機動。\n"
+        "- 業者是否公布 ERMINAZ-2U 觀測的時間、距離與原始影像，以及更多小目標的偵測紀錄。\n"
+        "- 星眼 02 星與一期 12 顆的實際發射進度。\n"
+        "- 短弧定軌、異動識別的偵測門檻、虛警率與反應時間是否公開，以及能否穩定達到 30 分鐘更新、90 分鐘重新定軌。\n"
+        "- 碰撞預警的誤報、漏報與提前時間；訂閱、API 與保險業務的實際價格與具名客戶。\n"
+        "- 星眼資料是否與官方或軍方共享。",
+        "**今後の追跡指標**\n"
+        "- Space-Track がいつ2026-250A〜D に名前を付けるか、星眼01星が101294 だと確認できるか。OBJECT A（暫定的に観瀾試験星）が590 km まで上がり続けるか。101294 に今後機動が現れるか。\n"
+        "- 事業者が ERMINAZ-2U 観測の時刻、距離、生画像を公表するか、ほかの小さな目標の検出記録が出るか。\n"
+        "- 星眼02星と第1期12機の実際の打ち上げの進み具合。\n"
+        "- 短弧軌道決定と異動識別の検出しきい値、誤警報率、応答時間が公表されるか。30分更新・90分再決定を安定して達成できるか。\n"
+        "- 衝突警報の誤報・見逃しと警報の早さ。サブスクリプション、API、保険事業の実際の価格と名指しの顧客。\n"
+        "- 星眼のデータが政府や軍と共有されるか。",
+        "**What to watch**\n"
+        "- When Space-Track names 2026-250A–D, and whether EyeSat-01 = 101294 is confirmed; whether OBJECT A (provisionally Guanlan) keeps climbing to 590 km; whether 101294 ever maneuvers.\n"
+        "- Whether the operator publishes the time, range and raw imagery of the ERMINAZ-2U observation, and further detections of small objects.\n"
+        "- The actual launch pace of EyeSat-02 and the twelve Phase 1 satellites.\n"
+        "- Whether detection thresholds, false-alarm rates and response times for short-arc orbit determination and maneuver identification are published, and whether 30-minute updates and 90-minute re-determination are achieved consistently.\n"
+        "- False alarms, misses and lead times of collision warnings; actual prices and named customers for subscriptions, APIs and insurance.\n"
+        "- Whether EyeSat data is shared with the government or the military.",
+    ))
+    st.caption(T3(
+        f"外部來源：星圖測控（{S['eyesat_si']}）、中科星圖（{S['eyesat_gv']}）、21 世紀經濟報道 2026-11-07（{S['launch21']}）、鳳凰網／央廣網（{S['ifeng']}）、新浪財經 2025-11-28（{S['sina']}）、中科院 2025-12-04（{S['cas']}）、星圖測控 2025 年報摘要（{S['annual']}）、東方財富（{S['eastmoney']}）、《航天新聞》（{S['nk']}）、JSR（{S['jsr']}）、China in Space（{S['cis']}）、鳳凰網 2026-12-04（{S['pocket_if']}）、東方財富財富號 2026-12-02（{S['pocket_em']}）。軌道資料：Space-Track 公開 SATCAT 與 TLE（GP 歷史，2026-12-07 分析）。",
+        f"外部ソース：星図測控（{S['eyesat_si']}）、中科星図（{S['eyesat_gv']}）、21世紀経済報道 2026-11-07（{S['launch21']}）、鳳凰網／央広網（{S['ifeng']}）、新浪財経 2025-11-28（{S['sina']}）、中国科学院 2025-12-04（{S['cas']}）、星図測控 2025年次報告要約（{S['annual']}）、東方財富（{S['eastmoney']}）、『宇宙ニュース』（{S['nk']}）、JSR（{S['jsr']}）、China in Space（{S['cis']}）、鳳凰網 2026-12-04（{S['pocket_if']}）、東方財富 財富号 2026-12-02（{S['pocket_em']}）。軌道データ：Space-Track 公開 SATCAT と TLE（GP 履歴、2026-12-07 分析）。",
+        f"External sources: Geovis Insighter ({S['eyesat_si']}); Geovis ({S['eyesat_gv']}); 21st Century Business Herald, 7 Nov 2026 ({S['launch21']}); ifeng / CNR ({S['ifeng']}); Sina Finance, 28 Nov 2025 ({S['sina']}); CAS, 4 Dec 2025 ({S['cas']}); Geovis Insighter 2025 annual report summary ({S['annual']}); East Money ({S['eastmoney']}); Novosti Kosmonavtiki ({S['nk']}); JSR ({S['jsr']}); China in Space ({S['cis']}); ifeng, 4 Dec 2026 ({S['pocket_if']}); East Money Caifuhao, 2 Dec 2026 ({S['pocket_em']}). Orbit data: public Space-Track SATCAT and TLEs (GP history; analysis of 7 Dec 2026).",
+    ))
+
+
+# --- render_storymap_case39 ---
+_CASE39_IMG = DATA / "storymap" / "case39"
+_CASE39_SRC = {
+    "wechat": "https://mp.weixin.qq.com/s/Eb71w-xSgZZV1xCZ6x2cTg",
+    "cnsf": "https://x.com/CNSpaceflight/status/2129807268090908924",
+    "cast": "https://www.cast.cn/news/6696",
+    "sj20_cctv": "https://news.sciencenet.cn/htmlnews/2020/4/438731.shtm",
+    "sj20_paper": "https://www.thepaper.cn/newsDetail_forward_7414693",
+    "sj20_xinhua": "https://hb.ifeng.com/c/7sxgNAF7vfz",
+}
+# 實踐二十號（SJ-20，NORAD 44910）與天通一號 01–03 星的 GEO 星下點經度與傾角；來源：Space-Track 公開 TLE（GP 歷史，至 2026-12-07），本專案計算
+_CASE39_SJ20_T0 = '2020-01-10'
+_CASE39_SJ20_T = ['2020-01-10', '2020-01-13', '2020-01-16', '2020-01-19', '2020-01-22', '2020-01-25', '2020-01-28', '2020-01-31', '2020-02-03', '2020-02-06', '2020-02-09', '2020-02-12', '2020-02-15', '2020-02-18', '2020-02-21', '2020-02-24', '2020-02-27', '2020-03-01', '2020-03-04', '2020-03-07', '2020-03-10', '2020-03-13', '2020-03-16', '2020-03-19', '2020-03-22', '2020-03-25', '2020-03-28', '2020-03-31', '2020-04-03', '2020-04-06', '2020-04-09', '2020-04-12', '2020-04-15', '2020-04-18', '2020-04-21', '2020-04-24', '2020-04-27', '2020-04-30', '2020-05-03', '2020-05-06', '2020-05-09', '2020-05-12', '2020-05-15', '2020-05-18', '2020-05-21', '2020-05-24', '2020-05-27', '2020-05-30', '2020-06-02', '2020-06-05', '2020-06-08', '2020-06-11', '2020-06-14', '2020-06-17', '2020-06-20', '2020-06-23', '2020-06-26', '2020-06-29', '2020-07-02', '2020-07-05', '2020-07-08', '2020-07-11', '2020-07-14', '2020-07-17', '2020-07-20', '2020-07-23', '2020-07-26', '2020-07-29', '2020-08-01', '2020-08-04', '2020-08-07', '2020-08-10', '2020-08-13', '2020-08-16', '2020-08-19', '2020-08-22', '2020-08-25', '2020-08-28', '2020-08-31', '2020-09-03', '2020-09-06', '2020-09-09', '2020-09-12', '2020-09-15', '2020-09-18', '2020-09-21', '2020-09-24', '2020-09-27', '2020-09-30', '2020-10-03', '2020-10-06', '2020-10-09', '2020-10-12', '2020-10-15', '2020-10-18', '2020-10-21', '2020-10-24', '2020-10-27', '2020-10-30', '2020-11-02', '2020-11-05', '2020-11-11', '2020-11-14', '2020-11-17', '2020-11-20', '2020-11-23', '2020-11-26', '2020-11-29', '2020-12-02', '2020-12-05', '2020-12-08', '2020-12-11', '2020-12-14', '2020-12-17', '2020-12-20', '2020-12-23', '2020-12-26', '2020-12-29', '2021-01-01', '2021-01-04', '2021-01-07', '2021-01-10', '2021-01-13', '2021-01-16', '2021-01-19', '2021-01-22', '2021-01-25', '2021-01-28', '2021-01-31', '2021-02-03', '2021-02-06', '2021-02-09', '2021-02-12', '2021-02-15', '2021-02-18', '2021-02-21', '2021-02-24', '2021-02-27', '2021-03-02', '2021-03-05', '2021-03-08', '2021-03-11', '2021-03-14', '2021-03-17', '2021-03-20', '2021-03-23', '2021-03-26', '2021-03-29', '2021-04-01', '2021-04-04', '2021-04-07', '2021-04-10', '2021-04-13', '2021-04-16', '2021-04-19', '2021-04-22', '2021-04-25', '2021-04-28', '2021-05-01', '2021-05-04', '2021-05-07', '2021-05-10', '2021-05-13', '2021-05-16', '2021-05-19', '2021-05-22', '2021-05-25', '2021-05-28', '2021-05-31', '2021-06-03', '2021-06-06', '2021-06-09', '2021-06-12', '2021-06-15', '2021-06-18', '2021-06-21', '2021-06-24', '2021-06-27', '2021-06-30', '2021-07-03', '2021-07-06', '2021-07-09', '2021-07-12', '2021-07-15', '2021-07-18', '2021-07-21', '2021-07-24', '2021-07-27', '2021-07-30', '2021-08-02', '2021-08-05', '2021-08-08', '2021-08-11', '2021-08-14', '2021-08-17', '2021-08-20', '2021-08-23', '2021-08-26', '2021-08-29', '2021-09-01', '2021-09-04', '2021-09-07', '2021-09-10', '2021-09-13', '2021-09-16', '2021-09-19', '2021-09-22', '2021-09-25', '2021-09-28', '2021-10-01', '2021-10-04', '2021-10-07', '2021-10-10', '2021-10-13', '2021-10-16', '2021-10-19', '2021-10-22', '2021-10-25', '2021-10-28', '2021-10-31', '2021-11-03', '2021-11-06', '2021-11-09', '2021-11-12', '2021-11-15', '2021-11-18', '2021-11-21', '2021-11-24', '2021-11-27', '2021-11-30', '2021-12-03', '2021-12-06', '2021-12-09', '2021-12-12', '2021-12-15', '2021-12-18', '2021-12-21', '2021-12-24', '2021-12-27', '2021-12-30', '2022-01-02', '2022-01-05', '2022-01-08', '2022-01-11', '2022-01-14', '2022-01-17', '2022-01-20', '2022-01-23', '2022-01-26', '2022-01-29', '2022-02-01', '2022-02-04', '2022-02-07', '2022-02-10', '2022-02-13', '2022-02-16', '2022-02-19', '2022-02-22', '2022-02-25', '2022-02-28', '2022-03-03', '2022-03-06', '2022-03-09', '2022-03-12', '2022-03-15', '2022-03-18', '2022-03-21', '2022-03-24', '2022-03-27', '2022-03-30', '2022-04-02', '2022-04-05', '2022-04-08', '2022-04-11', '2022-04-14', '2022-04-17', '2022-04-20', '2022-04-23', '2022-04-26', '2022-04-29', '2022-05-02', '2022-05-05', '2022-05-08', '2022-05-11', '2022-05-14', '2022-05-17', '2022-05-20', '2022-05-23', '2022-05-26', '2022-05-29', '2022-06-01', '2022-06-04', '2022-06-07', '2022-06-10', '2022-06-13', '2022-06-16', '2022-06-19', '2022-06-22', '2022-06-25', '2022-06-28', '2022-07-01', '2022-07-04', '2022-07-07', '2022-07-10', '2022-07-13', '2022-07-16', '2022-07-19', '2022-07-22', '2022-07-25', '2022-07-28', '2022-07-31', '2022-08-03', '2022-08-06', '2022-08-09', '2022-08-12', '2022-08-15', '2022-08-18', '2022-08-21', '2022-08-24', '2022-08-27', '2022-08-30', '2022-09-02', '2022-09-05', '2022-09-08', '2022-09-11', '2022-09-14', '2022-09-17', '2022-09-20', '2022-09-23', '2022-09-26', '2022-09-29', '2022-10-02', '2022-10-05', '2022-10-08', '2022-10-11', '2022-10-14', '2022-10-17', '2022-10-20', '2022-10-23', '2022-10-26', '2022-10-29', '2022-11-01', '2022-11-04', '2022-11-07', '2022-11-10', '2022-11-13', '2022-11-16', '2022-11-19', '2022-11-22', '2022-11-25', '2022-11-28', '2022-12-01', '2022-12-04', '2022-12-07', '2022-12-10', '2022-12-13', '2022-12-16', '2022-12-19', '2022-12-22', '2022-12-25', '2022-12-28', '2022-12-31', '2023-01-03', '2023-01-06', '2023-01-09', '2023-01-12', '2023-01-15', '2023-01-18', '2023-01-21', '2023-01-24', '2023-01-27', '2023-01-30', '2023-02-02', '2023-02-05', '2023-02-08', '2023-02-11', '2023-02-14', '2023-02-17', '2023-02-20', '2023-02-23', '2023-02-26', '2023-03-01', '2023-03-04', '2023-03-07', '2023-03-10', '2023-03-13', '2023-03-16', '2023-03-19', '2023-03-22', '2023-03-25', '2023-03-28', '2023-03-31', '2023-04-03', '2023-04-06', '2023-04-09', '2023-04-12', '2023-04-15', '2023-04-18', '2023-04-21', '2023-04-24', '2023-04-27', '2023-04-30', '2023-05-03', '2023-05-06', '2023-05-09', '2023-05-12', '2023-05-15', '2023-05-18', '2023-05-21', '2023-05-24', '2023-05-27', '2023-05-30', '2023-06-02', '2023-06-05', '2023-06-08', '2023-06-11', '2023-06-14', '2023-06-17', '2023-06-20', '2023-06-23', '2023-06-26', '2023-06-29', '2023-07-02', '2023-07-05', '2023-07-08', '2023-07-11', '2023-07-14', '2023-07-17', '2023-07-20', '2023-07-23', '2023-07-26', '2023-07-29', '2023-08-01', '2023-08-04', '2023-08-07', '2023-08-10', '2023-08-13', '2023-08-16', '2023-08-19', '2023-08-22', '2023-08-25', '2023-08-28', '2023-08-31', '2023-09-03', '2023-09-06', '2023-09-09', '2023-09-12', '2023-09-15', '2023-09-18', '2023-09-21', '2023-09-24', '2023-09-27', '2023-09-30', '2023-10-03', '2023-10-06', '2023-10-09', '2023-10-12', '2023-10-15', '2023-10-18', '2023-10-21', '2023-10-24', '2023-10-27', '2023-10-30', '2023-11-02', '2023-11-05', '2023-11-08', '2023-11-11', '2023-11-14', '2023-11-17', '2023-11-20', '2023-11-23', '2023-11-26', '2023-11-29', '2023-12-02', '2023-12-05', '2023-12-08', '2023-12-11', '2023-12-14', '2023-12-17', '2023-12-20', '2023-12-23', '2023-12-26', '2023-12-29', '2024-01-01', '2024-01-04', '2024-01-07', '2024-01-10', '2024-01-13', '2024-01-16', '2024-01-19', '2024-01-22', '2024-01-25', '2024-01-28', '2024-01-31', '2024-02-03', '2024-02-06', '2024-02-09', '2024-02-12', '2024-02-15', '2024-02-18', '2024-02-21', '2024-02-24', '2024-02-27', '2024-03-01', '2024-03-04', '2024-03-07', '2024-03-10', '2024-03-13', '2024-03-16', '2024-03-19', '2024-03-22', '2024-03-25', '2024-03-28', '2024-03-31', '2024-04-03', '2024-04-06', '2024-04-09', '2024-04-12', '2024-04-15', '2024-04-18', '2024-04-21', '2024-04-24', '2024-04-27', '2024-04-30', '2024-05-03', '2024-05-06', '2024-05-09', '2024-05-12', '2024-05-15', '2024-05-18', '2024-05-21', '2024-05-24', '2024-05-27', '2024-05-30', '2024-06-02', '2024-06-05', '2024-06-08', '2024-06-11', '2024-06-14', '2024-06-17', '2024-06-20', '2024-06-23', '2024-06-26', '2024-06-29', '2024-07-02', '2024-07-05', '2024-07-08', '2024-07-11', '2024-07-14', '2024-07-17', '2024-07-20', '2024-07-23', '2024-07-26', '2024-07-29', '2024-08-01', '2024-08-04', '2024-08-07', '2024-08-10', '2024-08-13', '2024-08-16', '2024-08-19', '2024-08-22', '2024-08-25', '2024-08-28', '2024-08-31', '2024-09-03', '2024-09-06', '2024-09-09', '2024-09-12', '2024-09-15', '2024-09-18', '2024-09-21', '2024-09-24', '2024-09-27', '2024-09-30', '2024-10-03', '2024-10-06', '2024-10-09', '2024-10-12', '2024-10-15', '2024-10-18', '2024-10-21', '2024-10-24', '2024-10-27', '2024-10-30', '2024-11-02', '2024-11-05', '2024-11-08', '2024-11-11', '2024-11-14', '2024-11-17', '2024-11-20', '2024-11-23', '2024-11-26', '2024-11-29', '2024-12-02', '2024-12-05', '2024-12-08', '2024-12-11', '2024-12-14', '2024-12-17', '2024-12-20', '2024-12-23', '2024-12-26', '2024-12-29', '2025-01-01', '2025-01-04', '2025-01-07', '2025-01-10', '2025-01-13', '2025-01-16', '2025-01-19', '2025-01-22', '2025-01-25', '2025-01-28', '2025-01-31', '2025-02-03', '2025-02-06', '2025-02-09', '2025-02-12', '2025-02-15', '2025-02-18', '2025-02-21', '2025-02-24', '2025-02-27', '2025-03-02', '2025-03-05', '2025-03-08', '2025-03-11', '2025-03-14', '2025-03-17', '2025-03-20', '2025-03-23', '2025-03-26', '2025-03-29', '2025-04-01', '2025-04-04', '2025-04-07', '2025-04-10', '2025-04-13', '2025-04-16', '2025-04-19', '2025-04-22', '2025-04-25', '2025-04-28', '2025-05-01', '2025-05-04', '2025-05-07', '2025-05-10', '2025-05-13', '2025-05-16', '2025-05-19', '2025-05-22', '2025-05-25', '2025-05-28', '2025-05-31', '2025-06-03', '2025-06-06', '2025-06-09', '2025-06-12', '2025-06-15', '2025-06-18', '2025-06-21', '2025-06-24', '2025-06-27', '2025-06-30', '2025-07-03', '2025-07-06', '2025-07-09', '2025-07-12', '2025-07-15', '2025-07-18', '2025-07-21', '2025-07-24', '2025-07-27', '2025-07-30', '2025-08-02', '2025-08-05', '2025-08-08', '2025-08-11', '2025-08-14', '2025-08-17', '2025-08-20', '2025-08-23', '2025-08-26', '2025-08-29', '2025-09-01', '2025-09-04', '2025-09-07', '2025-09-10', '2025-09-28', '2025-10-01', '2025-10-04', '2025-10-07', '2025-10-13', '2025-10-16', '2025-10-19', '2025-10-22', '2025-10-25', '2025-10-28', '2025-10-31', '2025-11-03', '2025-11-06', '2025-11-09', '2025-11-12', '2025-11-15', '2025-11-18', '2025-11-21', '2025-11-24', '2025-11-27', '2025-11-30', '2025-12-03', '2025-12-06', '2025-12-09', '2025-12-12', '2025-12-15', '2025-12-18', '2025-12-21', '2025-12-24', '2025-12-27', '2025-12-30', '2026-01-02', '2026-01-05', '2026-01-08', '2026-01-11', '2026-01-14', '2026-01-20', '2026-01-23', '2026-01-26', '2026-01-29', '2026-02-01', '2026-02-04', '2026-02-07', '2026-02-10', '2026-02-13', '2026-02-16', '2026-02-19', '2026-02-22', '2026-02-25', '2026-02-28', '2026-03-03', '2026-03-06', '2026-03-09', '2026-03-12', '2026-03-15', '2026-03-18', '2026-03-21', '2026-03-24', '2026-03-27', '2026-03-30', '2026-04-02', '2026-04-05', '2026-04-08', '2026-04-11', '2026-04-14', '2026-04-17', '2026-04-20', '2026-04-23', '2026-04-26', '2026-04-29', '2026-05-02', '2026-05-05', '2026-05-08', '2026-05-11', '2026-05-14', '2026-05-17', '2026-05-20', '2026-05-23', '2026-05-26', '2026-05-29', '2026-06-01', '2026-06-04', '2026-06-07', '2026-06-10', '2026-06-13', '2026-06-16', '2026-06-19', '2026-06-22', '2026-06-25', '2026-06-28', '2026-07-01', '2026-07-04', '2026-07-07', '2026-07-10', '2026-07-13', '2026-07-16', '2026-07-19', '2026-07-22', '2026-07-28', '2026-08-06', '2026-08-09', '2026-08-12', '2026-08-15', '2026-08-18', '2026-08-21', '2026-08-24', '2026-08-27', '2026-08-30', '2026-09-02', '2026-09-05', '2026-09-08', '2026-09-11', '2026-09-14', '2026-09-17', '2026-09-20', '2026-09-23', '2026-09-26', '2026-09-29', '2026-10-05', '2026-10-08', '2026-10-14', '2026-10-17', '2026-10-20', '2026-10-23', '2026-10-29', '2026-11-01', '2026-11-04', '2026-11-07', '2026-11-10', '2026-11-13', '2026-11-16', '2026-11-22', '2026-11-25', '2026-11-28', '2026-12-01', '2026-12-04', '2026-12-07']
+_CASE39_SJ20_LON = [115.11, 115.19, 116.55, 116.45, 115.91, 115.18, 115.23, 115.26, 115.22, 115.23, 115.34, 115.25, 115.26, 115.28, 115.26, 115.22, 115.25, 115.23, 115.25, 115.33, 115.19, 115.23, 115.23, 115.24, 115.21, 115.19, 115.22, 115.17, 115.14, 121.65, 125.32, 125.41, 125.48, 125.46, 125.5, 125.47, 125.47, 125.4, 125.34, 125.36, 125.38, 125.35, 125.4, 125.39, 125.33, 125.33, 125.37, 125.46, 125.56, 125.57, 125.61, 125.77, 125.8, 125.81, 125.77, 125.74, 125.66, 125.6, 125.52, 125.45, 125.38, 125.33, 125.41, 125.4, 125.33, 125.4, 125.42, 125.39, 125.33, 125.37, 125.45, 125.48, 125.51, 125.54, 125.51, 125.48, 125.31, 125.13, 124.96, 124.85, 124.77, 124.58, 124.73, 124.68, 124.72, 124.8, 124.74, 124.68, 124.75, 124.78, 124.62, 124.78, 124.65, 124.56, 124.51, 124.57, 124.65, 124.73, 124.57, 124.5, 124.64, 124.45, 124.51, 124.54, 124.57, 124.7, 124.79, 124.65, 124.57, 124.5, 124.47, 124.39, 124.43, 124.55, 124.49, 124.37, 124.45, 124.43, 121.54, 118.32, 115.29, 112.06, 109.01, 105.81, 102.59, 99.34, 96.12, 92.9, 90.13, 87.55, 87.58, 87.61, 87.59, 87.59, 87.55, 87.51, 87.55, 87.54, 87.54, 87.55, 87.55, 87.54, 87.56, 87.55, 87.52, 87.53, 87.58, 87.52, 87.48, 87.44, 87.62, 87.73, 87.71, 87.63, 87.61, 87.44, 87.55, 87.57, 87.62, 87.6, 87.61, 87.56, 87.59, 87.49, 87.69, 87.7, 87.63, 87.73, 87.82, 87.83, 87.79, 87.77, 87.7, 87.79, 87.91, 87.75, 87.73, 87.59, 87.54, 87.53, 87.3, 87.19, 87.37, 87.43, 87.52, 87.57, 87.61, 87.7, 87.72, 87.73, 87.75, 87.8, 87.8, 87.86, 87.83, 87.83, 87.81, 87.79, 87.77, 87.73, 87.68, 87.59, 87.52, 87.43, 87.36, 87.41, 87.47, 87.5, 87.56, 87.53, 87.53, 87.5, 87.51, 87.46, 87.43, 87.44, 87.56, 87.62, 87.65, 87.67, 87.68, 87.68, 87.68, 87.67, 87.65, 87.57, 87.57, 87.56, 87.53, 87.5, 87.46, 87.41, 87.46, 87.5, 87.53, 87.59, 87.6, 87.61, 87.6, 87.58, 87.56, 87.52, 87.46, 87.42, 87.47, 87.52, 87.55, 87.57, 87.58, 87.58, 87.56, 87.53, 87.48, 87.47, 87.52, 87.56, 87.58, 87.6, 87.62, 87.6, 87.57, 87.53, 87.51, 87.5, 87.57, 87.56, 87.61, 87.62, 87.62, 87.58, 87.53, 87.53, 87.5, 87.47, 87.48, 87.54, 87.57, 87.6, 87.61, 87.54, 87.54, 87.42, 82.5, 76.77, 70.68, 64.49, 58.63, 52.44, 46.25, 40.46, 35.5, 33.61, 33.58, 33.57, 33.57, 33.52, 33.52, 33.51, 33.5, 33.52, 33.57, 33.56, 33.53, 33.51, 33.52, 33.53, 33.55, 33.53, 33.53, 33.52, 33.51, 33.52, 33.51, 33.57, 33.55, 33.48, 33.49, 33.47, 33.58, 33.53, 33.51, 33.5, 33.51, 33.53, 33.49, 33.5, 33.53, 33.53, 33.52, 33.51, 33.5, 33.49, 33.54, 33.57, 33.62, 33.58, 33.56, 33.57, 33.57, 33.57, 33.56, 33.55, 33.55, 33.57, 33.63, 33.9, 34.02, 34.0, 34.0, 34.03, 34.07, 34.04, 34.0, 34.0, 34.0, 34.02, 34.03, 34.08, 34.07, 34.03, 34.0, 33.99, 34.0, 34.02, 34.07, 34.04, 34.0, 34.0, 34.03, 34.03, 34.07, 34.06, 34.05, 34.02, 34.0, 34.02, 34.04, 34.07, 34.1, 34.02, 34.04, 34.03, 34.06, 34.05, 34.0, 34.0, 33.99, 34.02, 34.03, 34.02, 34.01, 33.99, 33.99, 34.01, 34.05, 34.05, 34.02, 34.02, 34.03, 34.05, 34.06, 34.03, 34.0, 33.95, 33.98, 34.04, 34.07, 34.05, 34.02, 34.01, 35.78, 37.8, 40.0, 40.15, 40.14, 40.1, 40.11, 40.14, 40.16, 40.12, 40.15, 40.15, 40.19, 40.23, 40.2, 40.16, 40.17, 40.18, 40.18, 40.17, 40.16, 40.18, 40.21, 40.22, 40.24, 40.23, 40.21, 40.17, 40.13, 40.13, 40.13, 40.18, 40.17, 40.16, 40.14, 40.15, 40.17, 40.34, 41.89, 43.45, 44.54, 44.51, 44.46, 44.45, 44.45, 44.48, 44.49, 44.56, 44.57, 44.54, 44.5, 44.52, 44.52, 44.53, 44.5, 44.55, 44.55, 44.58, 44.55, 44.52, 44.49, 44.49, 44.51, 44.55, 44.56, 44.51, 44.49, 44.5, 44.49, 44.5, 44.49, 44.51, 44.46, 44.51, 44.49, 44.51, 45.84, 49.05, 52.03, 55.25, 58.27, 61.38, 64.66, 67.61, 67.98, 67.98, 68.03, 68.02, 68.06, 68.08, 68.12, 68.11, 68.1, 68.06, 68.09, 68.06, 68.01, 68.0, 68.01, 67.99, 68.01, 68.02, 68.06, 68.09, 68.06, 68.05, 68.04, 68.05, 68.08, 68.07, 68.06, 68.09, 68.1, 68.11, 68.06, 68.03, 68.09, 68.08, 68.19, 69.94, 71.67, 73.05, 73.0, 72.99, 72.98, 73.08, 73.08, 73.07, 73.04, 73.06, 73.09, 73.07, 73.09, 73.03, 73.08, 73.02, 73.07, 73.07, 73.13, 73.1, 73.08, 73.07, 73.06, 73.11, 73.12, 73.08, 73.07, 73.05, 72.98, 72.99, 73.08, 73.09, 73.08, 73.08, 73.1, 73.09, 73.08, 73.07, 73.06, 73.08, 73.07, 73.05, 73.08, 73.12, 73.07, 73.05, 73.05, 73.06, 73.06, 73.06, 73.09, 73.08, 73.13, 73.14, 73.12, 73.1, 73.08, 73.02, 73.06, 73.05, 72.99, 73.09, 73.09, 73.03, 73.07, 73.07, 73.1, 73.02, 73.06, 73.08, 73.11, 73.08, 73.08, 73.04, 72.98, 72.97, 73.0, 73.05, 73.03, 73.15, 73.05, 73.02, 73.0, 73.0, 73.0, 72.97, 73.0, 73.03, 72.98, 72.97, 73.0, 73.03, 73.03, 73.02, 73.01, 73.01, 73.0, 73.0, 73.04, 73.01, 73.02, 73.4, 75.23, 76.75, 78.44, 80.17, 81.89, 83.51, 85.17, 86.8, 87.66, 87.61, 87.57, 87.61, 87.62, 87.55, 87.49, 87.46, 87.61, 87.54, 87.63, 87.65, 87.54, 87.5, 87.5, 87.58, 87.58, 87.48, 87.49, 87.46, 87.46, 87.46, 87.51, 87.55, 87.47, 87.48, 87.5, 87.54, 87.46, 87.53, 87.52, 87.58, 87.65, 87.54, 87.59, 87.57, 87.48, 87.46, 87.51, 87.52, 87.56, 87.56, 87.58, 87.57, 86.88, 85.27, 83.65, 81.34, 80.19, 78.39, 77.94, 77.91, 77.89, 77.96, 77.91, 78.06, 77.97, 78.06, 78.06, 78.05, 77.98, 77.87, 78.05, 77.92, 78.08, 77.95, 78.14, 78.16, 78.12, 78.12, 78.15, 78.13, 78.11, 78.07, 78.02, 77.97, 77.9, 77.88, 77.88, 77.88, 77.91, 77.9, 77.89, 77.95, 77.96, 77.93, 77.91, 77.92, 78.02, 77.95, 77.98, 77.9, 77.93, 77.94, 77.91, 77.87, 77.87, 77.83, 77.76, 77.79, 76.02, 73.75, 71.92, 70.39, 67.39, 65.58, 63.08, 61.49, 59.72, 57.71, 55.6, 53.59, 51.68, 49.99, 47.83, 45.4, 44.62, 44.62, 44.66, 44.75, 44.71, 44.63, 44.62, 44.64, 44.74, 44.84, 44.72, 44.72, 44.66, 44.66, 44.66, 44.7, 44.72, 44.82, 44.86, 45.05, 44.79, 44.77, 44.77, 44.87, 45.06, 44.8, 44.8, 44.8, 44.74, 44.77, 44.75, 44.68, 40.35, 40.26, 40.33, 40.31, 40.26, 40.29, 40.1, 40.21, 40.31, 40.31, 40.31, 40.26, 40.22, 40.32, 40.32, 40.35, 40.29, 40.25, 40.16, 40.25, 40.16, 40.18, 40.43, 40.37, 40.26, 40.31, 40.36, 40.35, 39.12, 36.8, 33.47, 30.61, 27.87, 27.55, 27.54, 27.52, 27.38, 27.38, 27.31]
+_CASE39_MONTHLY = {
+    'SJ-20': (['2020-01', '2020-02', '2020-03', '2020-04', '2020-05', '2020-06', '2020-07', '2020-08', '2020-09', '2020-10', '2020-11', '2020-12', '2021-01', '2021-02', '2021-03', '2021-04', '2021-05', '2021-06', '2021-07', '2021-08', '2021-09', '2021-10', '2021-11', '2021-12', '2022-01', '2022-02', '2022-03', '2022-04', '2022-05', '2022-06', '2022-07', '2022-08', '2022-09', '2022-10', '2022-11', '2022-12', '2023-01', '2023-02', '2023-03', '2023-04', '2023-05', '2023-06', '2023-07', '2023-08', '2023-09', '2023-10', '2023-11', '2023-12', '2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12', '2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06', '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'], [0.113, 0.052, 0.042, 0.101, 0.151, 0.215, 0.286, 0.357, 0.424, 0.493, 0.481, 0.532, 0.613, 0.682, 0.755, 0.828, 0.905, 0.935, 0.633, 0.406, 0.482, 0.555, 0.636, 0.711, 0.788, 0.862, 0.934, 1.007, 1.089, 1.166, 1.248, 1.322, 1.394, 1.472, 1.554, 1.63, 1.707, 1.785, 1.857, 1.942, 2.02, 2.087, 2.172, 2.261, 2.329, 2.405, 2.485, 2.573, 2.653, 2.724, 2.803, 2.884, 2.963, 3.041, 3.116, 3.191, 3.272, 3.351, 3.433, 3.513, 3.591, 3.666, 3.743, 3.819, 3.905, 3.982, 4.055, 4.131, 4.188, 4.301, 4.372, 4.463, 4.521, 4.607, 4.67, 4.757, 4.831, 4.906, 4.979, 5.073, 5.137, 5.233, 5.296, 5.351], [115.27, 115.25, 115.22, 125.41, 125.37, 125.67, 125.4, 125.42, 124.73, 124.64, 124.62, 124.45, 106.89, 87.57, 87.55, 87.55, 87.63, 87.78, 87.48, 87.79, 87.51, 87.51, 87.63, 87.53, 87.54, 87.54, 87.54, 87.52, 69.34, 33.55, 33.53, 33.52, 33.51, 33.56, 33.98, 34.02, 34.03, 34.03, 34.02, 34.03, 34.03, 40.14, 40.17, 40.17, 40.34, 44.5, 44.52, 44.5, 52.97, 68.06, 68.02, 68.07, 68.36, 73.05, 73.06, 73.06, 73.08, 73.07, 73.06, 73.05, 73.01, 73.01, 73.04, 86.76, 87.55, 87.49, 87.54, 87.53, 80.76, 78.03, 78.08, 77.91, 77.94, 77.87, 70.39, 47.83, 44.68, 44.81, 44.77, 40.29, 40.27, 40.33, 29.67, 27.35]),
+    'TIANTONG-1 01': (['2017-01', '2017-02', '2017-03', '2017-04', '2017-05', '2017-06', '2017-07', '2017-08', '2017-09', '2017-10', '2017-11', '2017-12', '2018-01', '2018-02', '2018-03', '2018-04', '2018-05', '2018-06', '2018-07', '2018-08', '2018-09', '2018-10', '2018-11', '2018-12', '2019-01', '2019-02', '2019-03', '2019-04', '2019-05', '2019-06', '2019-07', '2019-08', '2019-09', '2019-10', '2019-11', '2019-12', '2020-01', '2020-02', '2020-03', '2020-04', '2020-05', '2020-06', '2020-07', '2020-08', '2020-09', '2020-10', '2020-11', '2020-12', '2021-01', '2021-02', '2021-03', '2021-04', '2021-05', '2021-06', '2021-07', '2021-08', '2021-09', '2021-10', '2021-11', '2021-12', '2022-01', '2022-02', '2022-03', '2022-04', '2022-05', '2022-06', '2022-07', '2022-08', '2022-09', '2022-10', '2022-11', '2022-12', '2023-01', '2023-02', '2023-03', '2023-04', '2023-05', '2023-06', '2023-07', '2023-08', '2023-09', '2023-10', '2023-11', '2023-12', '2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12', '2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06', '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'], [4.789, 4.753, 4.719, 4.673, 4.63, 4.588, 4.546, 4.502, 4.462, 4.418, 4.375, 4.33, 4.283, 4.236, 4.198, 4.15, 4.108, 4.063, 4.019, 3.968, 3.928, 3.881, 3.839, 3.788, 3.743, 3.701, 3.651, 3.609, 3.568, 3.519, 3.473, 3.427, 3.385, 3.341, 3.296, 3.252, 3.201, 3.156, 3.116, 3.078, 3.03, 2.988, 2.944, 2.905, 2.869, 2.831, 2.787, 2.755, 2.711, 2.678, 2.642, 2.609, 2.576, 2.544, 2.513, 2.483, 2.457, 2.432, 2.406, 2.381, 2.357, 2.338, 2.322, 2.307, 2.293, 2.28, 2.268, 2.261, 2.256, 2.255, 2.254, 2.254, 2.255, 2.26, 2.269, 2.279, 2.291, 2.303, 2.32, 2.342, 2.36, 2.385, 2.411, 2.437, 2.465, 2.495, 2.527, 2.563, 2.599, 2.636, 2.671, 2.711, 2.755, 2.796, 2.843, 2.89, 2.933, 2.98, 3.029, 3.078, 3.13, 3.182, 3.228, 3.283, 3.338, 3.399, 3.455, 3.507, 3.56, 3.62, 3.663, 3.733, 3.783, 3.843, 3.903, 3.969, 4.019, 4.087, 4.153, 4.186], [101.31, 101.37, 101.44, 101.48, 101.45, 101.45, 101.37, 101.37, 101.44, 101.41, 101.41, 101.39, 101.39, 101.39, 101.43, 101.49, 101.42, 101.41, 101.33, 101.34, 101.34, 101.39, 101.42, 101.39, 101.38, 101.32, 101.35, 101.38, 101.36, 101.36, 101.34, 101.38, 101.36, 101.4, 101.4, 101.37, 101.38, 101.33, 101.31, 101.36, 101.38, 101.33, 101.36, 101.36, 101.38, 101.38, 101.42, 101.39, 101.37, 101.42, 101.35, 101.36, 101.38, 101.4, 101.4, 101.4, 101.4, 101.4, 101.41, 101.44, 101.41, 101.42, 101.41, 101.42, 101.41, 101.39, 101.41, 101.39, 101.37, 101.43, 101.44, 101.46, 101.43, 101.45, 101.35, 101.38, 101.39, 101.4, 101.4, 101.4, 101.41, 101.43, 101.43, 101.46, 101.42, 101.4, 101.39, 101.37, 101.4, 101.38, 101.39, 101.39, 101.37, 101.43, 101.43, 101.42, 101.42, 101.39, 101.36, 101.3, 101.39, 101.4, 101.38, 101.4, 101.37, 101.38, 101.41, 101.4, 101.42, 101.4, 101.39, 101.37, 101.37, 101.37, 101.36, 101.35, 101.35, 101.36, 101.37, 101.4]),
+    'TIANTONG-1 02': (['2020-12', '2021-01', '2021-02', '2021-03', '2021-04', '2021-05', '2021-06', '2021-07', '2021-08', '2021-09', '2021-10', '2021-11', '2021-12', '2022-01', '2022-02', '2022-03', '2022-04', '2022-05', '2022-06', '2022-07', '2022-08', '2022-09', '2022-10', '2022-11', '2022-12', '2023-01', '2023-02', '2023-03', '2023-04', '2023-05', '2023-06', '2023-07', '2023-08', '2023-09', '2023-10', '2023-11', '2023-12', '2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12', '2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06', '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'], [5.417, 5.347, 5.276, 5.202, 5.14, 5.076, 4.999, 4.919, 4.858, 4.788, 4.717, 4.64, 4.564, 4.496, 4.42, 4.35, 4.282, 4.206, 4.136, 4.056, 3.982, 3.913, 3.841, 3.765, 3.691, 3.615, 3.54, 3.469, 3.397, 3.319, 3.253, 3.17, 3.082, 3.028, 2.951, 2.88, 2.799, 2.717, 2.646, 2.577, 2.499, 2.425, 2.348, 2.279, 2.207, 2.128, 2.063, 1.986, 1.913, 1.837, 1.769, 1.699, 1.632, 1.56, 1.486, 1.422, 1.357, 1.292, 1.232, 1.155, 1.094, 1.039, 0.98, 0.929, 0.877, 0.838, 0.794, 0.761, 0.722, 0.71, 0.695, 0.689, 0.688], [124.82, 124.95, 124.94, 124.9, 124.89, 124.87, 124.84, 124.84, 124.88, 124.87, 124.86, 124.87, 124.86, 124.93, 124.97, 124.96, 124.95, 124.93, 124.88, 124.91, 124.93, 124.91, 124.9, 124.91, 124.94, 124.92, 124.98, 124.99, 124.96, 124.96, 124.93, 124.97, 124.9, 124.96, 124.94, 124.9, 124.95, 124.96, 124.98, 124.95, 124.93, 124.93, 124.93, 124.94, 124.93, 124.92, 124.91, 124.9, 124.91, 124.93, 124.94, 124.95, 124.94, 124.94, 124.93, 124.94, 124.92, 124.91, 124.92, 124.91, 124.92, 124.93, 124.95, 124.94, 124.94, 124.94, 124.93, 124.93, 124.95, 124.93, 124.91, 124.9, 124.9]),
+    'TIANTONG-1 03': (['2021-02', '2021-03', '2021-04', '2021-05', '2021-06', '2021-07', '2021-08', '2021-09', '2021-10', '2021-11', '2021-12', '2022-01', '2022-02', '2022-03', '2022-04', '2022-05', '2022-06', '2022-07', '2022-08', '2022-09', '2022-10', '2022-11', '2022-12', '2023-01', '2023-02', '2023-03', '2023-04', '2023-05', '2023-06', '2023-07', '2023-08', '2023-09', '2023-10', '2023-11', '2023-12', '2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12', '2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06', '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'], [5.478, 5.409, 5.344, 5.289, 5.227, 5.157, 5.094, 5.03, 4.967, 4.898, 4.826, 4.76, 4.694, 4.633, 4.566, 4.5, 4.434, 4.367, 4.297, 4.234, 4.17, 4.103, 4.033, 3.968, 3.895, 3.836, 3.77, 3.699, 3.646, 3.575, 3.499, 3.449, 3.387, 3.323, 3.252, 3.183, 3.123, 3.065, 3.0, 2.936, 2.873, 2.817, 2.757, 2.698, 2.647, 2.584, 2.524, 2.469, 2.414, 2.362, 2.314, 2.258, 2.207, 2.162, 2.116, 2.072, 2.029, 1.984, 1.943, 1.914, 1.871, 1.844, 1.81, 1.786, 1.759, 1.737, 1.714, 1.703, 1.691, 1.68, 1.675], [81.5, 81.47, 81.52, 81.5, 81.48, 81.44, 81.43, 81.49, 81.48, 81.5, 81.46, 81.45, 81.48, 81.5, 81.52, 81.53, 81.49, 81.46, 81.5, 81.51, 81.53, 81.5, 81.5, 81.49, 81.52, 81.51, 81.54, 81.52, 81.53, 81.51, 81.51, 81.53, 81.53, 81.56, 81.55, 81.53, 81.52, 81.51, 81.53, 81.53, 81.51, 81.53, 81.51, 81.53, 81.53, 81.54, 81.54, 81.55, 81.49, 81.48, 81.52, 81.51, 81.53, 81.5, 81.53, 81.52, 81.53, 81.53, 81.51, 81.5, 81.51, 81.51, 81.52, 81.53, 81.52, 81.53, 81.52, 81.52, 81.52, 81.53, 81.51]),
+}
+_CASE39_INC21_T = ['2021-06-01', '2021-06-02', '2021-06-03', '2021-06-04', '2021-06-05', '2021-06-06', '2021-06-07', '2021-06-08', '2021-06-09', '2021-06-10', '2021-06-11', '2021-06-12', '2021-06-13', '2021-06-14', '2021-06-15', '2021-06-16', '2021-06-17', '2021-06-18', '2021-06-19', '2021-06-20', '2021-06-21', '2021-06-22', '2021-06-23', '2021-06-24', '2021-06-25', '2021-06-26', '2021-06-27', '2021-06-28', '2021-06-29', '2021-06-30', '2021-07-01', '2021-07-02', '2021-07-03', '2021-07-04', '2021-07-05', '2021-07-06', '2021-07-07', '2021-07-08', '2021-07-09', '2021-07-10', '2021-07-11', '2021-07-12', '2021-07-13', '2021-07-14', '2021-07-15', '2021-07-16', '2021-07-17', '2021-07-18', '2021-07-19', '2021-07-20', '2021-07-21', '2021-07-22', '2021-07-23', '2021-07-24', '2021-07-25', '2021-07-26', '2021-07-27', '2021-07-28', '2021-07-29', '2021-07-30', '2021-07-31']
+_CASE39_INC21 = [0.946, 0.948, 0.951, 0.953, 0.956, 0.958, 0.96, 0.962, 0.965, 0.967, 0.969, 0.971, 0.966, 0.953, 0.941, 0.935, 0.938, 0.933, 0.921, 0.915, 0.897, 0.885, 0.877, 0.864, 0.849, 0.837, 0.825, 0.813, 0.803, 0.788, 0.775, 0.763, 0.75, 0.738, 0.726, 0.714, 0.701, 0.688, 0.682, 0.671, 0.656, 0.646, 0.633, 0.621, 0.621, 0.602, 0.591, 0.505, 0.341, 0.343, 0.345, 0.347, 0.35, 0.353, 0.355, 0.358, 0.36, 0.362, 0.364, 0.367, 0.369]
+# 實踐二十號各定點（停留 20 天以上、經度變化 ±0.3° 內）；本專案由公開 TLE 整理
+_CASE39_PARKS = [
+    ("2020-01 – 2020-04", "115.2"), ("2020-04 – 2020-12", "125.4 → 124.5"), ("2021-02 – 2022-05", "87.6"),
+    ("2022-06 – 2023-05", "33.5 → 34.0"), ("2023-06 – 2023-09", "40.2"), ("2023-09 – 2024-01", "44.5"),
+    ("2024-02 – 2024-05", "68.1"), ("2024-05 – 2025-03", "73.1"), ("2025-04 – 2025-08", "87.5"),
+    ("2025-09 – 2026-02", "78.0"), ("2026-04 – 2026-07", "44.7"), ("2026-07 – 2026-11", "40.3"),
+    ("2026-11 –", "27.3"),
+]
+
+# 實踐二十號與實踐十七號（NORAD 41838）每天的最近、最遠距離（km）；本專案以公開 TLE＋SGP4（10 分鐘步長）推算
+_CASE39_SJ17_T = ['2020-01-05', '2020-01-06', '2020-01-07', '2020-01-08', '2020-01-09', '2020-01-10', '2020-01-11', '2020-01-12', '2020-01-13', '2020-01-14', '2020-01-15', '2020-01-16', '2020-01-17', '2020-01-18', '2020-01-19', '2020-01-20', '2020-01-21', '2020-01-22', '2020-01-23', '2020-01-24', '2020-01-25', '2020-01-26', '2020-01-27', '2020-01-28', '2020-01-29', '2020-01-30', '2020-01-31', '2020-02-01', '2020-02-02', '2020-02-03', '2020-02-04', '2020-02-05', '2020-02-06', '2020-02-07', '2020-02-08', '2020-02-09', '2020-02-10', '2020-02-11', '2020-02-12', '2020-02-13', '2020-02-14', '2020-02-15', '2020-02-16', '2020-02-17', '2020-02-18', '2020-02-19', '2020-02-20', '2020-02-21', '2020-02-22', '2020-02-23', '2020-02-24', '2020-02-25', '2020-02-26', '2020-02-27', '2020-02-28', '2020-02-29', '2020-03-01', '2020-03-02', '2020-03-03', '2020-03-04', '2020-03-05', '2020-03-06', '2020-03-07', '2020-03-08', '2020-03-09', '2020-03-10', '2020-03-11', '2020-03-12', '2020-03-13', '2020-03-14', '2020-03-15', '2020-03-16', '2020-03-17', '2020-03-18', '2020-03-19', '2020-03-20', '2020-03-21', '2020-03-22', '2020-03-23', '2020-03-24', '2020-03-25', '2020-03-26', '2020-03-27', '2020-03-28', '2020-03-29', '2020-03-30', '2020-03-31', '2020-04-01', '2020-04-02', '2020-04-03', '2020-04-04', '2020-04-05', '2020-04-06', '2020-04-07', '2020-04-08', '2020-04-09', '2020-04-10']
+_CASE39_SJ17_MIN = [120.7, 122.9, 127.7, 133.5, 138.7, 127.6, 121.5, 101.3, 42.4, 20.8, 767.2, 762.2, 746.8, 731.4, 716.0, 491.9, 242.5, 91.8, 30.7, 120.3, 86.5, 56.7, 27.0, 23.1, 32.7, 42.7, 51.8, 61.9, 71.4, 81.6, 91.6, 78.9, 26.5, 28.5, 28.6, 28.4, 28.4, 28.3, 28.1, 28.1, 29.0, 32.1, 32.2, 31.6, 32.3, 30.1, 30.2, 30.2, 32.1, 21.3, 22.2, 32.1, 29.0, 31.2, 33.1, 31.4, 31.0, 30.9, 30.9, 30.6, 30.4, 30.1, 29.9, 30.0, 29.8, 24.6, 9.2, 31.9, 31.8, 30.9, 31.0, 30.7, 30.2, 29.3, 28.0, 30.3, 31.0, 31.3, 31.1, 30.5, 29.2, 27.7, 25.5, 22.6, 21.5, 23.8, 25.3, 26.4, 26.6, 33.0, 1461.7, 3392.7, 5332.6, 4803.5, 2559.3, 396.1, 232.6]
+_CASE39_SJ17_MAX = [182.4, 184.6, 193.2, 197.6, 197.4, 185.2, 185.1, 184.3, 151.9, 903.1, 921.2, 854.3, 839.4, 824.5, 809.4, 748.7, 488.5, 244.6, 181.4, 187.8, 169.0, 143.1, 118.9, 112.4, 118.4, 124.6, 132.2, 139.7, 147.7, 156.0, 152.2, 144.9, 108.6, 110.2, 110.8, 111.4, 114.0, 115.1, 116.5, 118.9, 75.6, 74.0, 73.1, 80.3, 86.2, 79.0, 87.0, 79.9, 69.2, 76.2, 75.0, 76.9, 85.0, 77.6, 77.5, 79.7, 79.0, 79.0, 79.0, 79.1, 79.3, 79.6, 78.1, 69.5, 69.3, 89.6, 109.9, 65.0, 63.9, 68.7, 66.2, 71.7, 77.2, 82.7, 87.8, 77.8, 71.6, 65.0, 65.7, 71.7, 77.5, 84.5, 89.9, 96.1, 102.4, 96.6, 91.3, 86.8, 98.2, 1447.1, 3378.0, 5318.3, 6719.6, 6714.4, 4791.2, 2544.4, 1919.0]
+
+
+def render_storymap_case39():
+    if st.button(t("storymap_back"), key="back_from_case39"):
+        st.session_state["storymap_case"] = None
+        st.rerun()
+    S = _CASE39_SRC
+
+    st.title(T3(
+        "案例三十九：東方紅五號與 DFH-X——航展上的 GEO 新平台，以及公開 TLE 看得到的電推進",
+        "事例三十九：東方紅5号と DFH-X——航空ショーの新しい GEO プラットフォームと、公開 TLE で見える電気推進",
+        "Case 39: DFH-5 and DFH-X — New GEO Platforms at the Airshow, and the Electric Propulsion Public TLEs Can See",
+    ))
+    _sda_case_video(11, 39, "9GmybAvUQho", "一顆衛星怎麼「搬家」？看懂實踐二十號的 13 個軌道定點", 123.54)
+    st.subheader(T3(
+        "中國空間技術研究院在第十六屆中國航展展出東方紅五號「全球移動通信衛星」1:2 模型與 DFH-X 小型 GEO 平台。東五平台首飛星實踐二十號已在軌近七年，公開 TLE 記錄了它的每一次搬家。",
+        "中国空間技術研究院は第16回中国航空ショーで、東方紅5号の「グローバル移動通信衛星」1:2 模型と DFH-X 小型 GEO プラットフォームを展示した。東方紅5号の初号機・実践20号は軌道上で7年近くになり、公開 TLE はその引っ越しをすべて記録している。",
+        "At the 16th China Airshow, the China Academy of Space Technology showed a 1:2 model of a DFH-5-based \"global mobile communications satellite\" and the DFH-X small-GEO platform. Shijian-20, the first DFH-5 satellite, has been in orbit for almost seven years, and public TLEs record every move it has made.",
+    ))
+    st.warning(T3(
+        "**先講結論**：航展展出的是模型與規劃，沒有公布衛星名稱、數量或發射時間；DFH-X 的「192 TOPS」「50 Gbps」都是宣傳數字。可以用公開資料檢驗的是已經在軌的東五平台首飛星**實踐二十號（NORAD 44910）**：它不是一顆停在固定位置的通信試驗星——2020 年以來在 **27°E 到 125°E 之間換了 13 個定點**，目前停在約 27.3°E。公開 TLE 也留下一段典型的**電推進痕跡**：2021 年 6 月 13 日到 7 月 17 日，傾角每天穩定下降約 0.011°，共約 0.38°（約 20 m/s），約為雜訊的 30 倍；7 月 18 日再一次性下降約 0.25°。這種「每天一點點」的連續小推力，是只找單次跳變的偵測方法容易漏掉的類型；DFH-X 也標榜電推進與在軌可配置。實踐二十號為什麼一再換位，公開資料無法回答；不過它 2020 年初剛定點時，另一顆試驗衛星**實踐十七號**大多在 100 km 內陪了它約 75 天（見③）。",
+        "**結論から**：航空ショーで示されたのは模型と計画で、衛星名、機数、打ち上げ時期は公表されていない。DFH-X の「192 TOPS」「50 Gbps」も宣伝上の数字である。公開データで検証できるのは、すでに軌道上にある東方紅5号の初号機 **実践20号（NORAD 44910）** である。これは定位置にとどまる通信試験衛星ではなく、2020年以降 **27°E から125°E の間で13か所の定点を移り**、現在は約27.3°E にいる。公開 TLE には典型的な **電気推進の痕跡** も残る。2021年6月13日〜7月17日、軌道傾斜角が毎日約0.011°ずつ安定して下がり、計約0.38°（約20 m/s）、雑音の約30倍に達した。7月18日にはさらに一度に約0.25°下がった。この「毎日少しずつ」の連続小推力は、単発の跳びだけを探す検出方法では見逃しやすい。DFH-X も電気推進と軌道上での再構成をうたっている。実践20号がなぜ何度も移動するのかは、公開データでは答えられない。ただし2020年初めに定点した直後、別の試験衛星 **実践17号** がおおむね100 km 以内で約75日間付き添っていた（③参照）。",
+        "**Bottom line first**: the airshow showed models and plans, with no satellite names, numbers or launch dates; DFH-X's \"192 TOPS\" and \"50 Gbps\" are marketing figures. What public data can test is the DFH-5 platform's first satellite already in orbit, **Shijian-20 (NORAD 44910)**: far from a communications test satellite parked in one slot, it has **occupied 13 stations between 27°E and 125°E** since 2020 and is now at about 27.3°E. Public TLEs also hold a textbook **electric-propulsion signature**: from 13 June to 17 July 2021 its inclination fell steadily by about 0.011° a day, about 0.38° in all (about 20 m/s) and roughly 30 times the noise, followed on 18 July by a single drop of about 0.25°. This kind of little-every-day low thrust is exactly what detectors looking only for one-off jumps tend to miss — and DFH-X also advertises electric propulsion and on-orbit reconfiguration. Why Shijian-20 keeps moving, public data cannot say — but when it first arrived on station in early 2020, another test satellite, **Shijian-17**, stayed mostly within 100 km of it for about 75 days (see ③).",
+    ))
+
+    st.info(T3(
+        "**本頁引用來源說明**\n"
+        f"- **中國空間技術研究院通信與導航衛星總體部 微信公眾號**（[原文]({S['wechat']})）：航展開幕日期、東五平台與「全球移動通信衛星」1:2 模型、DFH-X 平台說明。本專案自動讀取時被微信驗證頁擋下，內容依使用者提供的全文與截圖。\n"
+        f"- **China Spaceflight（@CNSpaceflight）**（[X 貼文]({S['cnsf']})）：1:2 東五模型、超大圓形天線、兩級二維展開太陽翼。\n"
+        f"- **中國空間技術研究院官網**（[2020-01-05]({S['cast']})）：實踐二十號 7 次變軌後定點「東經 105.5°」、電推進「在衛星的全壽命週期內一直擔負起衛星長期的位置保持和動量輪卸載任務」、東五平台設計指標。內容依使用者提供的全文（本專案自動讀取時遇到憑證錯誤）。\n"
+        f"- **實踐二十號報導**：央視新聞／科學網（[2020-04-22]({S['sj20_cctv']})）、澎湃新聞（[2020-05-15]({S['sj20_paper']})）、新華網／鳳凰網（[2020-01-06]({S['sj20_xinhua']})）：發射與定點日期、LIPS-300 電推進、東五平台設計指標、在軌試驗項目。本專案已讀過原文。\n"
+        "- **本專案分析**：③～⑤的定點經度、傾角、漂移速率與 Δv，是本專案以 Space-Track 公開 TLE（GP 歷史，至 2026-12-07）所做的計算與推論。",
+        "**本ページの引用元**\n"
+        f"- **中国空間技術研究院 通信・航法衛星総体部の WeChat 公式アカウント**（[原文]({S['wechat']})）：航空ショーの開幕日、東方紅5号プラットフォームと「グローバル移動通信衛星」1:2 模型、DFH-X の説明。本プロジェクトの自動取得は WeChat の認証画面で止まったため、内容は利用者が提供した全文とスクリーンショットによる。\n"
+        f"- **China Spaceflight（@CNSpaceflight）**（[X の投稿]({S['cnsf']})）：1:2 の東方紅5号模型、超大型の円形アンテナ、2段階の二次元展開太陽電池翼。\n"
+        f"- **中国空間技術研究院の公式サイト**（[2020-01-05]({S['cast']})）：実践20号は7回の軌道変更を経て「東経105.5°」に定点、電気推進は「衛星の全寿命期間を通じて長期の位置保持とモーメンタムホイールのアンローディングを担う」、東方紅5号の設計指標。内容は利用者が提供した全文による（本プロジェクトの自動取得は証明書エラーで失敗）。\n"
+        f"- **実践20号の報道**：CCTV ニュース／科学網（[2020-04-22]({S['sj20_cctv']})）、澎湃新聞（[2020-05-15]({S['sj20_paper']})）、新華社／鳳凰網（[2020-01-06]({S['sj20_xinhua']})）：打ち上げと定点の日付、LIPS-300 電気推進、東方紅5号の設計指標、軌道上試験の項目。本プロジェクトは原文を確認済み。\n"
+        "- **本プロジェクトの分析**：③〜⑤の定点経度、傾斜角、ドリフト速度、Δv は、Space-Track の公開 TLE（GP 履歴、2026-12-07 まで）による本プロジェクトの計算と推論である。",
+        "**Sources used on this page**\n"
+        f"- **WeChat account of CAST's Communication and Navigation Satellite Division** ([original]({S['wechat']})): the airshow opening date, the DFH-5 platform and the 1:2 \"global mobile communications satellite\" model, and the DFH-X description. Automated access was blocked by WeChat's verification page, so this relies on the full text and screenshots supplied by the user.\n"
+        f"- **China Spaceflight (@CNSpaceflight)** ([X post]({S['cnsf']})): the 1:2 DFH-5 model, very large circular antenna and two-stage two-dimensional solar-array deployment.\n"
+        f"- **CAST official website** ([5 Jan 2020]({S['cast']})): Shijian-20 on station at \"105.5°E\" after seven burns; electric propulsion \"will handle long-term station keeping and momentum-wheel unloading throughout the satellite's life\"; DFH-5 design figures. Based on the full text supplied by the user (automated access hit a certificate error).\n"
+        f"- **Shijian-20 reports**: CCTV / ScienceNet ([22 Apr 2020]({S['sj20_cctv']})), The Paper ([15 May 2020]({S['sj20_paper']})), Xinhua / ifeng ([6 Jan 2020]({S['sj20_xinhua']})): launch and station-arrival dates, LIPS-300 electric propulsion, DFH-5 design figures, and on-orbit test items. This project has read the originals.\n"
+        "- **This project's analysis**: the station longitudes, inclinations, drift rates and Δv in ③–⑤ are this project's calculations and inferences from public Space-Track TLEs (GP history, through 7 Dec 2026).",
+    ))
+
+    # ── ① 航展 ───────────────────────────────────────────────────────────────
+    st.header(T3("① 航展上展出了什麼", "① 航空ショーで何が展示されたか", "① What was on show"))
+    _case32_table(
+        [("項目", "項目", "Item"), ("東方紅五號（DFH-5）", "東方紅5号（DFH-5）", "DFH-5"), ("DFH-X", "DFH-X", "DFH-X")],
+        [[("定位", "位置づけ", "Role"), ("新一代超大型 GEO 公用平台；可承載通信、導航、微波遙感等載荷", "新世代の超大型 GEO 共通プラットフォーム。通信、航法、マイクロ波リモートセンシングなどのペイロードを搭載可能", "Next-generation very large GEO common platform for communications, navigation, microwave remote sensing and other payloads"), ("輕量化智能平台；小型 GEO 通信衛星，面向全球商用市場、中小型需求用戶", "軽量なインテリジェント・プラットフォーム。小型 GEO 通信衛星で、世界の商用市場と中小規模の需要が対象", "Lightweight smart platform; small GEO communications satellites for the global commercial market and small-to-mid-size customers")],
+         [("展品", "展示品", "Exhibit"), ("「全球移動通信衛星」1:2 模型：超大圓形天線、兩級二維展開太陽翼", "「グローバル移動通信衛星」1:2 模型：超大型の円形アンテナ、2段階の二次元展開太陽電池翼", "1:2 model of a \"global mobile communications satellite\": a very large circular antenna and two-stage, two-dimensional solar arrays"), ("動畫展示：高智能、大容量、低成本、全靈活", "アニメーション展示：高知能、大容量、低コスト、完全な柔軟性", "Animation: high intelligence, large capacity, low cost, full flexibility")],
+         [("宣稱能力", "うたう能力", "Claimed capability"), ("加強手機直連衛星；偏遠地區、海洋、救災時以一般智慧手機通訊", "スマートフォンの衛星直接接続を強化。へき地、海上、災害時に普通のスマートフォンで通信", "Stronger direct-to-phone service; ordinary smartphones in remote areas, at sea and in disasters"), ("單模組 AI 算力最高 192 TOPS、可擴展到 POPS 級；先進電推進；高收納比天線；單星容量最高 50 Gbps；軟體定義載荷，覆蓋區與業務可在軌調整", "単一モジュールの AI 演算性能は最大192 TOPS、POPS 級まで拡張可能。先進的な電気推進、高収納比アンテナ、1機あたり最大50 Gbps、ソフトウェア定義ペイロードで覆域とサービスを軌道上で調整", "Up to 192 TOPS of AI compute per module, scalable to POPS; advanced electric propulsion; high-stowage-ratio antenna; up to 50 Gbps per satellite; software-defined payload with coverage and service adjustable on orbit")],
+         [("沒有公布的", "公表されていないこと", "Not disclosed"), ("衛星名稱、數量、軌道位置、發射時間，「全球」如何覆蓋", "衛星名、機数、軌道位置、打ち上げ時期、「グローバル」をどう覆うか", "Satellite name, number, orbital slots, launch date, and how \"global\" coverage would work"), ("首星、客戶、價格、質量與功率；算力與容量的測試條件", "初号機、顧客、価格、質量と電力、演算性能と容量の試験条件", "First satellite, customers, price, mass and power; test conditions behind the compute and capacity figures")]],
+    )
+    _c1, _c2 = st.columns(2)
+    for _col, _f in ((_c1, "dfh5_model_side.jpg"), (_c2, "dfh5_model_front.jpg")):
+        _p = _CASE39_IMG / _f
+        if _p.exists():
+            _col.image(str(_p), use_container_width=True)
+    st.caption(T3(
+        f"東方紅五號 1:2 模型（第十六屆中國航展）：左為側面，可見饋源陣列與兩級二維展開太陽翼；右為正面，後方為超大圓形網狀天線。照片來源：China Spaceflight（[@CNSpaceflight 的 X 貼文]({S['cnsf']})），著作權屬原作者，此處為評論與報導引用。",
+        f"東方紅5号の1:2 模型（第16回中国航空ショー）：左は側面で、給電部アレイと2段階の二次元展開太陽電池翼が見える。右は正面で、後方に超大型の円形メッシュアンテナがある。写真：China Spaceflight（[@CNSpaceflight の X の投稿]({S['cnsf']})）、著作権は原作者に帰属し、ここでは論評と報道のために引用している。",
+        f"1:2 model of DFH-5 (16th China Airshow): left, side view showing the feed array and two-stage two-dimensional solar arrays; right, front view with the very large circular mesh antenna behind. Photos: China Spaceflight ([@CNSpaceflight on X]({S['cnsf']})); copyright remains with the original author, reproduced here for commentary and reporting.",
+    ))
+    st.caption(T3(
+        "展場照片背景可見「CEC 中國電子」字樣，可能只是相鄰展台，本頁不據此推論模型歸屬。",
+        "会場写真の背景に「CEC 中国電子」の文字が見えるが、隣のブースが写っただけの可能性があり、本ページはこれを模型の帰属の根拠にしない。",
+        "\"CEC\" signage is visible behind the model in show photos; it may simply be a neighbouring stand, and this page draws no conclusion from it about who owns the model.",
+    ))
+
+    # ── ② 東五與實踐二十號 ───────────────────────────────────────────────────
+    st.header(T3("② 東方紅五號平台與首飛星實踐二十號", "② 東方紅5号プラットフォームと初号機・実践20号", "② The DFH-5 platform and its first satellite, Shijian-20"))
+    _case32_table(
+        [("項目", "項目", "Item"), ("內容", "内容", "Detail"), ("出處", "出典", "Source")],
+        [[("首飛星", "初号機", "First satellite"), ("實踐二十號（SJ-20，NORAD 44910，2019-097A）", "実践20号（SJ-20、NORAD 44910、2019-097A）", "Shijian-20 (SJ-20, NORAD 44910, 2019-097A)"), ("SATCAT；報導", "SATCAT、報道", "SATCAT; reports")],
+         [("發射與定點", "打ち上げと定点", "Launch and arrival"), ("2019-12-27 長征五號遙三發射；化學推進 7 次變軌後，2020-01-05 定點於地球同步軌道", "2019-12-27 に長征5号遥3で打ち上げ。化学推進で7回の軌道変更を経て、2020-01-05 に静止軌道に定点", "Launched 27 Dec 2019 on Long March 5 Y3; after seven chemical burns, on station in GEO on 5 Jan 2020"), ("科學網、澎湃、新華網", "科学網、澎湃、新華社", "ScienceNet, The Paper, Xinhua")],
+         [("電推進", "電気推進", "Electric propulsion"), ("首次採用 LIPS-300，三檔工作模式，氙推進劑；負責變軌、位置保持與動量輪卸載；推進劑約 200 kg，化學推進約需近 3 噸", "LIPS-300 を初採用、3段階の動作モード、キセノン推進剤。軌道変更、位置保持、モーメンタムホイールのアンローディングを担う。推進剤約200 kg（化学推進なら3トン近く）", "First use of LIPS-300, three operating modes, xenon; handles orbit raising, station keeping and momentum-wheel unloading; about 200 kg of propellant versus nearly 3 t for chemical"), ("澎湃、科學網、新華網", "澎湃、科学網、新華社", "The Paper, ScienceNet, Xinhua")],
+         [("平台設計指標", "設計指標", "Platform design figures"), ("起飛重量 8–9 t；載荷承載 1.5–1.8 t；整星功率 28 kW 以上、載荷功率 18 kW；設計壽命 16 年", "打ち上げ質量8〜9 t、ペイロード搭載能力1.5〜1.8 t、衛星全体の電力28 kW 以上・ペイロード電力18 kW、設計寿命16年", "8–9 t at launch; 1.5–1.8 t of payload; over 28 kW total and 18 kW payload power; 16-year design life"), ("新華網（2020 年設計指標）", "新華社（2020年の設計指標）", "Xinhua (2020 design figures)")],
+         [("在軌試驗", "軌道上試験", "On-orbit tests"), ("84 項；10 Gbps 雷射通信、Q/V 頻段、太赫茲、跳波束轉發器；太陽翼一次展開與二次二維展開", "84項目。10 Gbps のレーザー通信、Q/V 帯、テラヘルツ、ビームホッピング中継器。太陽電池翼の一次展開と二次の二次元展開", "84 items: 10 Gbps laser communications, Q/V band, terahertz, beam-hopping transponders; first-stage and second-stage two-dimensional solar-array deployment"), ("科學網、澎湃、新華網", "科学網、澎湃、新華社", "ScienceNet, The Paper, Xinhua")]],
+    )
+    st.markdown(T3(
+        "**官方經度和公開 TLE 不一致**：CAST 官網說實踐二十號 2020-01-05「定點於東經 105.5°」；但公開 TLE 從 2020-01-06 第一組 GEO 根數起就在約 **115.1°E**，此後一個月在 115–116.6°E 之間，相差約 10°，不是一天內漂移得到的。用同一方法算天通一號三顆星，結果與其已知軌位相符，計算方法本身應無誤。差異原因不明：可能是官方寫的是規劃軌位，或報導有誤（推論）。\n\n"
+        "官方當時說電推進將「確保實踐二十號始終堅守崗位而不離家出走」；這指的是日常的位置保持能力，不一定排除試驗期間依指令主動換位。以下全部來自公開 TLE。",
+        "**公式の経度と公開 TLE が合わない**：CAST の公式サイトは、実践20号が2020-01-05 に「東経105.5° に定点」したとする。しかし公開 TLE では、2020-01-06 の最初の GEO 軌道要素からすでに約 **115.1°E** にあり、その後1か月は115〜116.6°E の間にいた。差は約10° で、1日でドリフトできる距離ではない。同じ方法で天通1号の3機を計算すると既知の軌道位置と一致するため、計算方法そのものは正しいとみられる。違いの理由は不明で、公式が計画上の軌道位置を書いたか、報道の誤りの可能性がある（推論）。\n\n"
+        "公式は当時、電気推進が「実践20号が常に持ち場を守り、家出しないようにする」と述べていた。これは日常の位置保持能力を指し、試験期間中に指令で能動的に移動することを必ずしも否定しない。以下はすべて公開 TLE による。",
+        "**The official longitude does not match public TLEs**: CAST's website says Shijian-20 went on station \"at 105.5°E\" on 5 Jan 2020, but public TLEs put it at about **115.1°E** from the first GEO element set on 6 Jan 2020, and between 115° and 116.6°E for the following month. The gap of about 10° cannot be covered by drift in a day. The same method gives the known slots for the three Tiantong-1 satellites, so the calculation itself should be sound. The reason for the difference is unknown; the official figure may be a planned slot, or a reporting error (inference).\n\n"
+        "At the time, CAST said electric propulsion would \"ensure Shijian-20 always stays at its post and never runs away from home\" — a statement about routine station keeping that does not necessarily rule out commanded moves during testing. Everything below comes from public TLEs.",
+    ))
+
+    # ── ③ 換位 ───────────────────────────────────────────────────────────────
+    st.header(T3("③ 實踐二十號：七年換了 13 個定點", "③ 実践20号：7年で13か所の定点", "③ Shijian-20: 13 stations in seven years"))
+    _fig = go.Figure()
+    _fig.add_trace(go.Scatter(x=pd.to_datetime(_CASE39_SJ20_T), y=_CASE39_SJ20_LON, mode="lines", name=T3("實踐二十號", "実践20号", "Shijian-20"), line=dict(width=2.5)))
+    for _nm, (_tt, _ii, _ll) in _CASE39_MONTHLY.items():
+        if _nm.startswith("TIANTONG"):
+            _k = [i for i, _m in enumerate(_tt) if _m >= "2020-01"]
+            _fig.add_trace(go.Scatter(x=pd.to_datetime([_tt[i] for i in _k]), y=[_ll[i] for i in _k], mode="lines", name=_nm, line=dict(width=1.2, dash="dot")))
+    _fig.update_layout(height=430, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                       title=T3("GEO 星下點經度（實踐二十號每 3 天；天通一號每月）", "GEO 衛星直下点の経度（実践20号は3日ごと、天通1号は月ごと）", "GEO sub-satellite longitude (Shijian-20 every 3 days; Tiantong-1 monthly)"),
+                       yaxis_title=T3("東經（度）", "東経（度）", "Longitude (°E)"))
+    st.plotly_chart(_fig, use_container_width=True)
+    _case32_table(
+        [("停留期間", "滞在期間", "Period"), ("經度（°E）", "経度（°E）", "Longitude (°E)")],
+        [[(_p, _p, _p), (_l, _l, _l)] for _p, _l in _CASE39_PARKS],
+    )
+    st.markdown(T3(
+        "- **換位很容易看見**：每次搬家都是幾天內開始漂移、幾天內停住，屬於離散點火。最快的一次是 2022 年 5 月從 87.6°E 以每天約 2°向西漂到 33.5°E，啟動加停止約 11 m/s。\n"
+        "- **東西位置保持**：停在定點時，漂移速率呈鋸齒狀，約每 5 週修正一次，經度維持在約 ±0.3° 內。\n"
+        "- **為什麼搬**：報導沒有說明。實踐二十號的定位是平台與技術驗證，但 13 個定點橫跨印度洋到西太平洋上空，比一般通信試驗星活躍得多。用途無法從軌道判斷；本專案只把它和 6 顆中國 GEO 衛星比對過（見下），沒有和全部 GEO 編目物體比對。",
+        "- **移動ははっきり見える**：毎回、数日でドリフトが始まり、数日で止まっており、離散的な噴射である。最も速かったのは2022年5月で、87.6°E から1日約2°で西へ移り33.5°E に着いた。開始と停止で約11 m/s。\n"
+        "- **東西の位置保持**：定点にいる間、ドリフト速度はのこぎり状で、約5週間ごとに修正され、経度は約±0.3° 以内に保たれる。\n"
+        "- **なぜ動くのか**：報道は説明していない。実践20号の位置づけはプラットフォームと技術の実証だが、13か所の定点はインド洋上空から西太平洋上空に及び、一般的な通信試験衛星よりはるかに活発である。用途は軌道からは判断できない。本プロジェクトは中国の GEO 衛星6機とだけ比較しており（下記）、すべての GEO カタログ物体とは比較していない。",
+        "- **The moves are easy to see**: each relocation starts drifting within a few days and stops within a few days — discrete burns. The fastest, in May 2022, carried it west from 87.6°E to 33.5°E at about 2° a day, about 11 m/s to start and stop.\n"
+        "- **East-west station keeping**: while parked, the drift rate follows a sawtooth corrected about every five weeks, holding longitude within about ±0.3°.\n"
+        "- **Why it moves**: the reports do not say. Shijian-20 is described as a platform and technology demonstrator, yet its 13 stations span the Indian Ocean to the western Pacific — far more active than a typical communications test satellite. Its purpose cannot be read from its orbit; this project has compared it with only six Chinese GEO satellites (below), not with every catalogued GEO object.",
+    ))
+    st.caption(T3(
+        "計算方式：星下點經度由 SGP4 在 TLE 曆元的位置換算（TEME 轉地固座標，GMST）；漂移速率由半長軸與同步半徑之差換算；換位 Δv 以每 1°/天約 2.84 m/s、啟動與停止各一次估算。",
+        "計算方法：衛星直下点の経度は TLE エポックでの SGP4 位置から換算（TEME から地球固定座標へ、GMST）。ドリフト速度は軌道長半径と静止半径の差から換算。移動の Δv は 1°/日あたり約2.84 m/s、開始と停止の2回として概算。",
+        "Method: sub-satellite longitude from the SGP4 position at each TLE epoch (TEME to Earth-fixed via GMST); drift rate from the difference between semi-major axis and the geosynchronous radius; relocation Δv estimated at about 2.84 m/s per °/day, once to start and once to stop.",
+    ))
+    st.info(T3(
+        "**🆕 後續追蹤（公開 TLE，至 2026-12-16）**\n- **仍停在 27°E 附近**：實踐二十號 11-04 起以每天約 0.95° 從約 40.4°E 西移、11-19 前後抵達後，到 12-16 經度一直在約 27.3–27.6°E 之間，沒有再換位。\n- **一次例行的東西位置保持**：11-27 前後漂移速率由每天約 +0.013° 轉為約 −0.027°，之後再慢慢回正，12-16 約 +0.008°/天；這是③所說「鋸齒狀、約每 5 週修正一次」的型態，不是新的換位。\n- **傾角持續自然增加**：約 5.32°（11-23）→ 約 5.38°（12-16），每天約 0.0025°，與日月引力造成的自然變化相符；公開 TLE 看不到南北位置保持（推論）。\n- **新衛星**：到 12-16 沒有查到新的東五或 DFH-X 衛星發射消息。\n\n**判讀**：新定點的頭一個月，實踐二十號只做例行的位置保持；下一次換位何時、往哪裡，仍要持續看經度與漂移速率。",
+        "**🆕 その後の追跡（公開 TLE、2026-12-16 まで）**\n- **27°E 付近にとどまる**：実践20号は11-04 から1日約0.95° で約40.4°E から西へ移動し、11-19 ごろに到着してから、12-16 まで経度は約27.3〜27.6°E の間にあり、再移動はしていない。\n- **定例の東西位置保持が1回**：11-27 前後にドリフト速度が1日約 +0.013° から約 −0.027° に転じ、その後ゆっくり戻って12-16 は約 +0.008°/日。③で述べた「のこぎり状、約5週間ごとの修正」の型で、新たな移動ではない。\n- **傾斜角は自然に増加し続ける**：約5.32°（11-23）→ 約5.38°（12-16）、1日約0.0025° で、太陽・月の引力による自然変化と整合する。公開 TLE には南北の位置保持は見えない（推論）。\n- **新衛星**：12-16 時点で、東五や DFH-X の新たな衛星打ち上げの情報は見つからなかった。\n\n**判読**：新しい定点での最初の1か月、実践20号は定例の位置保持だけを行っている。次の移動がいつ、どこへかは、引き続き経度とドリフト速度を見る必要がある。",
+        "**🆕 Follow-up (public TLEs, to 2026-12-16)**\n- **Still near 27°E**: Shijian-20 drifted west from about 40.4°E at about 0.95° a day from 4 Nov and, since arriving around 19 Nov, has stayed between about 27.3°E and 27.6°E through 16 Dec, with no further relocation.\n- **One routine east-west station-keeping burn**: around 27 Nov its drift rate flipped from about +0.013° a day to about −0.027°, then eased back to about +0.008°/day by 16 Dec; this is the sawtooth pattern of a correction about every five weeks described in ③, not a new move.\n- **Inclination keeps growing naturally**: about 5.32° (23 Nov) → about 5.38° (16 Dec), about 0.0025° a day, consistent with natural solar and lunar perturbation; public TLEs show no north-south station-keeping (inference).\n- **New satellites**: as of 16 Dec we found no report of a new DFH-5 or DFH-X satellite launch.\n\n**Reading**: in its first month at the new slot, Shijian-20 has done only routine station-keeping; when and where it moves next still has to be watched through its longitude and drift rate.",
+    ))
+
+    st.subheader(T3("誰在旁邊：2020 年初的實踐十七號", "誰がそばにいたか：2020年初めの実践17号", "Who was nearby: Shijian-17 in early 2020"))
+    _fig17 = go.Figure()
+    _fig17.add_trace(go.Scatter(x=pd.to_datetime(_CASE39_SJ17_T), y=_CASE39_SJ17_MIN, mode="lines+markers", name=T3("每日最近距離", "1日の最接近距離", "Daily closest"), line=dict(width=2), marker=dict(size=5)))
+    _fig17.add_trace(go.Scatter(x=pd.to_datetime(_CASE39_SJ17_T), y=_CASE39_SJ17_MAX, mode="lines", name=T3("每日最遠距離", "1日の最遠距離", "Daily farthest"), line=dict(width=1.2, dash="dot")))
+    _fig17.update_layout(height=380, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                         yaxis=dict(type="log", title=T3("距離（km，對數）", "距離（km、対数）", "Distance (km, log)")),
+                         title=T3("實踐二十號與實踐十七號的距離（2020-01-05 至 04-10）", "実践20号と実践17号の距離（2020-01-05〜04-10）", "Distance between Shijian-20 and Shijian-17 (5 Jan – 10 Apr 2020)"))
+    st.plotly_chart(_fig17, use_container_width=True)
+    _case32_table(
+        [("比對對象", "比較対象", "Compared with"), ("NORAD", "NORAD", "NORAD"), ("2020-01 以來與實踐二十號的最近距離", "2020-01 以降の実践20号との最接近距離", "Closest to Shijian-20 since Jan 2020"), ("距離 100 km 內的天數", "100 km 以内の日数", "Days within 100 km")],
+        [[("**實踐十七號**", "**実践17号**", "**Shijian-17**"), ("41838", "41838", "41838"), ("**約 9 km（2020-03-13）**", "**約9 km（2020-03-13）**", "**about 9 km (13 Mar 2020)**"), ("**75 天，集中在 2020-01-12 至 04-05**", "**75日、2020-01-12〜04-05 に集中**", "**75, concentrated 12 Jan – 5 Apr 2020**")],
+         [("實踐二十三號", "実践23号", "Shijian-23"), ("55131", "55131", "55131"), ("約 74 km（2024-09-24）", "約74 km（2024-09-24）", "about 74 km (24 Sep 2024)"), ("5 天，每次 1–2 天的經過", "5日、毎回1〜2日の通過", "5, each a 1–2 day pass")],
+         [("實踐二十一號", "実践21号", "Shijian-21"), ("49330", "49330", "49330"), ("約 306 km（2021-10-27）", "約306 km（2021-10-27）", "about 306 km (27 Oct 2021)"), ("0 天", "0日", "0")],
+         [("天通一號 01／02／03 星", "天通1号 01／02／03星", "Tiantong-1 01/02/03"), ("41725／46916／47321", "41725／46916／47321", "41725/46916/47321"), ("約 103–111 km", "約103〜111 km", "about 103–111 km"), ("0 天", "0日", "0")]],
+    )
+    st.markdown(T3(
+        "- **實踐十七號先到、實踐二十號靠過去**：2020-01-05 實踐二十號定點時，實踐十七號已在約 115.3°E。2 月到 3 月底，兩者每天的距離在約 30 km 與 70–80 km 之間規律起伏，像是一個穩定的相對運動軌跡，最近一次約 9 km。\n"
+        "- **一起離開**：4 月初實踐二十號移往 125°E，實踐十七號也往東走，4 月 10 日經過 125°E 附近後繼續東移到 160°E 以外。\n"
+        "- **怎麼解讀**：實踐十七號是 2016 年發射的技術試驗衛星。它在東五平台首飛星剛入軌的三個月裡近距離陪伴，符合「就近觀測或驗證相對導航」的型態，但官方沒有說明，這是推論。\n"
+        "- **實踐二十一號沒有靠近過**：有說法稱實踐二十一號曾伴飛實踐二十號；公開 TLE 中兩者最近約 306 km（實踐二十一號剛入軌時），不支持這個說法。",
+        "- **実践17号が先にいて、実践20号が近づいた**：2020-01-05 に実践20号が定点したとき、実践17号はすでに約115.3°E にいた。2月から3月末まで、両者の1日の距離は約30 km と70〜80 km の間を規則的に行き来し、安定した相対運動の軌跡のようで、最接近は約9 km だった。\n"
+        "- **一緒に離れた**：4月初めに実践20号が125°E へ移ると、実践17号も東へ向かい、4月10日に125°E 付近を通過した後、160°E より東まで移った。\n"
+        "- **どう読むか**：実践17号は2016年に打ち上げられた技術試験衛星である。東方紅5号の初号機が軌道に入った直後の3か月間、近距離で付き添ったことは「近くからの観測や相対航法の検証」という形に合うが、公式の説明はなく、推論である。\n"
+        "- **実践21号は近づいていない**：実践21号が実践20号に随伴したという説があるが、公開 TLE では両者の最接近は約306 km（実践21号の軌道投入直後）で、この説を支持しない。",
+        "- **Shijian-17 was there first, and Shijian-20 moved in**: when Shijian-20 arrived on station on 5 Jan 2020, Shijian-17 was already at about 115.3°E. From February to late March their daily distance swung regularly between about 30 km and 70–80 km, like a stable relative-motion pattern, with a closest approach of about 9 km.\n"
+        "- **They left together**: in early April Shijian-20 moved to 125°E and Shijian-17 headed east too, passing near 125°E on 10 April and continuing beyond 160°E.\n"
+        "- **How to read it**: Shijian-17 is a technology test satellite launched in 2016. Staying close to the first DFH-5 satellite for its first three months in orbit fits a pattern of close-range observation or relative-navigation testing, but nothing official says so; this is inference.\n"
+        "- **Shijian-21 never came close**: one claim is that Shijian-21 flew alongside Shijian-20; in public TLEs the two never came closer than about 306 km (just after Shijian-21's launch), which does not support it.",
+    ))
+    st.caption(T3(
+        "計算方式：公開 TLE＋SGP4，30 分鐘步長比對 2020-01 至 2026-12；實踐十七號一段以 10 分鐘步長重算。TLE 在 GEO 有數公里到數十公里的誤差，距離為近似值。只比對了上表 6 顆衛星。",
+        "計算方法：公開 TLE＋SGP4、30分刻みで2020-01〜2026-12 を比較。実践17号の区間は10分刻みで再計算。GEO での TLE の誤差は数 km〜数十 km あり、距離は近似値。比較したのは上表の6機だけである。",
+        "Method: public TLEs + SGP4 at 30-minute steps from Jan 2020 to Dec 2026, with the Shijian-17 period recomputed at 10-minute steps. TLE errors in GEO run from a few to tens of kilometres, so distances are approximate. Only the six satellites in the table were compared.",
+    ))
+
+    # ── ④ 電推進 ─────────────────────────────────────────────────────────────
+    st.header(T3("④ 電推進的痕跡：2021 年夏天的傾角修正", "④ 電気推進の痕跡：2021年夏の傾斜角修正", "④ An electric-propulsion signature: the summer 2021 inclination fix"))
+    _fig2 = go.Figure()
+    _fig2.add_trace(go.Scatter(x=pd.to_datetime(_CASE39_INC21_T), y=_CASE39_INC21, mode="lines+markers", name=T3("實踐二十號傾角", "実践20号の傾斜角", "Shijian-20 inclination"), line=dict(width=2), marker=dict(size=6)))
+    for _x in ["2021-06-13", "2021-07-17"]:
+        _fig2.add_vline(x=_x, line_width=1, line_dash="dot", line_color="gray")
+    _fig2.update_layout(height=360, margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
+                        title=T3("實踐二十號每日傾角（2021-06-01 至 07-31；虛線之間為連續下降段）", "実践20号の1日ごとの傾斜角（2021-06-01〜07-31。点線の間が連続的な低下）", "Shijian-20 daily inclination (1 Jun – 31 Jul 2021; steady decline between the dotted lines)"),
+                        yaxis_title=T3("傾角（度）", "傾斜角（度）", "Inclination (°)"))
+    st.plotly_chart(_fig2, use_container_width=True)
+    _case32_table(
+        [("期間（UTC）", "期間（UTC）", "Period (UTC)"), ("傾角變化", "傾斜角の変化", "Inclination change"), ("型態", "形態", "Pattern"), ("粗估 Δv", "Δv の概算", "Rough Δv")],
+        [[("2021-06-13 → 07-17", "2021-06-13 → 07-17", "13 Jun → 17 Jul 2021"), ("0.971° → 0.591°（約 −0.38°）", "0.971° → 0.591°（約 −0.38°）", "0.971° → 0.591° (about −0.38°)"), ("每天約 −0.011°，連續約 5 週；平日每天的雜訊約 0.0004°", "1日約 −0.011°、約5週間連続。平常時の日ごとの雑音は約0.0004°", "About −0.011° a day for about five weeks; normal day-to-day noise is about 0.0004°"), ("約 20 m/s（每天約 0.6 m/s）", "約20 m/s（1日約0.6 m/s）", "about 20 m/s (about 0.6 m/s a day)")],
+         [("2021-07-18 11:15 → 07-19 14:33", "2021-07-18 11:15 → 07-19 14:33", "18 Jul 11:15 → 19 Jul 14:33"), ("0.584° → 0.343°（約 −0.24°）", "0.584° → 0.343°（約 −0.24°）", "0.584° → 0.343° (about −0.24°)"), ("一天內完成", "1日以内に完了", "Done within a day"), ("約 13 m/s", "約13 m/s", "about 13 m/s")]],
+    )
+    st.markdown(T3(
+        "**連續五週、每天一點點**的傾角下降，符合低推力電推進長時間點火的型態；報導也說實踐二十號的 LIPS-300 負責位置保持。把這段歸因於電推進是推論，7 月 18 日那次一天內的大幅下降則較像高推力點火（推論）。此後傾角不再修正，每年自然增加約 0.93°，到 2026 年 12 月已約 5.36°。\n\n"
+        "**對偵測方法的意義**：這段期間每一組 TLE 和前一組只差約 0.003°，單看相鄰兩組的跳變不會觸發警報；但累積五週是約 20 m/s，比案例三十七中 Shiyan-33 的任何一次機動都大得多。要抓這類機動，需要看**多天的趨勢**，而不只是單次跳變。DFH-X 若普遍採用電推進，這類漸進機動只會更多。",
+        "**5週間連続で毎日少しずつ**の傾斜角低下は、低推力の電気推進を長時間噴射する形と合う。報道も、実践20号の LIPS-300 が位置保持を担うとしている。この区間を電気推進によるものとみるのは推論で、7月18日の1日以内の大きな低下は高推力の噴射に近い（推論）。その後、傾斜角は修正されず、毎年自然に約0.93° 増え、2026年12月には約5.36° になった。\n\n"
+        "**検出方法にとっての意味**：この期間、各 TLE と直前の TLE の差は約0.003° にすぎず、隣り合う2組の跳びだけを見ても警報は出ない。しかし5週間の累積は約20 m/s で、事例三十七の Shiyan-33 のどの機動よりもはるかに大きい。この種の機動を捉えるには、単発の跳びではなく **数日にわたる傾向** を見る必要がある。DFH-X が電気推進を広く使えば、こうした漸進的な機動は増える一方である。",
+        "**A little every day for five straight weeks**: that inclination decline fits a long low-thrust electric-propulsion burn, and the reports say Shijian-20's LIPS-300 handles station keeping. Attributing this stretch to electric propulsion is inference; the large drop within a day on 18 July looks more like a high-thrust burn (inference). Since then inclination has not been corrected, rising naturally by about 0.93° a year to about 5.36° by December 2026.\n\n"
+        "**What it means for detection**: during this period each TLE differed from the previous one by only about 0.003°, so a detector comparing consecutive element sets would not fire; yet the five weeks add up to about 20 m/s — far more than any of Shiyan-33's maneuvers in Case 37. Catching this kind of maneuver means looking at **multi-day trends**, not just single jumps. If DFH-X makes electric propulsion common, such gradual maneuvers will only multiply.",
+    ))
+    st.caption(T3(
+        "計算方式：傾角取每日中位數；Δv 以 Δv ≈ v·Δi（v 約 3,075 m/s，Δi 以弧度計）粗估，未計入同時進行的其他推力。",
+        "計算方法：傾斜角は日ごとの中央値。Δv は Δv ≈ v·Δi（v 約3,075 m/s、Δi はラジアン）で概算し、同時に行われたほかの推力は含めていない。",
+        "Method: daily median inclination; Δv estimated as Δv ≈ v·Δi (v about 3,075 m/s, Δi in radians), ignoring any other thrust at the same time.",
+    ))
+
+    # ── ⑤ 天通 ───────────────────────────────────────────────────────────────
+    st.header(T3("⑤ 對照：現有的手機直連 GEO 衛星天通一號", "⑤ 比較：既存のスマートフォン直接接続 GEO 衛星・天通1号", "⑤ For comparison: Tiantong-1, today's direct-to-phone GEO satellites"))
+    _fig3 = go.Figure()
+    for _nm, (_tt, _ii, _ll) in _CASE39_MONTHLY.items():
+        _fig3.add_trace(go.Scatter(x=pd.to_datetime(_tt), y=_ii, mode="lines", name=(T3("實踐二十號", "実践20号", "Shijian-20") if _nm == "SJ-20" else _nm), line=dict(width=2.5 if _nm == "SJ-20" else 1.5)))
+    _fig3.update_layout(height=380, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                        title=T3("每月傾角中位數", "月ごとの傾斜角の中央値", "Monthly median inclination"),
+                        yaxis_title=T3("傾角（度）", "傾斜角（度）", "Inclination (°)"))
+    st.plotly_chart(_fig3, use_container_width=True)
+    _case32_table(
+        [("衛星", "衛星", "Satellite"), ("NORAD", "NORAD", "NORAD"), ("發射", "打ち上げ", "Launch"), ("定點（°E）", "定点（°E）", "Station (°E)"), ("2024 年以來經度範圍", "2024年以降の経度幅", "Longitude range since 2024"), ("目前傾角", "現在の傾斜角", "Inclination now")],
+        [[("天通一號 01 星", "天通1号01星", "Tiantong-1 01"), ("41725", "41725", "41725"), ("2016-08-05", "2016-08-05", "5 Aug 2016"), ("101.4", "101.4", "101.4"), ("0.41°", "0.41°", "0.41°"), ("約 4.1°", "約4.1°", "about 4.1°")],
+         [("天通一號 02 星", "天通1号02星", "Tiantong-1 02"), ("46916", "46916", "46916"), ("2020-11-12", "2020-11-12", "12 Nov 2020"), ("124.9", "124.9", "124.9"), ("0.23°", "0.23°", "0.23°"), ("約 0.7°", "約0.7°", "about 0.7°")],
+         [("天通一號 03 星", "天通1号03星", "Tiantong-1 03"), ("47321", "47321", "47321"), ("2021-01-19", "2021-01-19", "19 Jan 2021"), ("81.5", "81.5", "81.5"), ("0.26°", "0.26°", "0.26°"), ("約 1.7°", "約1.7°", "about 1.7°")],
+         [("實踐二十號", "実践20号", "Shijian-20"), ("44910", "44910", "44910"), ("2019-12-27", "2019-12-27", "27 Dec 2019"), ("13 個定點，目前 27.3", "13か所、現在27.3", "13 stations, now 27.3"), ("—", "—", "—"), ("約 5.4°", "約5.4°", "about 5.4°")]],
+    )
+    st.markdown(T3(
+        "天通一號三顆星自入軌後就固定在 81.5°E、101.4°E、124.9°E，從不換位；傾角不做南北修正，隨自然進動起伏（01 星由約 6° 降到 2.25° 再回升）。三個定點集中在亞洲上空，覆蓋以亞太、印度洋為主（由經度推論）。航展說新衛星要做「全球」移動通信，若要真正全球覆蓋，GEO 至少需要分布在不同經度的多顆衛星；需要幾顆、放在哪裡，資料沒有說（推論）。\n\n"
+        "對照之下，實踐二十號是「會搬家」的 GEO 衛星。這和天通一號固定服務的型態完全不同。",
+        "天通1号の3機は軌道投入以来、81.5°E、101.4°E、124.9°E に固定され、移動したことはない。傾斜角は南北修正をせず、自然な歳差に従って上下する（01星は約6° から2.25° まで下がり、再び上昇）。3つの定点はアジア上空に集まり、覆域はアジア太平洋とインド洋が中心である（経度からの推論）。航空ショーでは新衛星が「グローバル」移動通信を担うとされたが、本当に全球を覆うには、異なる経度に分散した複数の GEO 衛星が必要である。何機をどこに置くかは示されていない（推論）。\n\n"
+        "これに比べ、実践20号は「引っ越す」GEO 衛星であり、天通1号の固定サービス型とはまったく異なる。",
+        "The three Tiantong-1 satellites have stayed at 81.5°E, 101.4°E and 124.9°E since arrival and never moved; their inclination is not corrected north-south and rises and falls with natural precession (01 fell from about 6° to 2.25° and is climbing again). All three stations are over Asia, so coverage centres on the Asia-Pacific and Indian Ocean (inferred from longitude). The airshow says the new satellite is for \"global\" mobile communications; truly global GEO coverage needs several satellites spread in longitude, and how many, and where, is not stated (inference).\n\n"
+        "By contrast, Shijian-20 is a GEO satellite that moves house — a completely different pattern from Tiantong-1's fixed service.",
+    ))
+
+    # ── ⑥ DFH-X ──────────────────────────────────────────────────────────────
+    st.header(T3("⑥ DFH-X 的電推進與在軌可配置，對監測代表什麼", "⑥ DFH-X の電気推進と軌道上での再構成は、監視にとって何を意味するか", "⑥ What DFH-X's electric propulsion and on-orbit reconfiguration mean for monitoring"))
+    st.markdown(T3(
+        "- **漸進機動更多**：電推進的軌道調整以天、週為單位慢慢累積（見④）。只比對相鄰 TLE 的偵測容易漏掉，需要趨勢型或濾波型的方法（推論）。\n"
+        "- **在軌重新配置看不到**：軟體定義載荷可在軌改變覆蓋區與業務，完全不改變軌道。公開 TLE 只能看到衛星在哪裡，看不到它在做什麼。\n"
+        "- **小型、低成本、快速交付**：若 DFH-X 帶來更多小型 GEO 衛星，GEO 帶的物體數量與機動次數都會增加，公開編目約半天一次的更新（見案例三十八）更難跟上（推論）。\n"
+        "- **「太空算力」與「中高軌數據中繼」**：宣傳列出的用途有軍民兩用的可能；具體客戶與任務沒有公開，無法判斷。",
+        "- **漸進的な機動が増える**：電気推進による軌道調整は日や週の単位でゆっくり積み重なる（④参照）。隣り合う TLE の比較だけの検出では見逃しやすく、傾向型やフィルター型の方法が必要になる（推論）。\n"
+        "- **軌道上の再構成は見えない**：ソフトウェア定義ペイロードは、軌道を変えずに軌道上で覆域やサービスを変えられる。公開 TLE は衛星がどこにいるかは示すが、何をしているかは示さない。\n"
+        "- **小型・低コスト・短納期**：DFH-X で小型 GEO 衛星が増えれば、静止軌道帯の物体数と機動回数がともに増え、約半日に1回という公開カタログの更新（事例三十八参照）では追いつきにくくなる（推論）。\n"
+        "- **「宇宙での計算」と「中高軌道のデータ中継」**：宣伝で挙げられた用途は軍民両用になりうる。具体的な顧客と任務は公開されておらず、判断できない。",
+        "- **More gradual maneuvers**: electric-propulsion orbit changes build up slowly over days and weeks (see ④). Detectors that only compare consecutive TLEs will tend to miss them; trend- or filter-based methods are needed (inference).\n"
+        "- **On-orbit reconfiguration is invisible**: a software-defined payload can change coverage and services on orbit without any change of orbit. Public TLEs show where a satellite is, not what it is doing.\n"
+        "- **Small, cheap and quick to deliver**: if DFH-X brings more small GEO satellites, both the number of objects and the number of maneuvers in the GEO belt will rise, making a public catalog that updates about twice a day (see Case 38) even harder to keep up with (inference).\n"
+        "- **\"Space computing\" and \"medium/high-orbit data relay\"**: these advertised uses could be dual-use; specific customers and missions are not public, so this cannot be judged.",
+    ))
+
+    # ── ⑦ 台灣 ───────────────────────────────────────────────────────────────
+    st.header(T3("⑦ 對台灣的意涵", "⑦ 台湾にとっての意味", "⑦ What it means for Taiwan"))
+    st.markdown(T3(
+        "- **GEO 不是靜止不動**：實踐二十號說明，中國的 GEO 衛星可以、也確實在大範圍移動。監看 GEO 帶不能只記住「誰在哪個軌位」，而要持續追蹤換位與漂移（推論）。\n"
+        "- **手機直連的覆蓋與頻譜**：大型 GEO 天線直連一般手機，覆蓋範圍可能包含台灣周邊。這屬於通訊、頻譜與資訊管道的議題，從軌道資料看不出來。\n"
+        "- **偵測能力要補「漸進」這一塊**：本專案以 LEO 半長軸跳變為主的偵測，對電推進的長時間小推力天生不敏感。建議把多天趨勢、傾角與經度漂移納入 GEO 的監看指標。",
+        "- **GEO は静止していない**：実践20号が示すように、中国の GEO 衛星は大きく移動でき、実際に移動している。静止軌道帯の監視は「誰がどの軌道位置にいるか」を覚えるだけでは足りず、移動とドリフトを継続して追う必要がある（推論）。\n"
+        "- **スマートフォン直接接続の覆域と周波数**：大型 GEO アンテナで普通のスマートフォンに直接つなぐ場合、覆域は台湾周辺を含みうる。これは通信、周波数、情報経路の問題で、軌道データからは見えない。\n"
+        "- **検出能力に「漸進」を加える**：本プロジェクトの LEO 軌道長半径の跳びを中心とする検出は、電気推進の長時間の小推力にはもともと鈍い。多日の傾向、傾斜角、経度ドリフトを GEO の監視指標に加えることを勧める。",
+        "- **GEO does not mean stationary**: Shijian-20 shows that Chinese GEO satellites can, and do, move over large distances. Watching the GEO belt means tracking relocations and drift continuously, not just remembering who sits in which slot (inference).\n"
+        "- **Direct-to-phone coverage and spectrum**: a large GEO antenna serving ordinary phones could cover the area around Taiwan. That is a communications, spectrum and information-channel issue that orbit data cannot show.\n"
+        "- **Add \"gradual\" to detection**: this project's detection, built mainly around jumps in LEO semi-major axis, is inherently insensitive to long low-thrust electric-propulsion burns. Multi-day trends, inclination and longitude drift should be added to GEO monitoring.",
+    ))
+
+    # ── ⑧ 事實與推論 ─────────────────────────────────────────────────────────
+    st.header(T3("⑧ 已證實的事實 vs 推論", "⑧ 確認された事実と推論", "⑧ Established facts vs inferences"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("目前狀態", "現状", "Status"), ("依據", "根拠", "Basis")],
+        [[("航展展出東五「全球移動通信衛星」1:2 模型與 DFH-X", "航空ショーで東方紅5号の「グローバル移動通信衛星」1:2 模型と DFH-X を展示", "The airshow showed a 1:2 DFH-5 \"global mobile communications satellite\" model and DFH-X"),
+          ("✅ 業者發布與照片", "✅ 事業者の発表と写真", "✅ Operator release and photos"), ("CAST 公眾號（使用者提供全文）、@CNSpaceflight", "CAST 公式アカウント（利用者提供の全文）、@CNSpaceflight", "CAST WeChat (full text supplied by the user), @CNSpaceflight")],
+         [("DFH-X 192 TOPS、50 Gbps、低成本短週期", "DFH-X の192 TOPS、50 Gbps、低コスト・短期間", "DFH-X 192 TOPS, 50 Gbps, low cost and short schedule"),
+          ("🟡 業者宣傳", "🟡 事業者の宣伝", "🟡 Marketing claim"), ("沒有測試條件與首星", "試験条件も初号機もない", "No test conditions or first satellite")],
+         [("實踐二十號 2020 年以來換了 13 個定點，目前約 27.3°E", "実践20号は2020年以降13か所の定点を移り、現在は約27.3°E", "Shijian-20 has used 13 stations since 2020 and is now at about 27.3°E"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"), ("公開 TLE；本專案計算", "公開 TLE、本プロジェクトの計算", "Public TLEs; this project's calculation")],
+         [("2021 年 6–7 月傾角連續下降約 0.38°", "2021年6〜7月に傾斜角が約0.38° 連続的に低下", "Inclination fell steadily by about 0.38° in June–July 2021"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"), ("約為雜訊的 30 倍", "雑音の約30倍", "About 30 times the noise")],
+         [("這段是電推進造成的", "この区間は電気推進による", "That stretch was electric propulsion"),
+          ("🟡 推論", "🟡 推論", "🟡 Inference"), ("型態符合長時間低推力；報導說 LIPS-300 負責位置保持", "形が長時間の低推力と合う。報道は LIPS-300 が位置保持を担うとする", "Pattern fits long low thrust; reports say LIPS-300 does station keeping")],
+         [("實踐二十號首個定點在東經 105.5°", "実践20号の最初の定点は東経105.5°", "Shijian-20's first station was 105.5°E"),
+          ("⚠️ 與公開資料不符", "⚠️ 公開データと不一致", "⚠️ Conflicts with public data"), ("CAST 官網如此寫；公開 TLE 自 2020-01-06 起為約 115.1°E", "CAST 公式サイトの記述。公開 TLE では2020-01-06 から約115.1°E", "Stated by CAST; public TLEs show about 115.1°E from 6 Jan 2020")],
+         [("實踐二十號換位的目的", "実践20号が移動する目的", "Why Shijian-20 moves"),
+          ("❓ 無法判斷", "❓ 判断できない", "❓ Cannot tell"), ("報導未提；本專案只與 6 顆中國 GEO 衛星比對", "報道は触れていない。本プロジェクトは中国の GEO 衛星6機とだけ比較", "Not in reports; this project compared it with only six Chinese GEO satellites")],
+         [("2020 年初實踐十七號大多在 100 km 內伴隨實踐二十號約 75 天", "2020年初めに実践17号がおおむね100 km 以内で実践20号に約75日間付き添った", "In early 2020 Shijian-17 stayed mostly within 100 km of Shijian-20 for about 75 days"),
+          ("📈 公開資料可見", "📈 公開データで確認できる", "📈 Visible in public data"), ("公開 TLE＋SGP4；最近約 9 km", "公開 TLE＋SGP4。最接近約9 km", "Public TLEs + SGP4; closest about 9 km")],
+         [("實踐十七號是去觀測實踐二十號", "実践17号は実践20号を観測しに行った", "Shijian-17 was there to observe Shijian-20"),
+          ("🟡 推論", "🟡 推論", "🟡 Inference"), ("型態相符，官方未說明", "形は合うが、公式の説明はない", "Pattern fits; no official statement")],
+         [("實踐二十一號曾伴飛實踐二十號", "実践21号が実践20号に随伴した", "Shijian-21 flew alongside Shijian-20"),
+          ("❌ 公開資料不支持", "❌ 公開データは支持しない", "❌ Not supported by public data"), ("兩者最近約 306 km", "両者の最接近は約306 km", "Closest approach about 306 km")],
+         [("新衛星可做到全球手機直連", "新衛星は全球でスマートフォン直接接続を実現できる", "The new satellite can deliver global direct-to-phone service"),
+          ("🟡 規劃", "🟡 計画", "🟡 Plan"), ("衛星數量與軌位未公布", "衛星数と軌道位置は未公表", "Number of satellites and slots not disclosed")]],
+    )
+
+    # ── ⑨ 重點 ───────────────────────────────────────────────────────────────
+    st.header(T3("⑨ 重點與後續追蹤", "⑨ 要点と今後の追跡", "⑨ Takeaways and what to watch"))
+    st.success(T3(
+        "航展上的東方紅五號與 DFH-X，是中國 GEO 衛星往「更大」與「更小、更便宜」兩端同時發展的展示；具體衛星與時程都還沒有公布。公開 TLE 能檢驗的是已在軌的東五首飛星實踐二十號，而它講了兩件航展沒講的事：中國的 GEO 衛星會大範圍搬家，而且電推進會留下「每天一點點」、單看相鄰 TLE 抓不到的機動。\n\n"
+        "對本專案與台灣而言，GEO 監看需要補上兩個能力：持續追蹤經度換位，以及以多天趨勢偵測電推進的漸進機動。",
+        "航空ショーの東方紅5号と DFH-X は、中国の GEO 衛星が「より大きく」と「より小さく安く」の両方向へ同時に進んでいることを示すものだが、具体的な衛星と日程はまだ公表されていない。公開 TLE で検証できるのは軌道上の東方紅5号初号機・実践20号で、それは航空ショーが語らなかった2つのことを示す。中国の GEO 衛星は大きく引っ越すこと、そして電気推進は「毎日少しずつ」の、隣り合う TLE だけでは捉えられない機動を残すことである。\n\n"
+        "本プロジェクトと台湾にとって、GEO の監視には2つの能力を加える必要がある。経度の移動を継続的に追うことと、多日の傾向で電気推進の漸進的な機動を検出することである。",
+        "DFH-5 and DFH-X at the airshow show Chinese GEO satellites heading both bigger and smaller-and-cheaper at once; specific satellites and schedules have not been announced. What public TLEs can test is the first DFH-5 satellite already in orbit, Shijian-20, and it says two things the airshow did not: Chinese GEO satellites move over large distances, and electric propulsion leaves little-every-day maneuvers that comparing consecutive TLEs will not catch.\n\n"
+        "For this project and for Taiwan, GEO monitoring needs two added capabilities: continuous tracking of longitude relocations, and multi-day trend detection of gradual electric-propulsion maneuvers.",
+    ))
+    st.markdown(T3(
+        "**後續追蹤指標**\n"
+        "- 「全球移動通信衛星」的正式名稱、數量、軌位與發射時間；DFH-X 首星與客戶。\n"
+        "- 實踐二十號會在 27.3°E 停多久、下一站在哪裡；與全部 GEO 編目物體比對，各定點附近是否有其他衛星。\n"
+        "- 新的東五、DFH-X 衛星入軌後，公開 TLE 是否出現類似 2021 年的漸進傾角或經度變化。\n"
+        "- 天通一號是否換位或增加新星，以及手機直連服務的覆蓋範圍變化。",
+        "**今後の追跡指標**\n"
+        "- 「グローバル移動通信衛星」の正式名称、機数、軌道位置、打ち上げ時期。DFH-X の初号機と顧客。\n"
+        "- 実践20号が27.3°E にどれだけとどまり、次にどこへ行くか。すべての GEO カタログ物体と比べ、各定点の近くにほかの衛星がいたか。\n"
+        "- 新しい東方紅5号・DFH-X 衛星が軌道に入った後、公開 TLE に2021年のような漸進的な傾斜角や経度の変化が現れるか。\n"
+        "- 天通1号の移動や新しい衛星の追加、スマートフォン直接接続サービスの覆域の変化。",
+        "**What to watch**\n"
+        "- The official name, number, slots and launch date of the \"global mobile communications satellite\"; DFH-X's first satellite and customers.\n"
+        "- How long Shijian-20 stays at 27.3°E and where it goes next; whether, against the full GEO catalog, other satellites were near it at each station.\n"
+        "- Whether new DFH-5 or DFH-X satellites show gradual inclination or longitude changes in public TLEs like those of 2021.\n"
+        "- Whether Tiantong-1 moves or adds satellites, and how direct-to-phone coverage changes.",
+    ))
+    st.caption(T3(
+        f"外部來源：中國空間技術研究院通信與導航衛星總體部（{S['wechat']}）、China Spaceflight（{S['cnsf']}）、央視新聞／科學網 2020-04-22（{S['sj20_cctv']}）、澎湃新聞 2020-05-15（{S['sj20_paper']}）、新華網／鳳凰網 2020-01-06（{S['sj20_xinhua']}）。軌道資料：Space-Track 公開 SATCAT 與 TLE（GP 歷史，2026-12-08 分析）。",
+        f"外部ソース：中国空間技術研究院 通信・航法衛星総体部（{S['wechat']}）、China Spaceflight（{S['cnsf']}）、CCTV ニュース／科学網 2020-04-22（{S['sj20_cctv']}）、澎湃新聞 2020-05-15（{S['sj20_paper']}）、新華社／鳳凰網 2020-01-06（{S['sj20_xinhua']}）。軌道データ：Space-Track 公開 SATCAT と TLE（GP 履歴、2026-12-08 分析）。",
+        f"External sources: CAST Communication and Navigation Satellite Division ({S['wechat']}); China Spaceflight ({S['cnsf']}); CCTV / ScienceNet, 22 Apr 2020 ({S['sj20_cctv']}); The Paper, 15 May 2020 ({S['sj20_paper']}); Xinhua / ifeng, 6 Jan 2020 ({S['sj20_xinhua']}). Orbit data: public Space-Track SATCAT and TLEs (GP history; analysis of 8 Dec 2026).",
+    ))
+
+
+
+
+# --- render_storymap_case40 ---
+_CASE40_SRC = {
+    "spacenews": "https://spacenews.com/chinese-experimental-satellites-demonstrate-close-formation-in-starlink-heavy-orbit/",
+    "defence24": "https://defence24.com/geopolitics/china-is-practising-orbital-manoeuvres-close-to-starlink",
+    "neoteo": "https://www.neoteo.com/en/chinese-satellite-formation-flight-what-orbital-records-add",
+    "integrityflash": "https://integrityflash.com/integrity-flash/issue-159/china-shiyan-32-rpo-in-a-starlink-dominated-corridor-2/",
+}
+# 實驗三十二號 01–03 星（NORAD 66376、66378、66379）每 2 天的平均高度（半長軸減地球赤道半徑，km）；來源：Space-Track 公開 TLE（GP 歷史，至 2026-12-16），本專案計算
+_CASE40_ALT = {
+    '01': (['2025-11-12', '2025-11-14', '2025-11-16', '2025-11-18', '2025-11-20', '2025-11-22', '2025-11-24', '2025-11-26', '2025-11-28', '2025-11-30', '2025-12-02', '2025-12-04', '2025-12-06', '2025-12-08', '2025-12-10', '2025-12-12', '2025-12-14', '2025-12-16', '2025-12-18', '2025-12-20', '2025-12-22', '2025-12-24', '2025-12-26', '2025-12-28', '2025-12-30', '2026-01-01', '2026-01-03', '2026-01-05', '2026-01-07', '2026-01-09', '2026-01-11', '2026-01-13', '2026-01-15', '2026-01-17', '2026-01-19', '2026-01-21', '2026-01-23', '2026-01-25', '2026-01-27', '2026-01-29', '2026-01-31', '2026-02-02', '2026-02-04', '2026-02-10', '2026-02-18', '2026-02-20', '2026-02-22', '2026-02-24', '2026-02-26', '2026-02-28', '2026-03-02', '2026-03-04', '2026-03-06', '2026-03-08', '2026-03-10', '2026-03-12', '2026-03-14', '2026-03-16', '2026-03-18', '2026-03-20', '2026-03-22', '2026-03-24', '2026-03-26', '2026-03-28', '2026-03-30', '2026-04-01', '2026-04-03', '2026-04-05', '2026-04-07', '2026-04-09', '2026-04-11', '2026-04-13', '2026-04-15', '2026-04-17', '2026-04-19', '2026-04-21', '2026-04-23', '2026-04-25', '2026-04-27', '2026-04-29', '2026-05-01', '2026-05-03', '2026-05-05', '2026-05-07', '2026-05-09', '2026-05-11', '2026-05-13', '2026-05-15', '2026-05-17', '2026-05-19', '2026-05-21', '2026-05-23', '2026-05-25', '2026-05-27', '2026-05-29', '2026-05-31', '2026-06-02', '2026-06-04', '2026-06-08', '2026-06-10', '2026-06-12', '2026-06-14', '2026-06-16', '2026-06-18', '2026-06-20', '2026-06-22', '2026-06-24', '2026-06-26', '2026-06-28', '2026-06-30', '2026-07-02', '2026-07-04', '2026-07-06', '2026-07-08', '2026-07-10', '2026-07-12', '2026-07-18', '2026-07-20', '2026-07-22', '2026-07-24', '2026-07-26', '2026-07-28', '2026-07-30', '2026-08-01', '2026-08-03', '2026-08-05', '2026-08-07', '2026-08-09', '2026-08-11', '2026-08-13', '2026-08-15', '2026-08-17', '2026-08-19', '2026-08-21', '2026-08-23', '2026-08-27', '2026-08-29', '2026-08-31', '2026-09-02', '2026-09-04', '2026-09-06', '2026-09-08', '2026-09-10', '2026-09-12', '2026-09-14', '2026-09-16', '2026-09-18', '2026-09-20', '2026-09-22', '2026-09-24', '2026-09-26', '2026-09-28', '2026-09-30', '2026-10-02', '2026-10-04', '2026-10-06', '2026-10-08', '2026-10-10', '2026-10-12', '2026-10-14', '2026-10-16', '2026-10-18', '2026-10-20', '2026-10-22', '2026-10-24', '2026-10-26', '2026-10-28', '2026-10-30', '2026-11-01', '2026-11-03', '2026-11-05', '2026-11-07', '2026-11-09', '2026-11-11', '2026-11-13', '2026-11-15', '2026-11-17', '2026-11-19', '2026-11-21', '2026-11-23', '2026-11-25', '2026-11-27', '2026-11-29', '2026-12-01', '2026-12-03', '2026-12-05', '2026-12-07', '2026-12-09', '2026-12-11', '2026-12-13', '2026-12-15'], [442.2, 442.0, 441.6, 441.3, 441.1, 440.8, 440.6, 440.3, 440.0, 439.7, 439.5, 439.1, 438.7, 438.4, 438.2, 437.8, 437.6, 437.4, 437.2, 437.0, 436.8, 436.5, 436.2, 436.0, 435.5, 435.2, 434.8, 434.5, 434.3, 434.1, 433.8, 433.7, 433.5, 433.3, 433.0, 432.4, 432.1, 431.8, 431.4, 431.0, 430.8, 430.5, 430.2, 429.4, 428.2, 428.0, 427.7, 427.4, 427.1, 426.8, 426.5, 426.1, 425.8, 425.5, 425.2, 424.9, 424.6, 424.3, 424.1, 423.9, 423.5, 423.2, 422.9, 422.6, 422.1, 421.7, 421.3, 420.9, 420.6, 420.4, 420.1, 419.9, 419.8, 419.6, 419.3, 419.1, 418.8, 418.7, 418.3, 418.0, 417.7, 417.3, 417.0, 416.8, 416.6, 416.5, 416.3, 416.1, 416.0, 415.8, 415.6, 415.4, 415.1, 414.8, 414.5, 414.0, 413.9, 413.5, 412.9, 412.6, 412.3, 412.1, 411.9, 411.7, 411.4, 411.1, 410.8, 410.5, 410.3, 410.1, 409.6, 409.4, 409.1, 409.0, 408.7, 408.6, 408.0, 407.9, 407.6, 407.3, 406.9, 406.6, 406.2, 406.0, 405.8, 405.4, 405.2, 405.0, 404.8, 404.6, 404.5, 404.1, 403.7, 403.5, 403.3, 402.7, 402.2, 402.0, 401.7, 401.5, 401.3, 400.9, 400.6, 400.4, 400.2, 399.8, 399.7, 399.4, 399.1, 398.8, 398.5, 398.2, 397.9, 397.8, 397.5, 397.1, 396.9, 396.4, 396.0, 395.6, 395.3, 394.9, 394.5, 394.3, 393.8, 393.6, 393.4, 392.9, 392.6, 392.4, 392.0, 391.6, 390.8, 390.4, 390.1, 389.8, 389.2, 388.8, 388.5, 388.1, 387.9, 387.6, 387.4, 386.9, 386.5, 386.0, 385.6, 385.1, 384.7, 384.4, 384.1]),
+    '02': (['2025-11-12', '2025-11-14', '2025-11-16', '2025-11-18', '2025-11-20', '2025-11-22', '2025-11-24', '2025-11-26', '2025-11-28', '2025-11-30', '2025-12-02', '2025-12-04', '2025-12-06', '2025-12-08', '2025-12-10', '2025-12-12', '2025-12-14', '2025-12-16', '2025-12-18', '2025-12-20', '2025-12-22', '2025-12-24', '2025-12-26', '2025-12-28', '2025-12-30', '2026-01-01', '2026-01-03', '2026-01-05', '2026-01-07', '2026-01-09', '2026-01-11', '2026-01-13', '2026-01-15', '2026-01-17', '2026-01-19', '2026-01-21', '2026-01-23', '2026-01-25', '2026-01-27', '2026-01-29', '2026-01-31', '2026-02-02', '2026-02-04', '2026-02-06', '2026-02-08', '2026-02-10', '2026-02-12', '2026-02-14', '2026-02-16', '2026-02-18', '2026-02-20', '2026-02-22', '2026-02-24', '2026-02-26', '2026-02-28', '2026-03-02', '2026-03-04', '2026-03-06', '2026-03-08', '2026-03-10', '2026-03-12', '2026-03-14', '2026-03-16', '2026-03-18', '2026-03-20', '2026-03-22', '2026-03-24', '2026-03-26', '2026-03-28', '2026-03-30', '2026-04-01', '2026-04-03', '2026-04-05', '2026-04-07', '2026-04-09', '2026-04-11', '2026-04-13', '2026-04-15', '2026-04-17', '2026-04-19', '2026-04-21', '2026-04-23', '2026-04-25', '2026-04-27', '2026-04-29', '2026-05-01', '2026-05-03', '2026-05-05', '2026-05-07', '2026-05-09', '2026-05-11', '2026-05-13', '2026-05-15', '2026-05-17', '2026-05-19', '2026-05-21', '2026-05-23', '2026-05-25', '2026-05-27', '2026-05-29', '2026-05-31', '2026-06-02', '2026-06-04', '2026-06-06', '2026-06-08', '2026-06-10', '2026-06-12', '2026-06-14', '2026-06-16', '2026-06-18', '2026-06-20', '2026-06-22', '2026-06-24', '2026-06-26', '2026-06-28', '2026-06-30', '2026-07-02', '2026-07-04', '2026-07-06', '2026-07-08', '2026-07-10', '2026-07-12', '2026-07-14', '2026-07-16', '2026-07-18', '2026-07-20', '2026-07-22', '2026-07-24', '2026-07-26', '2026-07-28', '2026-07-30', '2026-08-01', '2026-08-03', '2026-08-05', '2026-08-07', '2026-08-09', '2026-08-11', '2026-08-13', '2026-08-15', '2026-08-17', '2026-08-19', '2026-08-21', '2026-08-23', '2026-08-25', '2026-08-27', '2026-08-29', '2026-08-31', '2026-09-02', '2026-09-04', '2026-09-06', '2026-09-08', '2026-09-10', '2026-09-12', '2026-09-14', '2026-09-16', '2026-09-18', '2026-09-20', '2026-09-22', '2026-09-24', '2026-09-26', '2026-09-28', '2026-09-30', '2026-10-02', '2026-10-04', '2026-10-06', '2026-10-08', '2026-10-10', '2026-10-12', '2026-10-14', '2026-10-16', '2026-10-18', '2026-10-20', '2026-10-22', '2026-10-24', '2026-10-26', '2026-10-28', '2026-10-30', '2026-11-01', '2026-11-03', '2026-11-05', '2026-11-07', '2026-11-09', '2026-11-11', '2026-11-13', '2026-11-15', '2026-11-17', '2026-11-19', '2026-11-21', '2026-11-23', '2026-11-25', '2026-11-27', '2026-11-29', '2026-12-01', '2026-12-03', '2026-12-05', '2026-12-07', '2026-12-09', '2026-12-11', '2026-12-13', '2026-12-15'], [440.1, 439.6, 439.0, 438.5, 438.0, 437.4, 437.0, 436.4, 435.8, 434.9, 434.2, 433.4, 432.5, 432.0, 431.5, 430.7, 430.3, 430.0, 449.6, 449.6, 449.3, 449.0, 448.8, 448.5, 448.0, 447.6, 447.1, 446.8, 446.5, 446.3, 446.0, 445.8, 445.7, 445.4, 445.1, 444.4, 444.3, 443.9, 443.6, 446.0, 445.7, 448.5, 448.2, 448.3, 448.2, 448.0, 447.8, 447.6, 447.4, 447.2, 447.0, 446.7, 446.6, 446.5, 446.2, 445.9, 445.5, 445.8, 445.4, 445.2, 445.0, 444.6, 444.4, 444.3, 444.5, 444.2, 444.0, 443.7, 443.5, 443.0, 442.8, 442.7, 442.4, 442.1, 442.4, 442.2, 442.1, 442.0, 441.8, 441.7, 441.5, 441.3, 441.4, 441.1, 440.9, 440.5, 440.3, 440.0, 440.6, 440.4, 440.3, 441.7, 443.0, 442.9, 442.8, 442.7, 442.6, 442.4, 442.3, 441.9, 441.6, 441.9, 441.7, 441.5, 441.2, 441.0, 440.8, 440.6, 440.7, 440.6, 440.4, 440.2, 439.9, 439.7, 439.5, 442.5, 442.3, 442.0, 441.7, 441.6, 441.9, 441.8, 441.6, 441.5, 441.5, 441.4, 441.3, 441.1, 441.0, 440.8, 440.5, 440.4, 440.2, 440.4, 440.2, 440.1, 440.0, 439.8, 439.7, 439.6, 439.4, 440.9, 442.4, 442.4, 442.2, 442.0, 441.8, 441.6, 441.5, 441.3, 441.2, 441.2, 441.1, 440.9, 440.8, 440.7, 440.8, 440.7, 440.5, 440.4, 440.3, 440.1, 440.0, 439.8, 439.6, 439.4, 439.5, 439.3, 439.0, 442.0, 441.8, 441.7, 441.7, 441.6, 441.5, 441.5, 441.5, 441.3, 449.0, 453.1, 453.0, 449.7, 449.5, 449.3, 449.6, 449.9, 449.1, 449.3, 449.2, 449.2, 449.1, 449.0, 448.9, 448.7, 448.5, 448.3, 448.4, 448.2, 448.2, 448.1]),
+    '03': (['2025-11-12', '2025-11-14', '2025-11-16', '2025-11-18', '2025-11-20', '2025-11-22', '2025-11-24', '2025-11-26', '2025-11-28', '2025-11-30', '2025-12-02', '2025-12-04', '2025-12-06', '2025-12-08', '2025-12-10', '2025-12-12', '2025-12-14', '2025-12-16', '2025-12-18', '2025-12-20', '2025-12-22', '2025-12-24', '2025-12-26', '2025-12-28', '2025-12-30', '2026-01-01', '2026-01-03', '2026-01-05', '2026-01-07', '2026-01-09', '2026-01-11', '2026-01-13', '2026-01-15', '2026-01-17', '2026-01-19', '2026-01-21', '2026-01-23', '2026-01-25', '2026-01-27', '2026-01-29', '2026-01-31', '2026-02-02', '2026-02-04', '2026-02-06', '2026-02-08', '2026-02-10', '2026-02-12', '2026-02-14', '2026-02-16', '2026-02-18', '2026-02-20', '2026-02-22', '2026-02-24', '2026-02-26', '2026-02-28', '2026-03-02', '2026-03-04', '2026-03-06', '2026-03-08', '2026-03-10', '2026-03-12', '2026-03-14', '2026-03-16', '2026-03-18', '2026-03-20', '2026-03-22', '2026-03-24', '2026-03-26', '2026-03-28', '2026-03-30', '2026-04-01', '2026-04-03', '2026-04-05', '2026-04-07', '2026-04-09', '2026-04-11', '2026-04-13', '2026-04-15', '2026-04-17', '2026-04-19', '2026-04-21', '2026-04-23', '2026-04-25', '2026-04-27', '2026-04-29', '2026-05-01', '2026-05-03', '2026-05-05', '2026-05-07', '2026-05-09', '2026-05-11', '2026-05-13', '2026-05-15', '2026-05-17', '2026-05-19', '2026-05-21', '2026-05-23', '2026-05-25', '2026-05-27', '2026-05-29', '2026-05-31', '2026-06-02', '2026-06-04', '2026-06-06', '2026-06-08', '2026-06-10', '2026-06-12', '2026-06-14', '2026-06-16', '2026-06-18', '2026-06-20', '2026-06-22', '2026-06-24', '2026-06-26', '2026-06-28', '2026-06-30', '2026-07-02', '2026-07-04', '2026-07-06', '2026-07-08', '2026-07-10', '2026-07-12', '2026-07-14', '2026-07-16', '2026-07-18', '2026-07-20', '2026-07-22', '2026-07-24', '2026-07-26', '2026-07-28', '2026-07-30', '2026-08-01', '2026-08-03', '2026-08-05', '2026-08-07', '2026-08-09', '2026-08-11', '2026-08-13', '2026-08-15', '2026-08-17', '2026-08-19', '2026-08-21', '2026-08-23', '2026-08-25', '2026-08-27', '2026-08-29', '2026-08-31', '2026-09-02', '2026-09-04', '2026-09-06', '2026-09-08', '2026-09-10', '2026-09-12', '2026-09-14', '2026-09-16', '2026-09-18', '2026-09-20', '2026-09-22', '2026-09-24', '2026-09-26', '2026-09-28', '2026-09-30', '2026-10-02', '2026-10-04', '2026-10-06', '2026-10-08', '2026-10-10', '2026-10-12', '2026-10-14', '2026-10-16', '2026-10-18', '2026-10-20', '2026-10-22', '2026-10-24', '2026-10-26', '2026-10-28', '2026-10-30', '2026-11-01', '2026-11-03', '2026-11-05', '2026-11-07', '2026-11-09', '2026-11-11', '2026-11-13', '2026-11-15', '2026-11-17', '2026-11-19', '2026-11-21', '2026-11-23', '2026-11-25', '2026-11-27', '2026-11-29', '2026-12-01', '2026-12-03', '2026-12-05', '2026-12-07', '2026-12-09', '2026-12-11', '2026-12-13', '2026-12-15'], [441.2, 440.9, 440.6, 440.3, 440.1, 439.8, 439.5, 439.2, 439.0, 438.7, 438.4, 438.1, 437.8, 437.5, 437.3, 437.0, 436.9, 436.8, 436.6, 436.5, 436.3, 438.6, 438.3, 438.1, 442.8, 442.5, 442.1, 441.9, 442.2, 442.1, 441.9, 446.3, 446.3, 446.1, 445.9, 450.0, 449.8, 449.5, 449.3, 448.9, 448.7, 448.5, 448.3, 448.1, 447.9, 447.8, 447.6, 447.5, 447.4, 447.2, 447.1, 446.9, 446.7, 446.5, 446.3, 446.0, 445.7, 445.5, 445.3, 445.1, 444.9, 444.7, 444.6, 444.5, 444.3, 444.1, 443.9, 443.7, 443.6, 443.2, 443.0, 442.7, 442.4, 442.2, 442.1, 441.9, 441.8, 442.0, 441.9, 441.8, 441.6, 441.5, 441.3, 441.1, 440.9, 440.7, 440.6, 440.3, 440.2, 440.1, 440.0, 443.0, 442.9, 442.9, 442.8, 442.7, 442.6, 442.5, 442.3, 442.1, 441.9, 441.7, 441.5, 441.4, 441.2, 441.0, 440.8, 440.7, 440.6, 440.4, 440.3, 440.2, 440.0, 439.8, 439.7, 442.4, 442.3, 442.1, 441.9, 441.8, 441.7, 441.6, 441.5, 441.5, 441.4, 441.4, 441.3, 441.1, 441.0, 440.8, 440.7, 440.6, 440.4, 440.3, 440.2, 440.1, 440.0, 439.9, 439.8, 439.7, 439.6, 439.5, 442.3, 442.2, 442.0, 441.9, 441.7, 441.6, 441.5, 441.4, 441.3, 441.1, 441.0, 440.9, 440.8, 440.7, 440.6, 440.5, 440.4, 440.3, 440.2, 440.1, 440.0, 439.9, 439.7, 439.6, 439.4, 439.2, 439.1, 442.0, 441.9, 441.7, 441.6, 441.5, 441.4, 441.4, 441.3, 449.9, 449.8, 449.6, 449.5, 449.3, 449.2, 449.0, 449.5, 449.8, 449.0, 449.3, 449.2, 449.2, 449.1, 449.0, 448.9, 448.8, 448.6, 448.5, 448.3, 448.2, 448.2, 448.2]),
+}
+# 02 與 03 星每天（UTC）的最近、中位距離（km）；SGP4＋當天中午前最新的 TLE，30 秒步長
+_CASE40_PAIR_T0 = '2025-11-10'
+_CASE40_PAIR_MIN = [9.59, 0.97, 70.5, 173.4, 335.6, 522.5, 726.5, 954.2, 1195.3, 1454.7, 1731.7, 2019.3, 2331.7, 2654.2, 2995.2, 3352.0, 3715.2, 4109.1, 4506.3, 4941.4, 5384.9, 5859.8, 6360.4, 6866.7, 7422.8, 7959.1, 8543.1, 9095.6, 9666.4, 10203.1, 10720.8, 11223.7, 11685.3, 12137.7, 12522.8, 12879.1, 13155.3, 13383.3, 13533.9, 12898.0, 12130.0, 11180.3, 9958.4, 8596.5, 7622.7, 6292.2, 4945.9, 3457.6, 2010.8, 494.8, 45.4, 0.52, 677.0, 1440.4, 2152.9, 2888.8, 3582.6, 4261.4, 4949.2, 5551.4, 6125.7, 6657.5, 7175.7, 7691.5, 8165.5, 8283.6, 8216.2, 8146.6, 8073.8, 7991.6, 7909.7, 7820.0, 6757.3, 6046.6, 5299.6, 4564.7, 3794.3, 2990.6, 2164.0, 1333.3, 1170.2, 743.2, 308.3, 2.66, 197.8, 198.2, 204.0, 216.7, 235.8, 228.0, 196.8, 167.6, 143.1, 121.4, 102.4, 84.7, 66.5, 54.5, 63.4, 64.7, 68.9, 75.6, 85.4, 99.1, 115.7, 138.2, 165.0, 181.5, 171.3, 167.4, 167.2, 170.1, 179.7, 197.0, 220.6, 254.8, 247.8, 213.4, 185.3, 165.3, 151.1, 141.3, 137.6, 137.1, 138.2, 144.8, 155.8, 171.4, 189.0, 174.4, 145.2, 119.5, 102.6, 89.9, 82.4, 78.7, 78.6, 80.5, 87.5, 101.5, 122.2, 150.5, 189.0, 231.2, 223.5, 221.8, 222.4, 229.1, 241.5, 261.0, 284.2, 206.2, 163.2, 125.2, 89.8, 54.4, 52.5, 57.3, 63.9, 73.0, 84.4, 100.5, 118.3, 140.8, 166.6, 194.8, 172.5, 164.5, 163.2, 163.5, 167.8, 177.4, 191.9, 215.0, 243.2, 278.8, 319.5, 365.9, 373.4, 318.2, 271.1, 223.5, 181.4, 141.7, 102.0, 203.4, 194.9, 188.2, 183.6, 178.9, 174.2, 170.7, 168.2, 166.3, 165.8, 165.9, 166.9, 170.5, 177.0, 187.5, 201.5, 221.5, 247.9, 278.1, 315.9, 262.2, 229.3, 201.4, 177.9, 161.7, 148.4, 140.8, 138.4, 137.9, 139.7, 146.5, 158.9, 175.4, 195.4, 150.7, 128.6, 109.1, 93.2, 81.9, 73.9, 68.7, 67.5, 68.1, 73.3, 83.1, 97.5, 117.5, 5.06, 193.7, 193.0, 194.1, 199.8, 212.1, 232.2, 255.6, 281.9, 293.0, 267.7, 246.2, 226.4, 209.9, 195.3, 181.9, 171.5, 162.2, 154.4, 146.4, 139.5, 133.8, 128.5, 125.5, 124.0, 123.7, 124.2, 126.7, 132.2, 140.7, 153.5, 169.1, 188.1, 212.4, 238.9, 272.1, 258.5, 247.3, 238.9, 232.5, 230.2, 230.0, 231.5, 234.4, 239.8, 247.9, 257.9, 271.6, 287.2, 306.3, 327.8, 353.0, 383.4, 415.1, 379.5, 358.5, 341.0, 293.4, 265.0, 240.3, 218.4, 201.6, 189.0, 181.4, 177.0, 175.8, 176.2, 178.5, 184.4, 193.2, 205.4, 223.8, 195.3, 184.4, 176.3, 172.1, 171.0, 171.1, 173.6, 179.3, 188.4, 199.5, 212.8, 190.8, 165.8, 144.1, 123.7, 109.1, 98.1, 89.0, 82.8, 78.9, 77.1, 77.2, 77.7, 81.0, 86.3, 95.7, 109.8, 129.0, 150.8, 176.2, 208.2, 195.1, 189.5, 187.2, 187.3, 190.1, 196.9, 266.2, 266.0, 267.2, 271.6, 278.4, 247.7, 234.0, 222.8, 212.6, 202.4, 193.9, 186.4, 150.7, 117.7, 86.3, 922.4, 2131.2, 3384.5, 3639.8, 1978.5, 1077.6, 931.5, 427.4, 9.84, 265.4, 220.8, 183.4, 150.4, 104.0, 109.2, 86.2, 78.2, 70.0, 24.7, 33.1, 35.7, 29.4, 26.0, 20.9, 0.1, 4.19, 3.09, 3.04, 2.42, 2.71, 1.42, 1.52, 3.2, 8.61, 18.1, 33.3, 55.1, 51.94, 39.51, 30.6, 25.79, 24.4, 16.06, 8.18, 11.84, 14.31]
+_CASE40_PAIR_MED = [36.8, 26.4, 119.3, 251.5, 426.1, 622.4, 838.8, 1071.3, 1323.9, 1588.9, 1873.6, 2172.6, 2488.3, 2828.0, 3169.0, 3534.3, 3907.4, 4301.8, 4724.2, 5152.8, 5627.7, 6103.7, 6620.2, 7143.4, 7690.0, 8252.4, 8810.9, 9389.5, 9935.4, 10476.3, 10979.3, 11470.3, 11922.8, 12338.8, 12713.5, 13028.2, 13281.2, 13469.2, 13565.5, 13170.9, 12553.0, 11682.1, 10601.5, 9333.8, 8233.6, 6985.8, 5610.4, 4214.3, 2759.4, 1248.1, 443.5, 327.3, 1063.6, 1795.8, 2529.8, 3227.5, 3941.9, 4606.7, 5269.3, 5845.8, 6384.3, 6931.4, 7435.0, 7931.8, 8412.2, 8317.1, 8252.7, 8184.7, 8113.0, 8035.9, 7954.8, 7869.2, 7111.3, 6407.8, 5674.7, 4945.9, 4180.1, 3390.5, 2586.0, 1747.3, 1381.8, 958.9, 523.8, 112.7, 201.2, 203.5, 212.2, 227.4, 250.1, 247.2, 213.4, 183.2, 156.4, 133.2, 112.8, 94.2, 76.6, 61.6, 65.8, 68.4, 73.6, 81.8, 93.4, 108.5, 126.7, 151.5, 181.8, 189.8, 176.8, 170.3, 169.8, 175.9, 188.6, 208.9, 237.2, 273.9, 268.9, 230.6, 199.4, 176.2, 158.6, 146.9, 140.8, 139.2, 142.4, 151.6, 164.6, 181.1, 200.7, 192.0, 161.6, 134.3, 113.4, 98.6, 88.5, 82.9, 81.8, 86.2, 96.2, 112.4, 137.7, 170.5, 210.4, 258.1, 231.9, 226.4, 229.3, 238.6, 254.4, 275.8, 300.5, 230.5, 186.8, 146.8, 108.9, 74.2, 58.4, 64.1, 71.7, 81.8, 95.1, 112.2, 132.1, 156.1, 183.5, 214.2, 181.1, 171.2, 167.2, 168.9, 175.2, 187.1, 205.7, 231.3, 262.8, 300.6, 344.3, 395.0, 402.3, 346.7, 296.4, 249.0, 204.8, 162.8, 123.9, 218.2, 207.8, 199.7, 193.7, 188.6, 184.4, 180.1, 177.8, 175.4, 174.3, 174.6, 176.2, 181.6, 189.6, 202.0, 217.7, 241.3, 269.2, 303.1, 342.0, 288.0, 251.9, 220.9, 195.1, 176.0, 161.3, 151.2, 146.4, 145.3, 149.1, 157.5, 173.1, 191.8, 214.0, 169.0, 145.8, 124.9, 108.1, 94.7, 85.0, 78.0, 75.7, 77.1, 84.8, 97.3, 114.3, 135.5, 110.6, 202.8, 201.2, 204.4, 212.7, 229.2, 250.5, 276.3, 304.6, 313.6, 287.9, 264.8, 244.5, 226.4, 210.6, 196.4, 185.2, 174.9, 166.8, 158.6, 151.2, 145.1, 139.0, 135.9, 133.1, 132.6, 133.7, 137.3, 144.4, 154.4, 168.5, 186.5, 207.7, 232.9, 262.1, 296.2, 272.6, 260.0, 250.1, 242.5, 238.6, 237.5, 240.2, 244.0, 251.0, 260.1, 271.5, 285.9, 302.9, 323.0, 346.8, 374.5, 405.3, 439.3, 402.7, 380.7, 362.1, 321.7, 291.6, 264.5, 241.0, 222.5, 207.6, 198.1, 192.1, 188.7, 190.6, 193.4, 201.2, 211.6, 226.4, 247.8, 215.1, 203.3, 193.3, 187.6, 185.2, 185.3, 190.2, 196.5, 207.2, 219.5, 234.2, 215.9, 190.6, 167.9, 146.7, 129.7, 116.7, 106.1, 99.8, 93.9, 91.8, 90.9, 92.4, 97.1, 103.2, 115.6, 130.9, 151.6, 175.7, 204.0, 237.3, 213.7, 206.3, 201.1, 201.8, 206.8, 215.2, 275.3, 274.6, 277.3, 283.2, 291.3, 262.9, 248.5, 236.2, 225.3, 214.7, 206.1, 197.9, 175.6, 141.5, 109.0, 1535.7, 2764.4, 3955.9, 3704.1, 2438.3, 1537.8, 1171.5, 680.7, 189.9, 288.7, 241.7, 201.7, 166.0, 125.5, 118.7, 95.5, 84.1, 74.0, 32.0, 36.4, 39.0, 32.0, 27.5, 23.0, 5.23, 4.86, 3.41, 3.72, 2.78, 3.72, 2.13, 2.13, 5.3, 12.7, 24.7, 43.6, 67.6, 60.0, 45.7, 35.1, 28.4, 25.5, 21.2, 12.0, 13.1, 14.9]
+
+
+def render_storymap_case40():
+    if st.button(t("storymap_back"), key="back_from_case40"):
+        st.session_state["storymap_case"] = None
+        st.rerun()
+    S = _CASE40_SRC
+    _T3 = lambda s: (s, s, s)
+
+    st.title(T3(
+        "案例四十：實驗三十二號——星鏈軌道殼層裡的中國衛星編隊",
+        "事例四十：実験32号——スターリンクの軌道殻の中の中国衛星編隊",
+        "Case 40: Shiyan-32 — A Chinese Satellite Formation Inside a Starlink Shell",
+    ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda01_case40_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda01_case40_zh-TW.srt"), "English": os.path.join(_vdir, "sda01_case40_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 01「實驗三十二號：星鏈群裡的編隊」（約 1 分 46 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表以 Space-Track 公開 TLE（至 2026-12-16）計算，RPO 畫面為 Formosa SDA「RPO 互動觀察」實錄。",
+            "🎬 宇宙領域把握 SDA シリーズ 01「実験32号：スターリンク群の中の編隊」（約1分46秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図は Space-Track の公開 TLE（2026-12-16まで）による計算、RPO 画面は Formosa SDA「RPO 互動観察」の実録。",
+            "🎬 Space Domain Awareness series, episode 01: \"Shiyan-32: a formation inside the Starlink swarm\" (about 1:46, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts computed from public Space-Track TLEs (to 16 Dec 2026); the RPO footage is a recording of Formosa SDA's interactive RPO view.",
+        ))
+    _sda_yt_link("ghKnO9J01GY")
+    st.subheader(T3(
+        "SpaceNews 報導兩顆中國實驗衛星在約 150 顆星鏈共用的軌道走廊裡近距離編隊飛行數週。公開 TLE 可以還原這一年的編隊過程：何時會合、怎麼調相位、何時分開又轉回。",
+        "SpaceNews は、2機の中国実験衛星が約150機のスターリンクと共有する軌道回廊で、数週間にわたり近距離編隊飛行をしたと報じた。公開 TLE から、この1年の編隊の経過——いつ会合し、どう位相を合わせ、いつ離れ、また戻ってきたか——を再現できる。",
+        "SpaceNews reported that two Chinese experimental satellites flew in close formation for weeks in an orbital corridor shared with about 150 Starlink satellites. Public TLEs let us reconstruct the year-long formation: when they met, how they phased, when they separated, and how they turned back.",
+    ))
+    st.info(T3(
+        "**先講結論**：編隊的是**實驗三十二號 02 星與 03 星（NORAD 66378、66379）**，2025 年 11 月與 01 星同箭入軌。公開 TLE 顯示：01 星一年來沒有任何機動、一路自然衰減，符合「失效」的說法；02、03 星則整年在同一軌道面，2 月起維持約 70–300 km 的鬆散編隊，並在相同的時段一起抬升軌道。11 月它們先錯開高度調整相位，再以一連串幅度相近的小點火收緊，**11 月 26 日到 12 月 2 日兩星距離約 1.4–5 km**，最近約 1.4 km（12 月 1 日）；12 月 3 日起兩星逐漸分開，12 月 7 日約 55–80 km；當天 02 星小幅抬升（半長軸約 +0.27 km）後兩星轉為靠近，12 月 13 日兩星再同步小點火（+0.17、+0.09 km），12 月 14 日最近約 8 km，16 日約 15 km。所在高度約 449 km、傾角 53°，比星鏈 53° 主殼層（約 460–470 km，約 3,400 顆）低約 15 km；落在 440–460 km 的星鏈約 148 顆，與報導的「約 150 顆」相符。11 月中到 12 月初，兩星與星鏈的最近距離以公開 TLE 推算約 7 km；報導的「約 11 km」可以重現，「559 公尺」則無法以公開 TLE 確認。",
+        "**結論から**：編隊を組んだのは**実験32号の02星と03星（NORAD 66378、66379）**で、2025年11月に01星と同じロケットで軌道に入った。公開 TLE では、01星は1年間まったく機動せず自然に高度を下げ続けており、「故障」という説明と整合する。02星と03星は1年中同じ軌道面にあり、2月から約70〜300 km のゆるい編隊を保ち、同じ時期にそろって軌道を上げた。11月には高度をずらして位相を合わせ、幅のよく似た小さな噴射を重ねて間隔を詰め、**11月26日から12月2日まで両機の距離は約1.4〜5 km**、最接近は約1.4 km（12月1日）だった。12月3日から両機は少しずつ離れ、12月7日には約55〜80 km になった。同日02星が小さく上昇（軌道長半径約 +0.27 km）すると両機は近づき始め、12月13日には両機がそろって小さく噴射（+0.17、+0.09 km）、12月14日の最接近は約8 km、16日は約15 km である。高度は約449 km、傾斜角53°で、スターリンクの53°主殻（約460〜470 km、約3,400機）より約15 km 低い。440〜460 km にあるスターリンクは約148機で、報道の「約150機」と一致する。11月中旬から12月初めにかけての両機とスターリンクの最接近は、公開 TLE の推算で約7 km。報道の「約11 km」は再現できたが、「559 m」は公開 TLE では確認できない。",
+        "**Bottom line first**: the pair are **Shiyan-32 02 and 03 (NORAD 66378 and 66379)**, launched with Shiyan-32 01 in November 2025. Public TLEs show 01 has made no maneuver in a year and has simply decayed, consistent with reports that it failed. 02 and 03 have shared one orbital plane all year, held a loose formation about 70–300 km apart from February, and raised their orbits in the same windows. In November they first offset their altitudes to adjust phase, then closed in with a series of similar small burns: **from 26 November to 2 December they were about 1.4–5 km apart**, closest about 1.4 km on 1 December. From 3 December the two drifted apart, reaching about 55–80 km by 7 December; that day 02 made a small raise (semi-major axis about +0.27 km) and the pair began closing again, both made small burns together on 13 December (+0.17 and +0.09 km), and they were about 8 km apart at closest on 14 December and about 15 km on 16 December. They fly at about 449 km and 53°, about 15 km below Starlink's main 53° shell (about 460–470 km, roughly 3,400 satellites); about 148 Starlinks sit between 440 and 460 km, matching the reported \"about 150\". From mid-November to early December, public TLEs give a closest Starlink approach of about 7 km. The reported \"about 11 km\" pass can be reproduced; the \"559 m\" pass cannot be confirmed from public TLEs.",
+    ))
+    st.info(T3(
+        "**本頁引用來源說明**\n"
+        f"- **SpaceNews**（Andrew Jones，2026-12-02，[原文]({S['spacenews']})）：本專案只讀得到導言（其餘需訂閱）：兩顆中國實驗衛星在與約 150 顆星鏈共用的走廊編隊數週。高度約 449 km、傾角 53° 等細節依使用者提供的摘要。\n"
+        f"- **Defence24**（2026-12-04，[原文]({S['defence24']})）：衛星名稱實驗三十二號 02、03 星；01 星疑似失效；2 月 1 日首次近距、之後 100–300 km 鬆散編隊；11 月 26 日起近距編隊、12 月 1 日 1.6 km；11 月 26 日與 Starlink-35432 約 11 km。\n"
+        f"- **Neoteo**（2026-12-03，[原文]({S['neoteo']})）：引用 Orbital Radar 的單次接近紀錄：12 月 2 日兩星 1.37、1.40 km；11 月 30 日 02 星與 Starlink-3978 559 m。\n"
+        f"- **Integrity Flash**（Issue 159，2026-12，[原文]({S['integrityflash']})）：以 CelesTrak、SaberAstro 的公開根數整理機動史：10/31 03 星抬升、約 11/4 02 星升到約 456 km、約 11/9 交錯約 10 km、11/15–21 兩星同步小修正；11/25 兩星平均高度約 449.2 km、相差約 80 m。以傾角差 0.17°、RAAN 差 5° 內計約 150 顆星鏈（最近的是 2025-232、2022-076 兩批共 81 顆）；11/26 15:11Z 與 Starlink-35432 約 11 km。另稱 1/13–20 有三次近距接近（引其 Issue 138）。評估對星鏈沒有立即威脅，但部署位置是刻意選擇的測試環境。\n"
+        "- **本專案分析**：衛星身分、高度、兩星距離、機動時序、星鏈數量與交會距離，是本專案以 Space-Track 公開 SATCAT 與 TLE（GP 歷史，至 2026-12-16）所做的計算與推論。",
+        "**本ページの引用元**\n"
+        f"- **SpaceNews**（Andrew Jones、2026-12-02、[原文]({S['spacenews']})）：本プロジェクトが読めたのはリードのみ（残りは購読が必要）：2機の中国実験衛星が約150機のスターリンクと共有する回廊で数週間編隊を組んだ。高度約449 km、傾斜角53° などの詳細は利用者提供の要約による。\n"
+        f"- **Defence24**（2026-12-04、[原文]({S['defence24']})）：衛星名は実験32号02星・03星。01星は故障の疑い。2月1日に初めて近接し、その後100〜300 km のゆるい編隊。11月26日から近距離編隊、12月1日に1.6 km。11月26日に Starlink-35432 と約11 km。\n"
+        f"- **Neoteo**（2026-12-03、[原文]({S['neoteo']})）：Orbital Radar の個別接近記録を引用：12月2日に両機1.37 km・1.40 km、11月30日に02星と Starlink-3978 が559 m。\n"
+        f"- **Integrity Flash**（Issue 159、2026-12、[原文]({S['integrityflash']})）：CelesTrak・SaberAstro の公開軌道要素で機動の経過を整理：10/31 に03星が上昇、11/4 頃に02星が約456 km へ、11/9 頃に約10 km ですれ違い、11/15〜21 に両機が同期して小修正。11/25 の両機の平均高度は約449.2 km で差は約80 m。傾斜角差0.17°・RAAN 差5° 以内で約150機のスターリンク（最も近いのは 2025-232 と 2022-076 の計81機）。11/26 15:11Z に Starlink-35432 と約11 km。また 1/13〜20 に3回の近接があったとする（同誌 Issue 138 を引用）。スターリンクへの差し迫った脅威はないが、配置は意図的に選んだ試験環境と評価。\n"
+        "- **本プロジェクトの分析**：衛星の特定、高度、両機の距離、機動の時系列、スターリンクの機数と接近距離は、Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-16まで）による本プロジェクトの計算と推論である。",
+        "**Sources used on this page**\n"
+        f"- **SpaceNews** (Andrew Jones, 2 Dec 2026, [article]({S['spacenews']})): only the lead was readable (the rest is paywalled): two Chinese experimental satellites flew in formation for weeks in a corridor shared with about 150 Starlinks. Details such as about 449 km and 53° come from a summary supplied by the user.\n"
+        f"- **Defence24** (4 Dec 2026, [article]({S['defence24']})): names Shiyan-32 02 and 03; 01 likely failed; first close approach on 1 Feb, then a loose 100–300 km formation; close formation from 26 Nov, 1.6 km on 1 Dec; about 11 km from Starlink-35432 on 26 Nov.\n"
+        f"- **Neoteo** (3 Dec 2026, [article]({S['neoteo']})): cites individual Orbital Radar pass records: the pair at 1.37 and 1.40 km on 2 Dec; 02 and Starlink-3978 at 559 m on 30 Nov.\n"
+        f"- **Integrity Flash** (Issue 159, Dec 2026, [article]({S['integrityflash']})): maneuver history from public CelesTrak and SaberAstro elements: 03 raised on 31 Oct, 02 up to about 456 km around 4 Nov, a crossing at about 10 km around 9 Nov, synchronized small trims on 15–21 Nov; on 25 Nov mean altitudes about 449.2 km, about 80 m apart. About 150 Starlinks within 0.17° inclination and 5° RAAN (closest: 81 from launches 2025-232 and 2022-076); about 11 km from Starlink-35432 at 15:11Z on 26 Nov. Also reports three close approaches on 13–20 Jan (citing its Issue 138). Assesses no immediate threat to Starlink, but calls the placement a deliberately chosen test environment.\n"
+        "- **This project's analysis**: satellite identities, altitudes, pair distances, maneuver timing, Starlink counts and approach distances are this project's calculations and inferences from public Space-Track SATCAT and TLEs (GP history, to 16 Dec 2026).",
+    ))
+
+    # ── ① 身分 ───────────────────────────────────────────────────────────────
+    st.header(T3("① 三顆實驗三十二號：誰在動、誰沒動", "① 3機の実験32号：動いたのはどれか", "① Three Shiyan-32 satellites: which ones move"))
+    _case32_table(
+        [("物體", "物体", "Object"), ("NORAD／國際編號", "NORAD／国際標識", "NORAD / COSPAR"), ("雷達截面", "レーダー断面積", "RCS"), ("一年來的行為（公開 TLE）", "1年間の挙動（公開 TLE）", "Behaviour over the year (public TLEs)")],
+        [
+            [("實驗三十二號 01 星", "実験32号01星", "Shiyan-32 01"), _T3("66376／2025-255A"), ("中", "中", "Medium"), ("沒有任何抬升，由約 440 km 自然衰減到約 384 km；符合失效或不再控制（推論）", "一度も高度を上げず、約440 km から約384 km へ自然に低下。故障または制御停止と整合（推論）", "Never raised; decayed naturally from about 440 to 384 km — consistent with failure or loss of control (inference)")],
+            [("實驗三十二號 02 星", "実験32号02星", "Shiyan-32 02"), _T3("66378／2025-255C"), ("大", "大", "Large"), ("2025-12-18 抬升到約 449 km；之後定期維持高度；11 月主導相位調整", "2025-12-18 に約449 km へ上昇。その後定期的に高度維持。11月は位相調整を主導", "Raised to about 449 km on 18 Dec 2025; regular reboosts; led the November phasing")],
+            [("實驗三十二號 03 星", "実験32号03星", "Shiyan-32 03"), _T3("66379／2025-255D"), ("中", "中", "Medium"), ("2025-12-23 至 2026-01-20 分段抬升；之後與 02 星在相同時段一起點火", "2025-12-23〜2026-01-20 に段階的に上昇。その後は02星と同じ時期にそろって噴射", "Raised in steps from 23 Dec 2025 to 20 Jan 2026; then burned in the same windows as 02")],
+            [("長征十一號碎片", "長征11号の破片", "CZ-11 debris"), _T3("66377／2025-255B"), ("中", "中", "Medium"), ("2026-10-10 再入", "2026-10-10 に再突入", "Re-entered 10 Oct 2026")],
+            [("OBJECT E", "OBJECT E", "OBJECT E"), _T3("67225／2025-255E"), ("中", "中", "Medium"), ("只有 2025-12-19 一組約 329 km 的根數，2025-12-23 再入；來源不明", "2025-12-19 の約329 km の要素1組のみで、2025-12-23 に再突入。出所不明", "Only one element set, about 329 km on 19 Dec 2025; re-entered 23 Dec 2025; origin unknown")],
+        ],
+    )
+    st.markdown(T3(
+        "三顆衛星 2025-11-08 自黃海海上平台（SATCAT 發射場代碼 YSLA）發射，碎片編目名為 CZ-11，即長征十一號海上發射（由編目名稱推論）。傾角都是 52.99°。02 星的雷達截面是「大」（> 1 m²），01、03 星是「中」——兩顆編隊衛星大小可能不同（推論）。",
+        "3機は2025-11-08 に黄海の海上プラットフォーム（SATCAT の射場コード YSLA）から打ち上げられ、破片のカタログ名は CZ-11、すなわち長征11号の海上打ち上げである（カタログ名からの推論）。傾斜角はいずれも52.99°。02星のレーダー断面積は「大」（> 1 m²）、01星と03星は「中」で、編隊を組む2機は大きさが異なる可能性がある（推論）。",
+        "The three launched on 8 Nov 2025 from a Yellow Sea platform (SATCAT site code YSLA); the debris is catalogued as CZ-11, i.e. a Long March 11 sea launch (inferred from the catalog name). All are at 52.99°. 02's radar cross-section is \"large\" (> 1 m²) while 01 and 03 are \"medium\", so the two formation satellites may differ in size (inference).",
+    ))
+    _fig = go.Figure()
+    _fig.add_hrect(y0=440, y1=460, fillcolor="#c0504d", opacity=0.08, line_width=0)
+    _fig.add_hrect(y0=460, y1=470, fillcolor="#c0504d", opacity=0.18, line_width=0)
+    _fig.add_annotation(x="2026-03-01", y=465, text=T3("星鏈 53° 主殼層（約 3,400 顆）", "スターリンク53°主殻（約3,400機）", "Starlink 53° main shell (~3,400)"), showarrow=False, font=dict(size=11))
+    _fig.add_annotation(x="2026-03-01", y=452, text=T3("星鏈 440–460 km（約 148 顆）", "スターリンク440〜460 km（約148機）", "Starlink 440–460 km (~148)"), showarrow=False, font=dict(size=11))
+    for _k, _nm in (("01", T3("01 星（未機動）", "01星（機動なし）", "01 (no maneuvers)")), ("02", T3("02 星", "02星", "02")), ("03", T3("03 星", "03星", "03"))):
+        _tt, _aa = _CASE40_ALT[_k]
+        _fig.add_trace(go.Scatter(x=pd.to_datetime(_tt), y=_aa, mode="lines", name=_nm, line=dict(width=1.6 if _k == "01" else 2.4, dash="dot" if _k == "01" else None)))
+    _fig.update_layout(height=420, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                       title=T3("平均高度（半長軸減地球赤道半徑）", "平均高度（軌道長半径−地球赤道半径）", "Mean altitude (semi-major axis minus Earth's equatorial radius)"),
+                       yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"), yaxis_range=[380, 475])
+    st.plotly_chart(_fig, use_container_width=True)
+    st.caption(T3(
+        "星鏈數量以 2026-12-07 前後 Space-Track 最新 TLE 統計：名稱含 STARLINK、傾角 52.8–53.3°。「高度」為半長軸減 6,378.137 km，與一般報導的近地點或平均高度定義可能差數公里。",
+        "スターリンクの機数は 2026-12-07 前後の Space-Track 最新 TLE で集計：名称に STARLINK を含み、傾斜角52.8〜53.3°。「高度」は軌道長半径から6,378.137 km を引いた値で、報道でいう近地点や平均高度とは数 km 違うことがある。",
+        "Starlink counts use Space-Track's latest TLEs around 7 Dec 2026: name contains STARLINK, inclination 52.8–53.3°. \"Altitude\" is semi-major axis minus 6,378.137 km and may differ by a few km from perigee or mean altitudes quoted elsewhere.",
+    ))
+
+    # ── ② 一年時間線 ─────────────────────────────────────────────────────────
+    st.header(T3("② 一年的編隊時間線", "② 1年間の編隊の経過", "② A year of formation flying"))
+    _d = pd.date_range(_CASE40_PAIR_T0, periods=len(_CASE40_PAIR_MIN), freq="D")
+    _fig = go.Figure()
+    _fig.add_vrect(x0="2026-11-25", x1="2026-12-03", fillcolor="#e8a33d", opacity=0.18, line_width=0)
+    for _x in ("2026-12-07", "2026-12-13"):
+        _fig.add_vline(x=_x, line_width=1, line_dash="dot", line_color="gray")
+    _fig.add_trace(go.Scatter(x=_d, y=_CASE40_PAIR_MED, mode="lines", name=T3("每日中位距離", "1日の中央値距離", "Daily median distance"), line=dict(width=2.2)))
+    _fig.add_trace(go.Scatter(x=_d, y=_CASE40_PAIR_MIN, mode="lines", name=T3("每日最近距離", "1日の最小距離", "Daily minimum distance"), line=dict(width=1, dash="dot")))
+    _fig.update_layout(height=430, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                       title=T3("02 星與 03 星的距離（橘色區間為 11/25–12/2 近距編隊）", "02星と03星の距離（橙色の区間は11/25〜12/2の近距離編隊）", "Distance between 02 and 03 (orange band: close formation, 25 Nov–2 Dec)"),
+                       yaxis_type="log", yaxis_title=T3("距離（km，對數）", "距離（km、対数）", "Distance (km, log)"))
+    st.plotly_chart(_fig, use_container_width=True)
+    _case32_table(
+        [("期間", "期間", "Period"), ("兩星距離", "両機の距離", "Separation"), ("發生了什麼（公開 TLE）", "何が起きたか（公開 TLE）", "What happened (public TLEs)")],
+        [
+            [("2025-11 – 2026-01", "2025-11〜2026-01", "Nov 2025 – Jan 2026"), ("數千 km，兩度交錯而過", "数千 km、2度すれ違う", "Thousands of km; crossed twice"), ("入軌後高度不同、彼此繞地球漂開；02、03 星先後抬升到約 449 km。12/31、2/1 的近距（0.5 km、2.7 km）是漂移中交錯而過，當天最遠仍達數百 km，不是編隊", "軌道投入後に高度が異なり、地球を回って離れていった。02星・03星が相次いで約449 km へ上昇。12/31 と 2/1 の近接（0.5 km、2.7 km）はドリフト中のすれ違いで、その日の最大距離は数百 km あり、編隊ではない", "Different altitudes after launch, drifting apart around the Earth; 02 and 03 raised to about 449 km in turn. The close passes on 31 Dec and 1 Feb (0.5 km, 2.7 km) were crossings while drifting — the same day's maximum was hundreds of km — not formation")],
+            [("2026-02 – 10", "2026-02〜10", "Feb – Oct 2026"), ("約 70–440 km（多在 100–300 km）", "約70〜440 km（多くは100〜300 km）", "About 70–440 km (mostly 100–300 km)"), ("鬆散編隊。兩星在相同時段抬升軌道：5/13–14、6/30、8/22、10/16，每次約 2–3 km", "ゆるい編隊。両機は同じ時期に軌道を上げた：5/13〜14、6/30、8/22、10/16、各回約2〜3 km", "Loose formation. Both raised their orbits in the same windows: 13–14 May, 30 Jun, 22 Aug, 16 Oct, about 2–3 km each")],
+            [("2026-10-31 – 11-09", "2026-10-31〜11-09", "31 Oct – 9 Nov"), ("拉開到約 3,700 km 再拉回", "約3,700 km まで離れて戻る", "Out to about 3,700 km and back"), ("03 星抬升約 9 km；02 星抬升約 15 km 再分兩次降回。高度差造成相對漂移，用來調整相位（推論）", "03星が約9 km 上昇。02星は約15 km 上げてから2回に分けて下げた。高度差による相対ドリフトで位相を調整（推論）", "03 rose about 9 km; 02 rose about 15 km, then came back down in two burns. The altitude difference makes them drift relative to each other — phasing (inference)")],
+            [("2026-11-10 – 11-24", "2026-11-10〜11-24", "10 – 24 Nov"), ("約 290 km → 23 km", "約290 km → 23 km", "About 290 → 23 km"), ("11/15、17、19、20、21 兩星在同一組 TLE 間隔內出現幅度相近的半長軸變化（+0.6、+0.4、−0.8、+0.2、+0.3 km 左右）", "11/15、17、19、20、21 に、両機の軌道長半径が同じ TLE 間隔の中で同程度に変化（約 +0.6、+0.4、−0.8、+0.2、+0.3 km）", "On 15, 17, 19, 20 and 21 Nov both show similar semi-major-axis changes within the same TLE interval (about +0.6, +0.4, −0.8, +0.2, +0.3 km)")],
+            [("2026-11-25 – 12-02", "2026-11-25〜12-02", "25 Nov – 2 Dec"), ("約 1.4–5 km", "約1.4〜5 km", "About 1.4–5 km"), ("近距編隊；最近約 1.4 km（12/1）。之後公開 TLE 中不再看到修正", "近距離編隊。最接近は約1.4 km（12/1）。その後、公開 TLE に修正は見られない", "Close formation; closest about 1.4 km on 1 Dec. No further corrections visible in public TLEs")],
+            [("2026-12-03 – 12-07", "2026-12-03〜12-07", "3 – 7 Dec"), ("約 3 km → 55–80 km（12/7）", "約3 km → 55〜80 km（12/7）", "About 3 → 55–80 km (7 Dec)"), ("逐漸分開。02 星高度下降得比 03 星快（6 天約 0.66 km 對 0.46 km），符合截面較大、阻力較大（推論）", "徐々に離れる。02星の高度は03星より速く下がる（6日で約0.66 km 対0.46 km）。断面が大きく抗力が大きいことと整合（推論）", "Drifting apart. 02 is losing altitude faster than 03 (about 0.66 vs 0.46 km in six days), consistent with its larger cross-section and drag (inference)")],
+            [("2026-12-07 – 12-16", "2026-12-07〜12-16", "7 – 16 Dec"), ("約 80 km → 8–17 km", "約80 km → 8〜17 km", "About 80 → 8–17 km"), ("轉回靠近。12/7 02 星單獨小幅抬升（Δa 約 +0.27 km），03 星沒有；12/13 兩星同步小點火（+0.17、+0.09 km），01 星同期沒有。12/14 最近約 8 km，12/16 約 15 km；是否再收到數公里內待觀察", "再び接近。12/7 に02星だけが小さく上昇（Δa 約 +0.27 km）、03星はなし。12/13 に両機がそろって小さく噴射（+0.17、+0.09 km）、同時期の01星にはない。12/14 の最接近は約8 km、12/16 は約15 km。再び数 km 以内に戻るかは要観察", "Closing again. On 7 Dec 02 alone made a small raise (Δa about +0.27 km), 03 did not; on 13 Dec both made small burns together (+0.17, +0.09 km), with none in 01. About 8 km at closest on 14 Dec and about 15 km on 16 Dec; whether they close to within a few km again remains to be seen")],
+        ],
+    )
+    st.markdown(T3(
+        "- **和報導對得上**：Defence24 說 2 月 1 日首次近距、之後 100–300 km 鬆散編隊、11 月 26 日起近距編隊、12 月 1 日 1.6 km；公開 TLE 推算分別是 2.7 km、多在 100–300 km、11/26 起 3–5 km、12/1 最近約 1.4 km，全部吻合。Neoteo 引用的 12/2 兩次 1.37、1.40 km，公開 TLE 推算當天最近約 1.5 km，也一致。\n"
+        "- **「數週」要看怎麼算**：距離在 5 km 內只有約 8 天（11/25–12/2）；在 40 km 內約 2 週半（11/19–12/5）。\n"
+        "- **「數十公尺」不成立**：有轉述稱兩星距離「數十公尺」；公開 TLE 推算的近距編隊期間最近約 1.4 km。11/25 當天推算最近 0.1 km，但這已低於 TLE 約 1 km 的精度，不能當真。",
+        "- **報道と一致する**：Defence24 は、2月1日に初めて近接、その後100〜300 km のゆるい編隊、11月26日から近距離編隊、12月1日に1.6 km と書く。公開 TLE の推算はそれぞれ 2.7 km、多くが100〜300 km、11/26 から3〜5 km、12/1 の最接近約1.4 km で、すべて一致する。Neoteo が引く12/2 の2回の1.37 km・1.40 km も、公開 TLE ではその日の最接近約1.5 km で整合する。\n"
+        "- **「数週間」は数え方しだい**：5 km 以内は約8日（11/25〜12/2）、40 km 以内なら約2週間半（11/19〜12/5）。\n"
+        "- **「数十メートル」は成り立たない**：両機の距離を「数十メートル」とする転載があるが、公開 TLE による近距離編隊中の最接近は約1.4 km。11/25 の推算最接近は0.1 km だが、TLE の精度約1 km を下回っており、そのまま受け取れない。",
+        "- **It matches the reporting**: Defence24 says first close approach on 1 Feb, then a loose 100–300 km formation, close formation from 26 Nov and 1.6 km on 1 Dec. Public TLEs give 2.7 km, mostly 100–300 km, 3–5 km from 26 Nov, and about 1.4 km at closest on 1 Dec — all consistent. Neoteo's two passes of 1.37 and 1.40 km on 2 Dec match a TLE minimum of about 1.5 km that day.\n"
+        "- **\"Weeks\" depends on the threshold**: within 5 km for only about eight days (25 Nov–2 Dec); within 40 km for about two and a half weeks (19 Nov–5 Dec).\n"
+        "- **\"Tens of metres\" does not hold**: one retelling put the pair \"tens of metres\" apart; public TLEs give about 1.4 km at closest during the close formation. The computed 0.1 km on 25 Nov is below the roughly 1 km accuracy of TLEs and should not be taken literally.",
+    ))
+    st.caption(T3(
+        "計算方式：每天取中午前最新的一組 TLE，以 SGP4、30 秒步長推算兩星距離。機動以相鄰 TLE 半長軸的跳變判讀；同期的 01 星沒有任何正向跳變，可作為對照。TLE 在 LEO 約有 1 km 等級誤差；6/30 這類單日最近距離的下探發生在兩星同日點火時，可能是當天點火前後的 TLE 混用造成的計算假象。",
+        "計算方法：毎日、正午前の最新 TLE を使い、SGP4・30秒刻みで両機の距離を推算。機動は隣り合う TLE の軌道長半径の跳びで判読。同時期の01星には正方向の跳びが一度もなく、対照になる。LEO の TLE には1 km 程度の誤差がある。6/30 のような1日の最小距離の落ち込みは両機が同じ日に噴射した時に起きており、その日の噴射前後の TLE が混ざった計算上の見かけである可能性がある。",
+        "Method: each day uses the latest TLE before noon, SGP4 at 30-second steps. Maneuvers are read from jumps in semi-major axis between consecutive TLEs; Shiyan-32 01 shows no upward jumps over the same period and serves as a control. TLEs in LEO carry errors of order 1 km; single-day dips in minimum distance such as 30 Jun coincide with both satellites burning that day and may be artefacts of mixing pre- and post-burn TLEs.",
+    ))
+
+    # ── ③ 11 月會合 ──────────────────────────────────────────────────────────
+    st.header(T3("③ 11 月的會合：先調相位，再一起小點火", "③ 11月の会合：まず位相を合わせ、そろって小さく噴射", "③ The November rendezvous: phase first, then small burns together"))
+    _k0 = list(_d).index(pd.Timestamp("2026-10-25"))
+    _fig = go.Figure()
+    _fig.add_trace(go.Scatter(x=_d[_k0:], y=_CASE40_PAIR_MED[_k0:], mode="lines+markers", name=T3("每日中位距離", "1日の中央値距離", "Daily median distance"), line=dict(width=2.2)))
+    _fig.add_trace(go.Scatter(x=_d[_k0:], y=_CASE40_PAIR_MIN[_k0:], mode="lines", name=T3("每日最近距離", "1日の最小距離", "Daily minimum distance"), line=dict(width=1, dash="dot")))
+    for _x in ("2026-10-31", "2026-11-03", "2026-11-04", "2026-11-06", "2026-11-09", "2026-11-15", "2026-11-17", "2026-11-19", "2026-11-20", "2026-11-21", "2026-12-07", "2026-12-13"):
+        _fig.add_vline(x=_x, line_width=1, line_dash="dot", line_color="gray")
+    _fig.update_layout(height=420, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                       title=T3("2026-10-25 至 12-16（灰色虛線：公開 TLE 可見的機動）", "2026-10-25〜12-16（灰色の点線：公開 TLE で見える機動）", "25 Oct – 16 Dec 2026 (grey dotted lines: maneuvers visible in public TLEs)"),
+                       yaxis_type="log", yaxis_title=T3("距離（km，對數）", "距離（km、対数）", "Distance (km, log)"))
+    st.plotly_chart(_fig, use_container_width=True)
+    _case32_table(
+        [("TLE 曆元（UTC）", "TLE エポック（UTC）", "TLE epoch (UTC)"), ("02 星 Δa", "02星 Δa", "02 Δa"), ("03 星 Δa", "03星 Δa", "03 Δa"), ("01 星（對照）", "01星（対照）", "01 (control)")],
+        [
+            [_T3("10-31 20:40"), _T3("—"), _T3("+8.7 km"), _T3("—")],
+            [_T3("11-03 23:21 / 11-04 21:12"), _T3("+7.7 / +7.1 km"), _T3("—"), _T3("—")],
+            [_T3("11-06 15:20 / 11-09 15:05"), _T3("−2.9 / −3.1 km"), _T3("—"), _T3("—")],
+            [_T3("11-15 06:42"), _T3("+0.60 km"), _T3("+0.72 km"), _T3("−0.22 km")],
+            [_T3("11-17 07:01"), _T3("+0.42 km"), _T3("+0.46 km"), _T3("−0.39 km")],
+            [_T3("11-19 07:20"), _T3("−0.81 km"), _T3("−0.88 km"), _T3("−0.22 km")],
+            [_T3("11-20 06:43"), _T3("+0.18 km"), _T3("+0.29 km"), _T3("−0.11 km")],
+            [_T3("11-21 06–07 h"), _T3("+0.31 km"), _T3("+0.19 km"), _T3("−0.18 km")],
+            [_T3("12-07 22:38"), _T3("+0.27 km"), _T3("−0.02 km"), _T3("−0.13 km")],
+            [_T3("12-13 06:25"), _T3("+0.17 km"), _T3("+0.09 km"), _T3("−0.05 km")],
+        ],
+    )
+    st.markdown(T3(
+        "- **典型的相位調整**：03 星先升高，02 星升得更高後再降回同一高度。在不同高度時兩星的公轉週期不同，相對位置會沿軌道慢慢移動，用來把彼此拉到同一個位置附近（推論）。\n"
+        "- **同時、同幅度的小點火**：11/15–21 兩星在相同的 TLE 間隔內出現幅度相近的半長軸變化，而沒有推進的 01 星同時只有每天約 0.1–0.4 km 的自然衰減。這種「一起動」符合協同的編隊控制；不過兩星的 TLE 是同一批更新，部分變化也可能來自定軌處理（推論）。\n"
+        "- **停手、分開、再轉回**：11/21 之後到 12/6 公開 TLE 不再出現兩星的機動，兩星靠自然漂移在 11/25 收到數公里內，12/3 起又慢慢分開；12/7 02 星單獨小幅抬升後兩星轉為靠近，12/13 兩星再同步小點火，12/14 最近約 8 km。12 月這兩次機動看起來是在控制相對漂移，而不是任兩星各自飄開（推論）。",
+        "- **典型的な位相調整**：03星がまず上がり、02星はさらに高く上がってから同じ高度に戻った。高度が違う間は公転周期が異なり、相対位置が軌道に沿ってゆっくり動くので、互いを同じ位置の近くへ寄せられる（推論）。\n"
+        "- **同時・同程度の小さな噴射**：11/15〜21、両機の軌道長半径が同じ TLE 間隔の中で同程度に変化した。推進のない01星は同じ時期、1日約0.1〜0.4 km の自然な低下だけである。この「そろった動き」は協調した編隊制御と整合する。ただし両機の TLE は同じ回に更新されており、変化の一部は軌道決定処理に由来する可能性もある（推論）。\n"
+        "- **止まり、離れ、また戻る**：11/21 から12/6 まで公開 TLE に両機の機動は現れず、自然なドリフトで11/25 に数 km 以内に収まり、12/3 から再び少しずつ離れた。12/7 に02星が単独で小さく上昇すると両機は近づき始め、12/13 には両機がそろって小さく噴射し、12/14 の最接近は約8 km。12月のこの2回の機動は、離れるに任せるのではなく相対ドリフトを制御しているように見える（推論）。",
+        "- **Classic phasing**: 03 went up first; 02 went higher still and then came back down to the same altitude. At different altitudes the two have different orbital periods, so their relative position slides along the orbit — a way to bring them to the same spot (inference).\n"
+        "- **Simultaneous, similar small burns**: from 15 to 21 Nov both show similar semi-major-axis changes in the same TLE intervals, while the unpropelled 01 shows only natural decay of about 0.1–0.4 km a day. Moving together like this fits coordinated formation control, though both TLEs were updated in the same batches and part of the change may come from orbit-determination processing (inference).\n"
+        "- **Stop, separate, turn back**: from 21 Nov to 6 Dec no maneuvers by either appear in public TLEs; natural drift brought them within a few km by 25 Nov, and from 3 Dec they began to separate. On 7 Dec 02 alone made a small raise and the pair began closing; on 13 Dec both made small burns together, and on 14 Dec they were about 8 km apart at closest. These two December maneuvers look like control of the relative drift rather than letting the pair wander apart (inference).",
+    ))
+
+    # ── ④ 星鏈 ──────────────────────────────────────────────────────────────
+    st.header(T3("④ 星鏈殼層：「150 顆」怎麼來，和星鏈靠多近", "④ スターリンクの殻：「150機」の根拠と、スターリンクへの接近", "④ The Starlink shell: where \"150\" comes from, and how close they came"))
+    _case32_table(
+        [("高度帶（半長軸−地球半徑）", "高度帯（軌道長半径−地球半径）", "Altitude band (a − Re)"), ("53° 星鏈數量", "53° のスターリンク機数", "53° Starlinks")],
+        [
+            [_T3("430–440 km"), _T3("62")],
+            [_T3("440–450 km"), _T3("33")],
+            [_T3("450–460 km"), _T3("115")],
+            [_T3("460–470 km"), _T3("3,393")],
+            [_T3("470–500 km"), _T3("280")],
+        ],
+    )
+    st.markdown(T3(
+        "實驗三十二號 02、03 星在約 449 km。若以 440–460 km 計算，53° 的星鏈約 148 顆，與「約 150 顆」相符；但上方約 15 km 就是約 3,400 顆的 53° 主殼層，而 440–460 km 的星鏈中不少正在升軌或降軌。換句話說，「星鏈軌道走廊」的說法沒錯，但它們飛在主殼層的下緣，不是主殼層裡面。",
+        "実験32号02星・03星は約449 km にある。440〜460 km で数えると53° のスターリンクは約148機で「約150機」と一致する。ただし約15 km 上には約3,400機の53°主殻があり、440〜460 km のスターリンクには軌道を上げ下げしている途中のものが少なくない。つまり「スターリンクの軌道回廊」という表現は誤りではないが、両機は主殻の中ではなく下縁を飛んでいる。",
+        "Shiyan-32 02 and 03 sit at about 449 km. Counting 440–460 km gives about 148 53° Starlinks, matching \"about 150\"; but the main 53° shell of about 3,400 satellites is only about 15 km above, and many Starlinks in 440–460 km are raising or lowering. So \"Starlink corridor\" is fair, but the pair fly at the lower edge of the main shell, not inside it.",
+    ))
+    _case32_table(
+        [("交會", "接近", "Pass"), ("報導", "報道", "Reported"), ("公開 TLE 推算", "公開 TLE の推算", "Public-TLE estimate"), ("判讀", "判定", "Assessment")],
+        [
+            [("02 星 × Starlink-35432，11-26", "02星 × Starlink-35432、11-26", "02 × Starlink-35432, 26 Nov"), ("約 11 km（Defence24）", "約11 km（Defence24）", "About 11 km (Defence24)"), ("約 11.0 km（15:12 UTC）", "約11.0 km（15:12 UTC）", "About 11.0 km (15:12 UTC)"), ("✅ 吻合", "✅ 一致", "✅ Matches")],
+            [("02 星 × Starlink-3978，11-30", "02星 × Starlink-3978、11-30", "02 × Starlink-3978, 30 Nov"), ("559 m（Orbital Radar，02:03 UTC）", "559 m（Orbital Radar、02:03 UTC）", "559 m (Orbital Radar, 02:03 UTC)"), ("02:03 確有交會，距離約 5–12 km，依採用哪組 TLE 而定", "02:03 に確かに接近。距離はどの TLE を使うかで約5〜12 km", "A pass did occur at 02:03; about 5–12 km depending on which TLE is used"), ("❓ 時間吻合、距離無法確認：Starlink-3978 當時正從約 455 km 降到約 448 km，TLE 不確定性大", "❓ 時刻は一致、距離は確認できない：Starlink-3978 は当時約455 km から約448 km へ降下中で、TLE の不確かさが大きい", "❓ Time matches, distance unconfirmed: Starlink-3978 was descending from about 455 to 448 km, so TLE uncertainty is large")],
+            [("11-13 至 12-07 最近一次", "11-13〜12-07 の最接近", "Closest, 13 Nov – 7 Dec"), ("—", "—", "—"), ("03 星 × Starlink-31706 約 6.7 km（11-28）", "03星 × Starlink-31706 約6.7 km（11-28）", "03 × Starlink-31706, about 6.7 km (28 Nov)"), ("自然交會", "自然な接近", "Natural pass")],
+            [("10 km 內的交會次數", "10 km 以内の接近回数", "Passes within 10 km"), ("—", "—", "—"), ("02 星 5 次、03 星 4 次（25 天）", "02星5回、03星4回（25日間）", "02: 5, 03: 4 (25 days)"), ("同高度帶本來就密集", "同じ高度帯はもともと混んでいる", "The band is crowded by nature")],
+        ],
+    )
+    st.markdown(T3(
+        "- **看不到「鎖定星鏈」的跡象**：與星鏈的交會分散在數十顆不同的星鏈上（20 km 內：02 星 45 顆、03 星 37 顆），每顆多只出現一兩次，時間與距離都像同一高度帶裡的自然交會，沒有反覆貼近同一顆星鏈的型態。\n"
+        "- **星鏈在穿過它們**：559 m 那次，是 Starlink-3978 降軌時穿過實驗三十二號的高度；這類交會的主要變數是星鏈的機動，不是實驗三十二號。",
+        "- **「スターリンクを狙う」兆候は見えない**：スターリンクとの接近は数十機の別々の衛星に分散しており（20 km 以内：02星は45機、03星は37機）、1機あたり1〜2回程度で、時刻も距離も同じ高度帯での自然な接近に見える。同じスターリンクに繰り返し寄る型は見られない。\n"
+        "- **スターリンクの方が横切っている**：559 m の件は、Starlink-3978 が降下中に実験32号の高度を通過したもの。この種の接近の主な変数はスターリンク側の機動で、実験32号ではない。",
+        "- **No sign of targeting Starlink**: passes are spread across dozens of different Starlinks (within 20 km: 45 for 02, 37 for 03), mostly once or twice each, with timing and distances typical of natural encounters in the same band — no pattern of repeatedly approaching one Starlink.\n"
+        "- **Starlinks cross their path**: the 559 m pass was Starlink-3978 descending through Shiyan-32's altitude; the main variable in such passes is Starlink's maneuvering, not Shiyan-32's.",
+    ))
+    st.caption(T3(
+        "計算方式：以 2026-12-07 前後位於 440–460 km 的 148 顆 53° 星鏈，加上 Starlink-3978、35432，取 11-13 至 12-07 的 GP 歷史，每天以當天中午前最新的 TLE、SGP4、10 秒步長篩選 30 km 內的交會；Starlink-3978 一段另以 1 秒步長、兩組 TLE 重算。沒有篩選 460 km 以上的星鏈與其他物體。",
+        "計算方法：2026-12-07 前後に440〜460 km にある53° のスターリンク148機と Starlink-3978・35432 について、11-13〜12-07 の GP 履歴を取り、毎日正午前の最新 TLE、SGP4、10秒刻みで30 km 以内の接近を抽出。Starlink-3978 の件は1秒刻み・2組の TLE で再計算。460 km 以上のスターリンクとその他の物体は抽出していない。",
+        "Method: the 148 53° Starlinks in 440–460 km around 7 Dec 2026, plus Starlink-3978 and -35432; GP history from 13 Nov to 7 Dec; each day the latest TLE before noon, SGP4 at 10-second steps, screening passes within 30 km. The Starlink-3978 pass was recomputed at 1-second steps with two different TLEs. Starlinks above 460 km and other objects were not screened.",
+    ))
+
+    # ── ⑤ 能力意涵 ──────────────────────────────────────────────────────────
+    st.header(T3("⑤ 這展示了什麼能力", "⑤ 何の能力を示したのか", "⑤ What capability this shows"))
+    st.markdown(T3(
+        "- **長時間的相對運動控制**：從 2 月到 12 月，兩星沒有失去彼此，鬆散編隊靠同步的軌道維持保持；11 月更以相位調整與小點火把距離收到數公里。這是近距離操作（RPO）、在軌檢查、服務與對接的基礎能力。\n"
+        "- **在擁擠高度帶做這件事**：449 km 是星鏈主殼層下緣，交會頻繁。在這裡維持編隊，等於同時練習了交會篩選與避碰判斷（推論）。\n"
+        "- **公開資料沒有說明任務**：「實驗」系列的官方說明通常只有「新技術試驗」。兩星是否帶有觀測、對接或攔截相關的載荷，軌道資料無法回答。\n"
+        "- **案例三十七的對照**：實驗三十三號被點名為天基攔截試驗；本案則是長時間的雙星編隊。兩者都在練習「接近另一個物體」，但目前沒有證據顯示實驗三十二號接近過非己方衛星。",
+        "- **長期間の相対運動制御**：2月から12月まで両機は互いを見失わず、ゆるい編隊を同期した軌道維持で保ち、11月には位相調整と小さな噴射で距離を数 km まで詰めた。これは近接運用（RPO）、軌道上での点検、サービス、ドッキングの基礎となる能力である。\n"
+        "- **混雑した高度帯で行った**：449 km はスターリンク主殻の下縁で、接近が頻繁にある。ここで編隊を保つことは、接近の選別と衝突回避の判断も同時に練習したことになる（推論）。\n"
+        "- **公開資料は任務を説明していない**：「実験」シリーズの公式説明はふつう「新技術の試験」だけである。両機が観測、ドッキング、迎撃に関わるペイロードを積んでいるかは、軌道データからは答えられない。\n"
+        "- **事例三十七との対比**：実験33号は宇宙配備の迎撃試験と名指しされた。本件は長期の2機編隊である。どちらも「別の物体に近づく」練習だが、実験32号が自国以外の衛星に近づいた証拠は今のところない。",
+        "- **Sustained relative-motion control**: from February to December the pair never lost each other, holding a loose formation through synchronized orbit maintenance, and in November closing to a few km with phasing and small burns. This is the foundation for rendezvous and proximity operations (RPO), on-orbit inspection, servicing and docking.\n"
+        "- **Doing it in a crowded band**: 449 km is the lower edge of Starlink's main shell, with frequent passes. Holding a formation there also exercises conjunction screening and avoidance decisions (inference).\n"
+        "- **Public sources do not explain the mission**: official descriptions of the Shiyan series usually say only \"new technology tests\". Whether the pair carry observation, docking or intercept-related payloads cannot be answered from orbit data.\n"
+        "- **Contrast with Case 37**: Shiyan-33 was named as a space-based intercept test; this case is a long two-satellite formation. Both practise approaching another object, but there is no evidence so far that Shiyan-32 approached any satellite other than its partner.",
+    ))
+
+    # ── ⑥ 偵測方法 ──────────────────────────────────────────────────────────
+    st.header(T3("⑥ 對機動偵測的意義", "⑥ 機動検出にとっての意味", "⑥ What it means for maneuver detection"))
+    st.markdown(T3(
+        "- **單星看機動，雙星看關係**：11/15–21 的點火每次只有 0.2–0.9 km，單看一顆星容易被當成雜訊；但兩顆星在同一時段出現相近的變化，而對照的 01 星沒有，這個「同步」本身就是訊號。\n"
+        "- **要看相對量，不只看最小距離**：一天的最近距離會被「交錯而過」誤導（12/31 0.5 km、2/1 2.7 km 都不是編隊）；同時看當天的最遠距離或中位距離，才分得出交錯與編隊。\n"
+        "- **公開 TLE 夠用嗎**：這兩顆星的公開 TLE 中位數約 6 小時更新一次，足以還原以天為單位的編隊過程；但 1 km 以下的距離（例如 559 m、「數十公尺」）已超出 TLE 的精度，需要精密星曆或自有觀測。",
+        "- **1機なら機動、2機なら関係を見る**：11/15〜21 の噴射は毎回0.2〜0.9 km だけで、1機だけ見るとノイズと見なされやすい。しかし2機が同じ時期に同程度の変化を示し、対照の01星にはそれがない。この「同期」そのものが信号である。\n"
+        "- **最小距離だけでなく相対量を見る**：1日の最小距離は「すれ違い」に惑わされる（12/31 の0.5 km、2/1 の2.7 km はどちらも編隊ではない）。その日の最大距離や中央値も見て初めて、すれ違いと編隊を区別できる。\n"
+        "- **公開 TLE で足りるか**：この2機の公開 TLE は中央値で約6時間ごとに更新され、日単位の編隊の経過を再現するには十分である。だが1 km 未満の距離（559 m や「数十メートル」）は TLE の精度を超えており、精密暦か自前の観測が必要になる。",
+        "- **One satellite shows maneuvers; two show a relationship**: the 15–21 Nov burns were only 0.2–0.9 km each and could pass for noise on a single satellite; but both changed similarly in the same windows while the control, 01, did not. That synchrony is itself the signal.\n"
+        "- **Watch relative quantities, not just minimum distance**: a daily minimum can be fooled by crossings (0.5 km on 31 Dec and 2.7 km on 1 Feb were not formation); looking at the daily maximum or median separates crossings from formation.\n"
+        "- **Are public TLEs enough?** These two satellites' TLEs update about every six hours (median), enough to reconstruct a day-by-day formation; but distances below 1 km (559 m, \"tens of metres\") are beyond TLE accuracy and need precise ephemerides or one's own observations.",
+    ))
+
+    # ── ⑦ 台灣 ──────────────────────────────────────────────────────────────
+    st.header(T3("⑦ 對台灣的意涵", "⑦ 台湾にとっての意味", "⑦ Implications for Taiwan"))
+    st.markdown(T3(
+        "- **雙星、多星的協同行為要列入監看**：未來若有衛星接近台灣衛星，往往不是單一機動，而是多顆星協同。偵測系統需要能把多顆星的機動放在一起比對（推論）。\n"
+        "- **商業巨型星座是背景噪音，也是掩護**：在星鏈密集的高度帶，近距交會天天發生。要分辨「自然交會」與「刻意接近」，需要交會的歷史統計，而不是單次距離。\n"
+        "- **台灣低軌衛星的高度帶**：台灣的低軌衛星不一定在星鏈的高度帶（例如福衛八號約在 560 km 的太陽同步軌道），但巨型星座持續擴張、升降軌時也會穿越其他高度。台灣需要能自行篩選交會、判斷誰在機動。",
+        "- **2機・多機の協調行動を監視対象に**：将来、台湾の衛星に近づく衛星があるとすれば、単独の機動ではなく複数機の協調であることが多い。検出システムは複数機の機動を並べて比べられる必要がある（推論）。\n"
+        "- **商業メガコンステレーションは背景ノイズであり、隠れみのでもある**：スターリンクが密集する高度帯では近距離の接近が毎日起きる。「自然な接近」と「意図的な接近」を見分けるには、1回の距離ではなく接近の履歴統計が要る。\n"
+        "- **台湾の低軌道衛星の高度帯**：台湾の低軌道衛星がスターリンクの高度帯にあるとは限らない（たとえば福衛8号は約560 km の太陽同期軌道）が、メガコンステレーションは拡大を続け、軌道の上げ下げの途中で他の高度も横切る。台湾は接近を自ら選別し、誰が機動しているかを判断できる必要がある。",
+        "- **Watch coordinated behaviour of two or more satellites**: a future approach to a Taiwanese satellite may well involve several satellites acting together rather than one maneuver; detection needs to compare maneuvers across satellites (inference).\n"
+        "- **Mega-constellations are background noise, and cover**: in Starlink-dense bands close passes happen daily. Telling natural passes from deliberate approaches needs encounter history and statistics, not single distances.\n"
+        "- **Taiwan's own LEO altitudes**: Taiwan's LEO satellites are not necessarily in Starlink's bands (FORMOSAT-8, for example, flies a sun-synchronous orbit near 560 km), but mega-constellations keep growing and cross other altitudes while raising or lowering. Taiwan needs to screen conjunctions itself and judge who is maneuvering.",
+    ))
+
+    # ── ⑧ 事實 vs 推論 ──────────────────────────────────────────────────────
+    st.header(T3("⑧ 已證實的事實 vs 推論", "⑧ 確認された事実と推論", "⑧ Facts vs inferences"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("目前狀態", "現状", "Status"), ("依據", "根拠", "Basis")],
+        [
+            [("編隊的是實驗三十二號 02、03 星", "編隊は実験32号02星・03星", "The pair are Shiyan-32 02 and 03"), ("✅ 公開資料可見", "✅ 公開データで確認", "✅ Visible in public data"), ("SATCAT 名稱；TLE 距離與報導吻合", "SATCAT の名称。TLE の距離が報道と一致", "SATCAT names; TLE distances match reporting")],
+            [("01 星失效", "01星は故障", "01 failed"), ("🟡 推論", "🟡 推論", "🟡 Inference"), ("一年沒有任何抬升、持續衰減", "1年間一度も上昇せず、低下し続けている", "No raise in a year, steady decay")],
+            [("11/26–12/2 近距編隊，最近約 1.4 km", "11/26〜12/2 に近距離編隊、最接近約1.4 km", "Close formation 26 Nov–2 Dec, closest about 1.4 km"), ("📈 公開資料可見", "📈 公開データで見える", "📈 Visible in public data"), ("公開 TLE＋SGP4；與 Defence24、Orbital Radar 一致", "公開 TLE＋SGP4。Defence24・Orbital Radar と一致", "Public TLEs + SGP4; consistent with Defence24 and Orbital Radar")],
+            [("兩星距離「數十公尺」", "両機の距離は「数十メートル」", "Separation of \"tens of metres\""), ("❌ 公開資料不支持", "❌ 公開データは支持しない", "❌ Not supported by public data"), ("最近約 1.4 km；1 km 以下超出 TLE 精度", "最接近約1.4 km。1 km 未満は TLE の精度を超える", "Closest about 1.4 km; below 1 km is beyond TLE accuracy")],
+            [("11 月的機動是協同編隊控制", "11月の機動は協調した編隊制御", "November maneuvers were coordinated formation control"), ("🟡 推論", "🟡 推論", "🟡 Inference"), ("兩星同時、同幅度變化，01 星沒有；Integrity Flash 記錄的 11/15–21 修正與本專案相同", "両機が同時に同程度変化し、01星にはない。Integrity Flash が記録した 11/15〜21 の修正も本プロジェクトと一致", "Simultaneous, similar changes in both, none in 01; Integrity Flash logs the same 15–21 Nov trims")],
+            [("近距編隊 12/3 結束，12/7 起轉回靠近", "近距離編隊は12/3 に終了、12/7 から再び接近", "Close formation ended 3 Dec; closing again from 7 Dec"), ("📈 公開資料可見", "📈 公開データで見える", "📈 Visible in public data"), ("12/7 約 55–80 km；12/7 02 星抬升、12/13 兩星同步小點火後，12/14 最近約 8 km、12/16 約 15 km，是否再收到數公里內待觀察。Integrity Flash 稱「持續」近距作業，其資料只到 11/27；12 月的機動顯示兩星仍在主動控制相對位置，與「持續」較一致（推論）", "12/7 に約55〜80 km。12/7 の02星の上昇と12/13 の両機そろった小噴射の後、12/14 の最接近は約8 km、12/16 は約15 km。再び数 km 以内に戻るかは要観察。Integrity Flash は「継続的な」近接運用とし、データは 11/27 まで。12月の機動は両機が相対位置を能動的に制御し続けていることを示し、「継続」とより整合する（推論）", "About 55–80 km on 7 Dec; after 02's raise on 7 Dec and both satellites' small burns on 13 Dec, about 8 km at closest on 14 Dec and about 15 km on 16 Dec — whether they close to a few km again remains to be seen. Integrity Flash calls the proximity operations \"sustained\" with data to 27 Nov; the December maneuvers show the pair still actively controlling their relative position, more consistent with \"sustained\" (inference)")],
+            [("1/13–20 兩星有三次近距接近（Integrity Flash 引 Issue 138）", "1/13〜20 に両機が3回近接（Integrity Flash が Issue 138 を引用）", "Three close approaches between the pair on 13–20 Jan (Integrity Flash, citing Issue 138)"), ("❓ 與公開 TLE 不符", "❓ 公開 TLE と合わない", "❓ Inconsistent with public TLEs"), ("公開 TLE 推算兩星 1/13–20 相距約 7,800–8,300 km；兩星的近距在 12/31（0.52 km）與 2/1（2.66 km），屬漂移中交錯。可能是日期或物體不同，待查 Issue 138 原文", "公開 TLE の推算では 1/13〜20 の両機の距離は約7,800〜8,300 km。近接は 12/31（0.52 km）と 2/1（2.66 km）で、ドリフト中のすれ違い。日付か対象物体の違いの可能性があり、Issue 138 の原文を要確認", "Public TLEs put the pair about 7,800–8,300 km apart on 13–20 Jan; their close passes were 31 Dec (0.52 km) and 1 Feb (2.66 km), crossings while drifting. The date or objects may differ; Issue 138 itself still needs checking")],
+            [("軌道走廊有約 150 顆星鏈", "軌道回廊に約150機のスターリンク", "About 150 Starlinks in the corridor"), ("✅ 吻合（看高度帶定義）", "✅ 一致（高度帯の定義による）", "✅ Matches (depends on band)"), ("本專案以高度帶計：440–460 km 有 148 顆，上方約 15 km 有約 3,400 顆。Integrity Flash 以軌道面計：傾角差 0.17°、RAAN 差 5° 內約 150 顆。兩種定義都得到約 150", "本プロジェクトは高度帯で数え、440〜460 km に148機、約15 km 上に約3,400機。Integrity Flash は軌道面で数え、傾斜角差0.17°・RAAN 差5° 以内で約150機。どちらの定義でも約150", "This project counts by altitude: 148 in 440–460 km, about 3,400 some 15 km above. Integrity Flash counts by plane: about 150 within 0.17° inclination and 5° RAAN. Both definitions give about 150")],
+            [("與 Starlink-35432 約 11 km", "Starlink-35432 と約11 km", "About 11 km from Starlink-35432"), ("✅ 吻合", "✅ 一致", "✅ Matches"), ("公開 TLE 約 11.0 km（15:12 UTC）；Defence24 與 Integrity Flash（15:11Z）都記約 11 km", "公開 TLE で約11.0 km（15:12 UTC）。Defence24 と Integrity Flash（15:11Z）も約11 km", "About 11.0 km from public TLEs (15:12 UTC); Defence24 and Integrity Flash (15:11Z) both give about 11 km")],
+            [("與 Starlink-3978 559 m", "Starlink-3978 と559 m", "559 m from Starlink-3978"), ("❓ 無法確認", "❓ 確認できない", "❓ Unconfirmed"), ("時間吻合；公開 TLE 約 5–12 km，星鏈當時在降軌", "時刻は一致。公開 TLE では約5〜12 km、スターリンクは降下中", "Time matches; public TLEs give about 5–12 km while Starlink was descending")],
+            [("編隊是針對星鏈", "編隊はスターリンクを狙ったもの", "The formation targets Starlink"), ("❓ 無證據", "❓ 証拠なし", "❓ No evidence"), ("交會分散在數十顆星鏈，沒有反覆接近同一顆；Integrity Flash 也評估兩星的機動以彼此為對象，對星鏈沒有立即威脅", "接近は数十機に分散し、同じ衛星への繰り返しの接近はない。Integrity Flash も両機の機動は互いを対象とし、スターリンクへの差し迫った脅威はないと評価", "Passes spread over dozens of Starlinks, no repeated approach to one; Integrity Flash also judges the maneuvers aimed at each other, with no immediate threat to Starlink")],
+            [("部署在星鏈 53° 走廊是刻意選擇的測試環境", "スターリンクの53°回廊への配置は意図的に選んだ試験環境", "Placement in the 53° Starlink corridor was a deliberate test-environment choice"), ("🟡 推論", "🟡 推論", "🟡 Inference"), ("Integrity Flash 的評估：兩星是它找到唯一在約 53.0° 的中國活躍衛星；中國未公布任務說明", "Integrity Flash の評価：約53.0° にある中国の現役衛星は両機だけだったという。中国は任務説明を公表していない", "Integrity Flash's assessment: it found these the only active Chinese satellites near 53.0°; China has published no mission description")],
+        ],
+    )
+
+    # ── ⑨ 重點 ──────────────────────────────────────────────────────────────
+    st.header(T3("⑨ 重點與後續追蹤", "⑨ 要点と今後の追跡", "⑨ Takeaways and what to watch"))
+    st.markdown(T3(
+        "報導的核心——兩顆中國實驗衛星在星鏈密集的高度帶近距編隊——公開 TLE 完全可以驗證，而且看得到更多：這是一場持續近一年、從鬆散編隊到相位調整、再到數公里近距編隊的完整演練，12 月 3 日起分開到約 70 km 後，12 月 7 日起又轉回，12 月 16 日約 15 km。公開資料不支持的，是「數十公尺」的距離與「針對星鏈」的解讀。\n\n"
+        "對本專案而言，這個案例提醒偵測方法要從「單星、單次跳變」擴展到「多星、同步變化」，並用每日最遠或中位距離區分交錯與編隊。",
+        "報道の核心——2機の中国実験衛星がスターリンクの密集する高度帯で近距離編隊を組んだこと——は公開 TLE で十分に検証でき、さらに多くが見える。ゆるい編隊から位相調整、数 km の近距離編隊へと進む、1年近くにわたる一連の演習であり、12月3日から約70 km まで離れた後、12月7日から再び近づき、12月16日には約15 km である。公開データが支持しないのは、「数十メートル」という距離と「スターリンクを狙った」という解釈である。\n\n"
+        "本プロジェクトにとって、この事例は検出方法を「1機・1回の跳び」から「複数機・同期した変化」へ広げ、1日の最大距離や中央値ですれ違いと編隊を区別する必要を示している。",
+        "The core of the reporting — two Chinese experimental satellites in close formation in a Starlink-dense band — is fully checkable with public TLEs, and they show more: a nearly year-long exercise moving from loose formation through phasing to a few-km close formation; after separating to about 70 km from 3 December, the pair turned back from 7 December and were about 15 km apart on 16 December. What public data does not support is the \"tens of metres\" distance and the reading that Starlink is the target.\n\n"
+        "For this project, the case says detection should extend from single-satellite jumps to synchronized changes across satellites, and use daily maximum or median distance to tell crossings from formation.",
+    ))
+    st.markdown(T3(
+        "**後續追蹤指標**\n"
+        "- 02、03 星是否再次收到數公里內，距離是否比 1.4 km 更近；是否出現對接或分離物體。\n"
+        "- 01 星的衰減速度與預估再入時間。\n"
+        "- 是否有實驗三十二號以外的物體（包括星鏈）被它們反覆接近。\n"
+        "- 中國官方是否公布實驗三十二號的任務說明。",
+        "**今後の追跡指標**\n"
+        "- 02星・03星が再び数 km 以内に戻るか、1.4 km より近づくか。ドッキングや分離物体が現れるか。\n"
+        "- 01星の低下速度と再突入の見込み時期。\n"
+        "- 実験32号以外の物体（スターリンクを含む）に繰り返し近づくことがあるか。\n"
+        "- 中国当局が実験32号の任務説明を公表するか。",
+        "**What to watch**\n"
+        "- Whether 02 and 03 close back to within a few km, and whether they come closer than 1.4 km; whether docking or a released object appears.\n"
+        "- 01's decay rate and expected re-entry.\n"
+        "- Whether any object other than its partner (Starlinks included) is approached repeatedly.\n"
+        "- Whether Chinese officials publish a mission description for Shiyan-32.",
+    ))
+    st.caption(T3(
+        f"外部來源：SpaceNews 2026-12-02（{S['spacenews']}）、Defence24 2026-12-04（{S['defence24']}）、Neoteo 2026-12-03（{S['neoteo']}）、Integrity Flash Issue 159（{S['integrityflash']}）。軌道資料：Space-Track 公開 SATCAT 與 TLE（GP 歷史至 2026-12-16，2026-12-17 分析）。",
+        f"外部ソース：SpaceNews 2026-12-02（{S['spacenews']}）、Defence24 2026-12-04（{S['defence24']}）、Neoteo 2026-12-03（{S['neoteo']}）、Integrity Flash Issue 159（{S['integrityflash']}）。軌道データ：Space-Track の公開 SATCAT と TLE（GP 履歴は2026-12-16まで、2026-12-17 分析）。",
+        f"External sources: SpaceNews, 2 Dec 2026 ({S['spacenews']}); Defence24, 4 Dec 2026 ({S['defence24']}); Neoteo, 3 Dec 2026 ({S['neoteo']}); Integrity Flash, Issue 159 ({S['integrityflash']}). Orbit data: public Space-Track SATCAT and TLEs (GP history to 16 Dec 2026, analysed 17 Dec 2026).",
+    ))
+
+
+
+
+# --- render_storymap_case41 ---
+_CASE41_SRC = {
+    "spacenews": "https://spacenews.com/china-launches-new-highly-retrograde-spy-spacecraft-sends-four-satellites-into-orbit-from-new-pad/",
+    "y50": "https://tech.ifeng.com/c/8yOyhDFRXnB",
+    "y49": "https://tech.ifeng.com/c/8yN5XC4aS0N",
+    "defpost": "https://thedefensepost.com/2026/11/29/china-launches-yaogan-49-satellite-group-from-xichang/",
+    "xinhua6c": "https://www.news.cn/20261129/efa8d9a2f59249778c752d2d56373b84/c.html",
+    "people": "https://finance.people.com.cn/n1/2026/1129/c1004-40842387.html",
+    "cis": "https://www.china-in-space.com/p/second-retrograde-yaogan-remote-sensing",
+    "wiki6c": "https://en.wikipedia.org/wiki/Long_March_6C",
+    "breakup": "https://spacenews.com/chinese-reconnaissance-satellite-breaks-up-in-rare-retrograde-orbit/",
+    "shell": "https://spacedomain.substack.com/p/chinas-yaogan-50-02-space-debris",
+}
+# 遙感五十號 01–04 星（NORAD 67433、68196、101149、101520）每 2 天的平均高度（半長軸減地球赤道半徑，km）；來源：Space-Track 公開 TLE（GP 歷史，至 2026-12-16），本專案計算
+_CASE41_YG50_ALT = {
+    '01': (['2026-01-14', '2026-01-16', '2026-01-20', '2026-01-22', '2026-01-24', '2026-01-26', '2026-01-28', '2026-01-30', '2026-02-01', '2026-02-03', '2026-02-05', '2026-02-07', '2026-02-09', '2026-02-11', '2026-02-13', '2026-02-15', '2026-02-17', '2026-02-19', '2026-02-21', '2026-02-23', '2026-02-25', '2026-02-27', '2026-03-01', '2026-03-03', '2026-03-05', '2026-03-07', '2026-03-09', '2026-03-11', '2026-03-13', '2026-03-15', '2026-03-17', '2026-03-19', '2026-03-21', '2026-03-23', '2026-03-25', '2026-03-27', '2026-03-29', '2026-03-31', '2026-04-02', '2026-04-04', '2026-04-06', '2026-04-08', '2026-04-10', '2026-04-12', '2026-04-14', '2026-04-16', '2026-04-18', '2026-04-20', '2026-04-22', '2026-04-24', '2026-04-26', '2026-04-28', '2026-04-30', '2026-05-02', '2026-05-04', '2026-05-06', '2026-05-08', '2026-05-10', '2026-05-12', '2026-05-14', '2026-05-16', '2026-05-18', '2026-05-20', '2026-05-22', '2026-05-24', '2026-05-26', '2026-05-28', '2026-05-30', '2026-06-01', '2026-06-03', '2026-06-05', '2026-06-07', '2026-06-09', '2026-06-11', '2026-06-13', '2026-06-15', '2026-06-17', '2026-06-19', '2026-06-21', '2026-06-23', '2026-06-25', '2026-06-27', '2026-06-29', '2026-07-01', '2026-07-03', '2026-07-05', '2026-07-07', '2026-07-09', '2026-07-11', '2026-07-13', '2026-07-15', '2026-07-17', '2026-07-19', '2026-07-21', '2026-07-23', '2026-07-25', '2026-07-27', '2026-07-29', '2026-07-31', '2026-08-02', '2026-08-04', '2026-08-06', '2026-08-08', '2026-08-10', '2026-08-12', '2026-08-14', '2026-08-16', '2026-08-18', '2026-08-20', '2026-08-22', '2026-08-24', '2026-08-26', '2026-08-28', '2026-08-30', '2026-09-01', '2026-09-03', '2026-09-05', '2026-09-07', '2026-09-09', '2026-09-11', '2026-09-13', '2026-09-15', '2026-09-17', '2026-09-19', '2026-09-21', '2026-09-23', '2026-09-25', '2026-09-27', '2026-09-29', '2026-10-01', '2026-10-03', '2026-10-05', '2026-10-07', '2026-10-09', '2026-10-11', '2026-10-13', '2026-10-15', '2026-10-17', '2026-10-19', '2026-10-21', '2026-10-23', '2026-10-25', '2026-10-27', '2026-10-29', '2026-10-31', '2026-11-02', '2026-11-04', '2026-11-06', '2026-11-08', '2026-11-10', '2026-11-12', '2026-11-14', '2026-11-16', '2026-11-18', '2026-11-20', '2026-11-22', '2026-11-24', '2026-11-26', '2026-11-28', '2026-11-30', '2026-12-02', '2026-12-04', '2026-12-06', '2026-12-08', '2026-12-10', '2026-12-12', '2026-12-14', '2026-12-16'], [819.1, 819.1, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4]),
+    '02': (['2026-03-16', '2026-03-18', '2026-03-20', '2026-03-22', '2026-03-24', '2026-03-26', '2026-03-28', '2026-03-30', '2026-04-01', '2026-04-03', '2026-04-05', '2026-04-07', '2026-04-09', '2026-04-11', '2026-04-13', '2026-04-15', '2026-04-17', '2026-04-19', '2026-04-21', '2026-04-23', '2026-04-25', '2026-04-27', '2026-04-29', '2026-05-01', '2026-05-03', '2026-05-05', '2026-05-07', '2026-05-09', '2026-05-11', '2026-05-13', '2026-05-15', '2026-05-17', '2026-05-19', '2026-05-21', '2026-05-23', '2026-05-25', '2026-05-27', '2026-05-29', '2026-05-31', '2026-06-02', '2026-06-04', '2026-06-06', '2026-06-08', '2026-06-10', '2026-06-12', '2026-06-14', '2026-06-16', '2026-06-18', '2026-06-20', '2026-06-22', '2026-06-24', '2026-06-26', '2026-06-28', '2026-06-30', '2026-07-02', '2026-07-04', '2026-07-06', '2026-07-08', '2026-07-10', '2026-07-12', '2026-07-18', '2026-07-20', '2026-07-22', '2026-07-24', '2026-07-26', '2026-07-28', '2026-07-30', '2026-08-01', '2026-08-03', '2026-08-05', '2026-08-07', '2026-08-09', '2026-08-11', '2026-08-13', '2026-08-15', '2026-08-17', '2026-08-19', '2026-08-21', '2026-08-23', '2026-08-25', '2026-08-27', '2026-08-29', '2026-08-31', '2026-09-02', '2026-09-04', '2026-09-06', '2026-09-08', '2026-09-10', '2026-09-12', '2026-09-14', '2026-09-16', '2026-09-18', '2026-09-20', '2026-09-22', '2026-09-24', '2026-09-26', '2026-09-28', '2026-09-30', '2026-10-02', '2026-10-04', '2026-10-06', '2026-10-08', '2026-10-10', '2026-10-12', '2026-10-14', '2026-10-16', '2026-10-18', '2026-10-20', '2026-10-22', '2026-10-24', '2026-10-26', '2026-10-28', '2026-10-30', '2026-11-01', '2026-11-03', '2026-11-05', '2026-11-07', '2026-11-09', '2026-11-11', '2026-11-13', '2026-11-15', '2026-11-17', '2026-11-19', '2026-11-21', '2026-11-23', '2026-11-25', '2026-11-27', '2026-11-29', '2026-12-01', '2026-12-03', '2026-12-05', '2026-12-07', '2026-12-09', '2026-12-11', '2026-12-13', '2026-12-15'], [847.8, 866.9, 885.7, 940.4, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.3, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.3, 952.3, 952.3]),
+    '03': (['2026-10-23', '2026-10-25', '2026-10-27', '2026-10-29', '2026-11-02', '2026-11-04', '2026-11-08', '2026-11-10', '2026-11-12', '2026-11-14', '2026-11-16', '2026-11-18', '2026-11-20', '2026-11-22', '2026-11-24', '2026-11-26', '2026-11-28', '2026-11-30', '2026-12-02', '2026-12-04', '2026-12-06', '2026-12-08', '2026-12-10', '2026-12-12', '2026-12-14', '2026-12-16'], [823.2, 853.3, 906.7, 950.5, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4, 952.4]),
+    '04': (['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-03', '2026-12-07', '2026-12-09', '2026-12-11', '2026-12-13', '2026-12-15'], [839.0, 852.6, 882.3, 926.9, 952.3, 952.4, 952.3, 952.3, 952.3]),
+}
+# 遙感五十號 02 星（2026-051）碎片的公開編目累計數（依每塊碎片第一組 GP 資料在 Space-Track 的建立日期）
+_CASE41_DEB = (['2026-09-03', '2026-09-04', '2026-09-24', '2026-10-14', '2026-11-17'], [12, 43, 62, 72, 77])
+# 首批 43 塊碎片的軌道面（升交點經度）往回推，與遙感五十號 02 星軌道面差異的均方根（度）；
+# 第一組：只用 J2 長期項；第二組：再依每塊碎片實測的半長軸衰減率修正。來源：Space-Track 公開 TLE，本專案計算
+_CASE41_CONV = (["2026-06-01", "2026-06-03", "2026-06-05", "2026-06-07", "2026-06-09", "2026-06-11", "2026-06-13", "2026-06-15", "2026-06-17", "2026-06-19", "2026-06-21", "2026-06-23", "2026-06-25", "2026-06-27", "2026-06-29", "2026-07-01", "2026-07-03", "2026-07-05", "2026-07-07", "2026-07-09", "2026-07-11", "2026-07-13", "2026-07-15", "2026-07-17", "2026-07-19", "2026-07-21", "2026-07-23", "2026-07-25", "2026-07-27", "2026-07-29", "2026-07-31", "2026-08-02", "2026-08-04", "2026-08-06", "2026-08-08", "2026-08-10", "2026-08-12", "2026-08-14", "2026-08-16", "2026-08-18", "2026-08-20", "2026-08-22", "2026-08-24", "2026-08-26", "2026-08-28"], [7.21, 6.93, 6.65, 6.36, 6.08, 5.8, 5.52, 5.24, 4.96, 4.68, 4.39, 4.11, 3.83, 3.55, 3.27, 2.99, 2.71, 2.43, 2.15, 1.87, 1.59, 1.31, 1.03, 0.75, 0.49, 0.26, 0.23, 0.44, 0.71, 0.98, 1.26, 1.54, 1.81, 2.1, 2.38, 2.66, 2.94, 3.22, 3.5, 3.78, 4.06, 4.34, 4.62, 4.9, 5.19], [3.65, 3.51, 3.37, 3.23, 3.08, 2.94, 2.79, 2.64, 2.48, 2.33, 2.17, 2.0, 1.84, 1.67, 1.5, 1.33, 1.16, 0.98, 0.81, 0.64, 0.48, 0.35, 0.31, 0.39, 0.53, 0.71, 0.9, 1.11, 1.32, 1.53, 1.76, 1.98, 2.2, 2.44, 2.67, 2.91, 3.15, 3.39, 3.64, 3.89, 4.15, 4.41, 4.67, 4.93, 5.2])
+# 遙感四十九號 01 組三顆星（2026-267A/B/C）沿軌道的相位差（度），每天 0 時 UTC
+# 遙感五十號 01–04 星 2026-12-07（台灣時間 00:00–24:00）每 2 分鐘的星下點（緯度、經度，度）；各星取最接近當天中午的 TLE，SGP4 計算
+_CASE41_ANIM_POS = {"01":[[-27.3,-24.0,-20.3,-16.5,-12.5,-8.3,-4.1,0.1,4.4,8.6,12.7,16.7,20.6,24.2,27.5,30.5,33.1,35.2,36.7,37.6,37.9,37.6,36.6,35.0,32.9,30.3,27.2,23.9,20.2,16.4,12.4,8.2,4.0,-0.2,-4.5,-8.7,-12.8,-16.8,-20.6,-24.3,-27.6,-30.5,-33.1,-35.2,-36.7,-37.6,-37.9,-37.6,-36.6,-35.0,-32.9,-30.3,-27.3,-23.9,-20.3,-16.4,-12.4,-8.3,-4.1,0.2,4.4,8.7,12.8,16.8,20.6,24.2,27.6,30.5,33.1,35.2,36.7,37.6,37.9,37.6,36.6,35.0,32.8,30.2,27.2,23.8,20.2,16.3,12.3,8.2,4.0,-0.3,-4.6,-8.8,-12.9,-16.9,-20.7,-24.3,-27.6,-30.6,-33.1,-35.2,-36.7,-37.7,-37.9,-37.6,-36.6,-35.0,-32.8,-30.2,-27.2,-23.8,-20.2,-16.4,-12.3,-8.2,-4.0,0.3,4.5,8.7,12.8,16.9,20.7,24.3,27.6,30.6,33.1,35.2,36.7,37.7,37.9,37.6,36.6,34.9,32.8,30.2,27.1,23.8,20.1,16.3,12.2,8.1,3.9,-0.4,-4.6,-8.8,-12.9,-16.9,-20.8,-24.4,-27.7,-30.6,-33.2,-35.2,-36.8,-37.7,-37.9,-37.6,-36.5,-34.9,-32.8,-30.2,-27.1,-23.8,-20.2,-16.3,-12.3,-8.1,-3.9,0.3,4.6,8.8,12.9,16.9,20.7,24.3,27.7,30.6,33.2,35.2,36.8,37.7,37.9,37.5,36.5,34.9,32.8,30.1,27.1,23.7,20.1,16.2,12.2,8.0,3.8,-0.4,-4.7,-8.9,-13.0,-17.0,-20.8,-24.4,-27.7,-30.7,-33.2,-35.3,-36.8,-37.7,-37.9,-37.5,-36.5,-34.9,-32.8,-30.1,-27.1,-23.7,-20.1,-16.2,-12.2,-8.1,-3.9,0.4,4.6,8.9,13.0,17.0,20.8,24.4,27.7,30.7,33.2,35.3,36.8,37.7,37.9,37.5,36.5,34.9,32.7,30.1,27.0,23.7,20.0,16.1,12.1,8.0,3.7,-0.5,-4.8,-9.0,-13.1,-17.1,-20.9,-24.5,-27.8,-30.7,-33.3,-35.3,-36.8,-37.7,-37.9,-37.5,-36.5,-34.9,-32.7,-30.1,-27.0,-23.7,-20.0,-16.2,-12.1,-8.0,-3.8,0.5,4.7,8.9,13.0,17.0,20.9,24.5,27.8,30.7,33.3,35.3,36.8,37.7,37.9,37.5,36.5,34.9,32.7,30.0,27.0,23.6,19.9,16.1,12.0,7.9,3.7,-0.6,-4.8,-9.0,-13.1,-17.1,-20.9,-24.5,-27.8,-30.8,-33.3,-35.3,-36.8,-37.7,-37.9,-37.5,-36.5,-34.8,-32.7,-30.0,-27.0,-23.6,-20.0,-16.1,-12.1,-7.9,-3.7,0.5,4.8,9.0,13.1,17.1,20.9,24.5,27.8,30.8,33.3,35.3,36.8,37.7,37.9,37.5,36.5,34.8,32.6,30.0,26.9,23.5,19.9,16.0,12.0,7.8,3.6,-0.6,-4.9,-9.1,-13.2,-17.2,-21.0,-24.6,-27.9,-30.8,-33.3,-35.4,-36.8,-37.7,-37.9,-37.5,-36.5,-34.8,-32.6,-30.0,-26.9,-23.6,-19.9,-16.0,-12.0,-7.9,-3.7,0.6,4.8,9.1,13.2,17.2,21.0,24.6,27.9,30.8,33.3,35.4,36.8,37.7,37.9,37.5,36.4,34.8,32.6,29.9,26.9,23.5,19.8,16.0,11.9,7.8,3.5,-0.7,-5.0,-9.2,-13.3,-17.3,-21.1,-24.6,-27.9,-30.9,-33.4,-35.4,-36.8,-37.7,-37.9,-37.5,-36.4,-34.8,-32.6,-29.9,-26.9,-23.5,-19.9,-16.0,-12.0,-7.8,-3.6,0.7,4.9,9.1,13.2,17.2,21.0,24.6,27.9,30.8,33.4,35.4,36.9,37.7,37.9,37.5,36.4,34.8,32.6,29.9,26.8,23.4,19.8,15.9,11.9,7.7,3.5,-0.8,-5.0,-9.2,-13.3,-17.3,-21.1,-24.7,-28.0,-30.9,-33.4,-35.4,-36.9,-37.7,-37.9,-37.5,-36.4,-34.8,-32.6,-29.9,-26.8,-23.4,-19.8,-15.9,-11.9,-7.7,-3.5,0.7,5.0,9.2,13.3,17.3,21.1,24.7,28.0,30.9,33.4,35.4,36.9,37.7,37.9,37.5,36.4,34.7,32.5,29.8,26.8,23.4,19.7,15.8,11.8,7.6,3.4,-0.8,-5.1,-9.3,-13.4,-17.4,-21.2,-24.7,-28.0,-30.9,-33.4,-35.4,-36.9,-37.7,-37.9,-37.5,-36.4,-34.7,-32.5,-29.9,-26.8,-23.4,-19.7,-15.9,-11.8,-7.7,-3.4,0.8,5.1,9.3,13.4,17.4,21.2,24.7,28.0,30.9,33.4,35.4,36.9,37.7,37.9,37.5,36.4,34.7,32.5,29.8,26.7,23.3,19.6,15.8,11.7,7.6,3.3,-0.9,-5.2,-9.4,-13.5,-17.4,-21.2,-24.8,-28.1,-31.0,-33.5,-35.5,-36.9,-37.7,-37.9,-37.5,-36.4,-34.7,-32.5,-29.8,-26.7,-23.3,-19.7,-15.8,-11.8,-7.6,-3.4,0.9,5.1,9.3,13.4,17.4,21.2,24.8,28.1,31.0,33.5,35.5,36.9,37.7,37.9,37.5,36.4,34.7,32.4,29.8,26.7,23.3,19.6,15.7,11.7,7.5,3.3,-1.0,-5.2,-9.4,-13.5,-17.5,-21.3,-24.9,-28.1,-31.0,-33.5,-35.5,-36.9,-37.7,-37.9,-37.4,-36.3,-34.7,-32.4,-29.8,-26.7,-23.3,-19.6,-15.7,-11.7,-7.5,-3.3,0.9,5.2,9.4,13.5,17.5,21.3,24.8,28.1,31.0,33.5,35.5,36.9,37.7,37.9,37.4,36.3,34.6,32.4,29.7,26.6,23.2,19.5,15.6,11.6,7.4,3.2,-1.0,-5.3,-9.5,-13.6,-17.6,-21.4,-24.9,-28.2,-31.1,-33.5,-35.5,-36.9,-37.7,-37.9,-37.4,-36.3,-34.6,-32.4,-29.7,-26.6,-23.2,-19.5,-15.7,-11.6,-7.5,-3.2,1.0,5.3,9.5,13.6,17.5,21.3,24.9,28.2,31.1,33.5,35.5,36.9,37.8,37.9,37.4,36.3,34.6,32.4,29.7,26.6,23.1,19.5,15.6,11.5,7.4,3.1,-1.1,-5.4,-9.6,-13.7,-17.6,-21.4,-25.0,-28.2,-31.1,-33.6,-35.5],[55.3,48.1,41.3,34.7,28.4,22.2,16.2,10.2,4.3,-1.8,-7.9,-14.2,-20.8,-27.7,-35.0,-42.6,-50.7,-59.2,-68.0,-77.1,-86.4,-95.6,-104.7,-113.6,-122.0,-130.0,-137.7,-144.9,-151.7,-158.3,-164.6,-170.8,-176.8,177.2,171.3,165.2,159.1,152.8,146.2,139.3,132.0,124.4,116.3,107.9,99.0,89.9,80.7,71.4,62.4,53.6,45.1,37.1,29.5,22.3,15.4,8.9,2.6,-3.6,-9.6,-15.6,-21.5,-27.6,-33.7,-40.1,-46.7,-53.5,-60.8,-68.5,-76.5,-85.0,-93.9,-103.0,-112.2,-121.5,-130.6,-139.4,-147.8,-155.9,-163.5,-170.7,-177.6,175.9,169.6,163.4,157.4,151.4,145.5,139.4,133.3,126.9,120.3,113.4,106.2,98.5,90.5,82.0,73.2,64.1,54.8,45.6,36.5,27.7,19.3,11.3,3.7,-3.5,-10.4,-16.9,-23.2,-29.4,-35.4,-41.4,-47.3,-53.4,-59.5,-65.9,-72.5,-79.4,-86.6,-94.3,-102.4,-110.9,-119.7,-128.8,-138.1,-147.4,-156.5,-165.3,-173.7,178.3,170.7,163.5,156.6,150.1,143.8,137.6,131.6,125.6,119.7,113.6,107.5,101.1,94.5,87.6,80.4,72.7,64.6,56.1,47.3,38.2,29.0,19.7,10.6,1.9,-6.6,-14.6,-22.2,-29.4,-36.2,-42.7,-49.1,-55.2,-61.2,-67.2,-73.1,-79.2,-85.3,-91.7,-98.3,-105.2,-112.5,-120.1,-128.2,-136.7,-145.6,-154.7,-164.0,-173.2,177.7,168.9,160.5,152.4,144.9,137.7,130.8,124.3,117.9,111.8,105.8,99.8,93.9,87.8,81.7,75.3,68.7,61.8,54.5,46.9,38.8,30.3,21.4,12.3,3.1,-6.1,-15.2,-24.0,-32.4,-40.4,-48.0,-55.2,-62.0,-68.6,-74.9,-81.0,-87.0,-93.0,-99.0,-105.0,-111.2,-117.5,-124.1,-131.0,-138.3,-146.0,-154.1,-162.6,-171.4,179.4,170.2,160.9,151.8,143.0,134.6,126.6,119.0,111.8,105.0,98.4,92.1,86.0,80.0,74.0,68.0,62.0,55.8,49.5,42.9,36.0,28.7,21.0,12.9,4.4,-4.4,-13.5,-22.8,-32.0,-41.1,-49.8,-58.3,-66.2,-73.8,-81.0,-87.8,-94.4,-100.7,-106.8,-112.8,-118.8,-124.8,-130.8,-137.0,-143.3,-149.9,-156.9,-164.1,-171.8,-179.9,171.6,162.7,153.6,144.3,135.1,126.0,117.2,108.8,100.8,93.2,86.0,79.2,72.6,66.3,60.2,54.2,48.2,42.2,36.2,30.0,23.7,17.1,10.1,2.9,-4.8,-12.9,-21.4,-30.3,-39.4,-48.6,-57.9,-66.9,-75.7,-84.1,-92.1,-99.7,-106.8,-113.7,-120.2,-126.5,-132.6,-138.6,-144.6,-150.6,-156.6,-162.8,-169.1,-175.8,177.3,170.0,162.3,154.2,145.7,136.8,127.7,118.4,109.2,100.1,91.3,82.9,74.9,67.4,60.2,53.3,46.8,40.5,34.4,28.4,22.4,16.4,10.4,4.2,-2.2,-8.8,-15.7,-23.0,-30.7,-38.8,-47.3,-56.1,-65.2,-74.5,-83.7,-92.8,-101.5,-109.9,-117.9,-125.5,-132.7,-139.5,-146.0,-152.3,-158.4,-164.5,-170.4,-176.4,177.6,171.4,165.0,158.4,151.5,144.2,136.5,128.4,119.9,111.0,101.8,92.6,83.3,74.3,65.5,57.1,49.1,41.5,34.3,27.5,21.0,14.7,8.6,2.5,-3.4,-9.4,-15.4,-21.6,-28.0,-34.6,-41.5,-48.8,-56.5,-64.6,-73.1,-82.0,-91.1,-100.4,-109.6,-118.6,-127.4,-135.8,-143.8,-151.3,-158.5,-165.3,-171.8,-178.1,175.7,169.7,163.8,157.8,151.8,145.6,139.2,132.6,125.7,118.4,110.7,102.5,94.0,85.1,76.0,66.7,57.5,48.4,39.6,31.2,23.3,15.7,8.5,1.7,-4.8,-11.1,-17.2,-23.3,-29.2,-35.2,-41.2,-47.4,-53.8,-60.4,-67.3,-74.6,-82.3,-90.4,-99.0,-107.8,-117.0,-126.2,-135.4,-144.5,-153.2,-161.6,-169.6,-177.1,175.7,168.9,162.4,156.1,149.9,143.9,138.0,132.0,125.9,119.8,113.4,106.8,99.8,92.5,84.8,76.7,68.2,59.3,50.1,40.9,31.6,22.5,13.8,5.4,-2.6,-10.1,-17.3,-24.1,-30.6,-36.9,-43.1,-49.1,-55.0,-61.0,-67.1,-73.2,-79.6,-86.2,-93.2,-100.5,-108.2,-116.3,-124.8,-133.7,-142.8,-152.1,-161.3,-170.4,-179.1,172.5,164.6,157.0,149.9,143.1,136.5,130.2,124.1,118.1,112.2,106.2,100.1,94.0,87.6,80.9,74.0,66.7,59.0,50.8,42.3,33.4,24.3,15.0,5.8,-3.3,-12.1,-20.5,-28.4,-36.0,-43.1,-49.9,-56.5,-62.8,-68.9,-74.9,-80.8,-86.8,-92.9,-99.0,-105.4,-112.1,-119.0,-126.3,-134.0,-142.1,-150.7,-159.6,-168.7,-177.9,172.8,163.8,155.0,146.7,138.7,131.2,124.0,117.2,110.7,104.4,98.3,92.3,86.3,80.4,74.3,68.1,61.8,55.1,48.2,40.9,33.1,25.0,16.4,7.5,-1.6,-10.9,-20.1,-29.2,-37.9,-46.3,-54.3,-61.8,-69.0,-75.8,-82.3,-88.6,-94.7,-100.7,-106.7,-112.6,-118.7,-124.9,-131.2,-137.9,-144.8,-152.1,-159.9,-168.0,-176.5,174.6,165.4,156.2,147.0,137.9,129.2,120.8,112.9,105.4,98.2,91.4,84.9,78.6,72.5,66.5,60.5,54.6,48.5,42.3,35.9,29.3,22.3,15.0,7.3,-0.9,-9.4,-18.3,-27.5,-36.7,-46.0,-55.0,-63.8,-72.1,-80.1,-87.6,-94.8,-101.6,-108.1,-114.4,-120.5,-126.5,-132.5,-138.4,-144.5,-150.7,-157.1,-163.7,-170.7,-178.0,174.3,166.2,157.6,148.7,139.6,130.3,121.1,112.1,103.3,95.0,87.1,79.5,72.4,65.6,59.1,52.8,46.7,40.7,34.7,28.8,22.7,16.5,10.1,3.5,-3.5,-10.8,-18.5,-26.7,-35.3,-44.2,-53.3,-62.6,-71.8,-80.9,-89.6,-98.0,-105.9,-113.5,-120.6,-127.4,-133.9,-140.2,-146.3,-152.3,-158.3,-164.2,-170.3,-176.5,177.1,170.5,163.5,156.2,148.5,140.3,131.8]],"02":[[-8.4,-12.5,-16.5,-20.4,-24.0,-27.4,-30.4,-33.0,-35.1,-36.7,-37.6,-38.0,-37.7,-36.7,-35.2,-33.1,-30.5,-27.5,-24.2,-20.6,-16.7,-12.7,-8.6,-4.4,-0.1,4.1,8.3,12.5,16.5,20.4,24.0,27.4,30.4,33.0,35.1,36.7,37.7,38.0,37.7,36.7,35.2,33.1,30.5,27.5,24.1,20.5,16.6,12.6,8.5,4.3,0.0,-4.2,-8.5,-12.6,-16.6,-20.4,-24.1,-27.4,-30.4,-33.0,-35.1,-36.7,-37.7,-38.0,-37.7,-36.7,-35.2,-33.1,-30.5,-27.5,-24.1,-20.5,-16.7,-12.7,-8.5,-4.3,-0.1,4.2,8.4,12.6,16.6,20.4,24.1,27.4,30.4,33.0,35.1,36.7,37.7,38.0,37.7,36.7,35.1,33.0,30.4,27.4,24.1,20.4,16.6,12.6,8.4,4.2,-0.1,-4.3,-8.5,-12.7,-16.7,-20.5,-24.1,-27.5,-30.5,-33.0,-35.2,-36.7,-37.7,-38.0,-37.7,-36.7,-35.1,-33.0,-30.4,-27.4,-24.1,-20.5,-16.6,-12.6,-8.5,-4.2,0.0,4.3,8.5,12.6,16.6,20.5,24.1,27.5,30.5,33.0,35.2,36.7,37.7,38.0,37.7,36.7,35.1,33.0,30.4,27.4,24.0,20.4,16.5,12.5,8.4,4.1,-0.1,-4.4,-8.6,-12.7,-16.7,-20.6,-24.2,-27.5,-30.5,-33.1,-35.2,-36.7,-37.7,-38.0,-37.6,-36.7,-35.1,-33.0,-30.4,-27.4,-24.0,-20.4,-16.6,-12.5,-8.4,-4.2,0.1,4.3,8.5,12.7,16.7,20.5,24.2,27.5,30.5,33.1,35.2,36.7,37.7,38.0,37.6,36.7,35.1,32.9,30.3,27.3,23.9,20.3,16.5,12.4,8.3,4.1,-0.2,-4.4,-8.7,-12.8,-16.8,-20.6,-24.2,-27.6,-30.6,-33.1,-35.2,-36.8,-37.7,-38.0,-37.6,-36.7,-35.1,-32.9,-30.3,-27.3,-24.0,-20.3,-16.5,-12.5,-8.3,-4.1,0.1,4.4,8.6,12.8,16.8,20.6,24.2,27.6,30.5,33.1,35.2,36.8,37.7,38.0,37.6,36.6,35.0,32.9,30.3,27.3,23.9,20.3,16.4,12.4,8.2,4.0,-0.3,-4.5,-8.7,-12.9,-16.9,-20.7,-24.3,-27.6,-30.6,-33.2,-35.2,-36.8,-37.7,-38.0,-37.6,-36.6,-35.0,-32.9,-30.3,-27.3,-23.9,-20.3,-16.4,-12.4,-8.3,-4.0,0.2,4.5,8.7,12.8,16.8,20.7,24.3,27.6,30.6,33.2,35.2,36.8,37.7,38.0,37.6,36.6,35.0,32.9,30.2,27.2,23.8,20.2,16.3,12.3,8.2,3.9,-0.3,-4.6,-8.8,-12.9,-16.9,-20.8,-24.4,-27.7,-30.6,-33.2,-35.3,-36.8,-37.7,-38.0,-37.6,-36.6,-35.0,-32.9,-30.2,-27.2,-23.9,-20.2,-16.4,-12.3,-8.2,-4.0,0.3,4.5,8.8,12.9,16.9,20.7,24.3,27.7,30.6,33.2,35.3,36.8,37.7,38.0,37.6,36.6,35.0,32.8,30.2,27.2,23.8,20.1,16.3,12.2,8.1,3.9,-0.4,-4.7,-8.9,-13.0,-17.0,-20.8,-24.4,-27.7,-30.7,-33.2,-35.3,-36.8,-37.7,-38.0,-37.6,-36.6,-35.0,-32.8,-30.2,-27.2,-23.8,-20.2,-16.3,-12.3,-8.1,-3.9,0.4,4.6,8.8,13.0,17.0,20.8,24.4,27.7,30.7,33.2,35.3,36.8,37.7,38.0,37.6,36.6,34.9,32.8,30.1,27.1,23.7,20.1,16.2,12.2,8.0,3.8,-0.5,-4.7,-8.9,-13.1,-17.1,-20.9,-24.5,-27.8,-30.7,-33.3,-35.3,-36.8,-37.7,-38.0,-37.6,-36.6,-34.9,-32.8,-30.2,-27.1,-23.7,-20.1,-16.2,-12.2,-8.1,-3.8,0.4,4.7,8.9,13.0,17.0,20.8,24.5,27.8,30.7,33.3,35.3,36.8,37.7,38.0,37.6,36.5,34.9,32.7,30.1,27.0,23.7,20.0,16.1,12.1,7.9,3.7,-0.5,-4.8,-9.0,-13.1,-17.1,-20.9,-24.5,-27.8,-30.8,-33.3,-35.4,-36.8,-37.7,-38.0,-37.6,-36.5,-34.9,-32.7,-30.1,-27.1,-23.7,-20.0,-16.2,-12.1,-8.0,-3.8,0.5,4.7,9.0,13.1,17.1,20.9,24.5,27.8,30.8,33.3,35.4,36.9,37.7,38.0,37.6,36.5,34.9,32.7,30.0,27.0,23.6,19.9,16.1,12.0,7.9,3.7,-0.6,-4.9,-9.1,-13.2,-17.2,-21.0,-24.6,-27.9,-30.8,-33.4,-35.4,-36.9,-37.7,-38.0,-37.6,-36.5,-34.9,-32.7,-30.1,-27.0,-23.6,-20.0,-16.1,-12.1,-7.9,-3.7,0.6,4.8,9.0,13.2,17.1,21.0,24.6,27.9,30.8,33.4,35.4,36.9,37.7,38.0,37.6,36.5,34.9,32.7,30.0,26.9,23.5,19.9,16.0,12.0,7.8,3.6,-0.7,-4.9,-9.1,-13.3,-17.2,-21.1,-24.6,-27.9,-30.9,-33.4,-35.4,-36.9,-37.8,-38.0,-37.6,-36.5,-34.9,-32.7,-30.0,-27.0,-23.6,-19.9,-16.0,-12.0,-7.9,-3.6,0.6,4.9,9.1,13.2,17.2,21.0,24.6,27.9,30.9,33.4,35.4,36.9,37.8,38.0,37.5,36.5,34.8,32.6,30.0,26.9,23.5,19.8,15.9,11.9,7.7,3.5,-0.7,-5.0,-9.2,-13.3,-17.3,-21.1,-24.7,-28.0,-30.9,-33.4,-35.4,-36.9,-37.8,-38.0,-37.5,-36.5,-34.8,-32.6,-30.0,-26.9,-23.5,-19.8,-16.0,-11.9,-7.8,-3.6,0.7,5.0,9.2,13.3,17.3,21.1,24.7,28.0,30.9,33.4,35.4,36.9,37.8,38.0,37.5,36.5,34.8,32.6,29.9,26.8,23.4,19.8,15.9,11.8,7.7,3.4,-0.8,-5.1,-9.3,-13.4,-17.4,-21.2,-24.7,-28.0,-31.0,-33.5,-35.5,-36.9,-37.8,-38.0,-37.5,-36.5,-34.8,-32.6,-29.9,-26.9,-23.5,-19.8,-15.9,-11.9,-7.7,-3.5,0.8,5.0,9.2,13.4,17.3,21.2,24.7,28.0,31.0,33.5,35.5,36.9,37.8,38.0,37.5,36.4,34.8,32.5,29.9,26.8],[-65.7,-71.9,-78.2,-84.7,-91.6,-98.8,-106.4,-114.5,-122.9,-131.7,-140.8,-150.0,-159.3,-168.4,-177.2,174.3,166.3,158.6,151.4,144.5,137.9,131.6,125.5,119.4,113.5,107.5,101.5,95.3,89.0,82.4,75.6,68.3,60.7,52.7,44.2,35.4,26.3,17.0,7.8,-1.4,-10.2,-18.7,-26.7,-34.4,-41.6,-48.5,-55.1,-61.4,-67.6,-73.6,-79.5,-85.5,-91.5,-97.7,-104.0,-110.6,-117.4,-124.7,-132.3,-140.3,-148.8,-157.6,-166.7,-175.9,174.8,165.7,156.9,148.5,140.4,132.8,125.6,118.7,112.1,105.8,99.6,93.6,87.7,81.7,75.7,69.5,63.2,56.6,49.7,42.5,34.9,26.8,18.4,9.5,0.4,-8.8,-18.1,-27.2,-36.1,-44.5,-52.6,-60.2,-67.4,-74.3,-80.9,-87.2,-93.4,-99.4,-105.4,-111.3,-117.3,-123.5,-129.8,-136.4,-143.3,-150.5,-158.1,-166.2,-174.6,176.6,167.5,158.2,149.0,139.9,131.1,122.6,114.6,107.0,99.7,92.9,86.3,80.0,73.8,67.8,61.8,55.9,49.9,43.7,37.4,30.8,23.9,16.7,9.0,1.0,-7.5,-16.3,-25.4,-34.7,-44.0,-53.1,-61.9,-70.4,-78.4,-86.0,-93.3,-100.1,-106.7,-113.0,-119.2,-125.2,-131.2,-137.1,-143.2,-149.3,-155.6,-162.2,-169.1,-176.3,176.0,168.0,159.5,150.7,141.6,132.4,123.1,114.0,105.2,96.8,88.7,81.1,73.9,67.0,60.5,54.2,48.0,42.0,36.0,30.1,24.0,17.9,11.6,5.0,-1.9,-9.2,-16.8,-24.9,-33.3,-42.2,-51.3,-60.6,-69.8,-78.9,-87.8,-96.2,-104.3,-111.9,-119.1,-126.0,-132.5,-138.9,-145.0,-151.0,-157.0,-162.9,-169.0,-175.1,178.5,172.0,165.1,157.8,150.2,142.1,133.7,124.8,115.7,106.5,97.2,88.2,79.4,70.9,62.9,55.3,48.1,41.2,34.7,28.3,22.2,16.2,10.2,4.3,-1.8,-7.9,-14.3,-20.9,-27.7,-35.0,-42.6,-50.7,-59.2,-68.1,-77.2,-86.4,-95.7,-104.8,-113.6,-122.1,-130.1,-137.7,-144.9,-151.8,-158.4,-164.7,-170.8,-176.8,177.2,171.2,165.2,159.1,152.7,146.1,139.3,132.0,124.4,116.3,107.8,99.0,89.9,80.6,71.4,62.3,53.5,45.1,37.1,29.4,22.2,15.4,8.8,2.5,-3.6,-9.6,-15.6,-21.6,-27.6,-33.7,-40.1,-46.7,-53.6,-60.8,-68.5,-76.6,-85.1,-93.9,-103.0,-112.3,-121.6,-130.7,-139.5,-147.9,-155.9,-163.6,-170.8,-177.6,175.8,169.5,163.4,157.4,151.4,145.4,139.4,133.3,126.9,120.3,113.4,106.2,98.5,90.4,82.0,73.1,64.0,54.8,45.5,36.4,27.6,19.2,11.2,3.6,-3.6,-10.4,-17.0,-23.3,-29.4,-35.4,-41.4,-47.4,-53.4,-59.6,-65.9,-72.5,-79.4,-86.7,-94.3,-102.4,-110.9,-119.8,-128.9,-138.2,-147.4,-156.5,-165.3,-173.8,178.2,170.6,163.4,156.6,150.0,143.7,137.6,131.6,125.6,119.6,113.6,107.4,101.1,94.5,87.6,80.3,72.7,64.6,56.1,47.3,38.1,28.9,19.7,10.6,1.8,-6.6,-14.6,-22.2,-29.4,-36.3,-42.8,-49.1,-55.2,-61.3,-67.2,-73.2,-79.2,-85.4,-91.7,-98.3,-105.2,-112.5,-120.2,-128.3,-136.8,-145.6,-154.8,-164.0,-173.3,177.6,168.8,160.4,152.4,144.8,137.6,130.7,124.2,117.9,111.8,105.7,99.8,93.8,87.8,81.6,75.3,68.7,61.8,54.5,46.8,38.7,30.3,21.4,12.3,3.0,-6.2,-15.3,-24.1,-32.5,-40.5,-48.1,-55.2,-62.1,-68.6,-74.9,-81.1,-87.1,-93.0,-99.0,-105.0,-111.2,-117.5,-124.1,-131.1,-138.3,-146.0,-154.1,-162.6,-171.5,179.4,170.1,160.8,151.7,143.0,134.5,126.5,118.9,111.8,104.9,98.4,92.1,85.9,79.9,74.0,68.0,62.0,55.8,49.5,42.8,35.9,28.7,21.0,12.9,4.4,-4.5,-13.6,-22.8,-32.1,-41.1,-49.9,-58.3,-66.3,-73.9,-81.1,-87.9,-94.4,-100.7,-106.9,-112.9,-118.8,-124.8,-130.8,-137.0,-143.4,-150.0,-156.9,-164.2,-171.9,-180.0,171.5,162.6,153.5,144.2,135.0,125.9,117.1,108.7,100.7,93.1,85.9,79.1,72.6,66.3,60.1,54.1,48.2,42.2,36.2,30.0,23.6,17.0,10.1,2.8,-4.9,-13.0,-21.5,-30.3,-39.4,-48.7,-57.9,-67.0,-75.8,-84.2,-92.2,-99.7,-106.9,-113.7,-120.3,-126.6,-132.7,-138.7,-144.6,-150.6,-156.7,-162.8,-169.2,-175.8,177.3,170.0,162.3,154.2,145.7,136.8,127.6,118.4,109.1,100.0,91.2,82.8,74.8,67.3,60.1,53.3,46.7,40.4,34.3,28.3,22.3,16.4,10.3,4.2,-2.2,-8.8,-15.7,-23.0,-30.7,-38.8,-47.3,-56.2,-65.3,-74.6,-83.8,-92.9,-101.6,-110.0,-118.0,-125.6,-132.7,-139.5,-146.1,-152.4,-158.5,-164.5,-170.5,-176.4,177.5,171.4,165.0,158.4,151.5,144.2,136.5,128.3,119.8,110.9,101.8,92.5,83.2,74.2,65.4,57.0,49.0,41.4,34.3,27.4,20.9,14.6,8.5,2.5,-3.5,-9.4,-15.5,-21.6,-28.0,-34.6,-41.6,-48.8,-56.5,-64.6,-73.2,-82.0,-91.2,-100.4,-109.7,-118.7,-127.5,-135.9,-143.8,-151.4,-158.6,-165.4,-171.9,-178.2,175.7,169.7,163.7,157.8,151.7,145.5,139.2,132.6,125.6,118.3,110.6,102.5,93.9,85.1,75.9,66.6,57.4,48.3,39.5,31.1,23.2,15.6,8.4,1.6,-4.9,-11.2,-17.3,-23.3,-29.3,-35.2,-41.3,-47.5,-53.8,-60.4,-67.4,-74.7,-82.4,-90.5,-99.0,-107.9,-117.0,-126.3,-135.5,-144.6,-153.3,-161.7,-169.7,-177.2,175.6,168.8,162.3,156.0,149.9,143.9,137.9,131.9,125.9,119.7,113.4,106.7,99.8,92.5,84.8,76.6,68.1,59.2,50.0,40.8,31.5,22.4,13.7,5.3,-2.7,-10.2]],"03":[[-4.4,-8.6,-12.8,-16.8,-20.6,-24.2,-27.5,-30.5,-33.1,-35.2,-36.7,-37.7,-38.0,-37.6,-36.6,-35.0,-32.9,-30.3,-27.3,-23.9,-20.3,-16.5,-12.5,-8.3,-4.1,0.1,4.4,8.6,12.7,16.7,20.6,24.2,27.5,30.5,33.1,35.2,36.7,37.7,38.0,37.6,36.6,35.0,32.9,30.3,27.2,23.9,20.2,16.4,12.4,8.2,4.0,-0.3,-4.5,-8.7,-12.8,-16.8,-20.7,-24.3,-27.6,-30.6,-33.1,-35.2,-36.7,-37.7,-38.0,-37.6,-36.6,-35.0,-32.9,-30.3,-27.2,-23.9,-20.3,-16.4,-12.4,-8.3,-4.0,0.2,4.5,8.7,12.8,16.8,20.6,24.3,27.6,30.6,33.1,35.2,36.7,37.7,37.9,37.6,36.6,35.0,32.8,30.2,27.2,23.8,20.2,16.3,12.3,8.2,3.9,-0.3,-4.6,-8.8,-12.9,-16.9,-20.7,-24.3,-27.6,-30.6,-33.2,-35.2,-36.8,-37.7,-37.9,-37.6,-36.6,-35.0,-32.8,-30.2,-27.2,-23.8,-20.2,-16.3,-12.3,-8.2,-4.0,0.3,4.5,8.7,12.9,16.9,20.7,24.3,27.6,30.6,33.2,35.2,36.8,37.7,37.9,37.6,36.6,34.9,32.8,30.2,27.1,23.8,20.1,16.3,12.2,8.1,3.9,-0.4,-4.6,-8.8,-13.0,-17.0,-20.8,-24.4,-27.7,-30.7,-33.2,-35.3,-36.8,-37.7,-37.9,-37.6,-36.6,-34.9,-32.8,-30.2,-27.1,-23.8,-20.1,-16.3,-12.3,-8.1,-3.9,0.3,4.6,8.8,12.9,16.9,20.8,24.4,27.7,30.7,33.2,35.3,36.8,37.7,37.9,37.6,36.5,34.9,32.8,30.1,27.1,23.7,20.1,16.2,12.2,8.0,3.8,-0.5,-4.7,-8.9,-13.0,-17.0,-20.9,-24.4,-27.7,-30.7,-33.2,-35.3,-36.8,-37.7,-37.9,-37.6,-36.5,-34.9,-32.8,-30.1,-27.1,-23.7,-20.1,-16.2,-12.2,-8.1,-3.8,0.4,4.7,8.9,13.0,17.0,20.8,24.4,27.7,30.7,33.2,35.3,36.8,37.7,37.9,37.5,36.5,34.9,32.7,30.1,27.0,23.6,20.0,16.1,12.1,7.9,3.7,-0.5,-4.8,-9.0,-13.1,-17.1,-20.9,-24.5,-27.8,-30.7,-33.3,-35.3,-36.8,-37.7,-37.9,-37.5,-36.5,-34.9,-32.7,-30.1,-27.0,-23.7,-20.0,-16.2,-12.1,-8.0,-3.8,0.5,4.7,8.9,13.1,17.1,20.9,24.5,27.8,30.7,33.3,35.3,36.8,37.7,37.9,37.5,36.5,34.9,32.7,30.0,27.0,23.6,19.9,16.1,12.0,7.9,3.7,-0.6,-4.8,-9.0,-13.2,-17.2,-21.0,-24.6,-27.8,-30.8,-33.3,-35.3,-36.8,-37.7,-37.9,-37.5,-36.5,-34.9,-32.7,-30.0,-27.0,-23.6,-20.0,-16.1,-12.1,-7.9,-3.7,0.6,4.8,9.0,13.1,17.1,20.9,24.5,27.8,30.8,33.3,35.4,36.8,37.7,37.9,37.5,36.5,34.8,32.6,30.0,26.9,23.5,19.9,16.0,12.0,7.8,3.6,-0.7,-4.9,-9.1,-13.2,-17.2,-21.0,-24.6,-27.9,-30.8,-33.4,-35.4,-36.9,-37.7,-37.9,-37.5,-36.5,-34.8,-32.6,-30.0,-26.9,-23.6,-19.9,-16.0,-12.0,-7.9,-3.6,0.6,4.9,9.1,13.2,17.2,21.0,24.6,27.9,30.8,33.3,35.4,36.9,37.7,37.9,37.5,36.5,34.8,32.6,29.9,26.9,23.5,19.8,15.9,11.9,7.7,3.5,-0.7,-5.0,-9.2,-13.3,-17.3,-21.1,-24.7,-27.9,-30.9,-33.4,-35.4,-36.9,-37.7,-37.9,-37.5,-36.4,-34.8,-32.6,-29.9,-26.9,-23.5,-19.8,-16.0,-11.9,-7.8,-3.6,0.7,4.9,9.1,13.3,17.2,21.1,24.6,27.9,30.9,33.4,35.4,36.9,37.7,37.9,37.5,36.4,34.8,32.6,29.9,26.8,23.4,19.8,15.9,11.8,7.7,3.5,-0.8,-5.0,-9.2,-13.4,-17.3,-21.1,-24.7,-28.0,-30.9,-33.4,-35.4,-36.9,-37.7,-37.9,-37.5,-36.4,-34.8,-32.6,-29.9,-26.8,-23.4,-19.8,-15.9,-11.9,-7.7,-3.5,0.8,5.0,9.2,13.3,17.3,21.1,24.7,28.0,30.9,33.4,35.4,36.9,37.7,37.9,37.5,36.4,34.7,32.5,29.8,26.8,23.4,19.7,15.8,11.8,7.6,3.4,-0.9,-5.1,-9.3,-13.4,-17.4,-21.2,-24.8,-28.0,-31.0,-33.5,-35.5,-36.9,-37.7,-37.9,-37.5,-36.4,-34.7,-32.5,-29.9,-26.8,-23.4,-19.7,-15.8,-11.8,-7.7,-3.4,0.8,5.1,9.3,13.4,17.4,21.2,24.8,28.0,31.0,33.5,35.5,36.9,37.7,37.9,37.5,36.4,34.7,32.5,29.8,26.7,23.3,19.6,15.7,11.7,7.5,3.3,-0.9,-5.2,-9.4,-13.5,-17.5,-21.3,-24.8,-28.1,-31.0,-33.5,-35.5,-36.9,-37.8,-37.9,-37.5,-36.4,-34.7,-32.5,-29.8,-26.7,-23.3,-19.7,-15.8,-11.7,-7.6,-3.4,0.9,5.1,9.3,13.5,17.4,21.2,24.8,28.1,31.0,33.5,35.5,36.9,37.8,37.9,37.5,36.4,34.7,32.4,29.8,26.7,23.3,19.6,15.7,11.6,7.5,3.3,-1.0,-5.3,-9.4,-13.6,-17.5,-21.3,-24.9,-28.1,-31.1,-33.5,-35.5,-36.9,-37.8,-37.9,-37.5,-36.4,-34.7,-32.4,-29.8,-26.7,-23.3,-19.6,-15.7,-11.7,-7.5,-3.3,1.0,5.2,9.4,13.5,17.5,21.3,24.9,28.1,31.0,33.5,35.5,36.9,37.8,37.9,37.5,36.3,34.6,32.4,29.7,26.6,23.2,19.5,15.6,11.6,7.4,3.2,-1.1,-5.3,-9.5,-13.6,-17.6,-21.4,-24.9,-28.2,-31.1,-33.6,-35.5,-37.0,-37.8,-37.9,-37.4,-36.3,-34.6,-32.4,-29.7,-26.6,-23.2,-19.5,-15.7,-11.6,-7.5,-3.2,1.0,5.3,9.5,13.6,17.6,21.4,24.9,28.2,31.1,33.6,35.5,37.0,37.8,37.9,37.4,36.3,34.6,32.4,29.7],[119.9,113.9,107.7,101.4,94.8,87.9,80.7,73.0,65.0,56.5,47.7,38.6,29.3,20.1,11.0,2.2,-6.2,-14.2,-21.8,-29.1,-35.9,-42.5,-48.8,-54.9,-61.0,-66.9,-72.9,-78.9,-85.1,-91.4,-98.0,-104.9,-112.1,-119.8,-127.9,-136.3,-145.2,-154.3,-163.6,-172.8,178.1,169.3,160.8,152.8,145.2,137.9,131.1,124.5,118.2,112.1,106.0,100.1,94.1,88.1,81.9,75.6,69.0,62.1,54.9,47.2,39.1,30.7,21.8,12.7,3.5,-5.8,-14.8,-23.6,-32.1,-40.1,-47.7,-54.9,-61.7,-68.3,-74.6,-80.7,-86.8,-92.7,-98.7,-104.7,-110.9,-117.2,-123.8,-130.7,-138.0,-145.6,-153.7,-162.2,-171.1,179.8,170.6,161.3,152.2,143.4,135.0,126.9,119.3,112.1,105.3,98.7,92.4,86.2,80.2,74.3,68.3,62.3,56.1,49.8,43.2,36.3,29.0,21.4,13.3,4.8,-4.0,-13.1,-22.4,-31.6,-40.7,-49.5,-57.9,-65.9,-73.5,-80.7,-87.6,-94.1,-100.4,-106.6,-112.6,-118.5,-124.5,-130.5,-136.7,-143.0,-149.6,-156.5,-163.8,-171.5,-179.6,171.9,163.1,154.0,144.7,135.4,126.4,117.5,109.1,101.1,93.5,86.3,79.4,72.9,66.6,60.4,54.4,48.5,42.5,36.5,30.3,23.9,17.3,10.4,3.2,-4.5,-12.6,-21.0,-29.9,-39.0,-48.2,-57.5,-66.5,-75.3,-83.7,-91.8,-99.3,-106.5,-113.4,-119.9,-126.2,-132.4,-138.4,-144.4,-150.3,-156.4,-162.5,-168.9,-175.5,177.6,170.4,162.7,154.6,146.1,137.2,128.1,118.8,109.6,100.5,91.7,83.3,75.3,67.7,60.5,53.6,47.1,40.8,34.6,28.6,22.6,16.7,10.6,4.5,-1.9,-8.5,-15.4,-22.6,-30.3,-38.4,-46.9,-55.7,-64.9,-74.1,-83.3,-92.4,-101.2,-109.6,-117.6,-125.2,-132.4,-139.2,-145.7,-152.1,-158.2,-164.2,-170.2,-176.1,177.8,171.7,165.3,158.7,151.8,144.5,136.8,128.7,120.2,111.4,102.2,93.0,83.7,74.6,65.8,57.4,49.4,41.8,34.6,27.8,21.3,14.9,8.8,2.8,-3.2,-9.1,-15.2,-21.3,-27.7,-34.3,-41.2,-48.5,-56.2,-64.2,-72.7,-81.6,-90.7,-100.0,-109.2,-118.3,-127.0,-135.4,-143.4,-151.0,-158.2,-165.0,-171.6,-177.9,176.0,170.0,164.0,158.1,152.0,145.9,139.5,132.9,126.0,118.7,111.0,102.9,94.4,85.5,76.4,67.1,57.9,48.8,40.0,31.6,23.6,16.0,8.8,2.0,-4.6,-10.9,-17.0,-23.0,-29.0,-34.9,-41.0,-47.2,-53.5,-60.1,-67.0,-74.3,-82.0,-90.1,-98.6,-107.5,-116.6,-125.8,-135.1,-144.1,-152.9,-161.3,-169.3,-176.8,176.0,169.2,162.6,156.3,150.2,144.2,138.2,132.2,126.2,120.0,113.7,107.1,100.1,92.9,85.2,77.1,68.5,59.7,50.5,41.2,32.0,22.9,14.1,5.7,-2.3,-9.8,-17.0,-23.8,-30.4,-36.7,-42.8,-48.8,-54.8,-60.8,-66.8,-73.0,-79.3,-85.9,-92.9,-100.1,-107.8,-115.9,-124.5,-133.3,-142.4,-151.7,-160.9,-170.0,-178.7,172.9,164.9,157.3,150.2,143.3,136.8,130.5,124.4,118.4,112.4,106.4,100.4,94.2,87.9,81.2,74.3,67.0,59.3,51.2,42.7,33.8,24.7,15.4,6.1,-2.9,-11.7,-20.1,-28.1,-35.7,-42.8,-49.7,-56.2,-62.5,-68.6,-74.6,-80.6,-86.6,-92.6,-98.8,-105.1,-111.8,-118.7,-126.0,-133.7,-141.8,-150.3,-159.2,-168.3,-177.6,173.2,164.2,155.4,147.0,139.1,131.5,124.3,117.5,111.0,104.7,98.6,92.6,86.6,80.6,74.6,68.4,62.0,55.4,48.5,41.2,33.5,25.4,16.8,7.9,-1.2,-10.5,-19.7,-28.8,-37.6,-46.0,-53.9,-61.5,-68.7,-75.5,-82.0,-88.3,-94.4,-100.4,-106.4,-112.4,-118.4,-124.6,-131.0,-137.6,-144.5,-151.8,-159.5,-167.6,-176.2,175.0,165.8,156.6,147.4,138.3,129.6,121.2,113.2,105.7,98.5,91.7,85.2,78.9,72.8,66.8,60.8,54.8,48.8,42.6,36.2,29.6,22.7,15.4,7.6,-0.5,-9.0,-17.9,-27.1,-36.3,-45.6,-54.7,-63.4,-71.8,-79.8,-87.3,-94.5,-101.3,-107.8,-114.1,-120.2,-126.3,-132.2,-138.2,-144.2,-150.4,-156.8,-163.4,-170.3,-177.7,174.6,166.5,158.0,149.1,140.0,130.7,121.5,112.5,103.7,95.3,87.4,79.8,72.7,65.9,59.4,53.1,47.0,40.9,35.0,29.0,23.0,16.8,10.4,3.8,-3.2,-10.5,-18.2,-26.3,-34.9,-43.8,-52.9,-62.2,-71.4,-80.5,-89.3,-97.7,-105.6,-113.2,-120.3,-127.1,-133.6,-139.9,-146.1,-152.1,-158.0,-164.0,-170.0,-176.2,177.4,170.8,163.8,156.5,148.8,140.7,132.1,123.3,114.1,104.9,95.6,86.6,77.9,69.5,61.5,54.0,46.9,40.1,33.5,27.3,21.1,15.1,9.2,3.2,-2.8,-9.0,-15.4,-22.0,-29.0,-36.3,-44.0,-52.2,-60.7,-69.6,-78.8,-88.1,-97.3,-106.4,-115.1,-123.5,-131.5,-139.0,-146.1,-152.9,-159.5,-165.7,-171.9,-177.9,176.2,170.2,164.1,158.0,151.6,144.9,138.0,130.7,123.0,114.8,106.3,97.4,88.3,79.0,69.8,60.7,52.0,43.6,35.7,28.2,21.0,14.2,7.7,1.4,-4.7,-10.7,-16.6,-22.6,-28.7,-34.8,-41.2,-47.9,-54.8,-62.2,-69.9,-78.0,-86.6,-95.5,-104.7,-113.9,-123.2,-132.2,-141.0,-149.3,-157.3,-164.8,-172.0,-178.8,174.7,168.4,162.3,156.3,150.4,144.4,138.3,132.1,125.8,119.1,112.2,104.8,97.1,89.0,80.4,71.5,62.4,53.1,43.9,34.9,26.2,17.8,9.9,2.3,-4.8,-11.6,-18.1,-24.4,-30.5,-36.5,-42.4,-48.4,-54.5,-60.7,-67.0,-73.7,-80.7,-88.0,-95.7,-103.9,-112.4,-121.4,-130.5,-139.8,-149.0,-158.1,-166.8,-175.2,176.9]],"04":[[24.9,28.2,31.1,33.6,35.6,37.0,37.8,38.0,37.5,36.4,34.6,32.4,29.7,26.6,23.2,19.5,15.6,11.5,7.4,3.1,-1.1,-5.4,-9.6,-13.7,-17.7,-21.4,-25.0,-28.3,-31.2,-33.6,-35.6,-37.0,-37.8,-38.0,-37.5,-36.4,-34.6,-32.4,-29.7,-26.6,-23.2,-19.5,-15.6,-11.6,-7.4,-3.2,1.1,5.3,9.5,13.7,17.6,21.4,25.0,28.3,31.2,33.6,35.6,37.0,37.8,38.0,37.5,36.3,34.6,32.4,29.7,26.5,23.1,19.4,15.5,11.5,7.3,3.1,-1.2,-5.4,-9.6,-13.7,-17.7,-21.5,-25.1,-28.3,-31.2,-33.7,-35.6,-37.0,-37.8,-38.0,-37.5,-36.3,-34.6,-32.4,-29.7,-26.6,-23.1,-19.4,-15.5,-11.5,-7.3,-3.1,1.2,5.4,9.6,13.7,17.7,21.5,25.0,28.3,31.2,33.7,35.6,37.0,37.8,38.0,37.5,36.3,34.6,32.3,29.6,26.5,23.1,19.4,15.5,11.4,7.2,3.0,-1.3,-5.5,-9.7,-13.8,-17.8,-21.6,-25.1,-28.4,-31.2,-33.7,-35.7,-37.0,-37.8,-38.0,-37.4,-36.3,-34.6,-32.3,-29.6,-26.5,-23.1,-19.4,-15.5,-11.4,-7.3,-3.0,1.2,5.5,9.7,13.8,17.8,21.5,25.1,28.4,31.2,33.7,35.7,37.1,37.8,38.0,37.4,36.3,34.5,32.3,29.6,26.4,23.0,19.3,15.4,11.3,7.2,2.9,-1.3,-5.6,-9.8,-13.9,-17.8,-21.6,-25.2,-28.4,-31.3,-33.7,-35.7,-37.1,-37.8,-38.0,-37.4,-36.3,-34.5,-32.3,-29.6,-26.5,-23.0,-19.3,-15.4,-11.4,-7.2,-3.0,1.3,5.5,9.7,13.9,17.8,21.6,25.2,28.4,31.3,33.7,35.7,37.1,37.8,38.0,37.4,36.3,34.5,32.2,29.5,26.4,22.9,19.2,15.3,11.3,7.1,2.9,-1.4,-5.7,-9.8,-13.9,-17.9,-21.7,-25.2,-28.5,-31.3,-33.8,-35.7,-37.1,-37.8,-38.0,-37.4,-36.3,-34.5,-32.2,-29.5,-26.4,-23.0,-19.3,-15.4,-11.3,-7.1,-2.9,1.4,5.6,9.8,13.9,17.9,21.7,25.2,28.5,31.3,33.8,35.7,37.1,37.8,38.0,37.4,36.2,34.5,32.2,29.5,26.3,22.9,19.2,15.3,11.2,7.0,2.8,-1.5,-5.7,-9.9,-14.0,-18.0,-21.7,-25.3,-28.5,-31.4,-33.8,-35.7,-37.1,-37.8,-38.0,-37.4,-36.2,-34.5,-32.2,-29.5,-26.3,-22.9,-19.2,-15.3,-11.2,-7.1,-2.8,1.4,5.7,9.9,14.0,17.9,21.7,25.3,28.5,31.4,33.8,35.7,37.1,37.9,38.0,37.4,36.2,34.4,32.2,29.4,26.3,22.8,19.1,15.2,11.1,7.0,2.7,-1.5,-5.8,-10.0,-14.1,-18.0,-21.8,-25.3,-28.6,-31.4,-33.8,-35.8,-37.1,-37.9,-37.9,-37.4,-36.2,-34.4,-32.2,-29.4,-26.3,-22.8,-19.1,-15.2,-11.2,-7.0,-2.8,1.5,5.8,9.9,14.1,18.0,21.8,25.3,28.6,31.4,33.8,35.8,37.1,37.9,37.9,37.4,36.2,34.4,32.1,29.4,26.2,22.8,19.0,15.1,11.1,6.9,2.6,-1.6,-5.9,-10.0,-14.1,-18.1,-21.9,-25.4,-28.6,-31.5,-33.9,-35.8,-37.1,-37.9,-37.9,-37.4,-36.2,-34.4,-32.1,-29.4,-26.2,-22.8,-19.1,-15.2,-11.1,-6.9,-2.7,1.6,5.8,10.0,14.1,18.1,21.8,25.4,28.6,31.5,33.9,35.8,37.1,37.9,37.9,37.4,36.2,34.4,32.1,29.3,26.2,22.7,19.0,15.1,11.0,6.8,2.6,-1.7,-5.9,-10.1,-14.2,-18.2,-21.9,-25.4,-28.7,-31.5,-33.9,-35.8,-37.2,-37.9,-37.9,-37.4,-36.2,-34.4,-32.1,-29.3,-26.2,-22.7,-19.0,-15.1,-11.0,-6.9,-2.6,1.6,5.9,10.1,14.2,18.1,21.9,25.4,28.7,31.5,33.9,35.8,37.2,37.9,37.9,37.4,36.1,34.3,32.0,29.3,26.1,22.6,18.9,15.0,10.9,6.7,2.5,-1.8,-6.0,-10.2,-14.3,-18.2,-22.0,-25.5,-28.7,-31.6,-34.0,-35.8,-37.2,-37.9,-37.9,-37.3,-36.1,-34.3,-32.0,-29.3,-26.1,-22.7,-18.9,-15.0,-11.0,-6.8,-2.5,1.7,6.0,10.2,14.2,18.2,22.0,25.5,28.7,31.6,34.0,35.9,37.2,37.9,37.9,37.3,36.1,34.3,32.0,29.2,26.1,22.6,18.9,14.9,10.9,6.7,2.4,-1.8,-6.1,-10.3,-14.3,-18.3,-22.0,-25.6,-28.8,-31.6,-34.0,-35.9,-37.2,-37.9,-37.9,-37.3,-36.1,-34.3,-32.0,-29.2,-26.1,-22.6,-18.9,-15.0,-10.9,-6.7,-2.5,1.8,6.0,10.2,14.3,18.3,22.0,25.5,28.8,31.6,34.0,35.9,37.2,37.9,37.9,37.3,36.1,34.3,31.9,29.2,26.0,22.5,18.8,14.9,10.8,6.6,2.4,-1.9,-6.1,-10.3,-14.4,-18.4,-22.1,-25.6,-28.8,-31.6,-34.0,-35.9,-37.2,-37.9,-37.9,-37.3,-36.1,-34.3,-32.0,-29.2,-26.0,-22.5,-18.8,-14.9,-10.8,-6.6,-2.4,1.9,6.1,10.3,14.4,18.3,22.1,25.6,28.8,31.6,34.0,35.9,37.2,37.9,37.9,37.3,36.1,34.2,31.9,29.1,25.9,22.5,18.7,14.8,10.7,6.5,2.3,-2.0,-6.2,-10.4,-14.5,-18.4,-22.2,-25.7,-28.9,-31.7,-34.1,-35.9,-37.2,-37.9,-37.9,-37.3,-36.1,-34.2,-31.9,-29.1,-26.0,-22.5,-18.8,-14.8,-10.8,-6.6,-2.3,1.9,6.2,10.4,14.4,18.4,22.1,25.7,28.9,31.7,34.1,35.9,37.2,37.9,37.9,37.3,36.0,34.2,31.9,29.1,25.9,22.4,18.7,14.7,10.7,6.5,2.2,-2.0,-6.3,-10.5,-14.5,-18.5,-22.2,-25.7,-28.9,-31.7,-34.1,-36.0,-37.2,-37.9,-37.9,-37.3,-36.0,-34.2,-31.9,-29.1,-25.9,-22.4,-18.7,-14.8,-10.7],[176.5,169.2,161.5,153.3,144.7,135.8,126.7,117.4,108.1,99.1,90.3,82.0,74.0,66.5,59.4,52.6,46.1,39.8,33.7,27.7,21.7,15.7,9.7,3.5,-2.9,-9.5,-16.5,-23.8,-31.5,-39.7,-48.2,-57.1,-66.3,-75.5,-84.8,-93.8,-102.5,-110.9,-118.8,-126.3,-133.5,-140.3,-146.8,-153.0,-159.1,-165.1,-171.1,-177.1,176.9,170.7,164.3,157.7,150.7,143.4,135.6,127.5,118.9,110.0,100.8,91.5,82.3,73.2,64.5,56.1,48.2,40.7,33.5,26.7,20.2,14.0,7.9,1.9,-4.1,-10.1,-16.1,-22.3,-28.7,-35.3,-42.3,-49.6,-57.4,-65.5,-74.1,-83.0,-92.1,-101.4,-110.6,-119.7,-128.4,-136.7,-144.7,-152.2,-159.3,-166.1,-172.6,-178.8,175.1,169.1,163.1,157.1,151.1,144.9,138.5,131.8,124.9,117.5,109.8,101.6,93.0,84.1,74.9,65.6,56.4,47.4,38.6,30.3,22.3,14.8,7.7,0.9,-5.6,-11.8,-17.9,-23.9,-29.9,-35.9,-41.9,-48.1,-54.5,-61.2,-68.1,-75.5,-83.2,-91.4,-99.9,-108.9,-118.0,-127.3,-136.5,-145.5,-154.2,-162.6,-170.5,-178.0,174.9,168.1,161.6,155.3,149.2,143.2,137.3,131.3,125.3,119.1,112.7,106.0,99.0,91.7,83.9,75.7,67.2,58.2,49.1,39.8,30.5,21.5,12.8,4.4,-3.5,-11.0,-18.1,-24.9,-31.4,-37.7,-43.8,-49.8,-55.7,-61.7,-67.7,-73.9,-80.3,-87.0,-94.0,-101.3,-109.1,-117.2,-125.8,-134.7,-143.9,-153.1,-162.4,-171.4,179.9,171.6,163.7,156.2,149.0,142.3,135.8,129.5,123.4,117.4,111.5,105.5,99.4,93.2,86.8,80.2,73.2,65.8,58.1,49.9,41.3,32.4,23.2,13.9,4.7,-4.4,-13.1,-21.4,-29.3,-36.8,-44.0,-50.7,-57.2,-63.5,-69.6,-75.6,-81.5,-87.5,-93.6,-99.8,-106.2,-112.8,-119.8,-127.1,-134.9,-143.1,-151.7,-160.6,-169.7,-179.0,171.8,162.8,154.0,145.7,137.8,130.3,123.2,116.5,110.0,103.7,97.6,91.6,85.7,79.7,73.6,67.4,61.0,54.4,47.4,40.0,32.2,24.0,15.4,6.5,-2.7,-12.0,-21.2,-30.2,-38.9,-47.3,-55.2,-62.7,-69.8,-76.5,-83.0,-89.3,-95.4,-101.4,-107.3,-113.3,-119.4,-125.6,-132.0,-138.6,-145.6,-153.0,-160.7,-168.9,-177.5,173.6,164.4,155.1,145.9,136.9,128.2,119.9,112.0,104.5,97.4,90.6,84.2,77.9,71.8,65.8,59.8,53.9,47.8,41.6,35.2,28.5,21.5,14.2,6.4,-1.8,-10.4,-19.4,-28.5,-37.8,-47.0,-56.1,-64.8,-73.1,-81.0,-88.5,-95.6,-102.4,-108.8,-115.1,-121.2,-127.2,-133.2,-139.1,-145.2,-151.4,-157.8,-164.5,-171.5,-178.8,173.4,165.2,156.6,147.7,138.5,129.3,120.0,111.0,102.3,94.0,86.1,78.7,71.6,64.8,58.3,52.1,46.0,40.0,34.0,28.1,22.0,15.8,9.4,2.7,-4.3,-11.7,-19.5,-27.7,-36.3,-45.2,-54.4,-63.7,-72.9,-81.9,-90.6,-99.0,-106.9,-114.3,-121.4,-128.2,-134.7,-140.9,-147.0,-153.0,-159.0,-164.9,-171.0,-177.2,176.4,169.7,162.7,155.3,147.6,139.4,130.8,121.8,112.7,103.4,94.2,85.2,76.5,68.2,60.3,52.8,45.7,39.0,32.5,26.3,20.2,14.2,8.2,2.2,-3.8,-10.0,-16.4,-23.1,-30.1,-37.5,-45.3,-53.5,-62.1,-71.1,-80.3,-89.6,-98.8,-107.8,-116.5,-124.8,-132.7,-140.2,-147.3,-154.0,-160.5,-166.7,-172.8,-178.8,175.2,169.2,163.2,157.0,150.6,143.9,136.9,129.5,121.7,113.5,104.9,96.0,86.8,77.5,68.3,59.3,50.6,42.3,34.5,27.0,19.9,13.2,6.7,0.4,-5.6,-11.6,-17.6,-23.6,-29.6,-35.8,-42.3,-48.9,-56.0,-63.3,-71.1,-79.4,-88.0,-96.9,-106.1,-115.4,-124.6,-133.7,-142.4,-150.7,-158.5,-166.0,-173.1,-179.8,173.7,167.4,161.4,155.4,149.4,143.4,137.4,131.2,124.7,118.1,111.0,103.7,95.9,87.7,79.0,70.1,60.9,51.7,42.5,33.5,24.8,16.5,8.6,1.2,-5.9,-12.7,-19.1,-25.4,-31.5,-37.4,-43.4,-49.4,-55.4,-61.7,-68.1,-74.8,-81.8,-89.2,-97.0,-105.2,-113.8,-122.8,-132.0,-141.3,-150.5,-159.5,-168.2,-176.5,175.6,168.2,161.1,154.3,147.9,141.6,135.5,129.6,123.6,117.6,111.6,105.3,98.9,92.2,85.2,77.8,70.0,61.8,53.2,44.2,35.1,25.8,16.6,7.6,-1.1,-9.4,-17.2,-24.7,-31.7,-38.5,-44.9,-51.2,-57.3,-63.3,-69.2,-75.2,-81.3,-87.5,-93.9,-100.6,-107.6,-115.0,-122.8,-131.1,-139.7,-148.7,-157.9,-167.2,-176.4,174.6,165.9,157.7,149.8,142.3,135.3,128.5,122.1,115.8,109.7,103.7,97.8,91.8,85.7,79.5,73.1,66.4,59.4,52.0,44.2,36.0,27.3,18.4,9.2,-0.1,-9.3,-18.3,-26.9,-35.2,-43.1,-50.5,-57.6,-64.3,-70.8,-77.0,-83.1,-89.1,-95.0,-101.0,-107.1,-113.3,-119.7,-126.4,-133.5,-140.9,-148.7,-156.9,-165.6,-174.5,176.3,167.0,157.8,148.8,140.1,131.8,123.9,116.5,109.4,102.7,96.2,90.0,83.9,77.9,72.0,66.0,59.9,53.7,47.3,40.6,33.5,26.1,18.3,10.1,1.5,-7.5,-16.7,-25.9,-35.1,-44.1,-52.8,-61.0,-68.9,-76.3,-83.4,-90.1,-96.6,-102.8,-108.9,-114.9,-120.8,-126.8,-132.9,-139.1,-145.5,-152.3,-159.3,-166.7,-174.5,177.2,168.6,159.6,150.4,141.1,131.9,122.9,114.2,106.0,98.1,90.7,83.6,76.9,70.4,64.2,58.1,52.1,46.2,40.2,34.1,27.9,21.5,14.8,7.7,0.3,-7.5,-15.8,-24.4,-33.4,-42.5,-51.8,-61.0,-70.0,-78.6,-86.9,-94.7,-102.2,-109.2,-115.9,-122.4,-128.6]]}
+# 同一天在台灣（23.7°N、121.0°E）仰角 20° 以上的過頂：（衛星、開始、結束〔台灣時間〕、最高仰角°、分鐘），20 秒步長
+_CASE41_TW_PASSES = [["04","00:12","00:14",22.0,2.7],["03","01:30","01:37",41.0,7.0],["04","01:48","01:53",30.0,5.7],["03","03:08","03:16",62.0,8.0],["04","03:24","03:32",69.0,8.3],["03","04:47","04:52",28.0,5.3],["04","05:04","05:10",36.0,6.7],["01","06:06","06:13",41.0,7.0],["03","06:26","06:28",22.0,2.7],["01","07:44","07:51",63.0,8.0],["03","08:02","08:07",30.0,5.7],["01","09:23","09:28",28.0,5.3],["03","09:39","09:47",69.0,8.3],["01","11:02","11:04",22.0,2.7],["03","11:18","11:24",36.0,6.7],["01","12:38","12:43",30.0,5.7],["02","13:36","13:43",41.0,7.0],["01","14:15","14:22",69.0,8.0],["02","15:14","15:21",62.0,8.0],["01","15:54","16:00",36.0,6.3],["02","16:53","16:58",28.0,5.3],["02","18:32","18:34",22.0,2.7],["04","19:31","19:38",41.0,7.0],["02","20:08","20:13",30.0,5.7],["04","21:09","21:17",62.0,8.0],["02","21:45","21:52",69.0,8.0],["04","22:48","22:53",28.0,5.3],["02","23:24","23:30",36.0,6.3]]
+_CASE41_Y49_T = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16']
+_CASE41_Y49_AB = [0.3, 1.0, 1.6, 2.3, 3.1, 4.5, 14.3, 19.6, 24.9, 30.6, 36.3, 42.0, 47.5, 53.3, 59.3, 65.4, 71.0, 76.8, 82.9, 89.2]
+_CASE41_Y49_BC = [0.6, 1.5, 2.4, 3.3, 4.6, 11.1, 18.2, 25.2, 32.1, 39.1, 46.0, 52.8, 59.4, 66.3, 73.2, 79.6, 86.2, 93.0, 99.8, 106.0]
+
+
+def render_storymap_case41():
+    if st.button(t("storymap_back"), key="back_from_case41"):
+        st.session_state["storymap_case"] = None
+        st.rerun()
+    S = _CASE41_SRC
+    _T3 = lambda s: (s, s, s)
+
+    st.title(T3(
+        "案例四十一：遙感五十號與遙感四十九號——逆行偵察星座補到第四顆，新的三星組入軌",
+        "事例四十一：遥感50号と遥感49号——逆行偵察コンステレーションが4機目に、新しい3機組が軌道へ",
+        "Case 41: Yaogan-50 and Yaogan-49 — A Fourth Retrograde Reconnaissance Satellite and a New Triplet",
+    ))
+    _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
+    _vid = os.path.join(_vdir, "sda02_case41_zh.mp4")
+    if os.path.exists(_vid):
+        _subs = {"中文（台灣）": os.path.join(_vdir, "sda02_case41_zh-TW.srt"), "English": os.path.join(_vdir, "sda02_case41_en.srt")}
+        if _lang() != "zh":
+            _subs = dict(reversed(list(_subs.items())))
+        st.video(_vid, subtitles=_subs)
+        st.caption(T3(
+            "🎬 太空態勢感知 SDA 系列 02「遙感五十號：逆行星座補到第四顆」（約 1 分 57 秒，中文旁白，可選中文或英文字幕）。旁白為合成語音；圖表與星下點動畫以 Space-Track 公開 TLE（至 2026-12-16）計算，與本頁數字相同。",
+            "🎬 宇宙領域把握 SDA シリーズ 02「遥感50号：逆行コンステレーションが4機目に」（約1分57秒、中国語ナレーション、中国語または英語字幕）。ナレーションは合成音声。図と直下点アニメーションは Space-Track の公開 TLE（2026-12-16まで）による計算で、本ページの数値と同じ。",
+            "🎬 Space Domain Awareness series, episode 02: \"Yaogan-50: the retrograde constellation reaches four\" (about 1:57, Mandarin narration, Chinese or English subtitles). Synthetic voice; charts and ground-track animation computed from public Space-Track TLEs (to 16 Dec 2026), matching the figures on this page.",
+        ))
+    _sda_yt_link("7lAbKobwfWQ")
+    st.subheader(T3(
+        "2026 年 11 月 26 日到 29 日，中國四天內三次發射：西昌的遙感四十九號 01 組、太原的遙感五十號 04 星，以及太原新工位的長征六號丙一箭四星。公開 TLE 能看出它們飛在哪裡、怎麼排列，以及多常經過台灣上空。",
+        "2026年11月26日から29日の4日間に、中国は3回打ち上げた：西昌の遥感49号01組、太原の遥感50号04星、そして太原の新しい発射台からの長征6号丙による4機同時打ち上げである。公開 TLE から、どこを飛び、どう並び、どれほど頻繁に台湾上空を通るかが分かる。",
+        "Between 26 and 29 November 2026 China launched three times in four days: Yaogan-49 group 01 from Xichang, Yaogan-50 04 from Taiyuan, and four satellites on a Long March 6C from a new Taiyuan pad. Public TLEs show where they fly, how they are arranged and how often they pass over Taiwan.",
+    ))
+    st.info(T3(
+        "**先講結論**：這是**三次**發射，不是兩次。第四顆高傾角逆行偵察衛星是 **11 月 27 日由長征六號改（長征六號甲）發射的遙感五十號 04 星**，傾角 142°；同一則 SpaceNews 報導提到的長征六號丙「新工位」發射是另一次任務，四顆星進入 97.5° 的太陽同步軌道，並不逆行。遙感五十號 01–04 星都在約 952 km 的圓軌道（04 星 12/7 到達）；四個軌道面分散在不同的升交點經度，間隔約 65–112°。142° 傾角讓衛星只在南北緯 38° 之間飛行，台灣正在這個帶內：以仰角 20° 以上計算，每顆遙感五十號每天約 7 次經過台灣上空，約是太陽同步軌道衛星的 3.6 倍。遙感五十號 02 星本身在 2026 年 7 月中旬碎裂，9 月起被編目出 77 塊碎片（SpaceNews 9/4 已報導）；本專案把碎片軌道面往回推，在 7 月 15–23 日收斂到 02 星的軌道面，而 02 星之後仍有例行升軌，看來仍在運作，原因官方沒有說明。遙感四十九號 01 組是三顆星，傾角 35°、高度約 490–500 km，入軌一週後開始沿軌道散開，型態和已有 30 顆的遙感三十號三星組相似（推論）。",
+        "**結論から**：これは2回ではなく**3回**の打ち上げである。4機目の高傾斜逆行偵察衛星は **11月27日に長征6号改（長征6号甲）で打ち上げられた遥感50号04星**で、傾斜角は142°。同じ SpaceNews 記事にある長征6号丙の「新発射台」からの打ち上げは別の任務で、4機は97.5° の太陽同期軌道に入り、逆行ではない。遥感50号01〜04星はいずれも約952 km の円軌道にあり（04星は12/7 に到達）、4つの軌道面は昇交点経度が分かれ、間隔は約65〜112°。142° の傾斜角では衛星は南北38° の間だけを飛び、台湾はこの帯の中にある。仰角20° 以上で数えると、遥感50号は1機あたり1日約7回台湾上空を通り、太陽同期軌道衛星の約3.6倍である。遥感50号02星自体は2026年7月中旬に破砕し、9月以降77個の破片がカタログ化された（SpaceNews が9/4 に報道）。本プロジェクトが破片の軌道面をさかのぼると、7月15〜23日に02星の軌道面へ収束した。02星はその後も定例の軌道上昇を続けており、運用中とみられる。原因について公式の説明はない。遥感49号01組は3機で、傾斜角35°、高度約490〜500 km。軌道投入の1週間後から軌道に沿って広がり始め、すでに30機ある遥感30号の3機組と似た型である（推論）。",
+        "**Bottom line first**: these were **three** launches, not two. The fourth highly retrograde reconnaissance satellite is **Yaogan-50 04, launched on 27 November by a modified Long March 6 (Long March 6A)** at 142°. The Long March 6C \"new pad\" launch in the same SpaceNews story was a separate mission that put four satellites into a 97.5° sun-synchronous orbit — not retrograde. Yaogan-50 01–04 are all in circular orbits at about 952 km (04 arrived on 7 Dec); the four planes sit at different node longitudes, about 65–112° apart. A 142° inclination keeps the satellites between 38°N and 38°S, and Taiwan lies inside that band: counting passes above 20° elevation, each Yaogan-50 crosses Taiwan's sky about seven times a day, roughly 3.6 times a sun-synchronous satellite. Yaogan-50 02 itself fragmented in mid-July 2026, and 77 debris pieces have been catalogued since September (SpaceNews reported it on 4 Sep); tracing the debris planes back, this project finds them converging on 02's plane between 15 and 23 July. 02 has kept making routine orbit raises since, so it appears to be operating; no official cause has been given. Yaogan-49 group 01 is three satellites at 35° and about 490–500 km; a week after launch they began spreading along their orbit, a pattern like the existing 30-satellite Yaogan-30 triplets (inference).",
+    ))
+    st.info(T3(
+        "**本頁引用來源說明**\n"
+        f"- **SpaceNews**（Andrew Jones，2026-11-30，[原文]({S['spacenews']})）：本專案只讀得到導言與圖說（其餘需訂閱）：逆行偵察星座加入第四顆，長征六號丙自太原新工位發射（11/29 UTC）。\n"
+        f"- **遙感五十號 04 星**：IT之家轉載央視（[2026-11-27]({S['y50']})）：北京時間 11/27 21:05，太原，長征六號改，長征系列第 682 次飛行；用途「國土普查、農作物估產和防災減災」。背景：China in Space（[2026-03-15]({S['cis']})）。\n"
+        f"- **遙感四十九號 01 組**：IT之家（[2026-11-26]({S['y49']})）、The Defense Post（[2026-11-29]({S['defpost']})）：北京時間 11/26 17:38，西昌，長征二號丁，第 681 次飛行；官方沒有說明衛星數量與軌道。\n"
+        f"- **長征六號丙遙三**：新華社（[2026-11-29]({S['xinhua6c']})）、人民網（[天基雲]({S['people']})）：北京時間 11/29 11:53，太原，天基雲技術驗證 01、02 星與中科衛星 12、13 星，第 683 次飛行。新華社稿沒有提到新工位；工位名稱 LC-16 見 [Wikipedia]({S['wiki6c']})。\n"
+        f"- **遙感五十號 02 星碎裂**：SpaceNews（Andrew Jones，2026-09-04，[原文]({S['breakup']})；原站限流，本專案讀的是 space4peace 的全文轉載），引述 Jonathan McDowell：美國太空軍編目 43 塊、高度 600–1,100 km，「速度相對低，不是很劇烈的解體」，可能只是隔熱材剝落或小型電池事件；CASC 未評論。Jim Shell（Substack，2026-09-20，[原文]({S['shell']})）：反推碎裂日約 7 月 20 日，02 星 9/10 有機動、衛星平台看來仍在運作，推測可能是小碎片撞擊。\n"
+        "- **本專案分析**：衛星對應、高度、軌道面間隔、過頂次數、碎片與相位差，是本專案以 Space-Track 公開 SATCAT 與 TLE（GP 歷史，至 2026-12-16）所做的計算與推論。",
+        "**本ページの引用元**\n"
+        f"- **SpaceNews**（Andrew Jones、2026-11-30、[原文]({S['spacenews']})）：本プロジェクトが読めたのはリードと写真説明のみ（残りは購読が必要）：逆行偵察コンステレーションに4機目が加わり、長征6号丙が太原の新発射台から打ち上げ（11/29 UTC）。\n"
+        f"- **遥感50号04星**：IT之家による CCTV の転載（[2026-11-27]({S['y50']})）：北京時間11/27 21:05、太原、長征6号改、長征シリーズ682回目。用途は「国土調査、農作物の収量推定、防災・減災」。背景：China in Space（[2026-03-15]({S['cis']})）。\n"
+        f"- **遥感49号01組**：IT之家（[2026-11-26]({S['y49']})）、The Defense Post（[2026-11-29]({S['defpost']})）：北京時間11/26 17:38、西昌、長征2号丁、681回目。公式は機数と軌道を説明していない。\n"
+        f"- **長征6号丙 遥3**：新華社（[2026-11-29]({S['xinhua6c']})）、人民網（[天基雲]({S['people']})）：北京時間11/29 11:53、太原、天基雲技術検証01・02星と中科衛星12・13星、683回目。新華社の記事は新発射台に触れていない。発射台名 LC-16 は [Wikipedia]({S['wiki6c']}) による。\n"
+        f"- **遥感50号02星の破砕**：SpaceNews（Andrew Jones、2026-09-04、[原文]({S['breakup']})。原サイトはアクセス制限のため、space4peace の全文転載を参照）は Jonathan McDowell を引用：米宇宙軍が43個をカタログ化、高度600〜1,100 km、「速度は比較的低く、激しい破壊ではない」、断熱材の剥離か小さなバッテリー事象の可能性。CASC はコメントしていない。Jim Shell（Substack、2026-09-20、[原文]({S['shell']})）：逆算した破砕日は7月20日ごろ、02星は9/10 に機動し衛星バスは運用中とみられ、小さなデブリの衝突の可能性を推測。\n"
+        "- **本プロジェクトの分析**：衛星の対応、高度、軌道面の間隔、上空通過回数、破片、位相差は、Space-Track の公開 SATCAT と TLE（GP 履歴、2026-12-16まで）による本プロジェクトの計算と推論である。",
+        "**Sources used on this page**\n"
+        f"- **SpaceNews** (Andrew Jones, 30 Nov 2026, [article]({S['spacenews']})): only the lead and photo caption were readable (the rest is paywalled): a fourth satellite joins the retrograde reconnaissance constellation; a Long March 6C flew from a new Taiyuan pad (29 Nov UTC).\n"
+        f"- **Yaogan-50 04**: IT Home relaying CCTV ([27 Nov 2026]({S['y50']})): 21:05 Beijing time on 27 Nov, Taiyuan, modified Long March 6, the 682nd Long March flight; purpose \"land surveys, crop yield estimation and disaster prevention and mitigation\". Background: China in Space ([15 Mar 2026]({S['cis']})).\n"
+        f"- **Yaogan-49 group 01**: IT Home ([26 Nov 2026]({S['y49']})), The Defense Post ([29 Nov 2026]({S['defpost']})): 17:38 Beijing time on 26 Nov, Xichang, Long March 2D, the 681st flight; officials gave no satellite count or orbit.\n"
+        f"- **Long March 6C Y3**: Xinhua ([29 Nov 2026]({S['xinhua6c']})), People's Daily ([Tianjiyun]({S['people']})): 11:53 Beijing time on 29 Nov, Taiyuan, Tianjiyun technology demonstrators 01 and 02 and Zhongke 12 and 13, the 683rd flight. Xinhua does not mention a new pad; the pad name LC-16 is from [Wikipedia]({S['wiki6c']}).\n"
+        f"- **Yaogan-50 02 break-up**: SpaceNews (Andrew Jones, 4 Sep 2026, [article]({S['breakup']}); the site was rate-limited, so this project read space4peace's full republication) quotes Jonathan McDowell: the US Space Force catalogued 43 pieces at 600–1,100 km; \"relatively low velocity, so not a super violent breakup\", possibly insulation shedding or a small battery event; CASC did not comment. Jim Shell (Substack, 20 Sep 2026, [post]({S['shell']})): back-propagation puts the event around 20 July; 02 maneuvered on 10 Sep and its bus appears to be operating; he suggests a small debris impact.\n"
+        "- **This project's analysis**: satellite matching, altitudes, plane spacing, pass counts, debris and phase differences are this project's calculations and inferences from public Space-Track SATCAT and TLEs (GP history, to 16 Dec 2026).",
+    ))
+
+    # ── ① 三次發射 ───────────────────────────────────────────────────────────
+    st.header(T3("① 四天三次發射：先把報導拆開", "① 4日間で3回の打ち上げ：まず報道を整理する", "① Three launches in four days: untangling the reports"))
+    _case32_table(
+        [("發射（北京時間）", "打ち上げ（北京時間）", "Launch (Beijing time)"), ("火箭／發射場", "ロケット／射場", "Rocket / site"), ("酬載與 SATCAT", "ペイロードと SATCAT", "Payload and SATCAT"), ("軌道（公開 TLE）", "軌道（公開 TLE）", "Orbit (public TLEs)")],
+        [
+            [_T3("11-26 17:38"), ("長征二號丁／西昌", "長征2号丁／西昌", "Long March 2D / Xichang"), ("遙感四十九號 01 組：2026-267A、B、C（NORAD 101514–101516，編目仍為 OBJECT A–C）", "遥感49号01組：2026-267A・B・C（NORAD 101514〜101516、カタログ名はまだ OBJECT A〜C）", "Yaogan-49 group 01: 2026-267A, B, C (NORAD 101514–101516, still catalogued as OBJECT A–C)"), ("傾角 35.0°，約 490–500 km", "傾斜角35.0°、約490〜500 km", "35.0°, about 490–500 km")],
+            [_T3("11-27 21:05"), ("長征六號改（長征六號甲）／太原", "長征6号改（長征6号甲）／太原", "Modified Long March 6 (6A) / Taiyuan"), ("遙感五十號 04 星：2026-269A（NORAD 101520）", "遥感50号04星：2026-269A（NORAD 101520）", "Yaogan-50 04: 2026-269A (NORAD 101520)"), ("傾角 142.0°（逆行），由約 839 km 爬升，12/7 到達約 952 km", "傾斜角142.0°（逆行）、約839 km から上昇し、12/7 に約952 km に到達", "142.0° (retrograde), climbed from about 839 km, reaching about 952 km on 7 Dec")],
+            [_T3("11-29 11:53"), ("長征六號丙／太原（新工位）", "長征6号丙／太原（新発射台）", "Long March 6C / Taiyuan (new pad)"), ("天基雲技術驗證 01、02 星，中科衛星 12、13 星：2026-270A–D（NORAD 101522–101525；個別對應未公開）", "天基雲技術検証01・02星、中科衛星12・13星：2026-270A〜D（NORAD 101522〜101525、個別の対応は未公表）", "Tianjiyun demonstrators 01–02, Zhongke 12–13: 2026-270A–D (NORAD 101522–101525; individual matching not published)"), ("傾角 97.5° 太陽同步，約 538 km", "傾斜角97.5° の太陽同期、約538 km", "97.5° sun-synchronous, about 538 km")],
+        ],
+    )
+    st.markdown(T3(
+        "- **常見的混淆**：SpaceNews 的標題把兩件事寫在一起——「新的高度逆行偵察星」與「新工位一箭四星」。部分轉述因此寫成「長征六號丙把第四顆逆行偵察星送入軌道」，這不正確。長征六號丙的四顆星傾角 97.5°，是一般的太陽同步軌道。\n"
+        "- **火箭名稱**：官方稿稱遙感五十號 04 星的火箭為「長征六號改」，SATCAT 的火箭殘骸名為 CZ-6A；遙感五十號 01、02 星的報導則稱「長征六號甲」（推論為同一型號的不同稱呼）。\n"
+        "- **台灣國防部說明**：有轉述稱國防部表示這次火箭航線經台灣防空識別區西南方、位於大氣層外、對台無危害。本專案只找到國防部對 2026 年 7 月 23 日西昌發射的類似說明，**沒有找到針對 11 月 26 日這次的公告**，列為待查。",
+        "- **よくある混同**：SpaceNews の見出しは2つの出来事——「新しい高逆行偵察衛星」と「新発射台からの4機打ち上げ」——を1つにまとめている。そのため一部の転載は「長征6号丙が4機目の逆行偵察衛星を軌道に送った」と書いたが、これは正しくない。長征6号丙の4機は傾斜角97.5° で、ふつうの太陽同期軌道である。\n"
+        "- **ロケットの名称**：公式記事は遥感50号04星のロケットを「長征6号改」と呼び、SATCAT のロケット残骸名は CZ-6A。遥感50号01・02星の報道は「長征6号甲」としている（同じ型の別の呼び方と推論）。\n"
+        "- **台湾国防部の説明**：国防部が、今回のロケットの飛行経路は台湾の防空識別圏の南西を通り、大気圏外で台湾に危害はないと説明したとする転載がある。本プロジェクトが見つけたのは2026年7月23日の西昌打ち上げについての同様の説明だけで、**11月26日の打ち上げについての発表は見つからず**、要確認とした。",
+        "- **A common mix-up**: the SpaceNews headline joins two events — \"new highly retrograde spy spacecraft\" and \"four satellites from a new pad\". Some retellings therefore said the Long March 6C carried the fourth retrograde satellite, which is wrong: the 6C's four satellites are at 97.5°, an ordinary sun-synchronous orbit.\n"
+        "- **Rocket name**: official reports call Yaogan-50 04's rocket the \"modified Long March 6\", the SATCAT rocket body is CZ-6A, and reports on Yaogan-50 01 and 02 say Long March 6A (inferred to be names for the same type).\n"
+        "- **Taiwan's Ministry of National Defense**: one retelling says the ministry described this rocket's path as passing southwest of Taiwan's ADIZ, outside the atmosphere and harmless to Taiwan. This project found only a similar notice for a 23 July 2026 Xichang launch and **no notice for the 26 November launch**; it is marked as unverified.",
+    ))
+
+    # ── ② 遙感五十號 ─────────────────────────────────────────────────────────
+    st.header(T3("② 遙感五十號：四顆 142° 逆行星，四個軌道面", "② 遥感50号：142° の逆行衛星4機、4つの軌道面", "② Yaogan-50: four satellites at 142°, four planes"))
+    _fig = go.Figure()
+    for _k in ("01", "02", "03", "04"):
+        _tt, _aa = _CASE41_YG50_ALT[_k]
+        _fig.add_trace(go.Scatter(x=pd.to_datetime(_tt), y=_aa, mode="lines", name=T3(f"遙感五十號 {_k} 星", f"遥感50号{_k}星", f"Yaogan-50 {_k}"), line=dict(width=2.2)))
+    _fig.update_layout(height=400, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                       title=T3("平均高度（半長軸減地球赤道半徑）：入軌約 823–839 km，爬升到約 952 km", "平均高度（軌道長半径−地球赤道半径）：投入時約823〜839 km、約952 km へ上昇", "Mean altitude (semi-major axis minus Earth radius): injected at about 823–839 km, raised to about 952 km"),
+                       yaxis_title=T3("高度（km）", "高度（km）", "Altitude (km)"))
+    st.plotly_chart(_fig, use_container_width=True)
+    _case32_table(
+        [("衛星", "衛星", "Satellite"), ("發射", "打ち上げ", "Launch"), ("到達約 950 km", "約950 km に到達", "Reached ~950 km"), ("12/16 升交點赤經", "12/16 の昇交点赤経", "RAAN on 16 Dec")],
+        [
+            [("遙感五十號 01 星（67433）", "遥感50号01星（67433）", "Yaogan-50 01 (67433)"), _T3("2026-01-13"), _T3("2026-01-20"), _T3("14.7°")],
+            [("遙感五十號 02 星（68196）", "遥感50号02星（68196）", "Yaogan-50 02 (68196)"), _T3("2026-03-15"), _T3("2026-03-25"), _T3("127.2°")],
+            [("遙感五十號 03 星（101149）", "遥感50号03星（101149）", "Yaogan-50 03 (101149)"), _T3("2026-10-23"), _T3("2026-10-29"), _T3("309.7°")],
+            [("遙感五十號 04 星（101520）", "遥感50号04星（101520）", "Yaogan-50 04 (101520)"), _T3("2026-11-27"), _T3("2026-12-07"), _T3("216.6°")],
+        ],
+    )
+    st.markdown(T3(
+        "- **只在南北緯 38° 之間**：傾角 142° 的衛星，星下點最北到 38°N（180°−142°）。它把全部時間花在中低緯度帶，台灣（約 22–25°N）、南海、西太平洋都在帶內。\n"
+        "- **軌道面轉得很快、而且向東**：逆行軌道的升交點受地球扁率影響向東進動，01 星實測每天約 +4.8°，相對太陽每天約 3.8°。經過台灣的地方時因此約每 94 天繞一整圈，四個軌道面錯開，合起來可以在不同時段觀測（推論）。\n"
+        "- **四個軌道面錯開**：01、02 星的升交點一直相差約 112°。04 星 12/7 到達約 952 km 後，四顆同高、同傾角，進動速率相同，間隔大致固定：依升交點順序 01→02→04→03→01 約為 112°、89°、93°、65°（12/16）。不是平均的 90°，最大與最小相差近一倍（推論：可能還會微調，或刻意不均分）。\n"
+        f"- **為什麼逆行**：China in Space 的說法是，逆行讓衛星「比一般低軌道更快地經過成像目標」，並能涵蓋中國大部分地區（[原文]({S['cis']})）。官方用途是國土普查、農作物估產與防災減災；外界多把遙感系列視為軍用或軍民兩用。",
+        "- **南北38° の間だけ**：傾斜角142° の衛星の直下点は最北で38°N（180°−142°）。中低緯度帯に時間をすべて使い、台湾（約22〜25°N）、南シナ海、西太平洋はこの帯の中にある。\n"
+        "- **軌道面が東へ速く回る**：逆行軌道の昇交点は地球の扁平の影響で東へ歳差運動し、01星の実測は1日約 +4.8°、太陽に対しては1日約3.8°。台湾上空を通る地方時は約94日で一巡し、4つの軌道面がずれているため、合わせると異なる時間帯に観測できる（推論）。\n"
+        "- **4つの軌道面がずれている**：01星と02星の昇交点は常に約112° 離れている。04星が12/7 に約952 km に達し、4機は同じ高度・傾斜角で歳差の速さも同じになり、間隔はほぼ固定された。昇交点の順に 01→02→04→03→01 で約112°、89°、93°、65°（12/16）。均等な90° ではなく、最大と最小で2倍近い差がある（推論：さらに微調整するか、意図的に不均等）。\n"
+        f"- **なぜ逆行か**：China in Space は、逆行により衛星は「通常の低軌道より速く撮像目標の上を通過」でき、中国の大部分をカバーできるとする（[原文]({S['cis']})）。公式の用途は国土調査、農作物の収量推定、防災・減災で、外部は遥感シリーズを軍用または軍民両用と見ることが多い。",
+        "- **Only between 38°N and 38°S**: at 142° the ground track reaches no further north than 38°N (180° − 142°). The satellites spend all their time over low and middle latitudes; Taiwan (about 22–25°N), the South China Sea and the western Pacific are all inside the band.\n"
+        "- **Planes turn fast, and eastward**: Earth's oblateness drives a retrograde orbit's node eastward; for 01 it is measured at about +4.8° a day, about 3.8° a day relative to the Sun. The local time of passes over Taiwan therefore cycles through the full day in about 94 days, and with four planes offset the constellation can observe at different times of day (inference).\n"
+        "- **Four offset planes**: the nodes of 01 and 02 have stayed about 112° apart. Since 04 reached about 952 km on 7 Dec, all four share altitude and inclination and precess at the same rate, so the spacing is roughly fixed: in node order 01→02→04→03→01 about 112°, 89°, 93° and 65° (16 Dec). That is not an even 90°; the largest gap is nearly twice the smallest (inference: further trims may follow, or the uneven spacing is deliberate).\n"
+        f"- **Why retrograde**: China in Space says it lets the satellites \"pass over their imaging targets at a more rapid pace than a regular low Earth orbit\" and image most of China ([article]({S['cis']})). The official purposes are land surveys, crop yield estimation and disaster relief; outside observers usually treat the Yaogan series as military or dual-use.",
+    ))
+
+    # ── ③ 過頂台灣 ───────────────────────────────────────────────────────────
+    st.header(T3("③ 多常經過台灣上空", "③ どれほど頻繁に台湾上空を通るか", "③ How often they pass over Taiwan"))
+    _grp = [T3("遙感五十號（142°，約 950 km）", "遥感50号（142°、約950 km）", "Yaogan-50 (142°, ~950 km)"), T3("遙感三十號 30 顆平均（35°，約 556 km）", "遥感30号30機の平均（35°、約556 km）", "Yaogan-30, 30-sat average (35°, ~556 km)"), T3("遙感四十九號 01 組（35°，約 495 km）", "遥感49号01組（35°、約495 km）", "Yaogan-49 group 01 (35°, ~495 km)"), T3("長征六號丙 4 星（97.5° 太陽同步，約 538 km）", "長征6号丙の4機（97.5° 太陽同期、約538 km）", "Long March 6C four (97.5° SSO, ~538 km)")]
+    _fig = go.Figure(go.Bar(x=[6.9, 4.5, 4.1, 1.9], y=_grp, orientation="h", text=["6.9", "4.5", "4.1", "1.9"], textposition="outside"))
+    _fig.update_layout(height=320, margin=dict(l=10, r=40, t=60, b=10), yaxis=dict(autorange="reversed"),
+                       title=T3("每顆衛星每天經過台灣上空的次數（仰角 20° 以上，2026-12-01 至 07）", "1機あたり1日の台湾上空通過回数（仰角20° 以上、2026-12-01〜07）", "Passes over Taiwan per satellite per day (elevation above 20°, 1–7 Dec 2026)"),
+                       xaxis_title=T3("次／天", "回／日", "Passes per day"))
+    st.plotly_chart(_fig, use_container_width=True)
+    st.markdown(T3(
+        "- **遙感五十號約 7 次／天**：四顆合計一週 193 次，平均每天約 28 次。高度約 950 km 讓可見範圍較大，而軌道又只在 38° 以南，大部分時間落在台灣所在的緯度帶。\n"
+        "- **35° 的遙感三十號、四十九號約 4 次／天**：同樣只在 35° 以南飛行；遙感三十號共 30 顆，合計每天約 135 次。\n"
+        "- **太陽同步軌道約 2 次／天**：一般的極軌衛星大部分時間在高緯度，經過台灣的次數少得多。\n"
+        "- **「經過上空」不等於「拍到」**：仰角 20° 只是幾何門檻，成像還取決於感測器、側視角度、光照與天候；這裡比較的是機會，不是能力。",
+        "- **遥感50号は1日約7回**：4機合計で1週間に193回、1日平均約28回。高度約950 km で見える範囲が広く、軌道は38° より南だけなので、大半の時間を台湾のある緯度帯で過ごす。\n"
+        "- **35° の遥感30号・49号は1日約4回**：同じく35° より南だけを飛ぶ。遥感30号は30機あり、合計で1日約135回。\n"
+        "- **太陽同期軌道は1日約2回**：ふつうの極軌道衛星は大半の時間を高緯度で過ごし、台湾上空を通る回数はずっと少ない。\n"
+        "- **「上空を通る」は「撮れる」ではない**：仰角20° は幾何的な目安にすぎず、撮像はセンサー、斜め視の角度、日照、天候しだいである。ここで比べているのは機会であって能力ではない。",
+        "- **Yaogan-50: about seven a day**: 193 passes in a week for all four, about 28 a day. At about 950 km the visible area is large, and the orbit stays south of 38°, so most of the time is spent in Taiwan's latitude band.\n"
+        "- **Yaogan-30 and Yaogan-49 at 35°: about four a day**: they also stay south of 35°; the 30 Yaogan-30 satellites together make about 135 passes a day.\n"
+        "- **Sun-synchronous: about two a day**: an ordinary polar orbiter spends most of its time at high latitudes and passes over Taiwan far less often.\n"
+        "- **Passing over is not imaging**: 20° elevation is only a geometric threshold; imaging depends on the sensor, off-nadir angle, lighting and weather. This compares opportunities, not capability.",
+    ))
+    st.caption(T3(
+        "計算方式：觀測點取台灣中部（23.7°N、121.0°E），各星以最新 TLE、SGP4、30 秒步長推算 2026-12-01 至 07 的仰角；遙感五十號 04 星仍在爬升，次數為近似值。",
+        "計算方法：観測点は台湾中部（23.7°N、121.0°E）。各衛星の最新 TLE、SGP4、30秒刻みで 2026-12-01〜07 の仰角を推算。遥感50号04星はまだ上昇中のため回数は概算。",
+        "Method: observer in central Taiwan (23.7°N, 121.0°E); each satellite's latest TLE, SGP4 at 30-second steps, elevation over 1–7 Dec 2026. Yaogan-50 04 is still climbing, so its count is approximate.",
+    ))
+
+    # ── ③-2 動態模擬 ──
+    st.subheader(T3("動態模擬：一天之內，四顆遙感五十號如何輪流經過台灣", "動的シミュレーション：1日のうちに4機の遥感50号が交代で台湾上空を通る様子", "Animation: how the four Yaogan-50 satellites take turns over Taiwan in one day"))
+    _cols = {"01": "#4C78A8", "02": "#E45756", "03": "#54A24B", "04": "#B279A2"}
+    _m = lambda s: int(s[:2]) * 60 + int(s[3:])
+    _pw = [(p[0], _m(p[1]), _m(p[2]), p[3]) for p in _CASE41_TW_PASSES]
+    _R = 15.1  # 高度約 950 km、仰角 20° 時的地面可見半徑（地心角，度）
+    _la0, _lo0 = np.radians(23.7), np.radians(121.0)
+    _b = np.radians(np.arange(0, 361, 5)); _d = np.radians(_R)
+    _cla = np.arcsin(np.sin(_la0) * np.cos(_d) + np.cos(_la0) * np.sin(_d) * np.cos(_b))
+    _clo = _lo0 + np.arctan2(np.sin(_b) * np.sin(_d) * np.cos(_la0), np.cos(_d) - np.sin(_la0) * np.sin(_cla))
+    _sat = lambda k: T3(f"遙感五十號 {k}", f"遥感50号 {k}", f"Yaogan-50 {k}")
+    _base = [
+        go.Scattergeo(lon=list(range(-58, 302, 4)) + [None] + list(range(-58, 302, 4)), lat=[38] * 90 + [None] + [-38] * 90, mode="lines",
+                      line=dict(color="#e8a33d", width=1.5, dash="dash"), hoverinfo="skip", name=T3("南北緯 38°", "南北38°", "38°N / 38°S")),
+        go.Scattergeo(lon=list(np.degrees(_clo)), lat=list(np.degrees(_cla)), mode="lines", fill="toself", fillcolor="rgba(214,39,40,0.12)",
+                      line=dict(color="rgba(214,39,40,0.6)", width=1), hoverinfo="skip", name=T3("台灣仰角 20° 可見範圍", "台湾で仰角20° 以上の範囲", "Visible above 20° from Taiwan")),
+        go.Scattergeo(lon=[121.0], lat=[23.7], mode="markers", marker=dict(symbol="star", size=13, color="#d62728"), name=T3("台灣", "台湾", "Taiwan"), hoverinfo="name"),
+    ]
+    for _k, (_la, _lo) in _CASE41_ANIM_POS.items():
+        _base.append(go.Scattergeo(lon=_lo, lat=_la, mode="lines", line=dict(color=_cols[_k], width=0.8), opacity=0.35, hoverinfo="skip", showlegend=False))
+    def _dyn(i):
+        tr = []
+        for _k, (_la, _lo) in _CASE41_ANIM_POS.items():
+            tr.append(go.Scattergeo(lon=_lo[max(0, i - 15):i + 1], lat=_la[max(0, i - 15):i + 1], mode="lines", line=dict(color=_cols[_k], width=3), hoverinfo="skip", showlegend=False))
+        for _k, (_la, _lo) in _CASE41_ANIM_POS.items():
+            _on = any(p[0] == _k and p[1] <= i * 2 <= p[2] for p in _pw)
+            tr.append(go.Scattergeo(lon=[_lo[i]], lat=[_la[i]], mode="markers+text", text=[_k], textposition="top center",
+                                    textfont=dict(size=12, color=_cols[_k]), name=_sat(_k), hovertemplate=_sat(_k) + "<extra></extra>",
+                                    marker=dict(size=17 if _on else 10, color=_cols[_k], line=dict(width=3 if _on else 1, color="#d62728" if _on else "white"))))
+        return tr
+    def _ann(i):
+        t = i * 2; n = sum(1 for p in _pw if p[1] <= t); on = [p[0] for p in _pw if p[1] <= t <= p[2]]
+        s = T3(f"台灣時間 12/07 {t // 60:02d}:{t % 60:02d}　已過頂 {n} 次", f"台湾時間 12/07 {t // 60:02d}:{t % 60:02d}　通過 {n} 回", f"Taiwan time 7 Dec {t // 60:02d}:{t % 60:02d}   passes so far: {n}")
+        if on:
+            s += T3("　｜　正在頭頂：", "　｜　上空：", "   |   overhead now: ") + "、".join(on)
+        return [dict(text=s, x=0.01, y=1.06, xref="paper", yref="paper", showarrow=False, font=dict(size=14), xanchor="left")]
+    _idx = list(range(0, 720, 2)) + [719]
+    _frames = [go.Frame(data=_dyn(i), traces=list(range(len(_base), len(_base) + 8)), layout=dict(annotations=_ann(i)), name=str(i)) for i in _idx]
+    _fig = go.Figure(data=_base + _dyn(0), frames=_frames)
+    _btn = lambda lab, ms: dict(label=lab, method="animate", args=[None, dict(frame=dict(duration=ms, redraw=True), transition=dict(duration=0), fromcurrent=True, mode="immediate")])
+    _fig.update_layout(
+        height=640, margin=dict(l=0, r=0, t=70, b=40), annotations=_ann(0),
+        geo=dict(projection_type="natural earth", projection_rotation=dict(lon=121), showland=True, landcolor="#eef1f4", showocean=True, oceancolor="#f8fbff",
+                 showcountries=True, countrycolor="#c5ccd3", coastlinecolor="#9aa5b1", lataxis=dict(range=[-70, 75]), showframe=False),
+        legend=dict(orientation="h", yanchor="top", y=-0.02, x=0),
+        updatemenus=[dict(type="buttons", direction="left", x=0.0, y=-0.12, xanchor="left", yanchor="top", showactive=False,
+                          buttons=[_btn(T3("▶ 播放", "▶ 再生", "▶ Play"), 90), _btn(T3("⏩ 快轉", "⏩ 早送り", "⏩ Fast"), 30),
+                                   dict(label=T3("⏸ 暫停", "⏸ 一時停止", "⏸ Pause"), method="animate", args=[[None], dict(frame=dict(duration=0, redraw=False), mode="immediate", transition=dict(duration=0))])])],
+        sliders=[dict(active=0, x=0.25, len=0.75, y=-0.10, yanchor="top", currentvalue=dict(visible=False), pad=dict(t=0),
+                      steps=[dict(method="animate", label=f"{(i * 2) // 60:02d}:{(i * 2) % 60:02d}", args=[[str(i)], dict(frame=dict(duration=0, redraw=True), mode="immediate", transition=dict(duration=0))]) for i in _idx])],
+    )
+    st.plotly_chart(_fig, use_container_width=True)
+    st.caption(T3("按「播放」看一整天（台灣時間 2026-12-07）；也可拖曳時間軸、縮放地圖。粗線是最近 30 分鐘的軌跡，細線是當天的完整星下點軌跡；衛星進入紅色圓圈（約 950 km 高度、仰角 20° 的可見範圍）時放大並加紅框。圓圈是近似範圍，過頂次數以 20 秒步長的實際仰角計算。",
+                  "「再生」で1日分（台湾時間2026-12-07）を表示。時間軸のドラッグや地図の拡大もできる。太線は直近30分の軌跡、細線はその日の星下点軌跡全体。衛星が赤い円（高度約950 km、仰角20° の可視範囲）に入ると拡大して赤枠になる。円は近似で、通過回数は20秒刻みの実際の仰角で計算した。",
+                  "Press Play to run a whole day (Taiwan time, 7 Dec 2026); you can also drag the time slider or zoom the map. Thick lines are the last 30 minutes of track, thin lines the full day's ground tracks; a satellite grows and gets a red outline inside the red circle (the visible area above 20° elevation at about 950 km). The circle is approximate; pass counts use actual elevation at 20-second steps."))
+    _fig = go.Figure()
+    for _k in _cols:
+        _p = [p for p in _CASE41_TW_PASSES if p[0] == _k]
+        _x = [pd.Timestamp("2026-12-07") + pd.Timedelta(minutes=(_m(p[1]) + _m(p[2])) / 2) for p in _p]
+        _fig.add_trace(go.Scatter(x=_x, y=[_sat(_k)] * len(_p), mode="markers", name=_sat(_k), marker=dict(color=_cols[_k], size=[6 + p[3] / 4 for p in _p], line=dict(width=1, color="white")),
+                                  customdata=[[p[1], p[2], p[3], p[4]] for p in _p],
+                                  hovertemplate=T3("%{customdata[0]}–%{customdata[1]}｜最高仰角 %{customdata[2]}°｜%{customdata[3]} 分鐘", "%{customdata[0]}〜%{customdata[1]}｜最大仰角 %{customdata[2]}°｜%{customdata[3]} 分", "%{customdata[0]}–%{customdata[1]} | max elevation %{customdata[2]}° | %{customdata[3]} min") + "<extra></extra>"))
+    _fig.update_layout(height=300, margin=dict(l=10, r=10, t=50, b=10), showlegend=False,
+                       title=T3("同一天的 28 次過頂（點越大，最高仰角越高；台灣時間）", "同じ日の28回の通過（点が大きいほど最大仰角が高い。台湾時間）", "The same day's 28 passes (bigger dot = higher max elevation; Taiwan time)"),
+                       xaxis=dict(range=[pd.Timestamp("2026-12-07"), pd.Timestamp("2026-12-08")], tickformat="%H:%M", dtick=3 * 3600000))
+    st.plotly_chart(_fig, use_container_width=True)
+    st.markdown(T3(
+        "- **一天 28 次、約 2 小時 53 分**：12/7 這天四顆星各過頂 7 次，合計 28 次，在台灣仰角 20° 以上的時間共約 173 分鐘；其中 8 次最高仰角超過 60°。24 個小時裡有 21 個小時至少有一次過頂開始。\n"
+        "- **每顆星連續 7 圈，再消失約半天**：同一顆星的過頂集中成一串，間隔約 100 分鐘（一圈的時間），之後軌道轉離台灣，約 12 小時後才回來。\n"
+        "- **四個軌道面輪班**：四串錯開排列——04 星在凌晨與晚上、03 星在清晨到上午、01 星在上午到下午、02 星在下午到深夜——幾乎接力覆蓋整天。最長的空檔只有約 94 分鐘（16:58–18:32），其餘空檔都在 76 分鐘以內。\n"
+        "- **04 星已到位**：12/7 的 TLE 顯示 04 星已升到約 950 km，和其他三顆同高；本模擬以各星最接近當天中午的 TLE 計算。由於軌道面每天向東轉約 4.8°，這張輪班表會逐日平移，約 94 天繞完一整天。",
+        "- **1日28回、約2時間53分**：12/7 は4機がそれぞれ7回、計28回通過し、台湾で仰角20° 以上にあった時間は合計約173分。うち8回は最大仰角が60° を超えた。24時間のうち21の時間帯で少なくとも1回の通過が始まった。\n"
+        "- **1機が7周続けて通り、その後約半日いなくなる**：同じ衛星の通過は1列にまとまり、間隔は約100分（1周の時間）。その後は軌道が台湾から離れ、約12時間後に戻ってくる。\n"
+        "- **4つの軌道面の交代制**：4つの列はずれて並ぶ——04星は未明と夜、03星は早朝から午前、01星は午前から午後、02星は午後から深夜——ほぼリレーで1日を覆う。最長の空白は約94分（16:58〜18:32）だけで、ほかはすべて76分以内。\n"
+        "- **04星は配置済み**：12/7 の TLE では04星はすでに約950 km に達し、ほかの3機と同じ高度にある。本シミュレーションは各衛星のその日の正午に最も近い TLE で計算した。軌道面は1日約4.8° 東へ回るので、この交代表は日ごとにずれ、約94日で1日を一巡する。",
+        "- **28 passes, about 2 h 53 min, in one day**: on 7 Dec each of the four made 7 passes, 28 in all, spending about 173 minutes above 20° elevation from Taiwan; 8 passes peaked above 60°. In 21 of the 24 hours at least one pass began.\n"
+        "- **Seven consecutive orbits, then gone for half a day**: each satellite's passes come in a string about 100 minutes apart (one orbit), after which its plane turns away from Taiwan and it returns about 12 hours later.\n"
+        "- **Four planes working shifts**: the four strings are staggered — 04 overnight and in the evening, 03 early morning to late morning, 01 late morning to afternoon, 02 afternoon to late night — relaying across nearly the whole day. The longest gap is only about 94 minutes (16:58–18:32); every other gap is 76 minutes or less.\n"
+        "- **04 is in place**: the 7 Dec TLE shows 04 already at about 950 km, level with the other three; this simulation uses each satellite's TLE closest to midday. Because the planes drift east about 4.8° a day, the shift pattern slides daily and goes round the clock in about 94 days.",
+    ))
+
+    # ── ④ 碎片 ──────────────────────────────────────────────────────────────
+    st.header(T3("④ 遙感五十號 02 星在 7 月中旬碎裂：77 塊碎片", "④ 遥感50号02星は7月中旬に破砕：破片77個", "④ Yaogan-50 02 fragmented in mid-July: 77 debris pieces"))
+    _fig = go.Figure(go.Scatter(x=pd.to_datetime(_CASE41_DEB[0]), y=_CASE41_DEB[1], mode="lines+markers", line=dict(shape="hv", width=2.2), name=T3("累計編目碎片", "累計カタログ破片", "Catalogued debris (cumulative)")))
+    _fig.update_layout(height=320, margin=dict(l=10, r=10, t=60, b=10),
+                       title=T3("YAOGAN-50 02 DEB 公開編目累計數", "YAOGAN-50 02 DEB の公開カタログ累計数", "YAOGAN-50 02 DEB: cumulative public catalog entries"),
+                       yaxis_title=T3("塊", "個", "Pieces"))
+    st.plotly_chart(_fig, use_container_width=True)
+    _fig = go.Figure()
+    _fig.add_vrect(x0="2026-07-15", x1="2026-07-23", fillcolor="rgba(214,39,40,0.12)", line_width=0)
+    _fig.add_trace(go.Scatter(x=pd.to_datetime(_CASE41_CONV[0]), y=_CASE41_CONV[1], mode="lines", line=dict(width=2.2), name=T3("只計 J2", "J2 のみ", "J2 only")))
+    _fig.add_trace(go.Scatter(x=pd.to_datetime(_CASE41_CONV[0]), y=_CASE41_CONV[2], mode="lines", line=dict(width=2.2, dash="dash"), name=T3("再修正大氣衰減", "大気減衰も補正", "Plus drag decay")))
+    _fig.update_layout(height=360, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                       title=T3("往回推：首批 43 塊碎片的軌道面與 02 星軌道面的差異（均方根）", "さかのぼり：最初の43個の破片の軌道面と02星の軌道面の差（二乗平均）", "Tracing back: RMS difference between the first 43 pieces' planes and 02's plane"),
+                       yaxis_title=T3("升交點經度差（度）", "昇交点経度の差（度）", "Node difference (deg)"))
+    st.plotly_chart(_fig, use_container_width=True)
+    st.caption(T3("紅色區間 7/15–7/23 是兩種算法差異最小的日期範圍。碎片高度不同，軌道面每天轉動的速率也不同；往回推到所有軌道面重合的時候，就是碎裂時間。", "赤い区間7/15〜7/23 は2つの計算法で差が最小になる期間。破片は高度が違うので軌道面の回転速度も違う。すべての軌道面が重なる時点までさかのぼれば、それが破砕の時期である。", "The red band, 15–23 July, is where the two methods reach their minimum. Pieces at different altitudes precess at different rates; tracing back to when all planes coincide gives the break-up time."))
+    st.markdown(T3(
+        "- **時間**：美國太空軍 9 月 3–4 日首批公開編目 43 塊（McDowell 9/4 在 X 發布同一數字，SpaceNews 同日報導），之後陸續增加，到 11 月 17 日共 77 塊；到 12 月 16 日沒有再增加，全部仍在軌。編目名稱都是「YAOGAN-50 02 DEB」，也就是美方把母體歸給 02 星本身。\n"
+        "- **碎裂約在 7 月中旬**：碎片高度各不相同，軌道面每天轉動的速率也不同。往回推，首批 43 塊碎片的軌道面在 7 月 15–23 日收斂到 02 星的軌道面，殘差只剩 0.2–0.3°；範圍取決於是否修正大氣衰減。Jim Shell 9/20 的估計是約 7 月 20 日，與本專案的獨立計算一致。換句話說，從碎裂到公開編目隔了約六週。\n"
+        "- **不是火箭上面級**：同次發射的長征六號甲上面級（68197）軌道約 572 × 836 km，最高只到 836 km；但 77 塊碎片中有 26 塊在第一組 TLE 時近地點就高於 840 km。碎片的軌道一定經過破裂點，所以這些碎片不可能來自最高只到 836 km 的上面級。\n"
+        "- **低速分離，02 星仍在運作**：首批 43 塊的遠地點都在 950 km 以上，半長軸都比 02 星小，軌道都經過 02 星的高度。粗估分離速度中位數約 16–22 m/s、最大約 50–70 m/s（只算沿軌方向）。02 星自己的軌道在 7 月沒有變化，之後 9/10、10/24 仍有和 7/1 同樣幅度的小幅升軌（半長軸 +0.03–0.07 km），像例行軌道維持。\n"
+        "- **原因不明**：McDowell 認為速度相對低，可能只是隔熱材剝落或小型電池事件；Shell 推測可能是小碎片撞擊，類比 2021 年雲海一號 02 星。中方與 CASC 都沒有說明。",
+        "- **時期**：米宇宙軍は9月3〜4日に最初の43個を公開カタログに載せた（McDowell が9/4 に X で同じ数を発表、SpaceNews も同日に報道）。その後も増え、11月17日までに計77個。12月16日まで増えておらず、すべて軌道上にある。カタログ名はすべて「YAOGAN-50 02 DEB」で、米国は母体を02星自身としている。\n"
+        "- **破砕は7月中旬**：破片は高度がそれぞれ違うため、軌道面の回転速度も違う。さかのぼると、最初の43個の軌道面は7月15〜23日に02星の軌道面へ収束し、残差は0.2〜0.3° まで小さくなる。幅は大気減衰を補正するかどうかによる。Jim Shell の9/20 の推定は7月20日ごろで、本プロジェクトの独立計算と一致する。つまり破砕から公開カタログ化まで約6週間あった。\n"
+        "- **ロケット上段ではない**：同じ打ち上げの長征6号甲上段（68197）の軌道は約572 × 836 km で、最高でも836 km。ところが77個のうち26個は、最初の TLE の時点で近地点が840 km を超えている。破片の軌道は必ず破砕点を通るので、これらは最高836 km の上段からは生じ得ない。\n"
+        "- **低速の分離、02星は運用中**：最初の43個は遠地点がすべて950 km 以上、軌道長半径はすべて02星より小さく、軌道はいずれも02星の高度を通る。分離速度の概算は中央値約16〜22 m/s、最大約50〜70 m/s（軌道方向のみ）。02星自身の軌道は7月に変化がなく、その後も9/10、10/24 に7/1 と同程度の小さな軌道上昇（軌道長半径 +0.03〜0.07 km）があり、定例の軌道維持とみられる。\n"
+        "- **原因は不明**：McDowell は速度が比較的低く、断熱材の剥離か小さなバッテリー事象の可能性があるとみる。Shell は小さなデブリの衝突を推測し、2021年の雲海1号02星になぞらえる。中国側も CASC も説明していない。",
+        "- **Timing**: the US Space Force publicly catalogued the first 43 pieces on 3–4 Sep (McDowell posted the same number on X on 4 Sep and SpaceNews reported it that day); more followed, reaching 77 by 17 Nov; none added through 16 Dec, all still in orbit. Every entry is named \"YAOGAN-50 02 DEB\" — the US attributes the parent to 02 itself.\n"
+        "- **Break-up in mid-July**: pieces at different altitudes precess at different rates. Tracing back, the first 43 pieces' planes converge on 02's plane between 15 and 23 July, to a residual of only 0.2–0.3°; the range depends on whether drag decay is corrected. Jim Shell's 20 Sep estimate was around 20 July, consistent with this project's independent calculation. That means about six weeks passed between the break-up and public cataloguing.\n"
+        "- **Not the upper stage**: the launch's Long March 6A upper stage (68197) orbits at about 572 × 836 km and never goes above 836 km, yet 26 of the 77 pieces had perigees above 840 km in their first TLEs. A fragment's orbit must pass through the break-up point, so these pieces cannot have come from a stage that never rises above 836 km.\n"
+        "- **Low-speed release; 02 still operating**: all of the first 43 pieces have apogees at or above 950 km and semi-major axes below 02's, so every orbit passes through 02's altitude. A rough estimate puts the separation speed at a median of about 16–22 m/s and a maximum of about 50–70 m/s (along-track only). 02's own orbit did not change in July, and on 10 Sep and 24 Oct it made small raises of the same size as on 1 Jul (semi-major axis +0.03–0.07 km), which look like routine station-keeping.\n"
+        "- **Cause unknown**: McDowell sees a relatively low-velocity event, possibly insulation shedding or a small battery event; Shell suggests a small debris impact, comparing it to Yunhai-1 02 in 2021. Neither China nor CASC has explained it.",
+    ))
+
+    # ── ⑤ 遙感四十九號 ───────────────────────────────────────────────────────
+    st.header(T3("⑤ 遙感四十九號 01 組：三顆星開始散開", "⑤ 遥感49号01組：3機が広がり始めた", "⑤ Yaogan-49 group 01: three satellites spreading out"))
+    _fig = go.Figure()
+    _fig.add_trace(go.Scatter(x=pd.to_datetime(_CASE41_Y49_T), y=_CASE41_Y49_AB, mode="lines+markers", name=T3("A → B", "A → B", "A → B")))
+    _fig.add_trace(go.Scatter(x=pd.to_datetime(_CASE41_Y49_T), y=_CASE41_Y49_BC, mode="lines+markers", name=T3("B → C", "B → C", "B → C")))
+    _fig.update_layout(height=360, margin=dict(l=10, r=10, t=80, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0),
+                       title=T3("同一軌道面內三顆星的相位差（沿軌道的角度）", "同じ軌道面内の3機の位相差（軌道に沿った角度）", "Phase differences within one plane (angle along the orbit)"),
+                       yaxis_title=T3("相位差（度）", "位相差（度）", "Phase difference (°)"))
+    st.plotly_chart(_fig, use_container_width=True)
+    st.markdown(T3(
+        "- **入軌一週後開始分開**：三顆星在同一軌道面（傾角 35.0°），前 5 天幾乎擠在一起；12 月 1 日起 C 星降到約 490 km、A 星升到約 500 km，高度不同使它們沿軌道以每天約 6–7° 拉開，12/7 分別相差 36° 與 46°，12/16 擴大到 89° 與 106°。三顆星仍維持約 500／495／489 km 的高度差，還沒有停下來。\n"
+        "- **像遙感三十號**：遙感三十號 30 顆分成 10 組，每組三顆，多數在同一軌道面；其中 6 組的三顆星沿軌道約相隔 120°。遙感四十九號 01 組照目前速率，B→C 約 12/18、A→B 約 12/21 會到 120°；要停在均分位置，屆時需要把三顆星的高度調回一致（推論）。高度則較低（約 495 km 對 556 km）。\n"
+        "- **官方沒說是幾顆**：新華社與 The Defense Post 都沒有說明衛星數量；SATCAT 列出三個 PAYLOAD，名稱仍為 OBJECT A–C。",
+        "- **1週間後に離れ始めた**：3機は同じ軌道面（傾斜角35.0°）にあり、最初の5日はほぼ固まっていた。12月1日から C 星が約490 km へ下がり、A 星は約500 km へ上がった。高度の差で軌道に沿って1日約6〜7° ずつ離れ、12/7 に36° と46°、12/16 には89° と106° に広がった。3機は約500／495／489 km の高度差を保ったままで、まだ止まっていない。\n"
+        "- **遥感30号に似ている**：遥感30号の30機は10組に分かれ、各組3機で、多くは同じ軌道面にある。そのうち6組では3機が軌道に沿って約120° ずつ離れている。遥感49号01組は今の速さなら、B→C が12/18 頃、A→B が12/21 頃に120° に達する。均等な位置で止めるには、そのころ3機の高度をそろえる必要がある（推論）。高度は低い（約495 km 対556 km）。\n"
+        "- **公式は機数を言っていない**：新華社も The Defense Post も機数を説明していない。SATCAT には3つの PAYLOAD があり、名前はまだ OBJECT A〜C である。",
+        "- **Spreading a week after launch**: the three share one plane at 35.0° and stayed bunched for five days; from 1 Dec C dropped to about 490 km and A rose to about 500 km, and the altitude difference pulls them apart along the orbit by about 6–7° a day — 36° and 46° apart on 7 Dec, 89° and 106° by 16 Dec. They still hold about 500, 495 and 489 km, so the spreading has not stopped.\n"
+        "- **Like Yaogan-30**: the 30 Yaogan-30 satellites form 10 groups of three, most sharing one plane; in six groups the three are spaced about 120° along the orbit. At the current rates Yaogan-49 group 01 reaches 120° for B→C around 18 Dec and for A→B around 21 Dec; to stop at even spacing the three would then need to match altitudes (inference), though lower (about 495 km versus 556 km).\n"
+        "- **Officials did not say how many**: neither Xinhua nor The Defense Post gave a count; SATCAT lists three payloads, still named OBJECT A–C.",
+    ))
+
+    # ── ⑥ 長征六號丙 ─────────────────────────────────────────────────────────
+    st.header(T3("⑥ 長征六號丙與太原新工位", "⑥ 長征6号丙と太原の新発射台", "⑥ The Long March 6C and the new Taiyuan pad"))
+    st.markdown(T3(
+        "- **四顆星還在同一列**：2026-270A–D 都在 97.5°、約 538 km 的同一軌道面，沿軌道 12/7 只相差約 12°，12/16 擴大到約 24°；B 星 12/15 抬升約 1.4 km，開始調整位置（推論）。天基雲技術驗證 01、02 星是中國科學院「天基雲」工程的首組驗證星，入軌後要組網互聯；中科衛星 12、13 星的細節官方稿沒有說明。哪個編號是哪顆星，尚未公開。\n"
+        "- **升交點地方時約 23 時**：以 12 月 7 日的太陽位置換算，這個軌道面的降交點地方時約上午 11 時（推論）。\n"
+        "- **新工位**：SpaceNews 的圖說稱這是太原的新發射工位，Wikipedia 列為 LC-16；新華社稿沒有提到。是否代表更高的發射頻率，要看之後的使用次數。",
+        "- **4機はまだ1列**：2026-270A〜D はいずれも97.5°、約538 km の同じ軌道面にあり、軌道に沿った差は12/7 に約12° だけだったが、12/16 には約24° に広がった。B 星は12/15 に約1.4 km 上昇し、位置の調整を始めた（推論）。天基雲技術検証01・02星は中国科学院「天基雲」計画の最初の検証衛星で、軌道投入後にネットワーク接続する。中科衛星12・13星の詳細は公式記事にない。どの番号がどの衛星かは未公表。\n"
+        "- **昇交点地方時は約23時**：12月7日の太陽位置で換算すると、この軌道面の降交点地方時は午前約11時（推論）。\n"
+        "- **新発射台**：SpaceNews の写真説明は太原の新発射台とし、Wikipedia は LC-16 としている。新華社の記事は触れていない。打ち上げ頻度の向上を意味するかは、今後の使用回数しだいである。",
+        "- **The four are still in a line**: 2026-270A–D share one plane at 97.5° and about 538 km, only about 12° apart along the orbit on 7 Dec and about 24° by 16 Dec; B was raised about 1.4 km on 15 Dec, starting to adjust its position (inference). Tianjiyun demonstrators 01 and 02 are the first test satellites of the Chinese Academy of Sciences' Tianjiyun programme and will network once in orbit; official reports give no detail on Zhongke 12 and 13. Which catalog number is which satellite has not been published.\n"
+        "- **Ascending node near 23:00 local time**: using the Sun's position on 7 Dec, the plane's descending node is near 11:00 local time (inference).\n"
+        "- **New pad**: the SpaceNews caption calls it a new Taiyuan pad and Wikipedia lists LC-16; Xinhua does not mention it. Whether it means a higher launch rate depends on how often it is used.",
+    ))
+
+    # ── ⑦ 台灣 ──────────────────────────────────────────────────────────────
+    st.header(T3("⑦ 對台灣的意涵", "⑦ 台湾にとっての意味", "⑦ Implications for Taiwan"))
+    st.markdown(T3(
+        "- **中低緯度專用的軌道**：142° 與 35° 這兩種傾角都把衛星集中在台灣所在的緯度帶。遙感五十號每顆每天約 7 次經過台灣上空，遙感三十號與四十九號合計每天上百次。對台灣而言，「頭頂上有中國遙感衛星」是常態，而不是偶發事件（推論）。\n"
+        "- **過頂時間表可以算**：這些衛星的公開 TLE 每天更新數次，任何人都能預測它們何時經過台灣。這對反偵察（遮蔽、欺敵、調整活動時間）是可用的資訊。\n"
+        "- **新星要多久才看得清楚**：遙感四十九號 01 組與長征六號丙四星入軌約 20 天後（12/16）仍未命名、仍在散開；遙感五十號 04 星爬升約 10 天才到位。新星最終的軌道與排列，要幾週後才穩定，監看需要持續更新。\n"
+        "- **碎片與透明度**：首批碎片的半長軸每天下降約 0.12–1.1 km（中位數 0.24），表示多半輕薄、面積質量比高；以目前速率，從約 900 km 降到 600 km 約需三年，壽命可能比報導說的「數十年」短，但仍取決於太陽活動（推論）。更值得注意的是，碎裂到公開編目隔了約六週，原因至今沒有官方說明；逆行碎片與順行衛星交會的相對速度很高。",
+        "- **中低緯度向けの軌道**：142° と35° の2種類の傾斜角はいずれも衛星を台湾のある緯度帯に集中させる。遥感50号は1機あたり1日約7回台湾上空を通り、遥感30号と49号は合計で1日100回を超える。台湾にとって「頭上に中国の遥感衛星がいる」のは常態であり、偶発的な出来事ではない（推論）。\n"
+        "- **通過の時刻表は計算できる**：これらの衛星の公開 TLE は1日に何度も更新され、誰でも台湾上空の通過時刻を予測できる。これは対偵察（遮蔽、欺瞞、活動時間の調整）に使える情報である。\n"
+        "- **新しい衛星がはっきり見えるまで**：遥感49号01組と長征6号丙の4機は軌道投入から約20日（12/16）たっても名前がなく、まだ広がっている。遥感50号04星は所定の高度まで約10日かかった。新しい衛星の最終的な軌道と配置が安定するのは数週間後で、監視は継続的な更新が要る。\n"
+        "- **破片と透明性**：最初の破片の軌道長半径は1日約0.12〜1.1 km（中央値0.24）低下しており、多くは薄く軽い、面積質量比の高い物体とみられる。現在の速度なら約900 km から600 km まで約3年で、寿命は報道の「数十年」より短い可能性があるが、太陽活動しだいである（推論）。より注目すべきは、破砕から公開カタログ化まで約6週間あり、原因について今も公式の説明がないことである。逆行の破片は順行衛星と高い相対速度で交差する。",
+        "- **Orbits built for low and middle latitudes**: both 142° and 35° concentrate satellites in Taiwan's latitude band. Each Yaogan-50 passes over Taiwan about seven times a day, and Yaogan-30 and -49 together more than a hundred times. For Taiwan, Chinese remote-sensing satellites overhead are the norm, not an occasional event (inference).\n"
+        "- **The pass schedule is computable**: public TLEs for these satellites update several times a day, so anyone can predict when they cross Taiwan. That is usable information for counter-reconnaissance — concealment, deception, timing of activities.\n"
+        "- **How long until new satellites are clear**: about 20 days after launch (16 Dec), Yaogan-49 group 01 and the Long March 6C four are still unnamed and still spreading, and Yaogan-50 04 took about ten days to reach station. Final orbits and arrangements take weeks to settle, so monitoring needs continuous updates.\n"
+        "- **Debris and transparency**: the first pieces' semi-major axes are dropping by about 0.12–1.1 km a day (median 0.24), so most are light, high area-to-mass objects; at current rates they would fall from about 900 km to 600 km in about three years, so their lifetime may be shorter than the \"decades\" reported, though solar activity will decide (inference). More notable is that about six weeks passed between break-up and public cataloguing, and there is still no official explanation; retrograde debris crosses prograde satellites at high relative speed.",
+    ))
+
+    # ── ⑧ 事實 vs 推論 ──────────────────────────────────────────────────────
+    st.header(T3("⑧ 已證實的事實 vs 推論", "⑧ 確認された事実と推論", "⑧ Facts vs inferences"))
+    _case32_table(
+        [("說法", "主張", "Claim"), ("目前狀態", "現状", "Status"), ("依據", "根拠", "Basis")],
+        [
+            [("長征六號丙把第四顆逆行偵察星送入軌道", "長征6号丙が4機目の逆行偵察衛星を軌道へ送った", "The Long March 6C carried the fourth retrograde satellite"), ("❌ 不正確", "❌ 正しくない", "❌ Incorrect"), ("第四顆是 11/27 長征六號改發射的遙感五十號 04 星；長征六號丙的四星在 97.5°", "4機目は11/27 に長征6号改で打ち上げた遥感50号04星。長征6号丙の4機は97.5°", "The fourth is Yaogan-50 04 on a modified Long March 6 on 27 Nov; the 6C's four are at 97.5°")],
+            [("遙感五十號是 142° 逆行星座，已有四顆", "遥感50号は142° の逆行コンステレーションで4機", "Yaogan-50 is a 142° retrograde constellation of four"), ("✅ 公開資料可見", "✅ 公開データで確認", "✅ Visible in public data"), ("SATCAT 與 TLE", "SATCAT と TLE", "SATCAT and TLEs")],
+            [("遙感五十號用於偵察", "遥感50号は偵察用", "Yaogan-50 is for reconnaissance"), ("🟡 外界歸類", "🟡 外部の分類", "🟡 Outside classification"), ("官方用途為國土普查、估產、防災", "公式の用途は国土調査、収量推定、防災", "Official purposes: land surveys, crop estimates, disaster relief")],
+            [("每顆遙感五十號每天約 7 次經過台灣上空", "遥感50号は1機1日約7回台湾上空を通る", "Each Yaogan-50 passes over Taiwan about 7 times a day"), ("📈 公開資料可算", "📈 公開データで計算可能", "📈 Computable from public data"), ("仰角 20° 以上；不等於成像", "仰角20° 以上。撮像とは別", "Above 20° elevation; not the same as imaging")],
+            [("遙感五十號 02 星碎裂，已編目 77 塊碎片", "遥感50号02星が破砕し、破片77個がカタログ化", "Yaogan-50 02 broke up; 77 debris pieces catalogued"), ("✅ 公開資料可見", "✅ 公開データで確認", "✅ Visible in public data"), ("SATCAT 2026-051，編目名 YAOGAN-50 02 DEB", "SATCAT 2026-051、カタログ名 YAOGAN-50 02 DEB", "SATCAT 2026-051, named YAOGAN-50 02 DEB")],
+            [("碎片不是來自火箭上面級", "破片はロケット上段由来ではない", "The debris did not come from the upper stage"), ("📈 軌道幾何", "📈 軌道の幾何", "📈 Orbital geometry"), ("26 塊近地點高於上面級的遠地點 836 km", "26個の近地点が上段の遠地点836 km より高い", "26 pieces have perigees above the stage's 836 km apogee")],
+            [("碎片來自遙感五十號 02 星", "破片は遥感50号02星由来", "The debris came from Yaogan-50 02"), ("✅ 公開資料支持", "✅ 公開データが支持", "✅ Supported by public data"), ("碎片軌道面 7 月中收斂到 02 星；美方編目也歸給 02 星", "破片の軌道面が7月中旬に02星へ収束。米国のカタログも02星に帰属", "Debris planes converge on 02 in mid-July; the US catalog attributes them to 02")],
+            [("碎裂發生在 7 月中旬", "破砕は7月中旬", "The break-up happened in mid-July"), ("📈 本專案推算", "📈 本プロジェクトの推算", "📈 This project's estimate"), ("7/15–7/23；與 Jim Shell 估計的 7/20 一致", "7/15〜7/23。Jim Shell の推定7/20 と一致", "15–23 Jul; consistent with Jim Shell's 20 Jul")],
+            [("02 星碎裂後仍在運作", "02星は破砕後も運用中", "02 is still operating after the break-up"), ("📈 軌道資料", "📈 軌道データ", "📈 Orbit data"), ("9/10、10/24 例行小幅升軌", "9/10、10/24 に定例の小さな軌道上昇", "Routine small raises on 10 Sep and 24 Oct")],
+            [("碎裂原因：電池、隔熱材或撞擊", "破砕原因：バッテリー、断熱材、衝突", "Cause: battery, insulation or impact"), ("❓ 無法判斷", "❓ 判断できない", "❓ Cannot tell"), ("官方未說明；低速分離", "公式説明なし。低速の分離", "No official statement; low-speed release")],
+            [("遙感四十九號 01 組為三顆、將排成類似遙感三十號的三星組", "遥感49号01組は3機で、遥感30号のような3機組に並ぶ", "Yaogan-49 group 01 is three satellites heading for a Yaogan-30-like triplet"), ("🟡 推論", "🟡 推論", "🟡 Inference"), ("SATCAT 三個 PAYLOAD；同軌道面，12/16 相位差 89° 與 106°，仍在散開", "SATCAT に PAYLOAD 3つ。同じ軌道面で、12/16 の位相差は89° と106°、まだ広がり中", "Three payloads in SATCAT; same plane, 89° and 106° apart on 16 Dec and still spreading")],
+            [("國防部稱 11/26 火箭經防空識別區西南、對台無危害", "国防部は11/26 のロケットが防空識別圏の南西を通り無害と説明", "MND said the 26 Nov rocket passed southwest of the ADIZ, harmless"), ("❓ 待查", "❓ 要確認", "❓ Unverified"), ("只找到 7/23 西昌發射的類似說明", "7/23 の西昌打ち上げの同様の説明のみ", "Only a similar notice for a 23 Jul Xichang launch was found")],
+        ],
+    )
+
+    # ── ⑨ 重點 ──────────────────────────────────────────────────────────────
+    st.header(T3("⑨ 重點與後續追蹤", "⑨ 要点と今後の追跡", "⑨ Takeaways and what to watch"))
+    st.markdown(T3(
+        "四天三次發射，報導把兩件事寫成一件；公開編目一查就能拆開。真正值得注意的是軌道的選擇：142° 的遙感五十號與 35° 的遙感三十號、四十九號，都把衛星集中在台灣所在的中低緯度帶，使中國遙感衛星經過台灣上空成為每天上百次的常態。另一件事是遙感五十號 02 星在 7 月中旬碎裂：碎片軌道面往回推會收斂到 02 星，衛星看來仍在運作，但從碎裂到公開編目隔了約六週，原因至今沒有官方說明。\n\n"
+        "對本專案而言，新星入軌後的頭幾週（爬升、散開、命名）正是軌道變化最多的時候，監看與機動偵測要在這段期間更密集地更新。",
+        "4日間で3回の打ち上げがあり、報道は2つの出来事を1つに書いた。公開カタログを調べればすぐに分けられる。本当に注目すべきは軌道の選び方である。142° の遥感50号と35° の遥感30号・49号は、どちらも衛星を台湾のある中低緯度帯に集め、中国の遥感衛星が台湾上空を通るのを1日100回を超える常態にしている。もう1つは、遥感50号02星が7月中旬に破砕したことである。破片の軌道面をさかのぼると02星に収束し、衛星は運用中とみられるが、破砕から公開カタログ化まで約6週間あり、原因について今も公式の説明はない。\n\n"
+        "本プロジェクトにとって、新しい衛星の軌道投入後の最初の数週間（上昇、拡散、命名）こそ軌道変化が最も多い時期で、監視と機動検出はこの期間により頻繁に更新する必要がある。",
+        "Three launches in four days, and the reporting merged two of them; the public catalog separates them at once. What really matters is the choice of orbits: Yaogan-50 at 142° and Yaogan-30 and -49 at 35° all concentrate satellites in Taiwan's low-to-middle latitude band, making Chinese remote-sensing passes over Taiwan a daily norm in the hundreds. The other story is Yaogan-50 02's mid-July break-up: the debris planes trace back to 02, the satellite appears to be operating, but about six weeks passed before public cataloguing and there is still no official explanation.\n\n"
+        "For this project, the first weeks after launch — climbing, spreading, naming — are when orbits change most, so monitoring and maneuver detection should update more often in that window.",
+    ))
+    st.markdown(T3(
+        "**後續追蹤指標**\n"
+        "- 四個軌道面的間隔（12/16 約 65–112°）是否再調整；是否有第五顆（到 12/16 未見；12/9 發射的是遙感五十六號 22–27 星，屬另一系列）。\n"
+        "- 遙感四十九號 01 組是否在約 120° 停下（照目前速率約 12/18–21）、何時正式命名；是否有 02 組。\n"
+        "- 2026-051 碎片是否繼續增加、衰減多快；02 星是否持續例行升軌；是否有官方說明碎裂原因。\n"
+        "- 太原新工位（LC-16）的使用頻率；國防部是否就 11/26 的發射發布說明。",
+        "**今後の追跡指標**\n"
+        "- 4つの軌道面の間隔（12/16 に約65〜112°）がさらに調整されるか。5機目があるか（12/16 までなし。12/9 の打ち上げは別系列の遥感56号22〜27星）。\n"
+        "- 遥感49号01組が約120° で止まるか（今の速さなら12/18〜21 頃）、いつ正式に命名されるか。02組があるか。\n"
+        "- 2026-051 の破片が増え続けるか、どれほど速く減衰するか。02星が定例の軌道上昇を続けるか。破砕原因について公式の説明があるか。\n"
+        "- 太原の新発射台（LC-16）の使用頻度。国防部が11/26 の打ち上げについて説明を出すか。",
+        "**What to watch**\n"
+        "- Whether the four planes' spacing (about 65–112° on 16 Dec) is trimmed further; whether a fifth appears (none by 16 Dec; the 9 Dec launch was Yaogan-56 22–27, a different series).\n"
+        "- Whether Yaogan-49 group 01 stops at about 120° (around 18–21 Dec at current rates) and when it is formally named; whether a group 02 follows.\n"
+        "- Whether 2026-051 debris keeps growing and how fast it decays; whether 02 keeps up routine raises; whether officials explain the break-up.\n"
+        "- How often the new Taiyuan pad (LC-16) is used; whether the MND issues a statement on the 26 Nov launch.",
+    ))
+    st.caption(T3(
+        f"外部來源：SpaceNews 2026-11-30（{S['spacenews']}）、IT之家／央視（{S['y50']}、{S['y49']}）、The Defense Post（{S['defpost']}）、新華社（{S['xinhua6c']}）、人民網（{S['people']}）、China in Space（{S['cis']}）、Wikipedia（{S['wiki6c']}）；碎裂：SpaceNews 2026-09-04（{S['breakup']}）、Jim Shell（{S['shell']}）。軌道資料：Space-Track 公開 SATCAT 與 TLE（GP 歷史至 2026-12-16，2026-12-17 分析）。",
+        f"外部ソース：SpaceNews 2026-11-30（{S['spacenews']}）、IT之家／CCTV（{S['y50']}、{S['y49']}）、The Defense Post（{S['defpost']}）、新華社（{S['xinhua6c']}）、人民網（{S['people']}）、China in Space（{S['cis']}）、Wikipedia（{S['wiki6c']}）。破砕：SpaceNews 2026-09-04（{S['breakup']}）、Jim Shell（{S['shell']}）。軌道データ：Space-Track の公開 SATCAT と TLE（GP 履歴は2026-12-16まで、2026-12-17 分析）。",
+        f"External sources: SpaceNews, 30 Nov 2026 ({S['spacenews']}); IT Home / CCTV ({S['y50']}, {S['y49']}); The Defense Post ({S['defpost']}); Xinhua ({S['xinhua6c']}); People's Daily ({S['people']}); China in Space ({S['cis']}); Wikipedia ({S['wiki6c']}); break-up: SpaceNews, 4 Sep 2026 ({S['breakup']}), Jim Shell ({S['shell']}). Orbit data: public Space-Track SATCAT and TLEs (GP history to 16 Dec 2026, analysed 17 Dec 2026).",
+    ))
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 # StoryMap 獨立進入點（2026-09-10 新增）：網址帶 ?mode=storymap（可選 &case=case3..case7）
@@ -15763,7 +17370,7 @@ if "app_mode_v" not in st.session_state and _qp.get("mode") in ("tool", "storyma
 if "storymap_case" not in st.session_state and _qp.get("case") in (
         "case3", "case4", "case5", "case6", "case7", "case8", "case9", "case10", "case1", "case2",
         "case11", "case12", "case13", "case14", "case15", "case16", "case17", "case18", "case19", "case20",
-        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34", "case35", "case36", "case37"):
+        "case21", "case22", "case23", "case24", "case25", "case26", "case27", "case28", "case29", "case30", "case31", "case32", "case33", "case34", "case35", "case36", "case37", "case38", "case39", "case40", "case41"):
     st.session_state["storymap_case"] = _qp.get("case")
     st.session_state.setdefault("app_mode_v", "storymap")
 
@@ -15887,6 +17494,14 @@ if st.session_state.get("app_mode_v") == "storymap":
         render_storymap_case36()
     elif _case == "case37":
         render_storymap_case37()
+    elif _case == "case38":
+        render_storymap_case38()
+    elif _case == "case39":
+        render_storymap_case39()
+    elif _case == "case40":
+        render_storymap_case40()
+    elif _case == "case41":
+        render_storymap_case41()
     else:
         render_storymap_landing()
     st.stop()

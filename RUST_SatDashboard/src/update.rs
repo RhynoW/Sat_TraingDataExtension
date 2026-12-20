@@ -9,6 +9,12 @@
 //!
 //! 資料庫：下載 `.zst`（中斷可續傳）→ 驗壓縮檔 sha256 → 解壓並驗原檔 sha256 → 舊檔改名 `.bak` → 新檔就位 → 重建索引。
 //! 執行檔：下載本機架構的 exe → 驗 sha256 → 執行中的 exe 改名 `.old`（Windows 允許）→ 新檔就位 → 使用者按「重新啟動」。
+//!
+//! 防凍結（複測 R-2）：manifest 簽章內含 `expires`，過期或缺少 `expires` 的 manifest 一律拒絕——攻擊者重放「最後一份合法
+//! manifest」讓客戶端看不到後續安全更新的時間，最多只有一個有效期（發布端預設 30 天，每日 DB 排程會重簽延長）。
+//!
+//! 防降版／重放（資安檢測 M-2）：資料目錄 `user_private\update_state.json` 記下最後接受的 manifest `generated`，
+//! 之後比它舊的 manifest 一律拒絕（即使簽章正確）；執行檔只接受比目前版本新的版本。
 
 use std::collections::HashMap;
 use std::io::{Read, Write};
@@ -82,6 +88,9 @@ pub struct AppEntry {
 pub struct Manifest {
     pub schema: u32,
     pub generated: String,
+    /// 到期時間（RFC 3339）；在簽章範圍內，過期或缺少就拒絕整份 manifest
+    #[serde(default)]
+    pub expires: Option<String>,
     pub db: Option<DbEntry>,
     pub app: Option<AppEntry>,
 }
@@ -162,7 +171,7 @@ fn verify_sig(manifest: &[u8], sig_hex: &str) -> anyhow::Result<()> {
 }
 
 fn hex(s: &str) -> anyhow::Result<Vec<u8>> {
-    if s.len() % 2 != 0 {
+    if !s.is_ascii() || s.len() % 2 != 0 {
         anyhow::bail!("十六進位字串長度錯誤");
     }
     (0..s.len()).step_by(2).map(|i| Ok(u8::from_str_radix(&s[i..i + 2], 16)?)).collect()
@@ -207,6 +216,68 @@ fn app_is_newer(a: &AppEntry) -> bool {
     }
 }
 
+// ── 防降版：最後接受的 manifest 時間 ─────────────────────────────────────────
+
+fn state_file(home: &Path) -> PathBuf {
+    home.join("user_private").join("update_state.json")
+}
+
+fn last_generated(home: &Path) -> Option<String> {
+    let v: Value = serde_json::from_slice(&std::fs::read(state_file(home)).ok()?).ok()?;
+    v["last_generated"].as_str().map(str::to_string)
+}
+
+/// manifest 的 generated（ISO 8601 UTC，固定格式可直接比字串）不得早於上次接受的；通過就記下來
+/// 允許發布端與本機時鐘的誤差；manifest 時間超過「現在＋此值」視為異常（避免誤簽未來時間後鎖死更新）
+const FUTURE_SKEW: chrono::Duration = chrono::Duration::days(2);
+
+fn parse_utc(s: &str) -> Option<chrono::DateTime<chrono::Utc>> {
+    chrono::DateTime::parse_from_rfc3339(s.trim()).ok().map(|t| t.with_timezone(&chrono::Utc))
+}
+
+/// 以解析後的 UTC 時間比較（複測 R-3：RFC 3339 的 +08:00、小數秒等寫法也正確），不早於上次接受的才通過並記下
+fn accept_generated(home: &Path, generated: &str) -> anyhow::Result<()> {
+    accept_generated_at(home, generated, chrono::Utc::now())
+}
+
+fn accept_generated_at(home: &Path, generated: &str, now: chrono::DateTime<chrono::Utc>) -> anyhow::Result<()> {
+    let g = parse_utc(generated).ok_or_else(|| anyhow::anyhow!("manifest 時間格式錯誤：{generated}"))?;
+    if g > now + FUTURE_SKEW {
+        anyhow::bail!("manifest 時間 {generated} 遠在未來（本機時鐘或發布端異常），已拒絕；請確認電腦時間");
+    }
+    if let Some(last) = last_generated(home) {
+        // 舊紀錄無法解析（手動改壞）時視同沒有紀錄
+        if let Some(l) = parse_utc(&last) {
+            if g < l {
+                anyhow::bail!("manifest 時間 {generated} 早於上次接受的 {last}（可能是舊版重放或降版攻擊），已拒絕");
+            }
+            if g == l {
+                return Ok(());
+            }
+        }
+    }
+    let norm = g.to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+    let data = serde_json::to_vec_pretty(&json!({"last_generated": norm}))?;
+    crate::auth::atomic_write(&state_file(home), &data)
+}
+
+/// 有效期上限：簽章者也不能簽出超過此長度的 manifest（防誤設成永久有效，讓 R-2 失效）
+const MAX_LIFETIME: chrono::Duration = chrono::Duration::days(90);
+
+/// 檢查 manifest 有效期：必須有 expires、晚於 generated、有效期不超過 90 天、且尚未過期
+fn check_expiry(generated: &str, expires: Option<&str>, now: chrono::DateTime<chrono::Utc>) -> anyhow::Result<()> {
+    let e_raw = expires.ok_or_else(|| anyhow::anyhow!("manifest 沒有到期時間（expires），已拒絕：可能是舊版更新資訊被重放"))?;
+    let e = parse_utc(e_raw).ok_or_else(|| anyhow::anyhow!("manifest 到期時間格式錯誤：{e_raw}"))?;
+    let g = parse_utc(generated).ok_or_else(|| anyhow::anyhow!("manifest 時間格式錯誤：{generated}"))?;
+    if e <= g || e - g > MAX_LIFETIME {
+        anyhow::bail!("manifest 有效期異常（{generated} ～ {e_raw}），已拒絕");
+    }
+    if now > e {
+        anyhow::bail!("更新資訊已於 {e_raw} 到期，已拒絕：可能是更新來源遭凍結或發布中斷，也可能是本機時鐘偏快；請確認電腦時間，或聯絡發布者");
+    }
+    Ok(())
+}
+
 fn arch_key() -> &'static str {
     std::env::consts::ARCH
 }
@@ -232,6 +303,8 @@ pub async fn check(st: Arc<AppState>) -> Value {
         if m.schema != 1 {
             anyhow::bail!("manifest schema {} 不支援（請更新程式）", m.schema);
         }
+        check_expiry(&m.generated, m.expires.as_deref(), chrono::Utc::now())?;
+        accept_generated(&st.cfg.home, &m.generated)?;
         Ok(m)
     }
     .await;
@@ -556,6 +629,9 @@ async fn run_app() -> anyhow::Result<String> {
         (s.manifest.clone(), s.manifest_url.clone())
     };
     let app = m.and_then(|m| m.app).ok_or_else(|| anyhow::anyhow!("尚未取得 manifest，請先「檢查更新」"))?;
+    if !app_is_newer(&app) {
+        anyhow::bail!("manifest 的程式版本 v{} 不比目前的 v{} 新，不更新", app.version, about::VERSION);
+    }
     let asset = app.assets.get(arch_key()).cloned().ok_or_else(|| anyhow::anyhow!("manifest 沒有 {} 版執行檔", arch_key()))?;
     let exe = std::env::current_exe()?;
     let newf = with_suffix(&exe, ".new");
@@ -729,5 +805,40 @@ mod tests {
     #[test]
     fn bad_signature_rejected() {
         assert!(verify_sig(b"{}", &"00".repeat(64)).is_err());
+        assert!(hex("é0").is_err() && hex("ab\u{4e2d}").is_err(), "多位元組字元不可 panic");
+    }
+
+    #[test]
+    fn expiry_enforced() {
+        let now = parse_utc("2026-11-26T12:00:00Z").unwrap();
+        let g = "2026-11-26T04:00:00Z";
+        assert!(check_expiry(g, Some("2026-12-26T04:00:00Z"), now).is_ok());
+        assert!(check_expiry(g, None, now).is_err(), "缺少 expires 拒絕（舊格式 manifest 重放）");
+        assert!(check_expiry(g, Some("2026-11-26T11:59:59Z"), now).is_err(), "已過期拒絕");
+        assert!(check_expiry(g, Some("2026-11-26T20:00:00+08:00"), now).is_ok(), "時區寫法以時間比較");
+        assert!(check_expiry(g, Some("2026-11-26T03:00:00Z"), now).is_err(), "到期早於 generated");
+        assert!(check_expiry(g, Some("2027-06-01T00:00:00Z"), now).is_err(), "有效期超過 90 天");
+        assert!(check_expiry(g, Some("not-a-date"), now).is_err());
+    }
+
+    #[test]
+    fn rollback_rejected() {
+        let home = std::env::temp_dir().join(format!("sd_upd_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&home);
+        accept_generated(&home, "2026-11-26T02:00:00Z").unwrap();
+        accept_generated(&home, "2026-11-26T02:00:00Z").unwrap();
+        accept_generated(&home, "2026-11-27T00:00:00Z").unwrap();
+        assert!(accept_generated(&home, "2026-11-26T02:00:00Z").is_err(), "較舊的 manifest 拒絕");
+        assert!(accept_generated(&home, "not-a-date").is_err());
+        assert_eq!(last_generated(&home).as_deref(), Some("2026-11-27T00:00:00Z"));
+        // R-3：不同寫法以時間比較——同一時刻的 +08:00 寫法視為相同，早一秒的拒絕
+        accept_generated(&home, "2026-11-27T08:00:00+08:00").unwrap();
+        assert!(accept_generated(&home, "2026-11-27T07:59:59.500+08:00").is_err(), "字串比較會誤判為較新");
+        accept_generated(&home, "2026-11-27T00:00:00.250Z").unwrap();
+        assert_eq!(last_generated(&home).as_deref(), Some("2026-11-27T00:00:00Z"), "以 UTC 秒精度正規化保存");
+        // 遠在未來的 manifest 拒絕，不寫入紀錄
+        let now = parse_utc("2026-11-28T00:00:00Z").unwrap();
+        assert!(accept_generated_at(&home, "2026-12-31T00:00:00Z", now).is_err());
+        assert!(accept_generated_at(&home, "2026-11-29T12:00:00Z", now).is_ok(), "2 天內的時鐘誤差可接受");
     }
 }

@@ -46,7 +46,7 @@ dist\SatDashboard-arm64.exe      ← Snapdragon 等 ARM64
 | `/starlink` | Starlink 分析（v0.1.6）：可見性／RTT／遮蔽、星系普查、殼層、離軌名單與離軌預測（NRLMSISE-00 完整移植） |
 | `/story`、`/story/{sid}` | StoryMap 故事頁（v0.1.6）：群組統計、ISR 解析度、雷達評估、重訪、軌跡 |
 | `/orbit-tuner` | Orbit Tuner 介紹頁（v0.1.6） |
-| `/manual` | 操作手冊（v0.1.9；原稿 `scenario-advanced01/docs/SatDashboard_操作手冊_v*.md`，`tools/build_manual.py` 產生頁面） |
+| `/manual` | 操作手冊（v0.1.27；原稿 `scenario-advanced01/docs/SatDashboard_操作手冊_v*.md`，`tools/build_manual.py` 產生頁面） |
 | `/lab` | **會合與機動實驗室**（v0.1.6，第二階段 Sprint 0–3）：批次會合分析、場景 JSON、避碰決策、RPO 控制模擬；v0.1.7 起主選單「🧪 機動實驗室」可直接進入，見下方說明 |
 | 版本與聯絡 | 主控台啟動訊息、`/api/about`、地球儀右下角與任務規劃頁頂列顯示版本、版本日期（台灣時間，重新建置時由 `build.rs` 產生，可用環境變數 `SATDASH_BUILD_DATE` 指定）與聯絡資訊（[Rhyno Wu，LinkedIn](https://www.linkedin.com/in/rhyno-wu-6b766771/)） |
 | 底圖 | 所有 3D 頁面預設「地形+海底地形 5.4K」（NASA Blue Marble 地形＋海底地形，內嵌於 exe），地球儀左側的底圖選單已隱藏。同步自 Python 版的頁面用 Viewer 的 `imageryProvider` 選項指定底圖，CesiumJS 1.104 起已移除（內附 1.114，原本會顯示一片藍）；`web/ext/standalone_ext.js` 把 Cesium 的預設底圖換成這張 |
@@ -162,7 +162,7 @@ python scripts\publish_hf.py --local out\hf    # 只輸出到資料夾，搭配 
 ### 網路圖磚與 Himawari
 
 - 圖資目錄沿用 `Rust_WMTS_Server/static/layers.js`（同步為 `web/static/js/map_layers.js`）：NLSC、中研院百年歷史地圖、臺北市歷史圖資、地調中心液化潛勢、防災／地籍等疊圖。
-- Cesium 以 WebGL 貼圖使用圖磚，遠端沒有 CORS 標頭就會被擋，因此一律走本機代理 `/api/tiles/*`；快取在 `%LOCALAPPDATA%\SatDashboard\tile_cache`（可用 `SATDASH_TILE_CACHE` 改位置），看過的區域離線也能顯示。代理只放行圖資目錄出現過的網域與 NASA GIBS。
+- Cesium 以 WebGL 貼圖使用圖磚，遠端沒有 CORS 標頭就會被擋，因此一律走本機代理 `/api/tiles/*`；快取在 `<資料目錄>\cache\tiles`（v0.1.38 起；舊版的 `%LOCALAPPDATA%\SatDashboard\tile_cache` 讀得到時自動複製過來；可用 `SATDASH_TILE_CACHE` 改位置），看過或在 `/offline` 預先下載的區域離線也能顯示；上游連線失敗後 60 秒內直接用快取。代理只放行圖資目錄出現過的網域、NASA GIBS，以及管理者登錄的自訂圖磚服務（`user_private\custom_tiles.json`，同一協定＋主機＋埠；內網 IP 須該服務勾選允許，回送與 169.254.x 一律拒絕）。
 - Himawari 全圓盤（地球儀疊圖）：NASA GIBS 重投影之 Himawari-9 AHI 紅外 Band 13／可見光 Band 3／氣團 RGB，每 10 分鐘，可回看 24 小時並播放近 2 小時動畫；資料約落後 1 小時。
 - JMA 最新全圓盤影像（面板內顯示與下載）：取自 [JMA 氣象衛星中心](https://www.data.jma.go.jp/mscweb/data/himawari/list_fd_.html)，約落後 10~20 分鐘；紅外、可見光、水氣、真彩色、氣團、Sandwich、夜間微物理、沙塵等 10 種。JMA 檔名只有時分、每天覆蓋，`/api/himawari/jma_latest` 以 Last-Modified 找今天最新的一格，`/api/himawari/jma_img` 代理影像（`dl=1` 下載）。影像為地球同步視角且已含海岸線，不疊到地球儀上。
 - 需要 `geojson` 檔或金鑰的疊圖（OSM 主題、攝影機、Sentinel、Google 等）不在此面板內。
@@ -177,6 +177,11 @@ python scripts\publish_hf.py --local out\hf    # 只輸出到資料夾，搭配 
 | `user_private\sat_custom.json` | 自訂名稱、群組、操作紀錄（全組織共用；每次寫入保留上一版 `.bak`） |
 
 - **更名**：依 NORAD ID 或名稱／國際編號查詢，輸入自訂名稱與備註；原 Space-Track 名稱保留，可隨時還原。「列出重複名稱」可找出 OBJECT A、TBA - TO BE ASSIGNED 等同名衛星（可排除碎片與火箭殘骸）。更名約 1 秒後重建索引，地球儀、搜尋與報表都會使用新名稱。
+- **建議名稱**：「建議名稱」辨識 OBJECT A/B/C：official（Space-Track 已正式命名）＞ inferred（GCAT 逐顆判讀或單一酬載發射）＞ group_inferred（只確認發射群組，命名為「XX 群組衛星（推論）」、不指派 A/B/C 個體）；conflict 標示來源矛盾或類型不一致（例如 Space-Track 已判定為碎片）。每筆附發射群組／候選任務／個體對應分層判讀與來源鏈，勾選後才套用，更名紀錄保存名稱狀態、可信度、證據連結（可加 SeeSat-L 等）與複核狀態；任務類型與用途不自動歸因。GCAT（McDowell, planet4589.org, CC BY 4.0）與 SATCAT 由每日管線寫入 DB。API：`/api/satadmin/suggest`、`POST /api/satadmin/names_batch`。
+- **SATCAT 每日異動**：「SATCAT 異動」頁籤列出每日異動：以 Space-Track `satcat_change` 為準（名稱、國際編號、國家、發射日、DECAY 的異動與異動時間，近 90 天），再以每日 SATCAT 快照比對補上物體類型變更；分為正式命名（OBJECT x → 正式名稱）、更名、再入、再入日期修正、新編目、類型變更、其他欄位，可只看已更名或群組內的衛星；已套用推論名稱而 Space-Track 已正式命名者標「可升級」，TLE 目錄仍是 OBJECT x 也會註明；可匯出 CSV。API：`/api/satadmin/changes?days=&kind=&mine=1`。
+- **觀測與身分驗證**（`/obs`，衛星管理頁頂端進入）：四種紀錄：地面 POI（觀測站與關注地點）、觀測紀錄（RA/Dec J2000 或方位／仰角）、軌道解（TLE，支援 Alpha-5 編號）、身分主張（名稱＋來源類型＋可信度），每筆附複核狀態（未複核／已接受／有爭議／已否決），內容修改後自動退回未複核；以 CSV 匯入匯出（依標題列自動判斷種類）。交叉驗證：① 觀測殘差——目錄 TLE 與使用者軌道解 SGP4 傳播到觀測時間，比較觀測站看到的方向（IAU 1976 歲差轉 J2000，與 skyfield 差 < 0.004°），≤ 0.5° 符合、≤ 2° 勉強符合，並比對同次發射所有物體找最符合者；② 軌道比對——軌道解與目錄 TLE 在曆元 ±12 小時的最大位置差，≤ 10 km 一致、≤ 50 km 接近，並找同次發射中軌道最接近者（協助判斷 OBJECT A/B/C）；③ 身分主張與 Space-Track 正式名稱、其他主張比對。每顆衛星輸出 identity／orbit／observation 狀態與分層判讀（發射群組→候選任務→個體）；任務類型與能力一律為未知，不自動歸因。業餘觀測屬中等可信度來源，需人工複核。資料存在本機 `user_private\observations.json`（保留上一版 .bak）；檢視者可查看與執行交叉驗證，編輯者可新增／修改／刪除／匯入，管理者可複核。API：`/api/obs/data`、`/api/obs/check`（GET 用已存資料、POST 傳入資料）、`POST /api/obs/{kind}`、`PUT|DELETE /api/obs/{kind}/{id}`、`POST /api/obs/{kind}/{id}/review`。
+- **地面 POI 共用**：觀測頁的地面 POI 就是過頂預報的中心點清單（開頁帶入關注地點、可從選單加入觀測站，儲存時依名稱寫回 POI），也可在地球儀「📍 地面 POI」圖層顯示。
+- **一箭多星軌道驗證**（`/launch`，衛星管理頁頂端、建議名稱 🚀、地球儀資訊卡進入）：同次發射物體依傾角／升交點／高度分群，共同曆元以 SGP4 緯度幅角排沿軌順序與相對漂移；歷史 TLE（120 天）偵測升軌（半長軸 5 天內增加 > 1 km）、降軌與衰減，畫高度歷史；SupGP（CelesTrak 營運商補充星曆，每日管線寫入 `supgp` 表）位置比對 ≤ 25 km 吻合，並偵測目錄編號互換（cross-tag）。與線上版逐筆一致（76 批發射 0 差異）。API：`/api/launch?tag=|norad=`、`/api/launch/recent?days=`。
 - **群組**：可多層（例：PRC偵察衛星 → 光學／雷達／電子偵察），逐顆加入或移除 NORAD ID；每個群組可設顏色、感測器類型與預設偵照角度（子群組未設定時沿用上層），供過頂預報使用。
 - **CSV**：匯入欄位 `norad_id,name,group,note`（group 以「/」分層，沒有的群組自動建立）；匯出含原名與群組路徑（UTF-8 BOM，Excel 可直接開啟）。
 - **帳號**：尚未建立帳號時維持原本行為，不需登入；此時本機視為管理者，區網連線只能查詢。在「帳號管理」由本機建立第一個管理者之後，所有頁面與 API 都需要登入（session 12 小時，閒置會延長；同一帳號連續錯 5 次鎖 60 秒）。
@@ -204,7 +209,7 @@ python scripts\publish_hf.py --local out\hf    # 只輸出到資料夾，搭配 
 
 地球儀頂端「📅 過頂預報」（`/forecast`），輸出 CSV，不做視覺化：
 
-- **中心點**：可設多個（最多 30 個），每個有經緯度、高度和範圍半徑。半徑 0 只看中心點；半徑大於 0 時，衛星偵照範圍與該圓形區域有交集就算可偵照。常用中心點存在 `user_privateorecast_sites.json`，由編輯者以上儲存。
+- **中心點**：可設多個（最多 30 個），每個有經緯度、高度和範圍半徑。半徑 0 只看中心點；半徑大於 0 時，衛星偵照範圍與該圓形區域有交集就算可偵照。中心點與地面 POI 共用 `user_private\observations.json`，由編輯者以上儲存（舊版 `forecast_sites.json` 首次啟動自動併入）。
 - **期間**：最長 62 天，預設 31 天。1 個月、7 顆衛星、3 個中心點，debug 版約 1 秒。
 - **過頂判定**：以中心點仰角門檻定義過頂時段，預設 10°。
 - **偵照角度**：中心點相對衛星的離天底角 ≤ 偵照角度才算可偵照，CSV 會附可偵照起訖時間與偵照地面半徑（500 km 高度時 15° 約 135 km、30° 約 290 km）。角度優先用群組設定（子群組沿用上層），也可以一律套用同一角度。
@@ -272,8 +277,12 @@ src/
   state.rs      索引背景重建、歷史索引、快取
   auth.rs       帳號、角色權限、登入 session、權限中介層
   satadmin.rs   衛星更名、群組分類、CSV 匯入匯出、操作紀錄
+  suggest.rs    建議名稱：Space-Track／GCAT 證據等級（official／inferred／group_inferred／conflict）
+  changes.rs    SATCAT 每日異動（DB 的 satcat_change 表）
+  obs.rs        觀測資料模型：地面 POI／觀測／軌道解／身分主張、交叉驗證、複核
+  launch.rs     一箭多星軌道驗證：分群與沿軌排序、升軌偵測、SupGP 比對與編號互換偵測
   ephemeris.rs  星歷狀態、一鍵重抓（CelesTrak／Space-Track 覆蓋層）、SATCAT 與 DECAY 列表
-  forecast.rs   過頂預報：多中心點、偵照角度、日照與日出日落、歷史 TLE 誤差估算、CSV
+  forecast.rs   過頂預報：多中心點、偵照角度、日照與日出日落、歷史 TLE 誤差估算、CSV（含簡要版 A／B）、衛星屬性表
   api.rs        主頁 HTTP 路由；api_phase2.rs 台北／RPO／海纜路由
   assets.rs     內嵌前端資產
 web/templates/  由 sync_web.py 以 Jinja 預先渲染之頁面
@@ -285,6 +294,237 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 ```
 
 ## 版本紀錄
+
+### v0.3.6（2026-12-10）
+
+- TLE 來源可選「發布的資料庫」（預設）或「AGI 星曆」：`PUT /api/stkdata/source {"source": "db"|"agi"}`（編輯者以上），設定存 `stk_dataupdate.json` 的 `tle_source`。選 AGI 時 `index::build_index` 改用使用中版本 DataUpdate.zip 內 `Databases/Satellite/stkAllTLE.tce`（名稱、國別沿用資料庫，AGI 才有的衛星用 `stkAllTLE.sd`；含 Alpha-5 編號），自訂 TLE 照常併入、一鍵重抓覆蓋層不套用；時間回溯仍用資料庫；使用中版本不存在時退回資料庫
+- 程式啟動時立即檢查 AGI 新版（原為 90 秒後；`--no-update` 時不連線）；新增 `/api/stkdata/notice` 與 `web/ext/agi_notice.js`：每次啟動後第一次開地球儀主頁、過頂預報或 STK 資料更新頁時跳出對話框，顯示檢查結果、目前來源、AGI 與資料庫 TLE 資料年齡（中位數、p90），提醒 AGI 資料可能落後最新 TLE，可直接切換來源
+- 過頂預報資料新鮮度摘要顯示本次 TLE 來源（`summary.fresh.tle_source`）；STK 資料更新頁新增「TLE 來源」區塊
+- 新增依賴 `zip`（deflate）；操作手冊 v0.3.6
+
+### v0.3.5（2026-12-10）
+
+- 過頂預報新增「資料新鮮度」：`/api/forecast/jobs/{id}/freshness.csv` 每顆衛星一列（最舊排前），含 TLE 曆元 UTC（到毫秒）與所選時區、曆元原值、分析時間、資料年齡（小時／天）、新鮮度（≤1 天新鮮、≤3 天尚可、≤7 天偏舊、>7 天過期）、預報開始／結束距曆元天數、過頂筆數、預報結束時預估時間誤差（p90）
+- 結果區新增「資料新鮮度」摘要（各等級顆數、最舊衛星、最長外推）與可展開明細表；工作 JSON 加 `fresh` 與 `summary.fresh`
+- 只在單機版提供；操作手冊 v0.3.5
+
+### v0.3.4（2026-12-10）
+
+- STK 資料更新頁新增「指定使用版本」：版本清單每列「設為使用中」，未指定時自動使用最新版；`PUT /api/stkdata/pin {"id": "YYYY-MM-DD" | null}`（編輯者以上），設定存在 `stk_dataupdate.json` 的 `pinned`
+- 固定網址 `/api/stkdata/current/DataUpdate.zip` 永遠回傳使用中版本（檔名 DataUpdate.zip，回應標頭 `X-DataUpdate-Version`、`X-DataUpdate-Pinned`、`ETag`=SHA-256）；`/api/stkdata/current` 回傳使用中版本資訊
+- 使用中版本不會被自動清理，刪除前需先取消指定；指定的版本不存在時自動退回最新版；操作手冊 v0.3.4
+
+### v0.3.3（2026-12-10）
+
+- 過頂預報新增「⬇ TLE（STK 匯入用）」：`/api/forecast/jobs/{id}/tle.tle` 輸出本次預報實際使用的 TLE（三行格式、CRLF；標題列為 Space-Track 原名，非 ASCII 時用 `NORAD n`），STK 以 Insert From File 或 SGP4 TLE 檔讀入後與本系統用同一組 TLE
+- 新增「STK 資料更新」頁（`/stkdata`，`src/stkdata.rs`）：每 6 小時檢查 AGI DataUpdate.zip（預設 `https://stk13-00-duu.agi.com/dist/DataUpdate.zip`），以 `.sha256` 比對與驗證，依 AGI 發布日期存 `<資料目錄>\stk_dataupdate\YYYY-MM-DD\`（同日重發加 `_2`），預設保留 30 版；可下載、刪除、立即檢查；設定存 `user_private\stk_dataupdate.json`（來源網址限 https .zip、變更需管理者）；`--no-update` 停用背景檢查
+- 只在單機版提供（線上版不轉發 AGI 檔案）；操作手冊 v0.3.3
+
+### v0.3.2（2026-12-10）
+
+- 過頂預報簡要版新增下載選項（依客戶「最終輸出格式建議」）：`brief_a.csv`／`brief_b.csv` 加 `?types=光學,雷達` 篩選種類（未設定種類者算「其他」），`brief_b.csv` 加 `?compact=1` 只輸出 4 欄（經過日期、國際名稱、過頂時間、種類）；結果區新增「簡要版選項」勾選列，選擇記在瀏覽器；預設維持 6 欄、全部種類
+- 與線上版同一組測試期望
+
+### v0.3.1（2026-12-09）
+
+- 伺服器端 CSV 匯入（`POST /api/satadmin/import`）也自動辨識 Big5／UTF-8（含 BOM）：直接呼叫 API 或舊版前端送來的 Big5 CSV 不再被拒；兩者皆不合法才回錯誤（新增 `encoding_rs`）
+- 以 Playwright 端對端驗證：Big5 與 UTF-8 BOM 的 CSV 經網頁匯入後，群組與自訂名稱皆為正確中文
+
+### v0.3.0（2026-12-09）
+
+- 版號升為 0.3.0，彙整 v0.2.x 系列：搜尋引擎資訊（v0.2.2）、地球儀語言修正（v0.2.3）、衛星追蹤與過頂預報中／英介面（v0.2.4）、CSV 匯入自動辨識 Big5 與 Win10 主控台色碼修正（v0.2.5）
+- 衛星管理、觀測紀錄的 CSV 說明文字改為「Excel 存成『CSV（逗號分隔）』或『CSV UTF-8』皆可」
+- 操作手冊 v0.3.0（`/manual`、`/manual.pdf`）
+
+### v0.2.5（2026-12-09）
+
+- 修正 CSV 匯入中文亂碼：衛星管理批次匯入、過頂預報衛星屬性匯入、觀測紀錄匯入原一律以 UTF-8 解碼，中文 Windows Excel 預設存成的 Big5 CSV 會把群組名稱與自訂名稱存成「�」；改為先嚴格 UTF-8、失敗再以 Big5 解碼（與線上版同步）
+- Windows 10 舊版主控台不解讀 ANSI 色碼，啟動視窗出現「←[2m」等字元；改為先開啟虛擬終端處理，失敗則以無色輸出
+
+### v0.2.4（2026-12-09）
+
+- 衛星追蹤頁（`/tracker`）中／英介面：頂端「中／EN」切換，語言記錄與地球儀共用；觀測站名稱、資料類別值一併翻譯，衛星名稱維持原文
+- 過頂預報頁（`/forecast`）中／英介面：新增 `web/ext/forecast_i18n.js`，依翻譯表替換頁面文字與 alert／confirm／prompt 訊息，forecast.js 與 forecast_areas.js 不需修改；CSV 與簡要版 A／B 欄位名稱依客戶格式維持中文，群組名稱屬使用者資料不翻譯
+- 操作手冊 v0.2.4（`/manual`、`/manual.pdf`）
+
+### v0.2.3（2026-12-09）
+
+- 修正地球儀首頁語言設定未套用：`globe.js` 由 `globe.html` 動態載入，載入時 DOMContentLoaded 常已觸發而未執行 `setLang`，選過英文或日文的使用者重開首頁仍顯示中文；改為 DOM 已就緒就立即套用（與線上版同步）
+
+### v0.2.2（2026-12-09）
+
+- 搜尋引擎最佳化（`src/seo.rs`，與線上版 `scenario04/api/seo.py` 同步）：`/robots.txt`、`/sitemap.xml`（主要頁面＋所有 StoryMap 案例）、Google 驗證檔；中介層對頁面 HTML 注入 description、keywords、Open Graph、Twitter 卡片，首頁另加 WebApplication JSON-LD，StoryMap 案例頁標題改為案例名稱；驗證 meta 可由環境變數 `GOOGLE_SITE_VERIFICATION`、`BING_SITE_VERIFICATION` 提供。單機版跑在 127.0.0.1 時搜尋引擎爬不到，部署於公開主機才有作用
+- 首頁標題改為「太空態勢儀表板 SatDashboard 單機版 — 3D 衛星即時位置、接近分析與過頂預報」（中英日），加 noscript 文字介紹；分享預覽圖 `web/static/img/og_cover.jpg`
+
+### v0.2.1（2026-12-04）
+
+- 單顆衛星 3D 追蹤頁 `/tracker?norad=`（`web/ext/tracker.html`、`tracker.js`；`tracker.js` 與線上版 `scenario04/web/static/js/tracker.js` 共用）：Cesium 目標衛星、未來一圈軌道、地面軌跡、可見範圍、觀測站連線、同星座鄰近衛星（可點選切換）；左側目標詳情（國別：中國紅字、其他灰字；軌道根數、TLE 年齡），右側過境倒數與過境／事件序列／近距離（`/api/conjunctions` 50 km）分頁，底部儀表列，時間快轉 10×／60×／300×；觀測站取自 `/api/mission/config`。地球儀資訊卡新增「🎯 衛星追蹤」按鈕
+- 操作手冊 PDF 版 `/manual.pdf`（線上版 `tools/build_manual_pdf.py` 以 Chromium 列印，目錄與章節參照可點選、含書籤與頁碼），放在 `web/assets/docs/` 內嵌；rust-embed 只排除 `static/**/*.pdf`
+- 操作手冊 v0.2.1
+
+### v0.2.0（2026-12-01）
+
+客戶回饋第八、九項，以及全球國界解析度提升：
+
+- 台灣本島行政區界：新增內建圖層 `Taiwan-main-island-admin.geojson`（19 縣市，不含澎湖、金門、馬祖及小琉球、綠島、蘭嶼等離島）。由線上版 `tools/build_tw_main_island.py` 自 `Taiwan-admin-ploygon.geojson` 產生：拆開各縣市多邊形，以共用頂點判定相鄰，取最大相連群組。地球儀圖層「台灣本島行政區界」預設不勾選；原圖層改名「台灣行政區界（含澎湖、金門、馬祖）」；過頂預報國界範圍新增「臺灣本島」
+- 手繪範圍（`web/ext/forecast_areas.js`，兩版共用）：游標經緯度（十進位＋度分秒）；大頭針模式（點地圖或輸入座標，支援十進位、度分秒、中文、`223015N 1201530E` 緊湊格式；可拖曳、右鍵刪除、清單內改座標；同頁保留）；畫線時點大頭針吸附（頂點跟著大頭針移動）；「依大頭針順序圍成範圍」；手繪地圖補上臺灣縣市界
+- 全球國界：Natural Earth 1:110m → 1:50m（177 → 242 個國家／地區，頂點 1.07 萬 → 9.96 萬；只留 NAME／NAME_EN／NAME_ZH／NAME_ZHT／ADMIN／ISO_A3，座標 4 位小數，1.9 MB）。加入國界範圍時環數超過 100 個自動保留面積最大者
+- 操作手冊 v0.2.0
+
+### v0.1.39（2026-12-01）
+
+過頂預報自訂範圍（多邊形區域）：
+
+- `forecast.rs`：`Site.rings`（[經度, 緯度] 環列表，偶奇規則）；有值時以多邊形判定——星下點到多邊形的地心角（內部為 0，否則為到各邊大圓弧的最短距離；外接球冠下界預先篩選）取代「到中心點距離 − 半徑」，觀測者放在區域中心。上限 5,000 點、100 個環、經度跨度 < 180°。與線上版 `physics/forecast.py` 逐式相同（7 顆衛星 × 3 個範圍 × 7 天，527 筆逐筆一致，起訖差 ≤ 1 s）
+- `GET／PUT /api/forecast/areas`：範圍清單存 `user_private\forecast_areas.json`（PUT 限編輯者，最多 50 個）
+- `web/ext/forecast_areas.js`（兩版共用）：GeoJSON、Shapefile（.shp／.dbf／.prj／.cpg、.zip，Big5）解析，投影座標拒絕，Douglas–Peucker 簡化到 3,000 點以下，國界與臺灣縣市界預設範圍，Cesium 2D 手繪
+- 操作手冊 v0.1.39
+
+### v0.1.38（2026-12-01）
+
+客戶回饋功能調整：
+
+- 衛星管理
+  - 衛星更名查詢結果的群組標籤加 ✕，可直接從該群組移除（沿用 `POST /api/satadmin/groups/{id}/members` 的 `remove`）
+  - 群組成員表在名稱下方顯示更名備註
+  - CSV 匯入 `note` 空白時保留原備註（`satadmin.rs import_csv`，含單元測試）
+- 過頂預報：改為開始／結束日期＋24 小時制時間（前端換算 `days`，最長 62 天）；地面 POI 寫入後提示地球儀圖層，地球儀分頁取得焦點時重新載入 POI 圖層
+- 自訂圖磚服務（`tiles.rs`）：管理者登錄 XYZ／WMTS RESTful 樣板或由 WMTS GetCapabilities 解析（`GET /api/tiles/custom/caps`，不跟隨轉址、最多 5 MB，瀏覽器端解析 XML）；存 `user_private\custom_tiles.json`。圖磚代理的放行範圍改為「內建圖資目錄 ∪ 已登錄服務的協定＋主機＋埠」：可用 http 與非預設埠；IP 位址中回送、鏈路本地（169.254.x）、未指定、多播一律拒絕，私有網段須該服務勾選「允許內網位址」；localhost 一律拒絕
+- 離線準備（新模組 `offline.rs`，頁面 `/offline`，管理者）：資料庫更新、星歷重抓（沿用既有 API）、雲量預報預先下載（WorldView-1/2/3、GeoEye-1 在地面 POI 的過頂軌跡兩側 ±4° 網格＋POI 單點；MET Norway 約 12 次／秒）、圖磚預先下載（範圍×層級，單次上限 200,000 張）
+- 圖磚快取改存 `<資料目錄>\cache\tiles`（舊位置讀得到時自動複製）；雲量預報改存 `<資料目錄>\cache\wx`（保留 10 天）；上游連線失敗後 60 秒內直接使用快取（離線斷路）
+- 操作手冊 v0.1.38
+
+### v0.1.37（2026-12-01）
+
+依第二輪外部審查意見第一批修訂碎片產生模型（處理對照見 `docs/衛星殘骸產生_系統架構_外部審查版.md` 第 0.1 節，Revision 3）：
+
+- `debris_engine.rs`
+  - 質量預算診斷：每次解體記 `mass_budget`（縮放前抽樣總質量 ÷ 母體或分配質量）與 `mass_budget_warn`（超出 0.5–1.5）；第一次解體另記 `l_max`；摘要加 `mass_budget_first`、`mass_budget_warn_events`
+  - `summary.model.legacy_defaults`：未指定 `dv_sigma_max`、沿用 API 舊預設截斷 1σ 時為 true
+  - `ejecta = none` 的事件加 `damage_modeled: false`，判定理由註明目標受損程度未建模
+- 碎片連鎖介面：結果摘要加質量預算列、「API 舊預設」與質量縮放標籤
+- 驗證腳本 `validate_debris.py` 明確指定全部物理參數；審查文件 Revision 3（質量預算案例、不確定性來源、驗證計畫、λ 定義）；開發文件更新 API
+- 操作手冊 v0.1.37
+
+### v0.1.36（2026-11-27）
+
+依 2026-11-27 外部審查意見修訂碎片產生模型（處理對照見 `docs/衛星殘骸產生_系統架構_外部審查版.md` 第 0 節）：
+
+- `debris_engine.rs`
+  - `frame`：碰撞碎片速度基準，預設 `parent`（各母體碎片沿用各自速度），`cm` 為 v0.1.35 以前的作法（輸出逐位元相同）
+  - `ejecta`／`ejecta_frac`：非完全解體拋出質量 `edu`（預設）、`fraction`、`none`；碰撞事件加記 `m_proj`、`m_target`、`m_eject`、`m_target_after`、`frame`、`reason`
+  - `mass_rescale`（驗證用）：不把碎片質量縮放到母體質量；`breakup()` 拆成 `breakup_size()` 與 `sample_frags()`
+  - `summary.model`：本次使用的模型設定
+- 碎片連鎖介面：「第一代碎片近似風險」→「第一代碎片期望碰撞」並加註非實際碰撞機率；「風險儀表板」→「碰撞指標儀表板」；模型定位聲明；進階模型選項（速度基準、Δv 分布預設 SBM 原始、拋出質量）；結果摘要的模型設定標籤
+- 兩顆衛星相撞：每個接近角預設 30 個種子，比例欄顯示中位數與 5–95% 區間；Δv 與拋出質量選項；Iridium–Cosmos 改稱量級檢查
+- 審查文件 Revision 2（含 Cosmos 1408 質量縮放 × Δv 截斷雙因子測試）；開發文件更新 API
+- 操作手冊 v0.1.36
+
+### v0.1.35（2026-11-27）
+
+- 碎片連鎖新增「兩顆衛星相撞：接近角與碎片軌道分布」（`web/ext/games_collide.js`，兩版共用、瀏覽器端）
+  - 兩顆圓軌道衛星在同一點相撞，B 的速度為 A 繞當地鉛垂線轉接近角 θ；相對速度 2v·sin(θ/2)
+  - NASA 標準解體模型（與 `debris_engine.rs` 相同公式與 Δv 截斷）：EMR > 40 J/g 完全解體，碎片依質量分給兩母體、各自質量與動量守恆
+  - 速度基準可選「各自母體」（預設，符合 Iridium–Cosmos 觀測）或「共同質心」（引擎連鎖碰撞的假設）
+  - 輸出比較表、Gabbard 圖、傾角分布、3D 碎片雲（10 分鐘～1 年，克卜勒＋J2）；單機版任務卡加「示範 2」
+- 資安檢測 H-5：天文夢魘入口套用與星座壅擠相同的假想衛星總數與群組檢查（`games::check_groups()`）
+- 資安檢測 H-7：兵推回合數上限 56、蒙地卡羅藍方策略 1–16 種；雙方 AI 的推演改在 `spawn_blocking` 執行
+- 重運算並行上限（`games::heavy_permit()`）：星座壅擠、天文夢魘、兵推蒙地卡羅、AI 對 AI 推演同時最多 2 個，超過回 503
+- 新增 `docs/衛星殘骸產生_系統架構_外部審查版.md`
+- 操作手冊 v0.1.35
+
+### v0.1.34（2026-11-26）
+
+- 新增「百萬顆長期風險與管控」：FCC 2026-11-25 核准 SpaceX 軌道資料中心（Starmind）最多 100 萬顆，依里程碑部署（2033-11 開始、2035-11 10 萬、2038-11 50 萬、2040-11 100 萬）
+  - 計算核心 `web/ext/games_mega.js`（兩版共用、瀏覽器端）：200–2000 km 每 25 km 一格、月步長的分殼層統計模型（運作中／失效／碎片 ≥10 cm），碰撞率 n₁n₂σv/V、NASA 標準解體模型、依高度軌道壽命的阻力衰減、失效與任務結束離軌、避碰、主動移除、每年發射上限與營運者停損
+  - 情境：基準、嚴格、寬鬆、限 600 km、極嚴格、自訂；輸出逐年碎片／失效衛星／碰撞／每顆接近次數、放棄殼層、失控高度、期末高度剖面、3D 抽樣
+  - `src/games_mega.rs`：`GET /api/games/mega/background`（SATCAT 背景族群，與線上版 `api/games.py` 同規則、輸出相同）
+- 星座壅擠：假想衛星上限 40 萬 → 100 萬顆，新增「SpaceX 軌道資料中心（Starmind）」示意殼層與「百萬顆」預設；3D 超過 15 萬顆時抽樣顯示
+- 資安檢測 H-6：`scaled_from()` 改以 u64 計算並濾掉不合理殼層，`build_items()` 全群組合計不超過 100 萬顆（同時保護共用的天文夢魘 H-5）
+- 操作手冊 v0.1.34
+
+### v0.1.33（2026-11-26）
+
+資安強化（源碼檢測報告 v1 的 M-1、M-9）：
+- `tiles.rs`：`host_allowed()` 改用 WHATWG URL 解析（`reqwest::Url`），只允許 https、預設埠、無帳密、網域名稱（拒絕所有 IP 位址，含十進位／十六進位寫法）且在圖資目錄允許清單內；使用者圖磚改用 `TILE_CLIENT`，每次轉址重新檢查、最多 5 次
+- `web/ext/login.html`：`next=` 以 `new URL()` 判斷同源、只保留路徑，擋 `/\`、`/%09/`、`//`、`javascript:` 等繞過
+- 操作手冊 v0.1.33
+
+### v0.1.32（2026-11-26）
+
+資安強化（複測報告 v0.1.29 的殘餘風險 R-2，防凍結攻擊）：
+- manifest 新增 `expires`（簽章範圍內）；`publish_hf.py --expires-days`（1–90，預設 30），每日 DB 排程重簽延長
+- `update.rs` `check_expiry()`：缺少 `expires`、已過期、到期早於 generated、有效期超過 90 天一律拒絕
+- v0.1.31 以前的客戶端忽略 `expires`，照常更新
+- 操作手冊 v0.1.32（常見問題 Q12）
+
+### v0.1.31（2026-11-26）
+
+資安強化（複測報告 v0.1.29 的殘餘風險 R-3、R-4）：
+- `update.rs`：manifest `generated` 改以解析後的 UTC 時間比較（RFC 3339 各種寫法皆正確），保存正規化為 UTC 秒；拒絕超過「現在＋2 天」的 manifest，避免誤簽未來時間鎖死更新
+- `publish_hf.py`：線上 manifest 時間晚於本機現在時中止（時鐘錯誤時新 manifest 會被客戶端拒絕）
+- `--allow-host`／`SATDASH_ALLOWED_HOSTS` 與 Host 用同一套正規化（去埠號、方括號、結尾點、不分大小寫）；未加方括號的 IPv6 Host 也接受
+- 操作手冊 v0.1.31
+
+### v0.1.30（2026-11-26）
+
+資安強化（源碼檢測報告 v1 的 H-3、M-7，以及 L-13 的一部分）：前端寫入 innerHTML 的衛星名稱、備註、中繼資料與 Space-Track 欄位一律跳脫
+- `web/static/js`：orbit.js（狀態列、比較圖例、資訊欄、搜尋建議）、globe.js（會合清單與資訊框、統計標籤、SATCAT 類型、CDM TCA／對方名稱、追蹤清單）、taipei.js、taipei_sky.js、rpo3d.js；`web/ext/games_asat.js`
+- 以 ISS 改名為 `<img onerror>` 實測：修補前雙星比較頁會執行，修補後不執行、以文字顯示
+- 尚未處理：lab.js 兩處（另一工作中）、伺服器端 `check_name` 拒絕 HTML 字元（多一層防護）
+- 操作手冊 v0.1.30
+
+### v0.1.29（2026-11-26）
+
+資安強化（依源碼檢測報告 v1 的 H-1、H-2、H-4、M-2、M-3、M-8、L-1）：
+- `auth::guard`：Host 只接受 localhost、IP 位址或 `--allow-host`／`SATDASH_ALLOWED_HOSTS` 指定的名稱（防 DNS rebinding，回 421）；變更類請求的 Origin 必須與 Host 相同（無 Origin 時看 `Sec-Fetch-Site`），`/api/` 的跨站 GET 一律拒絕（403）；回應加 `X-Content-Type-Options`、`X-Frame-Options: SAMEORIGIN`、`Referrer-Policy`、`CSP frame-ancestors 'self'`
+- 移除 `CorsLayer::allow_origin(Any)`（前端與 API 同源）
+- 建立第一個管理者需輸入啟動時印在主控台的一次性代碼（10 碼，輸錯 10 次換新）
+- 線上更新：`user_private\update_state.json` 記錄最後接受的 manifest `generated`，較舊者拒絕（防重放／降版）；執行檔只接受較新版本；簽章 hex 解析遇多位元組字元不再 panic
+- `scripts/publish_hf.py`：沿用線上 manifest 前先以本機公鑰驗 ed25519 簽章，失敗即中止（防簽章洗白）；只有 404 才視為第一次發布
+- 操作手冊 v0.1.29
+
+### v0.1.28（2026-11-26）
+
+- 過頂預報新增簡要版 CSV（依客戶樣本格式）：`/api/forecast/jobs/{id}/brief_a.csv`（經過日期、衛星隸屬、衛星種類、國際名稱、解析度、可偵照開始／結束）、`brief_b.csv`（M月D日、國際名稱、HHMM-HHMM、種類），只列可偵照的過頂
+- 新增衛星屬性表 `GET/PUT /api/forecast/attrs`（`user_private\sat_attrs.json`，PUT 需編輯者）：逐顆衛星隸屬與解析度，頁面可匯入匯出 CSV；隸屬空白時依系統國別（中國→中共），國別為其他／不明時改用 SATCAT 擁有者代碼
+- 與線上版同一組測試字串；端到端兩版簡要版 B 逐字一致
+- 操作手冊 v0.1.28：第七節加入衛星屬性與簡要版
+
+### v0.1.27（2026-11-26）
+
+- 新增「一箭多星軌道驗證」頁 `/launch`（`src/launch.rs`）：同次發射物體依傾角／升交點／高度分群，共同曆元 SGP4 緯度幅角排沿軌順序、相對漂移；歷史 TLE（120 天）偵測升軌（半長軸 5 天內增加 > 1 km）、降軌與自然衰減並畫高度歷史；SupGP（CelesTrak 營運商補充星曆，DB `supgp`／`supgp_meta` 表）位置比對 ≤ 25 km 吻合、≤ 100 km 可能，並偵測目錄編號互換（cross-tag）；近期多物體發射清單 `/api/launch/recent`
+- 與線上版逐筆一致（76 批發射 0 差異）；前端 `web/ext/launch.js` 兩版共用
+- 入口：衛星管理頁頂端、建議名稱清單發射群組欄 🚀、地球儀資訊卡「🚀 一箭多星」
+- 操作手冊 v0.1.27：新增第九節「一箭多星軌道驗證」
+
+### v0.1.26（2026-11-26）
+
+- 地面 POI 與過頂預報中心點共用同一份清單（POI 新增範圍半徑；`forecast_sites.json` 首次啟動自動併入為關注地點；`PUT /api/forecast/sites` 改為依名稱寫回 POI）；地球儀向量圖層新增「📍 地面 POI」（觀測站／關注地點、範圍圈）
+- 操作手冊更新（地球儀 POI 圖層、過頂預報中心點與地面 POI 共用）
+
+### v0.1.25（2026-11-26）
+
+- 新增「觀測與身分驗證」頁 `/obs`（衛星管理頁頂端進入）：地面 POI、觀測紀錄、軌道解、身分主張四種紀錄與複核（管理者），CSV 匯入匯出；交叉驗證觀測殘差（IAU 1976 歲差轉 J2000，與 skyfield 差 < 0.004°）、軌道比對與同次發射最接近物體、身分主張比對；每顆衛星輸出身分／軌道／觀測狀態與分層判讀。資料存在 `user_private\observations.json`。與線上版逐筆一致，前端 `obs_model.js`、`obs.js` 兩版共用
+- TLE Alpha-5 編號（NORAD ≥ 100000，例如 A1419＝101419）解碼
+- 地球儀資訊卡新增「名稱查詢」：目錄仍為 OBJECT x 或另有新資訊時，列出 Space-Track 正式名稱、建議名稱（證據等級與可信度）、自訂名稱、發射群組與注意事項
+- 操作手冊更新至 v0.1.25（補齊 v0.1.20 起的 AIS、衛星管理、帳號權限、過頂預報、建議名稱、SATCAT 異動、觀測與身分驗證）
+
+### v0.1.24（2026-11-26）
+
+- 衛星管理頁新增「SATCAT 異動」頁籤：以 Space-Track `satcat_change` 為準（名稱、國際編號、國家、發射日、DECAY 的異動與異動時間，近 90 天），再以每日 SATCAT 快照比對補上物體類型變更；分為正式命名（OBJECT x → 正式名稱）、更名、再入、再入日期修正、新編目、類型變更、其他欄位
+- 每筆附自訂名稱與所屬群組；可只看已更名或群組內的衛星；已套用推論名稱而 Space-Track 已正式命名者標「可升級」並可跳到建議名稱；TLE 目錄仍是 OBJECT x 也會註明；可匯出 CSV
+- 資料由每日管線寫入 DB 的 `satcat_change`／`satcat_change_meta` 表；API `/api/satadmin/changes?days=&kind=&norad=&q=&mine=1`
+
+### v0.1.23（2026-11-26）
+
+- 衛星管理頁新增「建議名稱」：辨識 OBJECT A/B/C 的可能正式名稱。證據等級 official（Space-Track 已命名）＞ inferred（GCAT 逐顆判讀或單一酬載發射）＞ group_inferred（只確認發射群組，命名為「XX 群組衛星（推論）」、不指派 A/B/C 個體）；conflict 標示來源矛盾或類型不一致
+- 每筆附發射群組／候選任務／個體對應分層判讀、來源鏈與警示（非酬載、類型不一致）；勾選後以 `POST /api/satadmin/names_batch` 批次套用，更名紀錄保存名稱狀態、可信度、證據連結與複核狀態；任務類型與用途不自動歸因
+- GCAT（McDowell, planet4589.org, CC BY 4.0）由每日管線寫入 DB（`gcat_sat`／`gcat_launch`／`gcat_meta`）；API `/api/satadmin/suggest?scope=objects` 或 `?norad=`
+
+### v0.1.22（2026-11-25）
+
+- SATCAT（DECAY 再入日期）改為跟著資料庫發布：每日管線 `scenario-advanced01/tools/update_satcat.py` 以 Space-Track 下載後寫入 DB 的 `satcat`／`satcat_meta` 表；單機版比較本機重抓的檔案與 DB 內的資料，取較新者（「衛星失能」不必再自行連 CelesTrak）
 
 ### v0.1.21（2026-11-25）
 

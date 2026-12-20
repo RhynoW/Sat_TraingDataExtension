@@ -68,6 +68,7 @@ impl AppState {
         let cats = load_cats(&cfg);
         let auth = crate::auth::Auth::load(cfg.home.join("user_private").join("accounts.json"));
         let satadmin = crate::satadmin::Store::load(crate::satadmin::data_file(&cfg));
+        crate::tiles::custom_init(&cfg.home);
         Arc::new(Self {
             cfg,
             rules: RwLock::new(Arc::new(rules)),

@@ -112,6 +112,8 @@ docs/*.doc
 docs/*.pptx
 # Reference / large PDFs (external literature & source DBs, kept on disk, out of git)
 *.pdf
+# 例外：Rust 單機版內嵌的操作手冊 PDF（/manual.pdf，由線上版 tools/build_manual_pdf.py 產生）
+!RUST_SatDashboard/web/assets/docs/SatDashboard_manual.pdf
 
 # 福衛七號 leoOrb 每日精密定軌包（TACC，每日約 1.4 MB；由 formosat7_leoorb 重新下載）
 data/formosat7_leoorb/

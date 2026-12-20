@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
 <meta charset="utf-8"/>
-<title>太空態勢儀表板 — Rust 單機版</title>
+<title>太空態勢儀表板 SatDashboard 單機版 — 3D 衛星即時位置、接近分析與過頂預報</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link rel="stylesheet" href="/static/css/globe.css?v=__BUILD__" onerror="var n=+(this.dataset.r||0);if(n<3){var l=this.cloneNode();l.dataset.r=n+1;var h=this.href.replace(/[?&]retry=\d+/,'');l.href=h+(h.indexOf('?')<0?'?':'&')+'retry='+(n+1);var t=this;setTimeout(function(){t.parentNode.insertBefore(l,t.nextSibling);},800*(n+1));}"/>
 
@@ -50,6 +50,11 @@ window.loadCesium=function(ok,fail){
 <script src="/ext/ephem_badge.js?v=__BUILD__"></script>
 </head>
 <body>
+<noscript><div style="padding:24px;max-width:760px;font:15px/1.7 sans-serif;color:#dfe7f2">
+<h1>ATRDC SatDashboard 太空態勢儀表板（單機版）</h1>
+<p>太空態勢感知（SSA）工具：3D 地球即時顯示全目錄衛星位置（SGP4）、衛星接近與碰撞機率、過頂預報、單顆衛星追蹤、Starlink 台灣服務分析、StoryMap 太空事件案例與碎片連鎖模擬。本頁需啟用 JavaScript。</p>
+<ul><li><a href="/tracker">衛星追蹤</a></li><li><a href="/forecast">過頂預報</a></li><li><a href="/story">StoryMap 案例</a></li><li><a href="/starlink">Starlink 台灣分析</a></li><li><a href="/rpo/cases">RPO 接近案例</a></li><li><a href="/games">碎片連鎖</a></li><li><a href="/manual">操作手冊</a></li></ul>
+</div></noscript>
 
 <div id="topbar">
   <h1>&#127760; <span data-i18n="app_title">太空態勢儀表板（進階版）</span></h1>
@@ -139,6 +144,12 @@ window.loadCesium=function(ok,fail){
           <span style="width:9px;height:9px;border-radius:50%;background:#00E5FF;display:inline-block;flex-shrink:0"></span>
           <span data-i18n="chk_ssn">SSN 地面觀測站</span>
         </label>
+        <label title="觀測站與關注地點（與觀測與身分驗證、過頂預報中心點共用）">
+          <input type="checkbox" id="chk-pois" onchange="toggleLayer('pois',this)"/>
+          <span style="width:9px;height:9px;border-radius:50%;background:#FFA726;display:inline-block;flex-shrink:0"></span>
+          <span>&#128205; <span data-i18n="chk_pois">地面 POI</span></span>
+        </label>
+        <div id="poi-status" style="display:none;font-size:10.5px;color:#8b949e;padding:0 0 4px 22px"></div>
         <label>
           <input type="checkbox" id="chk-ais" onchange="window.AIS&&AIS.toggle(this)"/>
           <span style="width:9px;height:9px;border-radius:50%;background:#4FC3F7;display:inline-block;flex-shrink:0"></span>
