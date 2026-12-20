@@ -2786,7 +2786,7 @@ def _sda_yt_link(yt_id):
     ))
 
 
-def _sda_case_video(ep, case_no, yt_id, title_zh, secs):
+def _sda_case_video(ep, case_no, yt_id, title_zh, secs, embed_yt=True):
     """在案例頁頂端嵌入 SDA 系列影片（中文旁白，中／英字幕）並附 YouTube 連結。"""
     _vdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "video")
     _base = f"sda{ep:02d}_case{case_no}"
@@ -2796,8 +2796,8 @@ def _sda_case_video(ep, case_no, yt_id, title_zh, secs):
         if _lang() != "zh":
             _subs = dict(reversed(list(_subs.items())))
         st.video(_vid, subtitles=_subs)
-    else:
-        # 線上部署不放影片檔，改嵌入 YouTube 播放器（字幕在播放器內切換）
+    elif embed_yt:
+        # 線上部署不放影片檔，改嵌入 YouTube 播放器（字幕在播放器內切換）；embed_yt=False 時只給下方連結
         st.video(f"https://www.youtube.com/watch?v={yt_id}")
     _m, _s = divmod(int(round(secs)), 60)
     st.caption(T3(
@@ -13357,7 +13357,7 @@ def render_storymap_case28():
         "事例二十八：VCMと従来のTLEは、衛星衝突予測において何が違うのか？",
         "Case 28: VCM vs. Classic TLE — What Actually Differs in Satellite Collision Prediction?",
     ))
-    _sda_case_video(14, 28, "l6qT9qdgflI", "同樣相距 300 公尺，為什麼算出的碰撞機率反而下降？", 110.42)
+    _sda_case_video(14, 28, "l6qT9qdgflI", "同樣相距 300 公尺，為什麼算出的碰撞機率反而下降？", 110.42, embed_yt=False)
     st.subheader(T3(
         "一句話：TLE 描述的是名義軌道；VCM 同時描述名義軌道與它的不確定性",
         "一言で言えば：TLEは公称軌道を記述し、VCMは公称軌道とその不確実性を同時に記述する",
