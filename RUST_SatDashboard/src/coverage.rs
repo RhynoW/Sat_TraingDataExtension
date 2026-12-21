@@ -316,17 +316,18 @@ pub fn sky_passes(
             .flat_map_iter(|s| {
                 let mut v = Vec::new();
                 let Some(p) = s.prop.as_ref() else { return v };
-                // (az, el, sublat, sublon)
-                let pts: Vec<(f64, f64, f64, f64)> = times
+                // (az, el, sublat, sublon, 高度 km：地心距 − 6371，供前端通訊圈計算)
+                let pts: Vec<(f64, f64, f64, f64, f64)> = times
                     .iter()
                     .zip(&gmsts)
                     .map(|(t, g)| match p.position(t) {
                         Some(r) => {
                             let (el, az, _) = obs.elaz(&r, *g);
                             let (la, lo) = subpoint(&physics::teme_to_ecef(&r, *g));
-                            (az, el, la, lo)
+                            let h = (r[0] * r[0] + r[1] * r[1] + r[2] * r[2]).sqrt() - 6371.0;
+                            (az, el, la, lo, h)
                         }
-                        None => (0.0, -90.0, 0.0, 0.0),
+                        None => (0.0, -90.0, 0.0, 0.0, 0.0),
                     })
                     .collect();
                 for (a, b) in runs(pts.iter().map(|x| x.1 >= mask)) {
@@ -341,13 +342,14 @@ pub fn sky_passes(
                     }
                     let mut track: Vec<Value> = (a..=b)
                         .map(|i| {
-                            let (az, el, la, lo) = pts[i];
+                            let (az, el, la, lo, h) = pts[i];
                             json!([
                                 offs[i] as i64,
                                 round_to(az, 1),
                                 round_to(el, 1),
                                 round_to(la, 2),
-                                round_to(lo, 2)
+                                round_to(lo, 2),
+                                round_to(h, 1)
                             ])
                         })
                         .collect();
