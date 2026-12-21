@@ -295,6 +295,13 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.3.7（2026-12-21）
+
+- 台北覆蓋分析新增「對地通訊圈」：依衛星天線離天底角（預設 50°，5–80°）以球形地球計算圈半徑（cos ε = sin η·(R+h)/R，λ = 90° − η − ε；超出地球邊緣取可見地平圈）
+- 天球檢視地面軌跡面板：通訊圈隨衛星動態移動（含動畫輸出），涵蓋台北者綠色光環＋鏈路線，HUD 顯示涵蓋顆數；地圖檢視畫出所選時刻的通訊圈，狀態列「涵蓋台北」顆數
+- `/api/taipei_sky` 的 track 新增第 6 欄衛星高度（km）；模式（全部過頂／僅涵蓋台北／關閉）與角度存 localStorage，兩種檢視共用
+- 操作手冊 v0.3.7
+
 ### v0.3.6（2026-12-10）
 
 - TLE 來源可選「發布的資料庫」（預設）或「AGI 星曆」：`PUT /api/stkdata/source {"source": "db"|"agi"}`（編輯者以上），設定存 `stk_dataupdate.json` 的 `tle_source`。選 AGI 時 `index::build_index` 改用使用中版本 DataUpdate.zip 內 `Databases/Satellite/stkAllTLE.tce`（名稱、國別沿用資料庫，AGI 才有的衛星用 `stkAllTLE.sd`；含 Alpha-5 編號），自訂 TLE 照常併入、一鍵重抓覆蓋層不套用；時間回溯仍用資料庫；使用中版本不存在時退回資料庫
