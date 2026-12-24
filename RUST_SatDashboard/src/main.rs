@@ -34,6 +34,7 @@ mod rpo;
 mod satadmin;
 mod seo;
 mod suggest;
+mod tasking;
 mod changes;
 mod obs;
 mod offline;

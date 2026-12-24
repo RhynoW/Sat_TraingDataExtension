@@ -1,0 +1,384 @@
+/* 拍攝排程模擬頁（單機版專屬）：多目標 × Vantor 光學衛星，每顆衛星每天限拍 N 張、雲量／離天底角／日照門檻、價格等級最低。
+ * 後端：/api/tasking/config、/api/tasking/plan（src/tasking.rs） */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var cfg = null, res = null, tab = "sched", selPort = -1;
+  var COL = { scheduled: "#3fb950", conflict: "#f2a73b", cloudy: "#8b949e", no_cloud: "#8b949e", night: "#f85149", no_pass: "#f85149" };
+  var ST_TXT = { scheduled: "已排入", conflict: "名額不足", cloudy: "雲量過高", no_cloud: "無雲量預報", night: "僅夜間過頂", no_pass: "無符合角度過頂",
+                 ok: "可拍", night_o: "夜間" };
+  var OPP_TXT = { ok: "可拍", night: "夜間", cloudy: "雲量過高", no_cloud: "無雲量預報" };
+  var SAT_COLORS = ["#ff9f1a", "#21d4fd", "#ff5ccd", "#b9f227", "#ffd600", "#a78bfa", "#ff6b6b", "#4ade80", "#38bdf8", "#f472b6"];
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function status(msg, warn) { $("status").innerHTML = warn ? '<span class="warn">' + esc(msg) + "</span>" : esc(msg); }
+
+  // ── 目標清單 ───────────────────────────────────────────────────────────────
+  function portsText(list) { return list.map(function (p) { return p.name + "," + p.lat + "," + p.lon; }).join("\n"); }
+  function parsePorts() {
+    var out = [], bad = [];
+    $("ports").value.split(/\r?\n/).forEach(function (line, i) {
+      line = line.trim();
+      if (!line || line.charAt(0) === "#") return;
+      var a = line.split(/[,，\t]/).map(function (x) { return x.trim(); });
+      var lat = parseFloat(a[1]), lon = parseFloat(a[2]);
+      if (a.length < 3 || !a[0] || !isFinite(lat) || !isFinite(lon)) { bad.push(i + 1); return; }
+      out.push({ name: a[0], lat: lat, lon: lon });
+    });
+    return { list: out, bad: bad };
+  }
+  function updateCount() {
+    var p = parsePorts();
+    $("port-count").textContent = p.list.length + " 個" + (p.bad.length ? "（第 " + p.bad.join("、") + " 行格式錯誤）" : "");
+    drawPorts(p.list);
+  }
+
+  // ── 衛星表 ─────────────────────────────────────────────────────────────────
+  function renderSats() {
+    $("sats").innerHTML = cfg.sats.map(function (s) {
+      var opts = "";
+      for (var k = 1; k <= 9; k++) opts += '<option value="' + k + '"' + (k === s.tier ? " selected" : "") + ">" + k + "</option>";
+      return '<tr><td><input type="checkbox" data-n="' + s.norad_id + '"' + (s.in_index ? " checked" : " disabled") + "></td>" +
+        "<td>" + esc(s.label) + (s.in_index ? "" : ' <span class="hint">（資料庫無 TLE）</span>') + '</td><td class="num">' + s.gsd_m.toFixed(2) + " m</td>" +
+        '<td><select data-tier="' + s.norad_id + '">' + opts + "</select></td></tr>";
+    }).join("");
+  }
+  function satReq() {
+    return cfg.sats.map(function (s) {
+      var cb = document.querySelector('input[data-n="' + s.norad_id + '"]');
+      return { norad: s.norad_id, enabled: !!(cb && cb.checked), tier: +document.querySelector('select[data-tier="' + s.norad_id + '"]').value };
+    });
+  }
+
+  // ── Cesium ─────────────────────────────────────────────────────────────────
+  Cesium.Ion.defaultAccessToken = "";
+  var viewer = new Cesium.Viewer("cesium", {
+    baseLayer: new Cesium.ImageryLayer(new Cesium.SingleTileImageryProvider({
+      url: "/api/globe_texture/default", rectangle: Cesium.Rectangle.fromDegrees(-180, -90, 180, 90),
+    })),
+    terrainProvider: new Cesium.EllipsoidTerrainProvider(),
+    baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: true,
+    navigationHelpButton: false, animation: false, timeline: false, infoBox: true, selectionIndicator: true,
+    fullscreenButton: false, sceneMode: Cesium.SceneMode.SCENE2D,
+    contextOptions: { webgl: { preserveDrawingBuffer: true } },     // 報表擷取地圖畫面用
+  });
+  viewer.cesiumWidget.creditContainer.style.display = "none";
+  var ds = new Cesium.CustomDataSource("tasking");
+  viewer.dataSources.add(ds);
+  function home() { viewer.camera.setView({ destination: Cesium.Rectangle.fromDegrees(104, 16, 132, 43) }); }
+  home();
+  viewer.selectedEntityChanged.addEventListener(function (e) {
+    if (e && e.properties && e.properties.port) { selPort = e.properties.port.getValue(); renderTab(); }
+  });
+
+  function drawPorts(list) {
+    if (res) return;               // 有結果時由 drawResult 負責
+    ds.entities.removeAll();
+    list.forEach(function (p) {
+      ds.entities.add({ name: p.name, position: Cesium.Cartesian3.fromDegrees(p.lon, p.lat),
+        point: { pixelSize: 7, color: Cesium.Color.fromCssColorString("#79c0ff"), outlineColor: Cesium.Color.BLACK, outlineWidth: 1 },
+        label: { text: p.name, font: "11px sans-serif", pixelOffset: new Cesium.Cartesian2(8, 0), horizontalOrigin: Cesium.HorizontalOrigin.LEFT,
+          fillColor: Cesium.Color.WHITE, showBackground: true, backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.55),
+          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 6.0e6) } });
+    });
+  }
+  function drawResult() {
+    ds.entities.removeAll();
+    var byIdx = {};
+    res.candidates.forEach(function (c) { byIdx[c.i] = c; });
+    res.ports.forEach(function (p) {
+      var col = Cesium.Color.fromCssColorString(COL[p.status] || "#79c0ff");
+      var c = p.chosen != null ? byIdx[p.chosen] : null;
+      var desc = "<b>" + esc(p.name) + "</b><br>" + esc(ST_TXT[p.status] || p.status) + "：" + esc(p.reason) +
+        "<br>符合角度過頂 " + p.n_pass + " 次，白天 " + p.n_day + " 次，可拍 " + p.n_ok + " 次";
+      if (c) desc += "<br>離天底角 " + c.off_nadir + "°、雲量 " + (c.cloud == null ? "—" : c.cloud + "%") + "、估算 GSD " + c.gsd_m + " m";
+      ds.entities.add({ name: p.name, description: desc, properties: { port: p.i }, position: Cesium.Cartesian3.fromDegrees(p.lon, p.lat),
+        point: { pixelSize: p.i === selPort ? 12 : 8, color: col, outlineColor: p.i === selPort ? Cesium.Color.WHITE : Cesium.Color.BLACK, outlineWidth: p.i === selPort ? 2 : 1 },
+        label: { text: (c ? "#" + seqOf(c.i) + " " : "") + p.name, font: "11px sans-serif", pixelOffset: new Cesium.Cartesian2(8, 0),
+          horizontalOrigin: Cesium.HorizontalOrigin.LEFT, fillColor: col, showBackground: true,
+          backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.6), distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 6.0e6) } });
+      if (c) {
+        var sc = Cesium.Color.fromCssColorString(SAT_COLORS[c.sat % SAT_COLORS.length]);
+        ds.entities.add({ name: c.sat_label + " → " + p.name, description: desc, properties: { port: p.i },
+          polyline: { positions: Cesium.Cartesian3.fromDegreesArray([p.lon, p.lat, c.sub_lon, c.sub_lat]), width: 2, material: sc.withAlpha(0.9) } });
+        ds.entities.add({ name: c.sat_label + " 星下點 " + c.t_local, description: desc, properties: { port: p.i },
+          position: Cesium.Cartesian3.fromDegrees(c.sub_lon, c.sub_lat),
+          point: { pixelSize: 5, color: sc, outlineColor: Cesium.Color.BLACK, outlineWidth: 1 } });
+      }
+    });
+  }
+  function seqOf(i) { for (var k = 0; k < res.schedule.length; k++) if (res.schedule[k].i === i) return res.schedule[k].seq; return ""; }
+  function flyPort(j) {
+    var p = res.ports[j]; if (!p) return;
+    selPort = j;
+    viewer.camera.flyTo({ destination: Cesium.Rectangle.fromDegrees(p.lon - 3, p.lat - 2.2, p.lon + 3, p.lat + 2.2), duration: 0.8 });
+    drawResult(); renderTab();
+  }
+
+  // ── 結果 ───────────────────────────────────────────────────────────────────
+  function tierTag(t) { return '<span class="tier">' + t + "</span>"; }
+  function cloudTxt(c) { return c == null ? "—" : c.toFixed(0) + "%"; }
+  function renderKpi() {
+    var s = res.summary, w = res.window;
+    var used = res.sats.map(function (x) { return x.used.reduce(function (a, d) { return a + d.length; }, 0); });
+    var nSat = used.filter(function (n) { return n > 0; }).length;
+    var cl = res.cloud;
+    $("kpi").innerHTML =
+      "<div><b>" + s.covered + " / " + s.ports + "</b><span>排入的目標</span></div>" +
+      "<div><b>" + s.feasible_ports + "</b><span>至少有 1 次可拍的目標</span></div>" +
+      "<div><b>" + s.covered + " / " + s.usable_slots + " / " + s.slots + '</b><span title="有可拍機會的名額：該衛星當天至少有一次通過全部條件的拍攝機會">使用／有可拍機會／全部名額</span></div>' +
+      "<div><b>" + nSat + "</b><span>用到的衛星</span></div>" +
+      "<div><b>" + s.tier_sum + "</b><span>價格等級總和</span></div>" +
+      "<div><b>" + s.ok_candidates + " / " + s.candidates + "</b><span>可拍／符合角度的機會</span></div>" +
+      '<div style="flex:1;min-width:220px"><span>期間 ' + w.dates[0] + " ～ " + w.dates[w.dates.length - 1] + "（台灣時間，" + w.days + " 天）<br>雲量：" +
+      esc(cl.source) + (cl.updated_at ? "，更新 " + esc(cl.updated_at.replace("T", " ").slice(0, 16)) + " UTC" : "") +
+      (cl.stale ? '，<span class="warn">連線失敗，使用上次下載的預報</span>' : "") +
+      (cl.missing_ports ? '，<span class="warn">' + cl.missing_ports + " 個目標無預報</span>" : "") + "</span></div>";
+  }
+  function renderTab() {
+    if (!res) return;
+    document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === tab); });
+    var h = "";
+    if (tab === "sched") {
+      if (!res.schedule.length) { $("tab-body").innerHTML = '<div class="hint">沒有可排入的拍攝。請看「各目標狀態」的原因，或放寬條件。</div>'; return; }
+      h = "<table><thead><tr><th>#</th><th>拍攝時刻（台灣）</th><th>衛星</th><th>等級</th><th>目標</th><th class='num'>離天底角</th><th class='num'>仰角</th>" +
+        "<th class='num'>雲量</th><th class='num'>估算 GSD</th><th class='num'>太陽仰角</th><th class='num'>高度</th></tr></thead><tbody>";
+      res.schedule.forEach(function (c) {
+        h += '<tr class="ck' + (c.port === selPort ? " sel" : "") + '" data-p="' + c.port + '"><td>' + c.seq + "</td><td>" + c.t_local + "</td><td>" +
+          '<span style="color:' + SAT_COLORS[c.sat % SAT_COLORS.length] + '">●</span> ' + esc(c.sat_label) + "</td><td>" + tierTag(c.tier) + "</td><td>" + esc(c.port_name) +
+          "</td><td class='num'>" + c.off_nadir.toFixed(1) + "°</td><td class='num'>" + c.el.toFixed(1) + "°</td><td class='num'>" + cloudTxt(c.cloud) +
+          "</td><td class='num'>" + c.gsd_m.toFixed(2) + " m</td><td class='num'>" + c.sun_el.toFixed(0) + "°</td><td class='num'>" + c.alt_km.toFixed(0) + " km</td></tr>";
+      });
+      h += "</tbody></table>";
+    } else if (tab === "slots") {
+      var byI = {};
+      res.candidates.forEach(function (c) { byI[c.i] = c; });
+      h = "<table><thead><tr><th>衛星</th><th>等級</th><th class='num'>可拍機會</th>" + res.window.dates.map(function (d) { return "<th>" + d.slice(5) + "</th>"; }).join("") + "</tr></thead><tbody>";
+      res.sats.forEach(function (s) {
+        h += "<tr><td>" + esc(s.label) + (s.in_index ? "" : ' <span class="hint">無 TLE</span>') + "</td><td>" + tierTag(s.tier) + "</td><td class='num'>" + s.n_ok + "</td>";
+        s.used.forEach(function (list) {
+          if (!list.length) { h += '<td class="slot empty">（未使用）</td>'; return; }
+          h += '<td class="slot">' + list.map(function (i) { var c = byI[i]; return '<a href="#" data-p="' + c.port + '">#' + seqOf(i) + " " + esc(c.port_name) + "</a> " + c.t_local.slice(6, 11); }).join("<br>") + "</td>";
+        });
+        h += "</tr>";
+      });
+      h += "</tbody></table><div class='hint'>每格為該衛星當天（台灣時間）的拍攝名額；最多 " + res.params.per_day + " 張。</div>";
+    } else if (tab === "ports") {
+      var order = { scheduled: 0, conflict: 1, cloudy: 2, no_cloud: 3, night: 4, no_pass: 5 };
+      var rows = res.ports.slice().sort(function (a, b) { return (order[a.status] - order[b.status]) || a.i - b.i; });
+      h = "<table><thead><tr><th>目標</th><th>狀態</th><th class='num'>符合角度</th><th class='num'>白天</th><th class='num'>可拍</th><th>說明</th></tr></thead><tbody>";
+      rows.forEach(function (p) {
+        h += '<tr class="ck' + (p.i === selPort ? " sel" : "") + '" data-p="' + p.i + '"><td>' + esc(p.name) + '</td><td><span class="tag t-' + p.status + '">' + esc(ST_TXT[p.status]) +
+          "</span></td><td class='num'>" + p.n_pass + "</td><td class='num'>" + p.n_day + "</td><td class='num'>" + p.n_ok + "</td><td style='white-space:normal'>" + esc(p.reason) + "</td></tr>";
+      });
+      h += "</tbody></table>";
+    } else {
+      var list = res.candidates.filter(function (c) { return selPort < 0 || c.port === selPort; });
+      h = '<div class="hint">' + (selPort >= 0 ? "只列「" + esc(res.ports[selPort].name) + "」的機會。<a href='#' id='all-c'>顯示全部</a>" : "點地圖或表格中的目標可只看該目標。") + "</div>" +
+        "<table><thead><tr><th>時刻（台灣）</th><th>衛星</th><th>等級</th><th>目標</th><th class='num'>離天底角</th><th class='num'>雲量</th><th class='num'>太陽仰角</th><th class='num'>GSD</th><th>判定</th></tr></thead><tbody>";
+      list.forEach(function (c) {
+        h += '<tr class="ck' + (c.port === selPort ? " sel" : "") + '" data-p="' + c.port + '"><td>' + c.t_local + "</td><td>" + esc(c.sat_label) + "</td><td>" + tierTag(c.tier) + "</td><td>" + esc(c.port_name) +
+          "</td><td class='num'>" + c.off_nadir.toFixed(1) + "°</td><td class='num'>" + cloudTxt(c.cloud) + "</td><td class='num'>" + c.sun_el.toFixed(0) + "°</td><td class='num'>" + c.gsd_m.toFixed(2) +
+          '</td><td><span class="tag t-' + c.status + '">' + esc(OPP_TXT[c.status]) + "</span>" + (c.chosen ? " ✔ 排入" : "") + "</td></tr>";
+      });
+      h += "</tbody></table>";
+    }
+    $("tab-body").innerHTML = h;
+    var all = $("all-c");
+    if (all) all.onclick = function (e) { e.preventDefault(); selPort = -1; drawResult(); renderTab(); };
+  }
+  $("tab-body").addEventListener("click", function (e) {
+    var el = e.target.closest("[data-p]");
+    if (!el) return;
+    e.preventDefault();
+    flyPort(+el.dataset.p);
+  });
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    tab = b.dataset.t; renderTab();
+  });
+
+  // ── 執行 ───────────────────────────────────────────────────────────────────
+  function run() {
+    var p = parsePorts();
+    if (p.bad.length) { status("目標清單第 " + p.bad.join("、") + " 行格式錯誤（名稱,緯度,經度）", true); return; }
+    if (!p.list.length) { status("目標清單是空的", true); return; }
+    var body = {
+      start: $("p-start").value, days: +$("p-days").value, per_day: +$("p-perday").value,
+      max_cloud: +$("p-cloud").value, max_off_nadir: +$("p-off").value, min_sun_el: +$("p-sun").value,
+      allow_missing_cloud: $("p-allow").checked, ports: p.list, sats: satReq(),
+    };
+    $("btn-run").disabled = true;
+    status("計算中：搜尋拍攝機會並下載各目標雲量預報（第一次約需 10～30 秒）…");
+    var t0 = Date.now();
+    fetch("/api/tasking/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); })
+      .then(function (j) {
+        res = j; selPort = -1;
+        renderKpi(); drawResult(); renderTab(); home();
+        $("btn-csv").disabled = !j.schedule.length;
+        $("btn-rep").disabled = $("btn-print").disabled = false;
+        var msg = "完成（" + ((Date.now() - t0) / 1000).toFixed(1) + " 秒）：排入 " + j.summary.covered + " / " + j.summary.ports + " 個目標。";
+        if (j.cloud.error && j.cloud.missing_ports) { status(msg + "\n雲量預報：" + j.cloud.error, true); return; }
+        status(msg);
+      })
+      .catch(function (e) { status("失敗：" + e.message, true); })
+      .then(function () { $("btn-run").disabled = false; });
+  }
+  // 台灣時間完整日期時刻（YYYY-MM-DD HH:MM:SS；跨年也正確）
+  function twFull(iso) { return new Date(Date.parse(iso) + 8 * 3600000).toISOString().slice(0, 19).replace("T", " "); }
+  function download(blob, name) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function csv() {
+    if (!res) return;
+    var q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    var lines = ["順序,拍攝時刻（台灣）,拍攝時刻 UTC,衛星,NORAD,價格等級,目標,目標緯度,目標經度,離天底角(°),仰角(°),方位(°),雲量(%),估算GSD(m),太陽仰角(°),衛星高度(km)"];
+    res.schedule.forEach(function (c) {
+      var p = res.ports[c.port];
+      lines.push([c.seq, twFull(c.t), c.t, c.sat_label, c.norad_id, c.tier, p.name, p.lat, p.lon,
+        c.off_nadir, c.el, c.az, c.cloud == null ? "" : c.cloud, c.gsd_m, c.sun_el, c.alt_km].map(q).join(","));
+    });
+    lines.push("");
+    lines.push("未排入目標,狀態,原因");
+    res.ports.filter(function (p) { return p.status !== "scheduled"; }).forEach(function (p) { lines.push([p.name, ST_TXT[p.status], p.reason].map(q).join(",")); });
+    download(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }),
+      "tasking_" + res.window.start_date + "_" + res.window.days + "d.csv");
+  }
+
+  // ── 偵照建議報表（獨立 HTML，可列印／存成 PDF）────────────────────────────────
+  function mapImage() {
+    try { if (viewer.selectedEntity) viewer.selectedEntity = undefined; home(); viewer.render(); var u = viewer.scene.canvas.toDataURL("image/jpeg", 0.85); return u.length > 2000 ? u : null; }
+    catch (e) { return null; }
+  }
+  function bottleneck() {
+    var s = res.summary;
+    var miss = res.ports.filter(function (p) { return p.status !== "scheduled"; });
+    if (!miss.length) return "全部 " + s.ports + " 個目標都已排入。";
+    var cnt = {};
+    miss.forEach(function (p) { cnt[p.status] = (cnt[p.status] || 0) + 1; });
+    var parts = Object.keys(cnt).map(function (k) { return ST_TXT[k] + " " + cnt[k] + " 個"; });
+    var txt = "未排入 " + miss.length + " 個目標（" + parts.join("、") + "）。";
+    if (cnt.conflict) {
+      txt += "全部 " + s.slots + " 個名額中，只有 " + s.usable_slots + " 個當天有通過所有條件的拍攝機會，" +
+        "其餘名額的過頂不是在夜間就是雲量過高；在這些條件下最多只能排入 " + s.covered + " 個目標。" +
+        "若要提高覆蓋，可放寬每顆每天的張數、延長天數，或放寬雲量／離天底角門檻。";
+    }
+    return txt;
+  }
+  function reportHtml(about) {
+    var s = res.summary, w = res.window, pr = res.params, cl = res.cloud;
+    var byI = {};
+    res.candidates.forEach(function (c) { byI[c.i] = c; });
+    var gen = twFull(new Date().toISOString());
+    var tb = function (head, rows) {
+      return "<table><thead><tr>" + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        rows.map(function (r) { return "<tr>" + r.map(function (x) { return "<td>" + x + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>";
+    };
+    var h = [];
+    h.push("<!DOCTYPE html><html lang=\"zh-TW\"><head><meta charset=\"utf-8\"><title>偵照建議報表 " + esc(w.dates[0]) + "</title><style>" +
+      "body{font:13px 'Microsoft JhengHei','Noto Sans TC',sans-serif;color:#111;margin:24px auto;max-width:1050px;padding:0 16px}" +
+      "h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 8px;border-left:4px solid #1f6feb;padding-left:8px}" +
+      ".meta{color:#555;font-size:12px}table{border-collapse:collapse;width:100%;margin:4px 0 8px;font-size:12px}" +
+      "th,td{border:1px solid #ccc;padding:4px 6px;text-align:left}th{background:#f0f3f6}" +
+      ".kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{border:1px solid #ccc;border-radius:6px;padding:6px 12px}.kpi b{display:block;font-size:18px}" +
+      ".note{background:#fff8e1;border:1px solid #f2c94c;border-radius:6px;padding:8px 12px}img{max-width:100%;border:1px solid #ccc}" +
+      "ul{margin:4px 0;padding-left:20px}@media print{body{margin:0;max-width:none}h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body>");
+    h.push("<h1>偵照建議報表 — Vantor 光學衛星多目標拍攝排程</h1>");
+    h.push("<div class=\"meta\">產製時間：" + gen + "（台灣時間）　軟體：" + esc(about.app || "SatDashboard") + " v" + esc(about.version || "") +
+      "　期間：" + w.dates[0] + " ～ " + w.dates[w.dates.length - 1] + "（台灣時間，" + w.days + " 天）</div>");
+
+    h.push("<h2>一、結論</h2><div class=\"kpi\">" +
+      "<div><b>" + s.covered + " / " + s.ports + "</b>排入的目標</div>" +
+      "<div><b>" + s.covered + " / " + s.usable_slots + " / " + s.slots + "</b>使用／有可拍機會／全部名額</div>" +
+      "<div><b>" + s.tier_sum + "</b>價格等級總和</div>" +
+      "<div><b>" + s.ok_candidates + " / " + s.candidates + "</b>可拍／符合角度的機會</div></div>");
+    var use = res.sats.map(function (x) { return { l: x.label, t: x.tier, n: x.used.reduce(function (a, d) { return a + d.length; }, 0) }; })
+      .filter(function (x) { return x.n > 0; }).sort(function (a, b) { return a.t - b.t; });   // res.sats 已依等級排序；保險再排一次
+    h.push("<p>" + esc(bottleneck()) + "</p><p>建議使用衛星（依價格等級）：" +
+      (use.length ? use.map(function (x) { return esc(x.l) + "（等級 " + x.t + "）" + x.n + " 張"; }).join("、") : "無") + "。</p>");
+
+    h.push("<h2>二、排程條件</h2><ul>" +
+      "<li>每顆衛星每天（台灣時間日曆日）最多拍 " + pr.per_day + " 張；每個目標拍到 1 張即完成。</li>" +
+      "<li>拍攝時刻目標的離天底角 ≤ " + pr.max_off_nadir + "°、太陽仰角 ≥ " + pr.min_sun_el + "°、雲量預報 &lt; " + pr.max_cloud + "%" +
+      (pr.allow_missing_cloud ? "（雲量缺資料時視為可拍）" : "（雲量缺資料時不可拍）") + "。</li>" +
+      "<li>指派方式：最小成本最大流，先讓拍到的目標最多，再讓價格等級總和最低（解析度較低的衛星優先），同等級取離天底角小、雲量低者。</li>" +
+      "<li>雲量來源：" + esc(cl.source) + (cl.updated_at ? "，預報更新 " + esc(cl.updated_at.replace("T", " ").slice(0, 16)) + " UTC" : "") +
+      (cl.stale ? "（連線失敗，使用上次下載的預報）" : "") + (cl.missing_ports ? "；" + cl.missing_ports + " 個目標無預報" : "") + "。</li></ul>");
+    h.push(tb(["衛星", "NORAD", "天底全色 GSD", "價格等級", "可拍機會", "排入張數"], res.sats.map(function (x) {
+      var n = x.used.reduce(function (a, d) { return a + d.length; }, 0);
+      return [esc(x.label) + (x.in_index ? "" : "（無 TLE）"), x.norad_id, x.gsd_m.toFixed(2) + " m", x.tier, x.n_ok, n];
+    })));
+
+    var img = mapImage();
+    if (img) h.push("<h2>三、目標狀態圖</h2><img src=\"" + img + "\" alt=\"目標狀態圖\"><div class=\"meta\">綠：已排入　橘：可拍但名額不足　灰：雲量過高／無預報　紅：無符合角度的白天過頂；線段為目標 → 拍攝時刻的星下點，數字為拍攝順序。</div>");
+
+    h.push("<h2>" + (img ? "四" : "三") + "、建議拍攝順序</h2>");
+    h.push(res.schedule.length ? tb(["#", "拍攝時刻（台灣）", "衛星", "等級", "目標", "目標座標", "離天底角", "仰角", "雲量", "估算 GSD", "太陽仰角"],
+      res.schedule.map(function (c) {
+        var p = res.ports[c.port];
+        return [c.seq, twFull(c.t), esc(c.sat_label), c.tier, esc(p.name), p.lat.toFixed(3) + ", " + p.lon.toFixed(3),
+          c.off_nadir.toFixed(1) + "°", c.el.toFixed(1) + "°", cloudTxt(c.cloud), c.gsd_m.toFixed(2) + " m", c.sun_el.toFixed(0) + "°"];
+      })) : "<p>沒有可排入的拍攝。</p>");
+
+    h.push("<h2>" + (img ? "五" : "四") + "、衛星名額表</h2>");
+    h.push(tb(["衛星", "等級"].concat(w.dates), res.sats.map(function (x) {
+      return [esc(x.label), x.tier].concat(x.used.map(function (list) {
+        return list.length ? list.map(function (i) { var c = byI[i]; return "#" + seqOf(i) + " " + esc(c.port_name) + " " + twFull(c.t).slice(11, 16); }).join("<br>") : "—";
+      }));
+    })));
+
+    var miss = res.ports.filter(function (p) { return p.status !== "scheduled"; });
+    h.push("<h2>" + (img ? "六" : "五") + "、未排入目標與原因</h2>");
+    h.push(miss.length ? tb(["目標", "狀態", "符合角度過頂", "白天", "可拍", "說明"], miss.map(function (p) {
+      return [esc(p.name), esc(ST_TXT[p.status]), p.n_pass, p.n_day, p.n_ok, esc(p.reason)];
+    })) : "<p>無。</p>");
+
+    h.push("<h2>" + (img ? "七" : "六") + "、限制與注意事項</h2><div class=\"note\"><ul>" +
+      "<li>價格等級只依解析度排序，不是 Vantor 實際報價。</li>" +
+      "<li>目標座標為港區代表點的近似座標；實際拍攝範圍需依影像幅寬另行規劃。</li>" +
+      "<li>雲量為目標單點的總雲量預報（約 2.5 天內逐時、之後每 6 小時），第 3 天以後準確度較低；衛星位置以資料庫最新 TLE 外推，越遠誤差越大。</li>" +
+      "<li>GSD 依斜距與入射角由天底規格估算；實際成像另受衛星排程優先序、姿態機動時間與其他客戶訂單影響，本報表僅供規劃參考。</li></ul></div>");
+    h.push("</body></html>");
+    return h.join("");
+  }
+  function withAbout(fn) {
+    fetch("/api/about").then(function (r) { return r.json(); }).catch(function () { return {}; }).then(fn);
+  }
+  function reportDownload() {
+    if (!res) return;
+    withAbout(function (ab) {
+      download(new Blob([reportHtml(ab)], { type: "text/html;charset=utf-8" }), "偵照建議報表_" + res.window.start_date + "_" + res.window.days + "d.html");
+    });
+  }
+  function reportPrint() {
+    if (!res) return;
+    var wnd = window.open("", "_blank");
+    if (!wnd) { status("瀏覽器擋住了新視窗，請允許彈出視窗或改用「下載報表」", true); return; }
+    withAbout(function (ab) {
+      wnd.document.open(); wnd.document.write(reportHtml(ab)); wnd.document.close();
+      setTimeout(function () { wnd.focus(); wnd.print(); }, 400);
+    });
+  }
+  window.TaskingReport = { html: function (ab) { return res ? reportHtml(ab || {}) : null; } };   // 測試用
+
+  $("btn-run").onclick = run;
+  $("btn-csv").onclick = csv;
+  $("btn-rep").onclick = reportDownload;
+  $("btn-print").onclick = reportPrint;
+  $("btn-reset").onclick = function () { $("ports").value = portsText(cfg.ports); res = null; updateCount(); };
+  $("ports").addEventListener("input", function () { res = null; updateCount(); });
+
+  fetch("/api/tasking/config").then(function (r) { return r.json(); }).then(function (c) {
+    cfg = c;
+    var d = c.defaults;
+    $("p-start").value = d.start; $("p-days").value = d.days; $("p-perday").value = d.per_day;
+    $("p-cloud").value = d.max_cloud; $("p-off").value = d.max_off_nadir; $("p-sun").value = d.min_sun_el;
+    $("ports").value = portsText(c.ports);
+    renderSats(); updateCount();
+  }).catch(function (e) { status("載入設定失敗：" + e.message, true); });
+})();

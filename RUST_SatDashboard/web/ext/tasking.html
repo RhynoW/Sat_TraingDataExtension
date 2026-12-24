@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>拍攝排程模擬 — SatDashboard</title>
+<link rel="stylesheet" href="/cesium/Widgets/widgets.css"/>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#c9d1d9;--hi:#e6edf3;--mute:#8b949e;--acc:#58a6ff;--ok:#3fb950;--warn:#f2a73b;--bad:#f85149}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px "Microsoft JhengHei","Noto Sans TC",sans-serif}
+#top{height:44px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:2px solid #ffe600;background:#010409}
+#top h1{font-size:16px;margin:0;color:#ffe600;font-weight:700;letter-spacing:.5px}
+#top a{color:var(--acc);text-decoration:none}
+#main{display:flex;height:calc(100% - 44px)}
+#side{width:380px;min-width:380px;overflow:auto;border-right:1px solid var(--line);padding:10px 12px}
+#right{flex:1;display:flex;flex-direction:column;min-width:0}
+#map{flex:0 0 52%;position:relative;border-bottom:1px solid var(--line)}
+#cesium{position:absolute;inset:0}
+#res{flex:1;overflow:auto;padding:0 12px 8px}
+h3{font-size:13px;color:var(--hi);margin:14px 0 6px;border-left:3px solid var(--acc);padding-left:6px}
+.row{display:flex;gap:6px;align-items:center;margin:4px 0}
+.row label{color:var(--mute);min-width:92px}
+input[type=number],input[type=date],select,textarea{background:var(--bg);color:var(--hi);border:1px solid var(--line);border-radius:6px;padding:3px 6px;width:100%;font:inherit}
+textarea{font:12px Consolas,"Microsoft JhengHei",monospace;height:150px;resize:vertical}
+button{background:#21262d;color:var(--hi);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.pri{background:#1f6feb;border-color:#1f6feb;font-weight:700}
+.sats td{padding:2px 3px}
+.sats select{width:auto;padding:1px 4px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:4px 5px;border-bottom:1px solid #21262d;text-align:left;white-space:nowrap}
+th{color:var(--mute);font-weight:normal;position:sticky;top:0;background:var(--bg)}
+td.num,th.num{text-align:right}
+tr.ck{cursor:pointer}
+tr.ck:hover td{background:#1c2128}
+tr.sel td{background:#1f2d3d}
+.hint{color:var(--mute);font-size:11px;line-height:1.55}
+.tabs{display:flex;gap:4px;margin:4px 0 8px;flex-wrap:wrap}
+.tabs button.on{background:#1f6feb33;border-color:var(--acc);color:#79c0ff}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 6px}
+.kpi div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+.kpi b{font-size:17px;color:var(--hi);display:block}
+.kpi span{color:var(--mute);font-size:11px}
+.tag{display:inline-block;padding:0 6px;border-radius:9px;font-size:11px}
+.t-scheduled,.t-ok{background:#23863633;color:#56d364}
+.t-conflict{background:#f2a73b33;color:#f2a73b}
+.t-cloudy,.t-no_cloud{background:#6e768133;color:#c9d1d9}
+.t-night,.t-no_pass{background:#f8514933;color:#ff7b72}
+.tier{display:inline-block;min-width:18px;text-align:center;border-radius:4px;background:#30363d;color:var(--hi);font-size:11px}
+td.slot{min-width:110px}
+td.slot.empty{color:#484f58}
+td.slot a{color:#79c0ff;text-decoration:none}td.slot a:hover{text-decoration:underline}
+#status{color:var(--mute);font-size:11px;margin-top:6px;white-space:pre-wrap}
+.warn{color:var(--warn)}
+#legend{position:absolute;left:8px;bottom:8px;z-index:5;background:rgba(1,4,9,.8);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:11px;line-height:1.7}
+#legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+</style>
+<script>window.CESIUM_BASE_URL="/cesium/";</script>
+<script src="/cesium/Cesium.js"></script>
+<script src="/ext/standalone_ext.js?v=__BUILD__"></script>
+<script src="/static/js/map_layers.js?v=__BUILD__"></script>
+<script src="/ext/net_tiles.js?v=__BUILD__"></script>
+</head>
+<body>
+<div id="top">
+  <h1>📸 拍攝排程模擬 — 多目標 × Vantor 光學衛星</h1>
+  <span id="about-slot" style="margin-left:auto"></span>
+  <a href="/mission">← 衛星任務規劃</a>
+  <a href="/">3D 地球儀</a>
+</div>
+<div id="main">
+  <div id="side">
+    <h3>期間與條件</h3>
+    <div class="row"><label>起始日（台灣）</label><input id="p-start" type="date"></div>
+    <div class="row"><label>天數</label><input id="p-days" type="number" min="1" max="7" step="1"></div>
+    <div class="row"><label>每顆每天最多</label><input id="p-perday" type="number" min="1" max="5" step="1"><span class="hint">張</span></div>
+    <div class="row"><label>雲量 &lt;</label><input id="p-cloud" type="number" min="0" max="100" step="5"><span class="hint">%</span></div>
+    <div class="row"><label>離天底角 ≤</label><input id="p-off" type="number" min="1" max="45" step="1"><span class="hint">°</span></div>
+    <div class="row"><label>太陽仰角 ≥</label><input id="p-sun" type="number" min="-90" max="60" step="1"><span class="hint">°</span></div>
+    <label class="row" style="cursor:pointer"><input type="checkbox" id="p-allow" style="width:auto">雲量預報缺資料時視為可拍（純幾何模擬）</label>
+    <div class="row"><button class="pri" id="btn-run">開始模擬</button><button id="btn-csv" disabled>匯出排程 CSV</button></div>
+    <div class="row"><button id="btn-rep" disabled>📄 下載偵照建議報表</button><button id="btn-print" disabled>列印／存成 PDF</button></div>
+    <div id="status"></div>
+
+    <h3>衛星與價格等級</h3>
+    <table class="sats"><thead><tr><th></th><th>衛星</th><th class="num">天底 GSD</th><th>價格等級</th></tr></thead><tbody id="sats"></tbody></table>
+    <div class="hint">價格等級 1 最便宜。預設依解析度排序（解析度越高越貴），不是實際報價；可自行調整。指派時先讓拍到的目標最多，再讓價格等級總和最低。</div>
+
+    <h3>目標清單 <span class="hint" id="port-count"></span></h3>
+    <textarea id="ports" spellcheck="false"></textarea>
+    <div class="row"><button id="btn-reset">還原預設 30 個港口</button></div>
+    <div class="hint">每行一個：名稱,緯度,經度（最多 60 個）。預設為中國大陸主要港口的港區代表點，依公開地理資訊整理的近似座標。</div>
+
+    <h3>說明</h3>
+    <div class="hint">
+      ・拍攝機會：衛星對目標的離天底角在門檻內的過頂，取最接近天底的時刻。<br>
+      ・雲量：該時刻目標點的總雲量預報（MET Norway，與任務規劃頁同一來源；約 2.5 天內逐時、之後每 6 小時）。第 3 天以後的雲量與 TLE 外推誤差都較大，僅供參考。<br>
+      ・「每天」以台灣時間的日曆日計算。<br>
+      ・GSD 依斜距與入射角由天底規格估算。<br>
+      ・指派以最小成本最大流求最佳解，不是逐一挑選；所以有時會用較貴的衛星，把便宜衛星的名額留給只有它拍得到的目標。
+    </div>
+  </div>
+  <div id="right">
+    <div id="map"><div id="cesium"></div>
+      <div id="legend"><i style="background:#3fb950"></i>已排入　<i style="background:#f2a73b"></i>可拍但名額不足　<i style="background:#8b949e"></i>雲量過高／無預報　<i style="background:#f85149"></i>無符合角度的白天過頂<br>線段：目標 → 拍攝時刻的星下點（數字為拍攝順序）</div>
+    </div>
+    <div id="res">
+      <div class="kpi" id="kpi"></div>
+      <div class="tabs" id="tabs">
+        <button data-t="sched" class="on">拍攝順序</button>
+        <button data-t="slots">衛星名額表</button>
+        <button data-t="ports">各目標狀態</button>
+        <button data-t="cands">全部拍攝機會</button>
+      </div>
+      <div id="tab-body"><div class="hint">設定條件後按「開始模擬」。</div></div>
+    </div>
+  </div>
+</div>
+<script src="/ext/tasking.js?v=__BUILD__"></script>
+</body>
+</html>

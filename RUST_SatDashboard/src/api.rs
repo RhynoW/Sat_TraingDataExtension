@@ -70,6 +70,7 @@ pub fn router(state: Arc<AppState>) -> Router {
     let r = crate::tiles::extend(r);
     let r = crate::offline::extend(r);
     let r = crate::mission::extend(r);
+    let r = crate::tasking::extend(r);
     let r = crate::games::extend(r);
     let r = crate::orbit_history::extend(r);
     let r = crate::lab::extend(r);
