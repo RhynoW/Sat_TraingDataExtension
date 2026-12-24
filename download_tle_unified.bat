@@ -18,6 +18,8 @@ rem  白名單不在此指定：由 prc_maneuver\build_slim_db.py 內建清單單一決定。
 rem  注意：本檔以 CP950+CRLF 儲存；echo 行只用 ASCII，避免 Big5 尾位元組 0x5E 被 cmd 當成 ^ 續行。
 rem ============================================================
 setlocal
+rem Python 3.13 (has spacetrack/skyfield/flask/huggingface_hub); bare "python" may resolve to a venv without flask
+set PY=py -3.13
 set PYTHONIOENCODING=utf-8
 cd /d "%~dp0"
 set "RPO_DIR=%~dp0..\RPO_Watch"
@@ -26,16 +28,16 @@ if not defined RPO_PY set "RPO_PY=%LOCALAPPDATA%\Programs\Python\Python313-arm64
 if not exist "%RPO_PY%" set "RPO_PY=python"
 
 echo [%TIME:~0,8%] [1/7] Update space weather files from CelesTrak ...
-python scenario-advanced01\tools\fetch_space_weather.py
+%PY% scenario-advanced01\tools\fetch_space_weather.py
 if not "%errorlevel%"=="0" echo [WARN] space weather update failed - keeping previous files
 
 echo [%TIME:~0,8%] [2/7] Download TLE from Space-Track, rebuild slim DB and parquet ...
-python download_TLE_unified.py --mode spacetrack --rebuild-slim --rebuild-parquet --keep-lines --recent-days 14
+%PY% download_TLE_unified.py --mode spacetrack --rebuild-slim --rebuild-parquet --keep-lines --recent-days 14
 if not "%errorlevel%"=="0" goto :fail
 
 echo [%TIME:~0,8%] [3/7] Archive operator ephemeris (CelesTrak SupGP OneWeb/Kuiper, Space-Track Kuiper public files) ...
-python ci\archive_operator_ephemeris.py
-if not "%errorlevel%"=="0" echo [WARN] operator ephemeris archive incomplete - rerun later: python ci\archive_operator_ephemeris.py
+%PY% ci\archive_operator_ephemeris.py
+if not "%errorlevel%"=="0" echo [WARN] operator ephemeris archive incomplete - rerun later: py -3.13 ci\archive_operator_ephemeris.py
 
 echo [%TIME:~0,8%] [4/7] Formosa SDA daily proximity screening (RPO_Watch run_daily.py) ...
 set "RPO_OK=0"
@@ -57,8 +59,8 @@ call "%~dp0scenario-advanced01\update_slim_publish_hf.bat" skipbuild
 if not "%errorlevel%"=="0" goto :fail
 
 echo [%TIME:~0,8%] [6/7] Sync new TLE into HF dataset starlink-maneuver-db ...
-python ci\sync_maneuver_dataset.py
-if not "%errorlevel%"=="0" echo [WARN] starlink-maneuver-db sync failed - rerun: python ci\sync_maneuver_dataset.py
+%PY% ci\sync_maneuver_dataset.py
+if not "%errorlevel%"=="0" echo [WARN] starlink-maneuver-db sync failed - rerun: py -3.13 ci\sync_maneuver_dataset.py
 
 echo [%TIME:~0,8%] [7/7] Formosa SDA snapshot to HF dataset and restart Space ...
 if not "%RPO_OK%"=="1" (
