@@ -315,9 +315,11 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
-### 下一版（尚未發布）
+### v0.3.9（2026-12-25）
 
 - 拍攝排程模擬：目標清單可匯入 CSV／KML（可拖放、座標去重、上限 60）；新增「比較放寬方案」分頁與報表段落；每個拍攝機會標示雲量預報可信度（高／中／低），報表與 CSV 一併輸出
+- StoryMap：新增「Taiwan-1 與高、中、低軌衛星備援」故事（數發部 2026-12-24 報告、在軌 Astranis MicroGEO 與 ST-2、SES／OneWeb／Amazon Leo 比較）
+- 操作手冊 v0.3.9
 
 ### v0.3.8（2026-12-24）
 
