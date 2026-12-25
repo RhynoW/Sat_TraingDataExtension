@@ -47,6 +47,8 @@ tr.sel td{background:#1f2d3d}
 .t-conflict{background:#f2a73b33;color:#f2a73b}
 .t-cloudy,.t-no_cloud{background:#6e768133;color:#c9d1d9}
 .t-night,.t-no_pass{background:#f8514933;color:#ff7b72}
+.c-high{background:#23863633;color:#56d364}.c-mid{background:#f2a73b33;color:#f2a73b}.c-low{background:#f8514933;color:#ff7b72}
+textarea.drop{border-color:var(--acc);background:#1f6feb22}
 .tier{display:inline-block;min-width:18px;text-align:center;border-radius:4px;background:#30363d;color:var(--hi);font-size:11px}
 td.slot{min-width:110px}
 td.slot.empty{color:#484f58}
@@ -80,6 +82,7 @@ td.slot a{color:#79c0ff;text-decoration:none}td.slot a:hover{text-decoration:und
     <div class="row"><label>太陽仰角 ≥</label><input id="p-sun" type="number" min="-90" max="60" step="1"><span class="hint">°</span></div>
     <label class="row" style="cursor:pointer"><input type="checkbox" id="p-allow" style="width:auto">雲量預報缺資料時視為可拍（純幾何模擬）</label>
     <div class="row"><button class="pri" id="btn-run">開始模擬</button><button id="btn-csv" disabled>匯出排程 CSV</button></div>
+    <div class="row"><button id="btn-cmp" disabled title="每次只放寬一個條件（每天張數、雲量、離天底角、天數），看能多拍幾個目標">⚖ 比較放寬方案</button></div>
     <div class="row"><button id="btn-rep" disabled>📄 下載偵照建議報表</button><button id="btn-print" disabled>列印／存成 PDF</button></div>
     <div id="status"></div>
 
@@ -89,13 +92,17 @@ td.slot a{color:#79c0ff;text-decoration:none}td.slot a:hover{text-decoration:und
 
     <h3>目標清單 <span class="hint" id="port-count"></span></h3>
     <textarea id="ports" spellcheck="false"></textarea>
-    <div class="row"><button id="btn-reset">還原預設 30 個港口</button></div>
-    <div class="hint">每行一個：名稱,緯度,經度（最多 60 個）。預設為中國大陸主要港口的港區代表點，依公開地理資訊整理的近似座標。</div>
+    <div class="row"><button id="btn-import">📂 匯入 CSV／KML</button><button id="btn-reset">還原預設 30 個港口</button>
+      <input type="file" id="file-import" accept=".csv,.txt,.kml" multiple style="display:none"></div>
+    <div class="hint">每行一個：名稱,緯度,經度（最多 60 個）。預設為中國大陸主要港口的港區代表點，依公開地理資訊整理的近似座標。<br>
+      匯入（也可把檔案拖進上方清單）：CSV 有標題列時依欄名找名稱／緯度／經度（lat、lon、緯度、經度…），沒有標題列時取「名稱,緯度,經度」；KML 讀每個地標的點，多邊形取頂點平均當代表點。匯入的目標加在清單後面，座標重複的略過。</div>
 
     <h3>說明</h3>
     <div class="hint">
       ・拍攝機會：衛星對目標的離天底角在門檻內的過頂，取最接近天底的時刻。<br>
-      ・雲量：該時刻目標點的總雲量預報（MET Norway，與任務規劃頁同一來源；約 2.5 天內逐時、之後每 6 小時）。第 3 天以後的雲量與 TLE 外推誤差都較大，僅供參考。<br>
+      ・雲量：該時刻目標點的總雲量預報（MET Norway，與任務規劃頁同一來源；約 2.5 天內逐時、之後每 6 小時）。<br>
+      ・預報可信度：依拍攝時刻距離現在的預報時效分級，≤ 48 小時「高」、48～96 小時「中」、超過 96 小時「低」。可信度低的拍攝建議在前一天重新模擬；TLE 外推誤差也隨時間變大。<br>
+      ・比較放寬方案：每列只放寬一個條件（每天多 1 張、雲量 +10／+20%、離天底角 +5／+10°、多排 1 天），拍攝機會只算一次再重新指派。<br>
       ・「每天」以台灣時間的日曆日計算。<br>
       ・GSD 依斜距與入射角由天底規格估算。<br>
       ・指派以最小成本最大流求最佳解，不是逐一挑選；所以有時會用較貴的衛星，把便宜衛星的名額留給只有它拍得到的目標。
@@ -112,6 +119,7 @@ td.slot a{color:#79c0ff;text-decoration:none}td.slot a:hover{text-decoration:und
         <button data-t="slots">衛星名額表</button>
         <button data-t="ports">各目標狀態</button>
         <button data-t="cands">全部拍攝機會</button>
+        <button data-t="cmp">方案比較</button>
       </div>
       <div id="tab-body"><div class="hint">設定條件後按「開始模擬」。</div></div>
     </div>

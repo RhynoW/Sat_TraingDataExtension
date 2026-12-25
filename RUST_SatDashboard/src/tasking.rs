@@ -6,10 +6,13 @@
 //! - 目標點雲量預報（MET Norway，與任務規劃頁同一來源與快取）< `max_cloud`（預設 20%）。
 //! - 解析度越高價格越貴：價格等級依天底全色 GSD 排序（WorldView-1 最便宜 … WorldView-3 最貴），可在請求中覆寫。
 //!
+//! 方案比較（`/api/tasking/compare`）：拍攝機會以最寬條件只算一次，再依各方案的角度、天數、雲量、名額重新指派。
+//! 雲量預報可信度依預報時效分級（≤ 48 h 高、≤ 96 h 中、其餘低），標在每個拍攝機會上。
+//!
 //! 指派以最小成本最大流求解：先讓拍到的目標數最多，再讓價格等級總和最低（同等級再取離天底角小、雲量低者）。
 //! 每個「衛星 × 日」是一個名額節點，名額 → 目標的邊取該日該衛星對該目標最好的一次拍攝機會。
 //!
-//! 拍攝機會搜尋：每 10 s 計算星下點，對每個目標找地心角的局部極小（< 3.4°），
+//! 拍攝機會搜尋：每 10 s 計算星下點，對每個目標找地心角的局部極小（門檻依離天底角上限換算，見 `lam_pre`），
 //! 在前後兩步之間以黃金分割求離天底角最小時刻（站心幾何用橢球）。
 
 use std::collections::HashMap;
@@ -80,8 +83,14 @@ pub const PORTS: &[(&str, f64, f64)] = &[
 ];
 
 const STEP_S: f64 = 10.0;
-/// 地心角局部極小的預篩門檻（rad，約 3.4°；15° 離天底在 770 km 高度約 2.0°，足夠寬）
-const LAM_PRE: f64 = 0.06;
+/// 地心角局部極小的預篩門檻（rad）：最高衛星（約 800 km）在 `max_off` 離天底角下的地心角再加 0.01 rad 餘裕。
+/// 15° 約 0.045 rad、25° 約 0.067 rad；超過地平線時取地平線地心角。
+pub fn lam_pre(max_off: f64) -> f64 {
+    let k = (crate::physics::R_EARTH_KM + 800.0) / crate::physics::R_EARTH_KM;
+    let s = k * max_off.to_radians().sin();
+    let lam = if s >= 1.0 { (1.0 / k).acos() } else { s.asin() - max_off.to_radians() };
+    lam.max(0.0) + 0.01
+}
 const MAX_PORTS: usize = 60;
 const MAX_DAYS: i64 = 7;
 
@@ -89,6 +98,7 @@ pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
     r.route("/tasking", get(page))
         .route("/api/tasking/config", get(config))
         .route("/api/tasking/plan", post(plan))
+        .route("/api/tasking/compare", post(compare))
 }
 
 async fn page() -> Html<String> {
@@ -270,6 +280,7 @@ pub fn sat_opps(
     // 每個目標保留前兩步的地心角
     let mut prev2 = vec![f64::INFINITY; nt];
     let mut prev1 = vec![f64::INFINITY; nt];
+    let lam_max = lam_pre(max_off);
     let mut out = Vec::new();
     for i in 0..=n {
         let s = (i as f64 * STEP_S).min(span_s);
@@ -289,7 +300,7 @@ pub fn sat_opps(
         if i >= 2 {
             for j in 0..nt {
                 let (a, b, c) = (prev2[j], prev1[j], cur[j]);
-                if b < LAM_PRE && b <= a && b <= c {
+                if b < lam_max && b <= a && b <= c {
                     // 局部極小在 i-1；於 [i-2, i] 以黃金分割求離天底角最小
                     let (lo, hi) = (((i - 2) as f64 * STEP_S).max(0.0), s);
                     let f = |x: f64| geom(p, &targets[j], &at(t0, x)).map(|g| if g.1 > 0.0 { g.0 } else { 180.0 }).unwrap_or(180.0);
@@ -474,66 +485,105 @@ fn jerr(s: StatusCode, m: impl Into<String>) -> Response {
     (s, Json(json!({"error": m.into()}))).into_response()
 }
 
-async fn plan(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response {
+type SatRow = (u32, &'static str, f64, f64, u8);
+
+/// 驗證、夾限後的請求
+struct Prep {
+    now: DateTime<Utc>,
+    start_d: NaiveDate,
+    days: i64,
+    per_day: u32,
+    max_cloud: f64,
+    max_off: f64,
+    min_sun: f64,
+    allow_missing: bool,
+    ports: Vec<PortIn>,
+    sats: Vec<SatRow>,
+}
+
+fn prep(req: &Req) -> Result<Prep, Response> {
     let tz = tz8();
     let now = Utc::now();
     let today = now.with_timezone(&tz).date_naive();
     let start_d = match req.start.as_deref().filter(|s| !s.is_empty()) {
         Some(s) => match NaiveDate::parse_from_str(s, "%Y-%m-%d") {
             Ok(d) => d,
-            Err(_) => return jerr(StatusCode::BAD_REQUEST, "起始日格式應為 YYYY-MM-DD"),
+            Err(_) => return Err(jerr(StatusCode::BAD_REQUEST, "起始日格式應為 YYYY-MM-DD")),
         },
         None => today + Duration::days(1),
     };
     if start_d < today || start_d > today + Duration::days(10) {
-        return jerr(StatusCode::BAD_REQUEST, "起始日需在今天到 10 天內");
+        return Err(jerr(StatusCode::BAD_REQUEST, "起始日需在今天到 10 天內"));
     }
-    let days = req.days.clamp(1, MAX_DAYS);
-    let per_day = req.per_day.clamp(1, 5);
-    let max_cloud = req.max_cloud.clamp(0.0, 100.0);
-    let max_off = req.max_off_nadir.clamp(1.0, 45.0);
-    let min_sun = req.min_sun_el.clamp(-90.0, 60.0);
     let ports: Vec<PortIn> = if req.ports.is_empty() {
         PORTS.iter().map(|&(n, la, lo)| PortIn { name: n.into(), lat: la, lon: lo }).collect()
     } else {
         req.ports.clone()
     };
     if ports.len() > MAX_PORTS {
-        return jerr(StatusCode::BAD_REQUEST, format!("目標最多 {MAX_PORTS} 個"));
+        return Err(jerr(StatusCode::BAD_REQUEST, format!("目標最多 {MAX_PORTS} 個")));
     }
     if let Some(p) = ports.iter().find(|p| !(-85.0..=85.0).contains(&p.lat) || !(-180.0..=180.0).contains(&p.lon)) {
-        return jerr(StatusCode::BAD_REQUEST, format!("「{}」座標超出範圍", p.name));
+        return Err(jerr(StatusCode::BAD_REQUEST, format!("「{}」座標超出範圍", p.name)));
     }
     // 衛星：預設全選、預設等級；請求可停用或改等級
     let over: HashMap<u32, &SatIn> = req.sats.iter().map(|s| (s.norad, s)).collect();
-    let sats: Vec<(u32, &str, f64, f64, u8)> = SATS
+    let sats: Vec<SatRow> = SATS
         .iter()
         .filter(|s| over.get(&s.0).is_none_or(|o| o.enabled))
         .map(|&(n, l, g, h, t)| (n, l, g, h, over.get(&n).and_then(|o| o.tier).unwrap_or(t).clamp(1, 9)))
         .collect();
     if sats.is_empty() {
-        return jerr(StatusCode::BAD_REQUEST, "請至少選一顆衛星");
+        return Err(jerr(StatusCode::BAD_REQUEST, "請至少選一顆衛星"));
     }
+    Ok(Prep {
+        now,
+        start_d,
+        days: req.days.clamp(1, MAX_DAYS),
+        per_day: req.per_day.clamp(1, 5),
+        max_cloud: req.max_cloud.clamp(0.0, 100.0),
+        max_off: req.max_off_nadir.clamp(1.0, 45.0),
+        min_sun: req.min_sun_el.clamp(-90.0, 60.0),
+        allow_missing: req.allow_missing_cloud,
+        ports,
+        sats,
+    })
+}
 
+/// 拍攝機會＋雲量。`max_off`／`days` 可比請求寬（方案比較只算一次，再依各方案條件篩選）
+struct Gath {
+    t0: DateTime<Utc>,
+    t_end: DateTime<Utc>,
+    opps: Vec<Opp>,
+    missing_sats: Vec<usize>,
+    need: Vec<usize>,
+    wx_missing: usize,
+    updated: Option<String>,
+    stale: bool,
+    wx_err: Option<String>,
+}
+
+async fn gather(st: &Arc<AppState>, p: &Prep, max_off: f64, days: i64) -> Result<Gath, Response> {
+    let tz = tz8();
+    let start_d = p.start_d;
     let day0 = tz.from_local_datetime(&start_d.and_hms_opt(0, 0, 0).expect("t")).single().expect("tz").with_timezone(&Utc);
     let t_end = day0 + Duration::days(days);
-    let t0 = day0.max(now);
+    let t0 = day0.max(p.now);
     let span = (t_end - t0).num_milliseconds() as f64 / 1000.0;
 
     // 1) 幾何＋日照（衛星平行）
-    let targets: Arc<Vec<Target>> = Arc::new(ports.iter().map(|p| Target::new(p.lat, p.lon)).collect());
-    let sats2 = sats.clone();
+    let targets: Arc<Vec<Target>> = Arc::new(p.ports.iter().map(|q| Target::new(q.lat, q.lon)).collect());
+    let sats2 = p.sats.clone();
     let tg2 = targets.clone();
     let st2 = st.clone();
     let geo = tokio::task::spawn_blocking(move || {
         let idx = st2.index();
-        let mut missing = Vec::new();
         let per: Vec<Vec<Opp>> = sats2
             .par_iter()
             .enumerate()
             .map(|(si, &(n, _, gsd0, h0, _))| {
-                let Some(p) = idx.sats.get(&n).and_then(|s| s.prop.as_ref()) else { return Vec::new() };
-                sat_opps(p, &tg2, &t0, span, max_off)
+                let Some(pr) = idx.sats.get(&n).and_then(|s| s.prop.as_ref()) else { return Vec::new() };
+                sat_opps(pr, &tg2, &t0, span, max_off)
                     .into_iter()
                     .filter_map(|(j, t, off, el, az, rng, llh)| {
                         let day = (t.with_timezone(&tz).date_naive() - start_d).num_days();
@@ -559,22 +609,19 @@ async fn plan(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response
                     .collect()
             })
             .collect();
-        for (si, s) in sats2.iter().enumerate() {
-            if idx.sats.get(&s.0).and_then(|x| x.prop.as_ref()).is_none() {
-                missing.push(si);
-            }
-        }
+        let missing: Vec<usize> =
+            (0..sats2.len()).filter(|&si| idx.sats.get(&sats2[si].0).and_then(|x| x.prop.as_ref()).is_none()).collect();
         (per.into_iter().flatten().collect::<Vec<Opp>>(), missing)
     })
     .await;
     let Ok((mut opps, missing_sats)) = geo else {
-        return jerr(StatusCode::INTERNAL_SERVER_ERROR, "內部錯誤");
+        return Err(jerr(StatusCode::INTERNAL_SERVER_ERROR, "內部錯誤"));
     };
     opps.sort_by_key(|o| o.t);
 
     // 2) 雲量：只查有白天機會的目標（每批 6 個並行，遵守 MET Norway 條款）
     let need: Vec<usize> = {
-        let mut v: Vec<usize> = opps.iter().filter(|o| o.sun_el >= min_sun).map(|o| o.port).collect();
+        let mut v: Vec<usize> = opps.iter().filter(|o| o.sun_el >= p.min_sun).map(|o| o.port).collect();
         v.sort_unstable();
         v.dedup();
         v
@@ -584,7 +631,7 @@ async fn plan(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response
     for chunk in need.chunks(6) {
         let mut set = tokio::task::JoinSet::new();
         for &j in chunk {
-            let (la, lo) = (ports[j].lat, ports[j].lon);
+            let (la, lo) = (p.ports[j].lat, p.ports[j].lon);
             set.spawn(async move { (j, crate::mission::wx_series(la, lo, 0, true).await) });
         }
         while let Some(Ok((j, r))) = set.join_next().await {
@@ -608,28 +655,56 @@ async fn plan(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response
     for o in opps.iter_mut() {
         o.cloud = wx.get(&o.port).and_then(|v| cloud_at(v, o.t.timestamp()));
     }
-    let status: Vec<OppStatus> = opps
-        .iter()
-        .map(|o| {
-            if o.sun_el < min_sun {
-                OppStatus::Night
-            } else {
-                match o.cloud {
-                    None if !req.allow_missing_cloud => OppStatus::NoCloud,
-                    Some(c) if c >= max_cloud => OppStatus::Cloudy,
-                    _ => OppStatus::Ok,
-                }
-            }
-        })
-        .collect();
+    let wx_missing = need.iter().filter(|j| !wx.contains_key(j)).count();
+    Ok(Gath { t0, t_end, opps, missing_sats, need, wx_missing, updated, stale, wx_err })
+}
+
+/// 單一機會在給定條件下的狀態（角度、日期超出條件者由呼叫端另行排除）
+fn status_of(o: &Opp, min_sun: f64, max_cloud: f64, allow_missing: bool) -> OppStatus {
+    if o.sun_el < min_sun {
+        OppStatus::Night
+    } else {
+        match o.cloud {
+            None if !allow_missing => OppStatus::NoCloud,
+            Some(c) if c >= max_cloud => OppStatus::Cloudy,
+            _ => OppStatus::Ok,
+        }
+    }
+}
+
+/// 雲量預報可信度（依距離現在的預報時效）：≤ 48 h 高、≤ 96 h 中、其餘低
+pub fn conf_of(lead_h: f64) -> &'static str {
+    if lead_h <= 48.0 {
+        "high"
+    } else if lead_h <= 96.0 {
+        "mid"
+    } else {
+        "low"
+    }
+}
+
+async fn plan(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response {
+    let p = match prep(&req) {
+        Ok(p) => p,
+        Err(r) => return r,
+    };
+    let g = match gather(&st, &p, p.max_off, p.days).await {
+        Ok(g) => g,
+        Err(r) => return r,
+    };
+    let tz = tz8();
+    let (start_d, days, per_day, max_cloud, max_off, min_sun) = (p.start_d, p.days, p.per_day, p.max_cloud, p.max_off, p.min_sun);
+    let (ports, sats, opps) = (&p.ports, &p.sats, &g.opps);
+    let status: Vec<OppStatus> = opps.iter().map(|o| status_of(o, min_sun, max_cloud, p.allow_missing)).collect();
 
     // 3) 指派
     let ok: Vec<bool> = status.iter().map(|s| *s == OppStatus::Ok).collect();
     let tiers: Vec<u8> = sats.iter().map(|s| s.4).collect();
     let n_days = days as usize;
-    let mut chosen = assign(&opps, &ok, &tiers, sats.len(), n_days, ports.len(), per_day);
+    let mut chosen = assign(opps, &ok, &tiers, sats.len(), n_days, ports.len(), per_day);
     chosen.sort_by_key(|&i| opps[i].t);
     let chosen_of_port: HashMap<usize, usize> = chosen.iter().map(|&i| (opps[i].port, i)).collect();
+    let lead_h = |i: usize| (opps[i].t - p.now).num_seconds() as f64 / 3600.0;
 
     let date_of = |d: usize| (start_d + Duration::days(d as i64)).to_string();
     let opp_json = |i: usize| {
@@ -641,6 +716,7 @@ async fn plan(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response
             "date": date_of(o.day), "day": o.day,
             "off_nadir": r1(o.off_nadir), "el": r1(o.el), "az": r1(o.az), "alt_km": r1(o.alt_km),
             "sun_el": r1(o.sun_el), "gsd_m": r2(o.gsd_m), "cloud": o.cloud.map(r1),
+            "lead_h": r1(lead_h(i)), "conf": conf_of(lead_h(i)),
             "sub_lat": r2(o.sub_lat), "sub_lon": r2(o.sub_lon), "status": status[i].key(),
             "chosen": chosen_of_port.get(&o.port) == Some(&i),
         })
@@ -650,12 +726,12 @@ async fn plan(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response
     let port_rows: Vec<Value> = ports
         .iter()
         .enumerate()
-        .map(|(j, p)| {
+        .map(|(j, q)| {
             let mine: Vec<usize> = (0..opps.len()).filter(|&i| opps[i].port == j).collect();
             let n_day = mine.iter().filter(|&&i| status[i] != OppStatus::Night).count();
             let n_ok = mine.iter().filter(|&&i| status[i] == OppStatus::Ok).count();
             let n_cloudy = mine.iter().filter(|&&i| status[i] == OppStatus::Cloudy).count();
-            let (st, reason) = if let Some(&i) = chosen_of_port.get(&j) {
+            let (s, reason) = if let Some(&i) = chosen_of_port.get(&j) {
                 ("scheduled", format!("{} {} 拍攝", sats[opps[i].sat].1, opps[i].t.with_timezone(&tz).format("%m-%d %H:%M")))
             } else if mine.is_empty() {
                 ("no_pass", format!("期間內沒有離天底角 ≤ {max_off}° 的過頂"))
@@ -670,7 +746,7 @@ async fn plan(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response
             } else {
                 ("conflict", format!("有 {n_ok} 次可拍，但該衛星當天名額已排給其他目標"))
             };
-            json!({"i": j, "name": p.name, "lat": p.lat, "lon": p.lon, "status": st, "reason": reason,
+            json!({"i": j, "name": q.name, "lat": q.lat, "lon": q.lon, "status": s, "reason": reason,
                    "n_pass": mine.len(), "n_day": n_day, "n_ok": n_ok,
                    "chosen": chosen_of_port.get(&j)})
         })
@@ -685,7 +761,7 @@ async fn plan(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response
                 .map(|d| chosen.iter().copied().filter(|&i| opps[i].sat == si && opps[i].day == d).collect())
                 .collect();
             json!({"sat": si, "norad_id": s.0, "label": s.1, "gsd_m": s.2, "tier": s.4,
-                   "in_index": !missing_sats.contains(&si),
+                   "in_index": !g.missing_sats.contains(&si),
                    "n_ok": (0..opps.len()).filter(|&i| opps[i].sat == si && ok[i]).count(),
                    "used": used})
         })
@@ -693,28 +769,124 @@ async fn plan(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response
 
     let covered = chosen.len();
     let tier_sum: u32 = chosen.iter().map(|&i| sats[opps[i].sat].4 as u32).sum();
-    let feasible_ports = port_rows.iter().filter(|p| p["n_ok"].as_u64().unwrap_or(0) > 0).count();
-    let missing_cloud_ports = need.iter().filter(|j| !wx.contains_key(j)).count();
+    let feasible_ports = port_rows.iter().filter(|q| q["n_ok"].as_u64().unwrap_or(0) > 0).count();
     let usable_slots = {
         let mut v: Vec<(usize, usize)> = (0..opps.len()).filter(|&i| ok[i]).map(|i| (opps[i].sat, opps[i].day)).collect();
         v.sort_unstable();
         v.dedup();
         v.len() * per_day as usize
     };
+    let conf_n = |c: &str| chosen.iter().filter(|&&i| conf_of(lead_h(i)) == c).count();
     Json(json!({
-        "window": {"start_date": start_d.to_string(), "days": days, "start": iso(&t0), "end": iso(&t_end),
-                   "dates": (0..n_days).map(date_of).collect::<Vec<_>>(), "tz": "UTC+8"},
+        "window": {"start_date": start_d.to_string(), "days": days, "start": iso(&g.t0), "end": iso(&g.t_end),
+                   "dates": (0..n_days).map(date_of).collect::<Vec<_>>(), "tz": "UTC+8", "now": iso(&p.now)},
         "params": {"per_day": per_day, "max_cloud": max_cloud, "max_off_nadir": max_off, "min_sun_el": min_sun,
-                   "allow_missing_cloud": req.allow_missing_cloud},
+                   "allow_missing_cloud": p.allow_missing},
         "summary": {"ports": ports.len(), "covered": covered, "feasible_ports": feasible_ports,
                     "slots": sats.len() * n_days * per_day as usize, "usable_slots": usable_slots, "tier_sum": tier_sum,
-                    "candidates": opps.len(), "ok_candidates": ok.iter().filter(|x| **x).count()},
-        "cloud": {"source": "MET Norway Locationforecast 2.0（CC BY 4.0）", "updated_at": updated, "stale": stale,
-                  "queried_ports": need.len(), "missing_ports": missing_cloud_ports, "error": wx_err},
+                    "candidates": opps.len(), "ok_candidates": ok.iter().filter(|x| **x).count(),
+                    "conf": {"high": conf_n("high"), "mid": conf_n("mid"), "low": conf_n("low")}},
+        "cloud": {"source": "MET Norway Locationforecast 2.0（CC BY 4.0）", "updated_at": g.updated, "stale": g.stale,
+                  "queried_ports": g.need.len(), "missing_ports": g.wx_missing, "error": g.wx_err,
+                  "conf_rule": "預報時效 ≤ 48 小時：高；48–96 小時：中；> 96 小時：低"},
         "sats": slots,
         "ports": port_rows,
         "schedule": chosen.iter().enumerate().map(|(k, &i)| { let mut v = opp_json(i); v["seq"] = json!(k + 1); v }).collect::<Vec<_>>(),
         "candidates": (0..opps.len()).map(opp_json).collect::<Vec<_>>(),
+    }))
+    .into_response()
+}
+
+/// 方案比較的一種條件
+#[derive(Debug, Clone, PartialEq)]
+pub struct Variant {
+    pub key: &'static str,
+    pub label: String,
+    pub days: i64,
+    pub per_day: u32,
+    pub max_cloud: f64,
+    pub max_off: f64,
+}
+
+/// 依目前條件產生比較方案：目前條件、每天多 1 張、雲量 +10／+20%、離天底角 +5／+10°、多排 1 天（超出上限者略過）
+pub fn variants(days: i64, per_day: u32, max_cloud: f64, max_off: f64) -> Vec<Variant> {
+    let base = Variant { key: "base", label: "目前條件".into(), days, per_day, max_cloud, max_off };
+    let mut v = vec![base.clone()];
+    if per_day < 5 {
+        v.push(Variant { key: "per_day", label: format!("每顆衛星每天 {} 張", per_day + 1), per_day: per_day + 1, ..base.clone() });
+    }
+    for (k, d) in [("cloud10", 10.0), ("cloud20", 20.0)] {
+        let c = (max_cloud + d).min(100.0);
+        if c > max_cloud && v.iter().all(|x| x.max_cloud != c) {
+            v.push(Variant { key: k, label: format!("雲量門檻放寬到 {c}%"), max_cloud: c, ..base.clone() });
+        }
+    }
+    for (k, d) in [("off5", 5.0), ("off10", 10.0)] {
+        let o = (max_off + d).min(45.0);
+        if o > max_off && v.iter().all(|x| x.max_off != o) {
+            v.push(Variant { key: k, label: format!("離天底角放寬到 {o}°"), max_off: o, ..base.clone() });
+        }
+    }
+    if days < MAX_DAYS {
+        v.push(Variant { key: "days", label: format!("多排 1 天（共 {} 天）", days + 1), days: days + 1, ..base.clone() });
+    }
+    v
+}
+
+async fn compare(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response {
+    let p = match prep(&req) {
+        Ok(p) => p,
+        Err(r) => return r,
+    };
+    let vs = variants(p.days, p.per_day, p.max_cloud, p.max_off);
+    let wide_off = vs.iter().map(|v| v.max_off).fold(p.max_off, f64::max);
+    let wide_days = vs.iter().map(|v| v.days).max().unwrap_or(p.days);
+    let g = match gather(&st, &p, wide_off, wide_days).await {
+        Ok(g) => g,
+        Err(r) => return r,
+    };
+    let opps = &g.opps;
+    let tiers: Vec<u8> = p.sats.iter().map(|s| s.4).collect();
+    let lead_h = |i: usize| (opps[i].t - p.now).num_seconds() as f64 / 3600.0;
+    let mut base_set: Vec<usize> = Vec::new();
+    let mut base_tier = 0u32;
+    let rows: Vec<Value> = vs
+        .iter()
+        .map(|v| {
+            let ok: Vec<bool> = opps
+                .iter()
+                .map(|o| {
+                    o.off_nadir <= v.max_off
+                        && (o.day as i64) < v.days
+                        && status_of(o, p.min_sun, v.max_cloud, p.allow_missing) == OppStatus::Ok
+                })
+                .collect();
+            let chosen = assign(opps, &ok, &tiers, p.sats.len(), v.days as usize, p.ports.len(), v.per_day);
+            let mut ports_hit: Vec<usize> = chosen.iter().map(|&i| opps[i].port).collect();
+            ports_hit.sort_unstable();
+            let tier_sum: u32 = chosen.iter().map(|&i| tiers[opps[i].sat] as u32).sum();
+            if v.key == "base" {
+                base_set = ports_hit.clone();
+                base_tier = tier_sum;
+            }
+            let added: Vec<&str> =
+                ports_hit.iter().filter(|j| !base_set.contains(j)).map(|&j| p.ports[j].name.as_str()).collect();
+            let n = chosen.len();
+            json!({
+                "key": v.key, "label": v.label,
+                "params": {"days": v.days, "per_day": v.per_day, "max_cloud": v.max_cloud, "max_off_nadir": v.max_off},
+                "covered": n, "delta": n as i64 - base_set.len() as i64,
+                "tier_sum": tier_sum, "tier_delta": tier_sum as i64 - base_tier as i64,
+                "tier_avg": if n > 0 { r2(tier_sum as f64 / n as f64) } else { 0.0 },
+                "low_conf": chosen.iter().filter(|&&i| conf_of(lead_h(i)) == "low").count(),
+                "added": added,
+            })
+        })
+        .collect();
+    Json(json!({
+        "ports": p.ports.len(),
+        "variants": rows,
+        "cloud": {"updated_at": g.updated, "stale": g.stale, "missing_ports": g.wx_missing, "error": g.wx_err},
     }))
     .into_response()
 }
@@ -763,6 +935,37 @@ mod tests {
         assert!((gsd_at(0.31, 617.0, 617.0, 90.0) - 0.31).abs() < 1e-6);
         // 離天底 → 變大
         assert!(gsd_at(0.31, 617.0, 640.0, 75.0) > 0.32);
+    }
+
+    #[test]
+    fn lam_pre_covers_off_nadir() {
+        // 15° 在 800 km 的地心角約 2.0°（0.035 rad）＋ 0.01；放寬角度門檻要變大
+        assert!((lam_pre(15.0) - 0.045).abs() < 0.003, "{}", lam_pre(15.0));
+        assert!(lam_pre(25.0) > lam_pre(15.0) && lam_pre(45.0) > lam_pre(25.0));
+        assert!(lam_pre(89.0).is_finite());
+    }
+
+    #[test]
+    fn conf_by_lead_time() {
+        assert_eq!(conf_of(10.0), "high");
+        assert_eq!(conf_of(48.0), "high");
+        assert_eq!(conf_of(60.0), "mid");
+        assert_eq!(conf_of(120.0), "low");
+    }
+
+    #[test]
+    fn variants_follow_current_params() {
+        let v = variants(3, 1, 20.0, 15.0);
+        let keys: Vec<_> = v.iter().map(|x| x.key).collect();
+        assert_eq!(keys, ["base", "per_day", "cloud10", "cloud20", "off5", "off10", "days"]);
+        assert_eq!(v[3].max_cloud, 40.0);
+        assert_eq!(v[5].max_off, 25.0);
+        assert_eq!(v[6].days, 4);
+        // 已在上限：不產生重複或超限方案
+        let v = variants(MAX_DAYS, 5, 95.0, 45.0);
+        let keys: Vec<_> = v.iter().map(|x| x.key).collect();
+        assert_eq!(keys, ["base", "cloud10"]);
+        assert_eq!(v[1].max_cloud, 100.0);
     }
 
     #[test]
