@@ -11,6 +11,9 @@
   var FULL = 1e5, SEEING = 1.5, N = 720;
   var stars = null, last = null;
   var MEGA = [{ key: "starlink", synthetic: true, total: 100000 }, { key: "kuiper", synthetic: true, total: 20000 }, { key: "qianfan", synthetic: true, total: 10000 }];
+  // 百萬顆：SpaceX 軌道資料中心（Starmind）樣板，FCC 2026-11-25 有條件核准最多 100 萬顆（六殼層高度、傾角為示意）
+  var MILLION = [{ key: "starmind", synthetic: true, total: 1000000 }];
+  var SCEN = { now: [], mega: MEGA, million: MILLION };
 
   function site() { var s = $("s-site").value.split(","); return { lat: +s[0], lon: +s[1], h: +s[2], mu: +s[3] }; }
   function tel() { var t = $("s-tel").value.split(","); return { fov: +t[0], D: +t[1] }; }
@@ -42,7 +45,7 @@
     if (tg === "altaz") rd = altaz2radec(+$("s-alt").value, +$("s-az").value, s, date);
     else { var q = tg.split(","); rd = { ra: +q[0], dec: +q[1] }; }
     var req = { lat: s.lat, lon: s.lon, h_km: s.h, ra_deg: rd.ra, dec_deg: rd.dec, fov_deg: T.fov, exp_s: exp,
-      t: date.toISOString(), groups: groups || ($("s-scen").value === "mega" ? MEGA : []), night: night };
+      t: date.toISOString(), groups: groups || SCEN[$("s-scen").value] || [], night: night };
     return fetch("/api/games/astro", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(req) })
       .then(function (r) { return r.json(); })
       .then(function (d) { if (d.error) throw new Error(d.error); return { d: d, rd: rd, s: s, T: T, exp: exp }; });
@@ -98,7 +101,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("lightbox").hidden = true; });
 
   // 標出光跡：在原始影像上疊色線與星等標籤（不重算影像）
-  var GC = ["#3fb950", "#58a6ff", "#f2a73b", "#ff7b72", "#d2a8ff"];   // 其他、Starlink、Kuiper、千帆、國網
+  var GC = ["#3fb950", "#58a6ff", "#f2a73b", "#ff7b72", "#d2a8ff", "#f0f6fc"];   // 其他、Starlink、Kuiper、千帆、國網、Starmind
   function mark(cv) {
     if (!cv._base) return;
     var g = cv.getContext("2d"), L = cv._L, fov = L.T.fov;

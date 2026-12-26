@@ -62,13 +62,14 @@ fn std_mag_cat(s: &SatInfo) -> f64 {
 fn std_mag(it: &Item) -> f64 {
     match &it.obj {
         Obj::Cat(s) => std_mag_cat(s),
-        Obj::Syn(_) => [5.8, 5.8, 6.5, 6.0, 6.0][(it.group as usize).min(4)],
+        // 群組：0 其他、1 Starlink、2 Kuiper、3 千帆、4 國網、5 Starmind（尺寸未公開，暫取與 Starlink 相同的 5.8 等，示意）
+        Obj::Syn(_) => [5.8, 5.8, 6.5, 6.0, 6.0, 5.8][(it.group as usize).min(5)],
     }
 }
 fn name_of(it: &Item) -> String {
     match &it.obj {
         Obj::Cat(s) => s.name.clone(),
-        Obj::Syn(_) => ["假想", "假想 Starlink", "假想 Kuiper", "假想千帆", "假想國網"][(it.group as usize).min(4)].to_string(),
+        Obj::Syn(_) => ["假想", "假想 Starlink", "假想 Kuiper", "假想千帆", "假想國網", "假想 Starmind"][(it.group as usize).min(5)].to_string(),
     }
 }
 

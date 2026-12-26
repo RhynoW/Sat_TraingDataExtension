@@ -286,7 +286,7 @@ button.flash{animation:flash 1s ease-in-out 4}
     </div>
     <div id="tab-astro" hidden>
     <h3>🔭 衛星太多太亮，望遠鏡會拍到什麼？</h3>
-    <div class="hint">以真實星表為背景，模擬望遠鏡一次曝光的 CCD 影像：衛星被太陽照到時，會在影像上留下亮線（光跡）。可比較現況與「10 萬顆 Starlink」情境。</div>
+    <div class="hint">以真實星表為背景，模擬望遠鏡一次曝光的 CCD 影像：衛星被太陽照到時，會在影像上留下亮線（光跡）。可比較現況、「10 萬顆 Starlink」與「百萬顆（Starmind）」情境。</div>
     <div class="row"><label>觀測地點</label><select id="s-site"><option value="23.4686,120.8736,2.862,21.5">鹿林天文台（2,862 m）</option>
       <option value="24.1444,121.2722,3.0,21.6">合歡山暗空公園（3,000 m）</option><option value="25.03,121.56,0.01,18.5">台北（光害）</option></select></div>
     <div class="row"><label>指向</label><select id="s-target"><option value="altaz">方位／仰角（下方輸入）</option>
@@ -296,7 +296,7 @@ button.flash{animation:flash 1s ease-in-out 4}
       <option value="0.2,1.0">鹿林 1 m（視野 0.2°）</option><option value="1.0,0.2">業餘 20 cm（視野 1°）</option>
       <option value="3.5,6.4" selected>Rubin 級巡天 8.4 m（視野 3.5°）</option><option value="10,0.1">廣角相機 10 cm（視野 10°）</option></select></div>
     <div class="row"><label>曝光</label><select id="s-exp"><option>15</option><option selected>30</option><option>60</option><option>300</option></select><span class="hint">秒</span>
-      <label>情境</label><select id="s-scen"><option value="now">現況目錄</option><option value="mega">10 萬 Starlink 情境</option></select></div>
+      <label>情境</label><select id="s-scen"><option value="now">現況目錄</option><option value="mega">10 萬 Starlink 情境</option><option value="million">百萬顆（Starmind）情境</option></select></div>
     <div class="row act"><button id="s-dusk">跳到今晚天文昏影（太陽 −13°）</button><button class="go" id="s-run">拍一張</button></div>
     <canvas id="s-img" width="720" height="720" title="點一下放大" style="width:100%;background:#000;border:1px solid var(--line);border-radius:6px;margin-top:6px;cursor:zoom-in"></canvas>
     <div class="row"><label class="chk" style="margin:0"><input type="checkbox" id="s-mark" checked>標出光跡</label>
