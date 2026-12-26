@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>訂單管理 — SatDashboard</title>
+<link rel="stylesheet" href="/cesium/Widgets/widgets.css"/>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#c9d1d9;--hi:#e6edf3;--mute:#8b949e;--acc:#58a6ff;--ok:#3fb950;--warn:#f2a73b;--bad:#f85149}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px "Microsoft JhengHei","Noto Sans TC",sans-serif}
+#top{height:44px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:2px solid #ffe600;background:#010409}
+#top h1{font-size:16px;margin:0;color:#ffe600;font-weight:700;letter-spacing:.5px}
+#top a{color:var(--acc);text-decoration:none}
+#main{display:flex;height:calc(100% - 44px)}
+#side{width:340px;min-width:340px;overflow:auto;border-right:1px solid var(--line);padding:10px 12px}
+#right{flex:1;display:flex;flex-direction:column;min-width:0}
+#map{flex:0 0 34%;position:relative;border-bottom:1px solid var(--line)}
+#cesium{position:absolute;inset:0}
+#list{flex:1;overflow:auto;padding:0 12px 8px}
+h3{font-size:13px;color:var(--hi);margin:14px 0 6px;border-left:3px solid var(--acc);padding-left:6px}
+.row{display:flex;gap:6px;align-items:center;margin:4px 0}
+.row label{color:var(--mute);min-width:76px}
+input,select,textarea{background:var(--bg);color:var(--hi);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:inherit}
+.row input,.row select,.row textarea{width:100%}
+textarea{height:60px;resize:vertical}
+button{background:#21262d;color:var(--hi);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+button.pri{background:#1f6feb;border-color:#1f6feb;font-weight:700}
+button.danger{border-color:#da3633;color:#ff7b72}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:4px 5px;border-bottom:1px solid #21262d;text-align:left;white-space:nowrap}
+th{color:var(--mute);font-weight:normal;position:sticky;top:0;background:var(--bg);z-index:1}
+td.num,th.num{text-align:right}
+tr.ck{cursor:pointer}
+tr.ck:hover td{background:#1c2128}
+tr.sel td{background:#1f2d3d}
+.hint{color:var(--mute);font-size:11px;line-height:1.55}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border:1px solid var(--line);border-radius:12px;cursor:pointer;user-select:none}
+.chip input{margin:0}
+.tag{display:inline-block;padding:0 6px;border-radius:9px;font-size:11px}
+.s-new{background:#388bfd33;color:#79c0ff}.s-scheduled{background:#f2a73b33;color:#f2a73b}.s-captured{background:#a371f733;color:#d2a8ff}
+.s-done{background:#23863633;color:#56d364}.s-cancelled{background:#6e768133;color:#8b949e}
+.late{color:var(--bad);font-weight:700}
+#status{color:var(--mute);font-size:11px;margin-top:6px;white-space:pre-wrap}
+.warn{color:var(--warn)}
+#hist{max-height:160px;overflow:auto;font-size:11px;color:var(--mute);line-height:1.6}
+.kpi{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.kpi div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.kpi b{font-size:16px;color:var(--hi);display:block}
+.kpi span{color:var(--mute);font-size:11px}
+</style>
+<script>window.CESIUM_BASE_URL="/cesium/";</script>
+<script src="/cesium/Cesium.js"></script>
+<script src="/ext/standalone_ext.js?v=__BUILD__"></script>
+</head>
+<body>
+<div id="top">
+  <h1>📋 訂單管理</h1>
+  <span id="about-slot" style="margin-left:auto"></span>
+  <a href="/tasking">📸 拍攝排程模擬</a>
+  <a href="/mission">衛星任務規劃</a>
+  <a href="/">3D 地球儀</a>
+</div>
+<div id="main">
+  <div id="side">
+    <h3 id="f-title">新增訂單</h3>
+    <div class="row"><label>訂單編號</label><input id="f-id" disabled placeholder="儲存後自動產生"></div>
+    <div class="row"><label>客戶</label><input id="f-customer" maxlength="80"></div>
+    <div class="row"><label>目標名稱 *</label><input id="f-target" maxlength="80"></div>
+    <div class="row"><label>緯度 *</label><input id="f-lat" type="number" step="0.0001" min="-85" max="85"></div>
+    <div class="row"><label>經度 *</label><input id="f-lon" type="number" step="0.0001" min="-180" max="180"></div>
+    <div class="row"><label>截止日</label><input id="f-due" type="date"></div>
+    <div class="row"><label>優先序</label><select id="f-pri"><option value="1">1 最高</option><option value="2">2</option><option value="3" selected>3 一般</option><option value="4">4</option><option value="5">5 最低</option></select></div>
+    <div class="row"><label>雲量上限</label><input id="f-cloud" type="number" min="0" max="100" step="5" placeholder="空白＝依排程條件"><span class="hint">%</span></div>
+    <div class="row"><label>GSD 需求 ≤</label><input id="f-gsd" type="number" min="0.05" step="0.01" placeholder="空白＝不限"><span class="hint">m</span></div>
+    <div class="row"><label>狀態</label><select id="f-status"></select></div>
+    <div class="row"><label>備註</label><textarea id="f-notes" maxlength="500"></textarea></div>
+    <div class="row"><button class="pri" id="btn-save">新增</button><button id="btn-clear">清空／新訂單</button><button class="danger" id="btn-del" disabled>刪除</button></div>
+    <div class="hint">點地圖可帶入座標；點表格中的訂單可編輯。</div>
+    <div id="plan-box"></div>
+    <h3>歷程</h3>
+    <div id="hist" class="hint">（選取訂單後顯示）</div>
+    <div id="status"></div>
+    <h3>匯入／匯出</h3>
+    <div class="row"><button id="btn-imp">📂 匯入 CSV／JSON</button><select id="imp-mode" style="width:auto"><option value="append">附加（同編號則更新）</option><option value="replace">取代全部</option></select>
+      <input type="file" id="file-imp" accept=".csv,.json,.txt" style="display:none"></div>
+    <div class="row"><button id="btn-csv">匯出 CSV</button><button id="btn-json">匯出 JSON</button></div>
+    <div class="hint">CSV 欄位：id, customer, target, lat, lon, due, priority, max_cloud, max_gsd_m, status, notes（也接受中文欄名：編號、客戶、目標、緯度、經度、截止日、優先序、雲量上限、GSD、狀態、備註）。
+      沒有 id 的列會自動編號。狀態可填 new／scheduled／captured／done／cancelled，或中文（新建、已排程、已拍攝、完成、取消）。</div>
+    <div class="hint" id="path-hint"></div>
+  </div>
+  <div id="right">
+    <div id="map"><div id="cesium"></div></div>
+    <div id="list">
+      <div class="kpi" id="kpi"></div>
+      <div class="bar" id="filters"></div>
+      <div class="bar">
+        <input id="q" placeholder="搜尋編號／客戶／目標／備註" style="width:220px">
+        <button class="pri" id="btn-task" title="把勾選的訂單（沒勾選則為目前列表中未結案的訂單）帶到拍攝排程頁當目標">📸 帶入拍攝排程</button>
+        <select id="batch-status" style="width:auto"><option value="">勾選的訂單改為…</option></select>
+        <span class="hint" id="sel-n"></span>
+      </div>
+      <table><thead><tr><th><input type="checkbox" id="ck-all"></th><th>編號</th><th>客戶</th><th>目標</th><th class="num">緯度</th><th class="num">經度</th>
+        <th>截止日</th><th class="num">優先</th><th class="num">雲量≤</th><th class="num">GSD≤</th><th>狀態</th><th>預計拍攝（台灣時間）</th><th>更新</th></tr></thead>
+        <tbody id="rows"></tbody></table>
+    </div>
+  </div>
+</div>
+<script src="/ext/orders.js?v=__BUILD__"></script>
+</body>
+</html>

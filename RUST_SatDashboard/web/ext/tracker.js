@@ -210,6 +210,7 @@
       baseLayerPicker: false, navigationHelpButton: false, fullscreenButton: false, infoBox: false, selectionIndicator: false,
       terrainProvider: new Cesium.EllipsoidTerrainProvider(), shouldAnimate: true,
     });
+    window.ATRDC_VIEWER = viewer;   // 視角控制（viewctl.js）
     viewer.clock.clockStep = Cesium.ClockStep.SYSTEM_CLOCK_MULTIPLIER;
     viewer.clock.clockRange = Cesium.ClockRange.UNBOUNDED;
     viewer.clock.currentTime = Cesium.JulianDate.now();

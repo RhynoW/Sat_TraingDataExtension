@@ -74,6 +74,8 @@ def render_templates() -> None:
                 '<div id="lang-switcher">',
                 '<button type="button" id="mission-link" class="tbtn" onclick="window.open(\'/mission\',\'_blank\')" '
                 'title="地面站下行接收過頂預報（中大太遙中心 × Vantor，仰角 15°）">&#128752; 任務規劃</button>\n'
+                '  <button type="button" id="orders-link" class="tbtn" onclick="window.open(\'/orders\',\'_blank\')" '
+                'title="拍攝訂單管理：建立、追蹤狀態、匯入匯出，可帶入拍攝排程（僅單機版）">&#128203; 訂單管理</button>\n'
                 '  <button type="button" id="games-link" class="tbtn" onclick="window.open(\'/games\',\'_blank\')" '
                 'title="太空小遊戲：月球模擬（射月球）等，僅單機版">&#127918; 太空小遊戲</button>\n'
                 # 「衛星管理」「過頂預報」按鈕已在 Python 版 globe.html（三語），單機版同路徑由 src/satadmin.rs、src/forecast.rs 提供

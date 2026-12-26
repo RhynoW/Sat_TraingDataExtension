@@ -37,6 +37,7 @@ mod suggest;
 mod tasking;
 mod changes;
 mod obs;
+mod orders;
 mod offline;
 mod launch;
 mod state;

@@ -110,6 +110,9 @@ struct WxReq {
     /// true＝只估算格點數
     #[serde(default)]
     estimate: bool,
+    /// 雲量來源：met（預設）／om／max（兩者都下載）
+    #[serde(default)]
+    src: Option<String>,
 }
 fn d_days() -> f64 {
     9.0
@@ -148,12 +151,14 @@ async fn api_wx(State(st): St, Json(b): Json<WxReq>) -> Response {
         Ok(p) => p,
         Err(e) => return (StatusCode::INTERNAL_SERVER_ERROR, Json(json!({"error": e.to_string()}))).into_response(),
     };
+    let src = crate::mission::WxSrc::parse(b.src.as_deref());
     let summary = json!({
         "targets": targets.iter().map(|t| &t.3).collect::<Vec<_>>(), "passes": plan.passes,
         "cells": plan.cells.len(), "points": plan.points.len(), "missing_sats": plan.missing_sats,
         "sats": crate::mission::PREFETCH_SATS.iter().map(|s| s.1).collect::<Vec<_>>(),
-        "days": days, "mask": mask, "step": step,
-        "est_minutes": ((plan.cells.len() + plan.points.len()) as f64 * WX_GAP_MS as f64 / 60000.0 * 1.2).ceil(),
+        "days": days, "mask": mask, "step": step, "src": src.key(), "source": src.label(),
+        "est_minutes": ((plan.cells.len() + plan.points.len()) as f64 * WX_GAP_MS as f64 / 60000.0 * 1.2
+            * if src == crate::mission::WxSrc::Max { 2.0 } else { 1.0 }).ceil(),
     });
     if b.estimate {
         return Json(summary).into_response();
@@ -180,7 +185,7 @@ async fn api_wx(State(st): St, Json(b): Json<WxReq>) -> Response {
                     record_wx(r, &mut last_err);
                 }
             }
-            set.spawn(async move { crate::mission::wx_series(la, lo, h, compact).await });
+            set.spawn(async move { crate::mission::wx_series_src(src, la, lo, h, compact).await });
             tokio::time::sleep(Duration::from_millis(WX_GAP_MS)).await;
         }
         while let Some(Ok(r)) = set.join_next().await {

@@ -33,6 +33,10 @@ const J2: f64 = 1.08262668e-3;
 
 pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
     r.route("/games", get(page))
+        .route("/game1", get(|| kids_page(1)))
+        .route("/game2", get(|| kids_page(2)))
+        .route("/game3", get(|| kids_page(3)))
+        .route("/game4", get(|| kids_page(4)))
         .route("/api/games/crowd/shells", get(crowd_shells))
         .route("/api/games/crowd/catalog", get(crowd_catalog))
         .route("/api/games/crowd", post(crowd))
@@ -49,6 +53,45 @@ pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
 async fn page() -> Html<String> {
     let raw = assets::get("ext/games.html").unwrap_or_default();
     Html(String::from_utf8_lossy(&raw).replace("__BUILD__", env!("CARGO_PKG_VERSION")))
+}
+
+/// 兒童版 /game1～/game4：一頁一個遊戲、大按鈕介面、四語（與線上版共用 ext/game_kids.js）。
+/// 遊戲面板直接自 ext/games.html 擷取（單一來源），碎片連鎖與天文夢魘取整個分頁區塊，
+/// 衛星相撞與百萬顆只需空容器（面板由 JS 產生）。
+async fn kids_page(n: u8) -> Html<String> {
+    let (key, icon, title, quest) = match n {
+        1 => ("astro", "🔭", "天文觀測夢魘", "衛星越來越多，望遠鏡拍到的星空會變怎樣？"),
+        2 => ("collide", "💫", "衛星相撞", "兩顆衛星撞在一起，碎片會飛去哪裡？"),
+        3 => ("debris", "💥", "碎片連鎖", "一顆衛星爆炸，會不會引發一連串碰撞？"),
+        _ => ("mega", "🌐", "百萬顆衛星的未來", "天上有 100 萬顆衛星，50 年後太空還安全嗎？"),
+    };
+    let games = String::from_utf8_lossy(&assets::get("ext/games.html").unwrap_or_default()).into_owned();
+    let panel = match key {
+        "astro" => tab_block(&games, "tab-astro"),
+        "debris" => tab_block(&games, "tab-debris"),
+        "collide" => "<div id=\"collide-panel\"></div>".to_string(),
+        _ => "<div id=\"mega-panel\"></div>".to_string(),
+    };
+    let raw = assets::get("ext/game_kids.html").unwrap_or_default();
+    Html(String::from_utf8_lossy(&raw)
+        .replace("__PANEL__", &panel)
+        .replace("__TITLE__", &format!("{icon} {title}"))
+        .replace("__ICON__", icon)
+        .replace("__QUEST__", quest)
+        .replace("__KEY__", key)
+        .replace("__N__", &n.to_string())
+        .replace("__BUILD__", env!("CARGO_PKG_VERSION")))
+}
+
+/// 自 games.html 取出 `<div id="{id}" hidden>` 分頁區塊（到下一個分頁或 #status 為止），並去掉 hidden。
+fn tab_block(html: &str, id: &str) -> String {
+    let open = format!("<div id=\"{id}\"");
+    let Some(i) = html.find(&open) else { return String::new() };
+    let rest = &html[i + open.len()..];
+    let end = [rest.find("<div id=\"tab-"), rest.find("<div id=\"status\"")].into_iter().flatten().min().unwrap_or(rest.len());
+    let body = &rest[..end];
+    let body = body.strip_prefix(" hidden").unwrap_or(body);
+    format!("{open}{}", body.trim_end())
 }
 
 fn bad(msg: &str) -> Response {
@@ -712,6 +755,28 @@ async fn crowd(State(st): State<Arc<AppState>>, Json(rq): Json<CrowdReq>) -> Res
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tab_block_cuts_one_tab() {
+        let h = r#"<div id="tab-a" hidden class="x"><p>A</p></div>
+<div id="tab-b" hidden><p>B</p></div>
+<div id="status"></div>"#;
+        assert_eq!(tab_block(h, "tab-a"), r#"<div id="tab-a" class="x"><p>A</p></div>"#);
+        assert_eq!(tab_block(h, "tab-b"), r#"<div id="tab-b"><p>B</p></div>"#);
+        assert_eq!(tab_block(h, "tab-z"), "");
+    }
+
+    #[test]
+    fn kids_panels_present() {
+        // 兒童版 game1（天文）與 game3（碎片）需要從 games.html 切出面板
+        let games = String::from_utf8_lossy(&assets::get("ext/games.html").unwrap_or_default()).into_owned();
+        for id in ["tab-astro", "tab-debris"] {
+            let b = tab_block(&games, id);
+            assert!(b.len() > 200, "{id} 面板太短或不存在");
+            assert!(!b[..b.find('>').unwrap()].contains(" hidden"), "{id} 仍是隱藏狀態");
+            assert!(!b[1..].contains("<div id=\"tab-"), "{id} 切到下一個分頁");
+        }
+    }
 
     #[test]
     fn scaled_overflow_and_cap() {

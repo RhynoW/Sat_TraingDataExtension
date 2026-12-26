@@ -315,6 +315,18 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
+### v0.5.0（2026-12-26）
+
+依客戶回饋的四項功能：
+
+- 地球畫面視角控制（`web/ext/viewctl.js`，由 standalone_ext.js 自動載入；地球儀、台北、海纜、RPO、衛星追蹤、任務規劃、拍攝排程、訂單管理頁）：
+  Zoom 微調（每次 2%，Shift 10%）、輸入精確經緯度／高度／方位／俯角、每頁多組具名視角與開頁自動套用、視角鎖定（停用操作並把程式移動拉回）、匯出入 JSON
+- 拍攝排程：自選任一 NORAD 衛星（`custom_sats`，需有 TLE；`/api/tasking/sat_lookup` 帶出名稱與平均高度）；設定檔 JSON 匯出入（條件、衛星、自選衛星、目標）；目標清單匯出 CSV
+- 雲量預報第二來源 Open-Meteo（NOAA GFS，`mission::WxSrc`）：任務規劃 API、拍攝排程、離線準備可選 MET Norway／Open-Meteo／兩者取較保守值；共用記憶體與磁碟快取（`cache\wx\o_*.json`）；免費 API 限非商業用途，付費金鑰用 `SATDASH_OPEN_METEO_KEY`
+- 新增訂單管理（`/orders`，`src/orders.rs`，資料 `user_private\orders.json`）：建立／修改／刪除、狀態與歷程、截止日提醒、CSV／JSON 匯入匯出；可帶入拍攝排程並回寫預計衛星與時刻
+- 兒童版遊戲分頁 `/game1`～`/game4`（四語）同步自線上版
+- 操作手冊 v0.5.0
+
 ### v0.3.9（2026-12-25）
 
 - 拍攝排程模擬：目標清單可匯入 CSV／KML（可拖放、座標去重、上限 60）；新增「比較放寬方案」分頁與報表段落；每個拍攝機會標示雲量預報可信度（高／中／低），報表與 CSV 一併輸出

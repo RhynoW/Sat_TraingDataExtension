@@ -91,6 +91,60 @@ const MET_URL: &str = "https://api.met.no/weatherapi/locationforecast/2.0/comple
 /// compact 只有總雲量（沒有低／中／高雲），回應約小一半；軌跡兩側 1° 網格用這個
 const MET_URL_COMPACT: &str = "https://api.met.no/weatherapi/locationforecast/2.0/compact";
 
+// ── 第二來源：Open-Meteo（NOAA GFS 模式，CC BY 4.0）────────────────────────────
+// MET Norway 在台灣與中國大陸一帶主要採 ECMWF；第二來源刻意選不同的模式（GFS），兩者差很多時代表預報不確定。
+// 條款：https://open-meteo.com/en/terms（免費 API 限非商業用途、每日 < 10,000 次；商業用途需付費方案與 API 金鑰）。
+// 每小時一筆（低／中／高雲都有，compact 參數對它無作用）；模式每 6 小時更新，快取 1 小時。
+const OM_URL: &str = "https://api.open-meteo.com/v1/forecast";
+/// 付費方案金鑰（選填）：環境變數 SATDASH_OPEN_METEO_KEY；有值時改打 customer-api 網域
+const OM_URL_CUSTOMER: &str = "https://customer-api.open-meteo.com/v1/forecast";
+const OM_MODEL: &str = "gfs_seamless";
+
+/// 雲量預報來源
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WxSrc {
+    /// MET Norway Locationforecast 2.0
+    Met,
+    /// Open-Meteo（NOAA GFS）
+    Om,
+    /// 兩者都查，取較保守（雲量較高）的值
+    Max,
+}
+
+impl WxSrc {
+    pub fn parse(s: Option<&str>) -> Self {
+        match s.map(|x| x.trim().to_ascii_lowercase()).as_deref() {
+            Some("om" | "open-meteo" | "openmeteo" | "gfs") => WxSrc::Om,
+            Some("max" | "both" | "conservative") => WxSrc::Max,
+            _ => WxSrc::Met,
+        }
+    }
+    pub fn key(self) -> &'static str {
+        match self {
+            WxSrc::Met => "met",
+            WxSrc::Om => "om",
+            WxSrc::Max => "max",
+        }
+    }
+    pub fn label(self) -> &'static str {
+        match self {
+            WxSrc::Met => "MET Norway Locationforecast 2.0（CC BY 4.0）",
+            WxSrc::Om => "Open-Meteo（NOAA GFS，CC BY 4.0）",
+            WxSrc::Max => "MET Norway＋Open-Meteo（取較保守值）",
+        }
+    }
+}
+
+/// 頁面下拉選單用的來源清單
+pub fn wx_sources_json() -> Value {
+    json!([
+        {"key": "met", "label": "MET Norway（ECMWF 為主）", "source": WxSrc::Met.label(), "url": "https://api.met.no/"},
+        {"key": "om", "label": "Open-Meteo（NOAA GFS）", "source": WxSrc::Om.label(), "url": "https://open-meteo.com/",
+         "note": "免費 API 限非商業用途；商業用途請購買 Open-Meteo 方案並設定 SATDASH_OPEN_METEO_KEY"},
+        {"key": "max", "label": "兩者取較保守值", "source": WxSrc::Max.label()},
+    ])
+}
+
 static WX_CLIENT: once_cell::sync::Lazy<reqwest::Client> = once_cell::sync::Lazy::new(|| {
     reqwest::Client::builder()
         .timeout(std::time::Duration::from_secs(20))
@@ -107,19 +161,28 @@ static WX_CACHE: once_cell::sync::Lazy<parking_lot::Mutex<WxCache>> =
 const WX_KEEP_DAYS: i64 = 10;
 
 /// 磁碟快取 <資料目錄>\cache\wx\<c|f>_<lat>_<lon>_<alt>.json：{"exp", "v"}（離線時讀這裡）
-fn wx_disk_path(lat: f64, lon: f64, alt_m: i64, compact: bool) -> std::path::PathBuf {
-    crate::tiles::data_cache("wx").join(format!("{}_{:.4}_{:.4}_{alt_m}.json", if compact { "c" } else { "f" }, lat + 0.0, lon + 0.0))
+/// 前綴：MET Norway c＝compact、f＝complete；Open-Meteo o
+fn wx_prefix(src: WxSrc, compact: bool) -> &'static str {
+    match (src, compact) {
+        (WxSrc::Om, _) => "o",
+        (_, true) => "c",
+        (_, false) => "f",
+    }
 }
 
-fn wx_disk_read(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Option<(DateTime<Utc>, Value)> {
-    let t = std::fs::read_to_string(wx_disk_path(lat, lon, alt_m, compact)).ok()?;
+fn wx_disk_path(pre: &str, lat: f64, lon: f64, alt_m: i64) -> std::path::PathBuf {
+    crate::tiles::data_cache("wx").join(format!("{pre}_{:.4}_{:.4}_{alt_m}.json", lat + 0.0, lon + 0.0))
+}
+
+fn wx_disk_read(pre: &str, lat: f64, lon: f64, alt_m: i64) -> Option<(DateTime<Utc>, Value)> {
+    let t = std::fs::read_to_string(wx_disk_path(pre, lat, lon, alt_m)).ok()?;
     let j: Value = serde_json::from_str(&t).ok()?;
     let exp = j["exp"].as_str().and_then(|s| DateTime::parse_from_rfc3339(s).ok())?.with_timezone(&Utc);
     Some((exp, j["v"].clone()))
 }
 
-fn wx_disk_write(lat: f64, lon: f64, alt_m: i64, compact: bool, exp: &DateTime<Utc>, v: &Value) {
-    let p = wx_disk_path(lat, lon, alt_m, compact);
+fn wx_disk_write(pre: &str, lat: f64, lon: f64, alt_m: i64, exp: &DateTime<Utc>, v: &Value) {
+    let p = wx_disk_path(pre, lat, lon, alt_m);
     if let Some(d) = p.parent() {
         let _ = std::fs::create_dir_all(d);
     }
@@ -131,9 +194,115 @@ fn wx_disk_write(lat: f64, lon: f64, alt_m: i64, compact: bool, exp: &DateTime<U
 }
 
 /// 一個地點的預報（快取依 Expires；記憶體 → 磁碟 → 上游；上游失敗時回傳上次的結果並標 stale）
-pub async fn wx_series(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<Value, String> {
+/// 依來源取單點預報；Max 兩個來源並行查詢後逐時段取較高雲量，只有一個成功時回傳該來源並標 partial
+pub async fn wx_series_src(src: WxSrc, lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<Value, String> {
+    match src {
+        WxSrc::Met | WxSrc::Om => one_series(src, lat, lon, alt_m, compact).await,
+        WxSrc::Max => {
+            let (a, b) = tokio::join!(one_series(WxSrc::Met, lat, lon, alt_m, compact), one_series(WxSrc::Om, lat, lon, alt_m, compact));
+            match (a, b) {
+                (Ok(a), Ok(b)) => Ok(merge_max(&a, &b)),
+                (Ok(mut v), Err(e)) | (Err(e), Ok(mut v)) => {
+                    v["partial"] = json!(true);
+                    v["partial_error"] = json!(e);
+                    Ok(v)
+                }
+                (Err(e), Err(_)) => Err(e),
+            }
+        }
+    }
+}
+
+/// 序列中涵蓋時刻 t 的那一列
+pub fn wx_row_at(v: &Value, t: i64) -> Option<&Value> {
+    v["series"].as_array()?.iter().find(|r| {
+        let t0 = r[0].as_i64().unwrap_or(0);
+        let st = r[6].as_i64().unwrap_or(1).max(1);
+        t >= t0 && t < t0 + st * 3600
+    })
+}
+
+/// 兩來源合併：以 a 的時段為準，每個時段取 a 與 b（該時段內所有列）的最大雲量／降水；任一邊缺值就用另一邊
+pub fn merge_max(a: &Value, b: &Value) -> Value {
+    let brows: Vec<&Value> = b["series"].as_array().map(|x| x.iter().collect()).unwrap_or_default();
+    let series: Vec<Value> = a["series"]
+        .as_array()
+        .map(|rows| {
+            rows.iter()
+                .map(|r| {
+                    let t0 = r[0].as_i64().unwrap_or(0);
+                    let st = r[6].as_i64().unwrap_or(1).max(1);
+                    let inside: Vec<&&Value> = brows
+                        .iter()
+                        .filter(|x| {
+                            let u = x[0].as_i64().unwrap_or(0);
+                            let us = x[6].as_i64().unwrap_or(1).max(1);
+                            u < t0 + st * 3600 && u + us * 3600 > t0
+                        })
+                        .collect();
+                    let mut out = r.clone();
+                    for k in 1..=5 {
+                        let bmax = inside.iter().filter_map(|x| x[k].as_f64()).reduce(f64::max);
+                        let m = match (r[k].as_f64(), bmax) {
+                            (Some(x), Some(y)) => Some(x.max(y)),
+                            (x, y) => x.or(y),
+                        };
+                        out[k] = json!(m);
+                    }
+                    out
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    json!({
+        "source": WxSrc::Max.label(),
+        "sources": [a["source"], b["source"]],
+        "source_url": "https://api.met.no/ ； https://open-meteo.com/",
+        "updated_at": a["updated_at"],
+        "point": a["point"],
+        "fields": a["fields"],
+        "series": series,
+        "stale": a["stale"].as_bool().unwrap_or(false) || b["stale"].as_bool().unwrap_or(false),
+        "fetched_at": a["fetched_at"],
+    })
+}
+
+fn om_url(lat: f64, lon: f64) -> String {
+    let key = std::env::var("SATDASH_OPEN_METEO_KEY").ok().filter(|k| !k.trim().is_empty());
+    let base = if key.is_some() { OM_URL_CUSTOMER } else { OM_URL };
+    let mut u = format!(
+        "{base}?latitude={lat:.4}&longitude={lon:.4}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation\
+         &models={OM_MODEL}&forecast_days={WX_KEEP_DAYS}&timeformat=unixtime&timezone=GMT"
+    );
+    if let Some(k) = key {
+        u.push_str("&apikey=");
+        u.push_str(k.trim());
+    }
+    u
+}
+
+/// Open-Meteo 回應 → 統一序列格式（每小時一列）
+fn om_parse(raw: &Value, now: DateTime<Utc>) -> Vec<Value> {
+    let h = &raw["hourly"];
+    let col = |k: &str| h[k].as_array().cloned().unwrap_or_default();
+    let (tt, cc, lo, mi, hi, pr) =
+        (col("time"), col("cloud_cover"), col("cloud_cover_low"), col("cloud_cover_mid"), col("cloud_cover_high"), col("precipitation"));
+    let get = |v: &Vec<Value>, i: usize| v.get(i).and_then(Value::as_f64);
+    let lim = (now + Duration::days(WX_KEEP_DAYS)).timestamp();
+    tt.iter()
+        .enumerate()
+        .filter_map(|(i, t)| {
+            let t = t.as_i64()?;
+            (t <= lim).then(|| json!([t, get(&cc, i), get(&lo, i), get(&mi, i), get(&hi, i), get(&pr, i), 1]))
+        })
+        .collect()
+}
+
+async fn one_series(src: WxSrc, lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<Value, String> {
     let (lat, lon) = (lat + 0.0, lon + 0.0);   // -0.0 → 0.0（快取鍵一致）
-    let key = format!("{}{lat:.4},{lon:.4},{alt_m}", if compact { "c:" } else { "" });
+    let om = src == WxSrc::Om;
+    let pre = wx_prefix(src, compact);
+    let key = format!("{pre}:{lat:.4},{lon:.4},{alt_m}");
     let now = Utc::now();
     let mut cached = WX_CACHE.lock().get(&key).cloned();
     if let Some((exp, v)) = &cached {
@@ -142,7 +311,7 @@ pub async fn wx_series(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<
         }
     }
     if cached.is_none() {
-        cached = tokio::task::spawn_blocking(move || wx_disk_read(lat, lon, alt_m, compact)).await.ok().flatten();
+        cached = tokio::task::spawn_blocking(move || wx_disk_read(pre, lat, lon, alt_m)).await.ok().flatten();
         if let Some((exp, v)) = &cached {
             if *exp > now {
                 WX_CACHE.lock().insert(key, (*exp, v.clone()));
@@ -150,8 +319,12 @@ pub async fn wx_series(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<
             }
         }
     }
-    let base = if compact { MET_URL_COMPACT } else { MET_URL };
-    let url = format!("{base}?lat={lat:.4}&lon={lon:.4}&altitude={alt_m}");
+    let url = if om {
+        om_url(lat, lon)
+    } else {
+        let base = if compact { MET_URL_COMPACT } else { MET_URL };
+        format!("{base}?lat={lat:.4}&lon={lon:.4}&altitude={alt_m}")
+    };
     let fetched: anyhow::Result<(Value, DateTime<Utc>)> = async {
         if crate::tiles::net_offline() {
             anyhow::bail!("離線（最近連線失敗）");
@@ -162,7 +335,10 @@ pub async fn wx_series(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<
             }
         })?;
         if !r.status().is_success() {
-            anyhow::bail!("MET Norway 回應 {}", r.status());
+            anyhow::bail!("{} 回應 {}", if om { "Open-Meteo" } else { "MET Norway" }, r.status());
+        }
+        if om {
+            return Ok((serde_json::from_slice::<Value>(&r.bytes().await?)?, now + Duration::hours(1)));
         }
         let exp = r
             .headers()
@@ -176,6 +352,35 @@ pub async fn wx_series(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<
     }
     .await;
     match fetched {
+        Ok((raw, exp)) if om => {
+            if raw["error"].as_bool() == Some(true) {
+                return match cached {
+                    Some((_, mut v)) => {
+                        v["stale"] = json!(true);
+                        Ok(v)
+                    }
+                    None => Err(format!("Open-Meteo：{}", raw["reason"].as_str().unwrap_or("回應錯誤"))),
+                };
+            }
+            let fetched_at = now.to_rfc3339_opts(SecondsFormat::Secs, true);
+            let v = json!({
+                "source": WxSrc::Om.label(),
+                "source_url": "https://open-meteo.com/",
+                // Open-Meteo 不回傳模式起報時間，這裡是取得時間（GFS 每 6 小時更新一次）
+                "updated_at": fetched_at,
+                "updated_is_fetch_time": true,
+                "model": OM_MODEL,
+                "point": {"lat": lat, "lon": lon, "alt_m": alt_m},
+                "fields": ["t_unix", "cloud_pct", "low_pct", "mid_pct", "high_pct", "precip_mm", "step_h"],
+                "series": om_parse(&raw, now),
+                "stale": false,
+                "fetched_at": fetched_at,
+            });
+            WX_CACHE.lock().insert(key, (exp, v.clone()));
+            let (v2, e2) = (v.clone(), exp);
+            tokio::task::spawn_blocking(move || wx_disk_write(pre, lat, lon, alt_m, &e2, &v2));
+            Ok(v)
+        }
         Ok((raw, exp)) => {
             let ts = raw["properties"]["timeseries"].as_array().cloned().unwrap_or_default();
             let mut series = Vec::new();
@@ -212,7 +417,7 @@ pub async fn wx_series(lat: f64, lon: f64, alt_m: i64, compact: bool) -> Result<
             });
             WX_CACHE.lock().insert(key, (exp, v.clone()));
             let (v2, e2) = (v.clone(), exp);
-            tokio::task::spawn_blocking(move || wx_disk_write(lat, lon, alt_m, compact, &e2, &v2));
+            tokio::task::spawn_blocking(move || wx_disk_write(pre, lat, lon, alt_m, &e2, &v2));
             Ok(v)
         }
         Err(e) => match cached {
@@ -230,7 +435,8 @@ async fn weather(Query(q): Query<HashMap<String, String>>) -> Response {
     let f = |k: &str, d: f64| q.get(k).and_then(|v| v.parse::<f64>().ok()).unwrap_or(d);
     let (lat, lon) = (f("lat", STATIONS[0].lat).clamp(-90.0, 90.0), f("lon", STATIONS[0].lon).clamp(-180.0, 180.0));
     let alt_m = (f("h_km", STATIONS[0].h_km) * 1000.0).round().clamp(-500.0, 9000.0) as i64;
-    match wx_series(lat, lon, alt_m, false).await {
+    let src = WxSrc::parse(q.get("src").map(String::as_str));
+    match wx_series_src(src, lat, lon, alt_m, false).await {
         Ok(mut v) => {
             let now = Utc::now().timestamp();
             if let Some(rows) = v["series"].as_array_mut() {
@@ -250,6 +456,7 @@ async fn weather(Query(q): Query<HashMap<String, String>>) -> Response {
 /// grid=1：地面軌跡兩側 1° 網格（頁面算好格點中心，最多 400 點），改用 compact 端點、8 個並行。
 async fn cloud_track(Query(q): Query<HashMap<String, String>>) -> Response {
     let grid = q.get("grid").is_some_and(|v| v == "1");
+    let src = WxSrc::parse(q.get("src").map(String::as_str));
     let (max_pts, par) = if grid { (400, 8) } else { (80, 6) };
     let pts: Vec<(i64, f64, f64)> = q
         .get("pts")
@@ -275,7 +482,7 @@ async fn cloud_track(Query(q): Query<HashMap<String, String>>) -> Response {
         // 每批最多 6～8 個並行請求（MET Norway 條款：每個用戶端每秒 < 20 次）
         let mut set = tokio::task::JoinSet::new();
         for &(lat, lon) in chunk {
-            set.spawn(async move { (lat, lon, wx_series(lat, lon, 0, grid).await) });
+            set.spawn(async move { (lat, lon, wx_series_src(src, lat, lon, 0, grid).await) });
         }
         while let Some(Ok((lat, lon, r))) = set.join_next().await {
             match r {
@@ -294,14 +501,7 @@ async fn cloud_track(Query(q): Query<HashMap<String, String>>) -> Response {
             let Some(v) = got.get(&format!("{lat:.1},{lon:.1}")) else { return Value::Null };
             updated = v["updated_at"].as_str().map(str::to_string).or(updated.take());
             stale |= v["stale"].as_bool().unwrap_or(false);
-            let row = v["series"].as_array().and_then(|rows| {
-                rows.iter().find(|r| {
-                    let t0 = r[0].as_i64().unwrap_or(0);
-                    let st = r[6].as_i64().unwrap_or(1);
-                    t >= t0 && t < t0 + st * 3600
-                })
-            });
-            match row {
+            match wx_row_at(v, t) {
                 Some(r) => json!({"t": t, "lat": lat, "lon": lon, "cloud": r[1], "low": r[2], "mid": r[3], "high": r[4],
                                   "precip": r[5], "step_h": r[6]}),
                 None => Value::Null,
@@ -314,7 +514,7 @@ async fn cloud_track(Query(q): Query<HashMap<String, String>>) -> Response {
         }
     }
     Json(json!({
-        "source": "MET Norway Locationforecast 2.0（CC BY 4.0）",
+        "source": src.label(), "src": src.key(),
         "updated_at": updated, "stale": stale, "points": out,
     }))
     .into_response()
@@ -800,4 +1000,49 @@ async fn schedule(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<Strin
     })
     .await
     .unwrap_or_else(|_| (StatusCode::INTERNAL_SERVER_ERROR, "內部錯誤").into_response())
+}
+
+#[cfg(test)]
+mod wx_src_tests {
+    use super::*;
+
+    #[test]
+    fn parse_src() {
+        assert_eq!(WxSrc::parse(None), WxSrc::Met);
+        assert_eq!(WxSrc::parse(Some("OM")), WxSrc::Om);
+        assert_eq!(WxSrc::parse(Some("max")), WxSrc::Max);
+        assert_eq!(WxSrc::parse(Some("亂打")), WxSrc::Met);
+    }
+
+    #[test]
+    fn open_meteo_parse() {
+        let now = DateTime::parse_from_rfc3339("2026-12-26T00:00:00Z").unwrap().with_timezone(&Utc);
+        let t = now.timestamp();
+        let raw = json!({"hourly": {
+            "time": [t, t + 3600, t + 86400 * 20],
+            "cloud_cover": [10, 55.5, 1], "cloud_cover_low": [1, 2, 3], "cloud_cover_mid": [4, 5, 6],
+            "cloud_cover_high": [7, null, 9], "precipitation": [0.0, 0.2, 0.0]}});
+        let s = om_parse(&raw, now);
+        assert_eq!(s.len(), 2, "超過保留天數的列要丟掉");
+        assert_eq!(s[1][1].as_f64(), Some(55.5));
+        assert!(s[1][4].is_null());
+        assert_eq!(s[0][6].as_i64(), Some(1));
+    }
+
+    #[test]
+    fn merge_takes_max_within_step() {
+        // a：一列 6 小時；b：每小時，其中一小時雲量 80
+        let a = json!({"source": "A", "stale": false, "series": [[0, 20.0, null, 5.0, 5.0, 0.0, 6]]});
+        let b = json!({"source": "B", "stale": true, "series": [
+            [0, 10.0, 3.0, 1.0, 1.0, 0.0, 1], [3600 * 3, 80.0, 3.0, 1.0, 9.0, 1.5, 1], [3600 * 6, 99.0, 0, 0, 0, 0, 1]]});
+        let m = merge_max(&a, &b);
+        let r = &m["series"][0];
+        assert_eq!(r[1].as_f64(), Some(80.0), "6 小時內 b 的最大值");
+        assert_eq!(r[2].as_f64(), Some(3.0), "a 缺值用 b");
+        assert_eq!(r[4].as_f64(), Some(9.0));
+        assert_eq!(r[5].as_f64(), Some(1.5));
+        assert_eq!(m["stale"], json!(true));
+        assert_eq!(wx_row_at(&m, 3600 * 5).map(|r| r[1].clone()), Some(json!(80.0)));
+        assert!(wx_row_at(&m, 3600 * 6).is_none());
+    }
 }

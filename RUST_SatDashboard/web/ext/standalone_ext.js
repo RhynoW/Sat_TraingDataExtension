@@ -7,7 +7,8 @@
  *    CesiumJS 1.104 起已移除該選項（內附 1.114），而且 Viewer 看到 imageryProvider 會把 baseLayer 設成 false，
  *    結果沒有任何影像圖層（一片藍）。這裡在每個 Scene 第一次繪製時，沒有影像圖層就放上地形+海底地形 5.4K。
  * 5. 線上更新（/api/update/*）：資料庫與程式的新版提示、更新按鈕、進度與重新啟動
- * 6. 啟動時的 AGI 星曆提示（agi_notice.js，只在地球儀主頁） */
+ * 6. 啟動時的 AGI 星曆提示（agi_notice.js，只在地球儀主頁）
+ * 7. 載入 viewctl.js（地球畫面 Zoom 微調、視角記憶與鎖定） */
 (function () {
   "use strict";
   // 以台灣（約 121°E、23.7°N）為中心、正上方俯視；範圍約東亞至西太平洋
@@ -69,6 +70,14 @@
   var st = document.createElement("style");
   st.textContent = css;
   document.head.appendChild(st);
+
+  // 地球畫面視角控制（Zoom 微調、視角記憶與鎖定；web/ext/viewctl.js 自己找 viewer，遊戲頁不掛）
+  // 有些頁面（globe、taipei、cable）動態載入 Cesium，所以一律掛上；viewctl.js 會等 Cesium 與 viewer 出現，沒有就放棄
+  (function () {
+    var vc = document.createElement("script");
+    vc.src = "/ext/viewctl.js" + ((document.currentScript && document.currentScript.src.match(/\?v=[^&]+/)) || [""])[0];
+    document.head.appendChild(vc);
+  })();
 
   function about() {
     fetch("/api/about").then(function (r) { return r.json(); }).then(function (a) {

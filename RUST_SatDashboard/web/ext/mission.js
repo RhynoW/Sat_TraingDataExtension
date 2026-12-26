@@ -275,6 +275,7 @@
     fullscreenButton: false, sceneMode: Cesium.SceneMode.SCENE2D,      // 預設 2D 地圖（右上角可切換 3D）；不顯示時間軸
   });
   viewer.cesiumWidget.creditContainer.style.display = "none";
+  window.ATRDC_VIEWER = viewer;   // 視角控制（viewctl.js）
   viewer.scene.globe.enableLighting = true;
   var ds = new Cesium.CustomDataSource("mission");
   viewer.dataSources.add(ds);

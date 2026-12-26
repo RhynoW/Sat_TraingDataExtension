@@ -1,5 +1,7 @@
 /* 拍攝排程模擬頁（單機版專屬）：多目標 × Vantor 光學衛星，每顆衛星每天限拍 N 張、雲量／離天底角／日照門檻、價格等級最低。
- * 後端：/api/tasking/config、/api/tasking/plan、/api/tasking/compare（src/tasking.rs） */
+ * 後端：/api/tasking/config、/api/tasking/plan、/api/tasking/compare、/api/tasking/sat_lookup（src/tasking.rs）
+ * 自選衛星存 localStorage（CUSTOM_KEY）；設定檔 JSON（format = CFG_FORMAT）包含條件、衛星、自選衛星、目標清單。
+ * 訂單管理頁「帶入排程」：localStorage ORDERS_IN = {orders:[{id,name,lat,lon}]}，目標名稱以「訂單編號 目標」開頭，可回寫排程結果。 */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -9,7 +11,10 @@
                  ok: "可拍", night_o: "夜間" };
   var OPP_TXT = { ok: "可拍", night: "夜間", cloudy: "雲量過高", no_cloud: "無雲量預報" };
   var CONF_TXT = { high: "高", mid: "中", low: "低" };
-  var MAX_PORTS = 60;
+  var MAX_PORTS = 60, MAX_CUSTOM = 20;
+  var CUSTOM_KEY = "atrdc_tasking_custom_v1", CFG_FORMAT = "atrdc-tasking-settings", ORDERS_IN = "atrdc_orders_to_tasking";
+  var custom = [], orderMap = null;   // orderMap：目標名稱 → 訂單編號（從訂單頁帶入時才有）
+  try { custom = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]") || []; } catch (e) { custom = []; }
   var SAT_COLORS = ["#ff9f1a", "#21d4fd", "#ff5ccd", "#b9f227", "#ffd600", "#a78bfa", "#ff6b6b", "#4ade80", "#38bdf8", "#f472b6"];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -131,21 +136,189 @@
     })();
   }
 
-  // ── 衛星表 ─────────────────────────────────────────────────────────────────
+  // ── 衛星表（內建 Vantor ＋ 自選）────────────────────────────────────────────
+  function tierOpts(t) {
+    var o = "";
+    for (var k = 1; k <= 9; k++) o += '<option value="' + k + '"' + (k === t ? " selected" : "") + ">" + k + "</option>";
+    return o;
+  }
+  function saveCustom() { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom)); } catch (e) {} }
   function renderSats() {
-    $("sats").innerHTML = cfg.sats.map(function (s) {
-      var opts = "";
-      for (var k = 1; k <= 9; k++) opts += '<option value="' + k + '"' + (k === s.tier ? " selected" : "") + ">" + k + "</option>";
+    var rows = cfg.sats.map(function (s) {
       return '<tr><td><input type="checkbox" data-n="' + s.norad_id + '"' + (s.in_index ? " checked" : " disabled") + "></td>" +
         "<td>" + esc(s.label) + (s.in_index ? "" : ' <span class="hint">（資料庫無 TLE）</span>') + '</td><td class="num">' + s.gsd_m.toFixed(2) + " m</td>" +
-        '<td><select data-tier="' + s.norad_id + '">' + opts + "</select></td></tr>";
-    }).join("");
+        '<td><select data-tier="' + s.norad_id + '">' + tierOpts(s.tier) + "</select></td><td></td></tr>";
+    });
+    custom.forEach(function (c, k) {
+      rows.push('<tr><td><input type="checkbox" data-c="' + k + '"' + (c.enabled !== false ? " checked" : "") + "></td>" +
+        "<td>" + esc(c.label || ("NORAD " + c.norad)) + ' <span class="hint">#' + c.norad + "・自選" + (c.in_index === false ? "・無 TLE" : "") + "</span></td>" +
+        '<td class="num">' + (+c.gsd_m).toFixed(2) + " m</td>" +
+        '<td><select data-ctier="' + k + '">' + tierOpts(c.tier || 3) + '</select></td><td><button data-cdel="' + k + '" title="移除" style="padding:0 6px">✕</button></td></tr>');
+    });
+    $("sats").innerHTML = rows.join("");
   }
   function satReq() {
     return cfg.sats.map(function (s) {
       var cb = document.querySelector('input[data-n="' + s.norad_id + '"]');
       return { norad: s.norad_id, enabled: !!(cb && cb.checked), tier: +document.querySelector('select[data-tier="' + s.norad_id + '"]').value };
     });
+  }
+  function customReq() {
+    return custom.map(function (c) { return { norad: c.norad, label: c.label || "", gsd_m: +c.gsd_m, h0_km: c.h0_km ? +c.h0_km : null, tier: c.tier || 3, enabled: c.enabled !== false }; });
+  }
+  $("sats").addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.dataset.c != null) { custom[+t.dataset.c].enabled = t.checked; saveCustom(); }
+    if (t.dataset.ctier != null) { custom[+t.dataset.ctier].tier = +t.value; saveCustom(); }
+    res = null; cmp = null;
+  });
+  $("sats").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-cdel]"); if (!b) return;
+    custom.splice(+b.dataset.cdel, 1); saveCustom(); renderSats(); res = null; cmp = null;
+  });
+  var lookup = null;
+  function csMsg(m, warn) { $("cs-msg").innerHTML = warn ? '<span class="warn">' + esc(m) + "</span>" : esc(m); }
+  $("cs-look").onclick = function () {
+    var n = parseInt($("cs-norad").value, 10);
+    if (!(n > 0)) { csMsg("請輸入 NORAD 編號", true); return; }
+    fetch("/api/tasking/sat_lookup?norad=" + n).then(function (r) { return r.json(); }).then(function (j) {
+      lookup = j;
+      if (!j.found) { csMsg("資料庫找不到 NORAD " + n + "（可先在「衛星管理」加入 TLE）", true); return; }
+      if (j.mean_alt_km && !$("cs-h0").value) $("cs-h0").value = Math.round(j.mean_alt_km);
+      csMsg("找到：" + j.name + (j.in_index ? "・TLE 時刻 " + String(j.tle_epoch).slice(0, 10) : "・無可用 TLE，無法計算過頂") +
+        (j.mean_alt_km ? "・平均高度 " + j.mean_alt_km + " km" : "") + "。請填天底 GSD 後按「新增衛星」。", !j.in_index);
+    }).catch(function (e) { csMsg("查詢失敗：" + e.message, true); });
+  };
+  $("cs-add").onclick = function () {
+    var n = parseInt($("cs-norad").value, 10), g = parseFloat($("cs-gsd").value), h = parseFloat($("cs-h0").value);
+    if (!(n > 0)) { csMsg("請輸入 NORAD 編號", true); return; }
+    if (!(g >= 0.05 && g <= 100)) { csMsg("天底 GSD 需在 0.05～100 m", true); return; }
+    if (h && !(h >= 150 && h <= 2000)) { csMsg("高度需在 150～2000 km", true); return; }
+    if (cfg.sats.some(function (s) { return s.norad_id === n; })) { csMsg("NORAD " + n + " 已在內建清單，直接勾選即可", true); return; }
+    if (custom.some(function (c) { return c.norad === n; })) { csMsg("NORAD " + n + " 已經加入", true); return; }
+    if (custom.length >= MAX_CUSTOM) { csMsg("自選衛星最多 " + MAX_CUSTOM + " 顆", true); return; }
+    var lk = lookup && lookup.norad_id === n ? lookup : null;
+    custom.push({ norad: n, label: (lk && lk.name) || "", gsd_m: g, h0_km: h || (lk && lk.mean_alt_km) || null, tier: 3, enabled: true,
+                  in_index: lk ? !!lk.in_index : undefined });
+    saveCustom(); renderSats(); res = null; cmp = null;
+    $("cs-norad").value = ""; $("cs-gsd").value = ""; $("cs-h0").value = ""; lookup = null;
+    csMsg("已加入 NORAD " + n + "。價格等級預設 3，可在上表調整。");
+  };
+
+  // ── 設定檔（JSON）：條件＋衛星＋自選衛星＋目標清單 ─────────────────────────────
+  function settingsObj() {
+    return {
+      format: CFG_FORMAT, version: 1, saved_at: new Date().toISOString(),
+      params: { start: $("p-start").value, days: +$("p-days").value, per_day: +$("p-perday").value, max_cloud: +$("p-cloud").value,
+                max_off_nadir: +$("p-off").value, min_sun_el: +$("p-sun").value, allow_missing_cloud: $("p-allow").checked, cloud_src: $("p-src").value },
+      sats: satReq(), custom_sats: customReq(), targets: parsePorts().list,
+    };
+  }
+  function applySettings(o) {
+    if (!o || o.format !== CFG_FORMAT) throw new Error("不是拍攝排程設定檔（format 應為 " + CFG_FORMAT + "）");
+    var p = o.params || {}, warn = [];
+    var setv = function (id, v) { if (v != null && v !== "") $(id).value = v; };
+    if (p.start) {
+      var today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+      if (p.start >= today) setv("p-start", p.start); else warn.push("起始日 " + p.start + " 已過，保留目前的日期");
+    }
+    setv("p-days", p.days); setv("p-perday", p.per_day); setv("p-cloud", p.max_cloud); setv("p-off", p.max_off_nadir); setv("p-sun", p.min_sun_el);
+    if (p.allow_missing_cloud != null) $("p-allow").checked = !!p.allow_missing_cloud;
+    if (p.cloud_src && [].some.call($("p-src").options, function (x) { return x.value === p.cloud_src; })) { $("p-src").value = p.cloud_src; srcNote(); }
+    renderSats();
+    (o.sats || []).forEach(function (x) {
+      var cb = document.querySelector('input[data-n="' + x.norad + '"]'), sel = document.querySelector('select[data-tier="' + x.norad + '"]');
+      if (cb && !cb.disabled) cb.checked = x.enabled !== false;
+      if (sel && x.tier) sel.value = x.tier;
+    });
+    if (Array.isArray(o.custom_sats)) {
+      custom = o.custom_sats.filter(function (c) { return c && c.norad > 0 && c.gsd_m > 0; }).slice(0, MAX_CUSTOM)
+        .map(function (c) { return { norad: +c.norad, label: c.label || "", gsd_m: +c.gsd_m, h0_km: c.h0_km || null, tier: c.tier || 3, enabled: c.enabled !== false }; });
+      saveCustom();
+      var keep = satReq();
+      renderSats();
+      keep.forEach(function (x) {   // renderSats 會重畫內建衛星，套回剛才的勾選／等級
+        var cb = document.querySelector('input[data-n="' + x.norad + '"]'), sel = document.querySelector('select[data-tier="' + x.norad + '"]');
+        if (cb && !cb.disabled) cb.checked = x.enabled; if (sel) sel.value = x.tier;
+      });
+    }
+    if (Array.isArray(o.targets) && o.targets.length) {
+      var t = o.targets.filter(function (x) { return x && isFinite(x.lat) && isFinite(x.lon); });
+      if (t.length > MAX_PORTS) { warn.push("目標 " + t.length + " 個，只取前 " + MAX_PORTS + " 個"); t = t.slice(0, MAX_PORTS); }
+      $("ports").value = portsText(t.map(function (x) { return { name: String(x.name || "目標").replace(/[,，\t\r\n]+/g, " ").trim(), lat: +x.lat, lon: +x.lon }; }));
+    }
+    res = null; cmp = null; updateCount(); drawPorts(parsePorts().list);
+    return warn;
+  }
+  function stamp() { var d = new Date(Date.now() + 8 * 3600e3).toISOString(); return d.slice(0, 10).replace(/-/g, "") + "_" + d.slice(11, 16).replace(":", ""); }
+  $("btn-cfg-out").onclick = function () {
+    download(new Blob([JSON.stringify(settingsObj(), null, 2)], { type: "application/json" }), "拍攝排程設定_" + stamp() + ".json");
+  };
+  $("btn-cfg-in").onclick = function () { $("file-cfg").click(); };
+  $("file-cfg").onchange = function () {
+    var f = this.files && this.files[0]; this.value = "";
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var w = applySettings(JSON.parse(String(rd.result || "").replace(/^\ufeff/, "")));
+        status("已匯入設定檔「" + f.name + "」" + (w.length ? "；" + w.join("；") : ""), w.length > 0);
+      } catch (e) { status("匯入設定檔失敗：" + e.message, true); }
+    };
+    rd.readAsText(f, "utf-8");
+  };
+  $("btn-ports-out").onclick = function () {
+    var p = parsePorts();
+    if (!p.list.length) { status("目標清單是空的", true); return; }
+    var q = function (x) { x = String(x); return /[",\r\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+    var lines = ["name,lat,lon"].concat(p.list.map(function (x) { return [q(x.name), x.lat, x.lon].join(","); }));
+    download(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }), "目標清單_" + stamp() + ".csv");
+  };
+
+  // ── 雲量來源 ───────────────────────────────────────────────────────────────
+  function srcNote() {
+    var s = (cfg.wx_sources || []).filter(function (x) { return x.key === $("p-src").value; })[0];
+    var om = (cfg.wx_sources || []).filter(function (x) { return x.key === "om"; })[0];
+    $("src-note").textContent = s && s.key !== "met" && om && om.note ? "⚠ " + om.note : "";
+    try { localStorage.setItem("atrdc_tasking_src", $("p-src").value); } catch (e) {}
+  }
+  $("p-src").onchange = function () { srcNote(); res = null; cmp = null; };
+
+  // ── 訂單管理帶入 ─────────────────────────────────────────────────────────────
+  function takeOrders() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(ORDERS_IN) || "null"); localStorage.removeItem(ORDERS_IN); } catch (e) { raw = null; }
+    if (!raw || !Array.isArray(raw.orders) || !raw.orders.length) return false;
+    var list = raw.orders.slice(0, MAX_PORTS);
+    orderMap = {};
+    $("ports").value = portsText(list.map(function (o) {
+      var nm = (o.id + " " + (o.name || "")).replace(/[,，\t\r\n]+/g, " ").trim();
+      orderMap[nm] = o.id;
+      return { name: nm, lat: +o.lat, lon: +o.lon };
+    }));
+    try { sessionStorage.setItem("atrdc_tasking_ordermap", JSON.stringify(orderMap)); } catch (e) {}
+    status("已從訂單管理帶入 " + list.length + " 筆訂單" + (raw.orders.length > MAX_PORTS ? "（超過 " + MAX_PORTS + " 筆，只取前 " + MAX_PORTS + " 筆）" : "") + "。");
+    return true;
+  }
+  function ordersBar() {
+    if (!orderMap) { try { orderMap = JSON.parse(sessionStorage.getItem("atrdc_tasking_ordermap") || "null"); } catch (e) { orderMap = null; } }
+    var n = orderMap ? Object.keys(orderMap).length : 0;
+    $("orders-bar").style.display = n ? "" : "none";
+    $("orders-bar").innerHTML = n ? "📋 目前目標來自 " + n + " 筆訂單。模擬完成後可 <button id=\"btn-wb\"" + (res ? "" : " disabled") +
+      ">回寫排程結果到訂單</button> <a href=\"/orders\" style=\"color:#79c0ff\">開啟訂單管理</a>" : "";
+    var b = $("btn-wb"); if (b) b.onclick = writeBack;
+  }
+  function writeBack() {
+    if (!res || !orderMap) return;
+    var ports = res.ports || [], items = [];
+    (res.schedule || []).forEach(function (c) {
+      var p = ports[c.port]; var id = p && orderMap[p.name];
+      if (id) items.push({ id: id, sat_label: c.sat_label, norad_id: c.norad_id, t: c.t, cloud: c.cloud, off_nadir: c.off_nadir, gsd_m: c.gsd_m, conf: c.conf });
+    });
+    var miss = Object.keys(orderMap).filter(function (nm) { return !items.some(function (x) { return x.id === orderMap[nm]; }); }).map(function (nm) { return orderMap[nm]; });
+    post("/api/orders/schedule", { items: items, unscheduled: miss, cloud_src: res.cloud && res.cloud.src })
+      .then(function (j) { status("已回寫：排入 " + j.scheduled + " 筆、未排入 " + j.unscheduled + " 筆" + (j.skipped ? "、略過 " + j.skipped + " 筆（訂單已完成／取消或不存在）" : "") + "。"); })
+      .catch(function (e) { status("回寫失敗：" + e.message, true); });
   }
 
   // ── Cesium ─────────────────────────────────────────────────────────────────
@@ -161,6 +334,7 @@
     contextOptions: { webgl: { preserveDrawingBuffer: true } },     // 報表擷取地圖畫面用
   });
   viewer.cesiumWidget.creditContainer.style.display = "none";
+  window.ATRDC_VIEWER = viewer;   // 視角控制（viewctl.js）
   var ds = new Cesium.CustomDataSource("tasking");
   viewer.dataSources.add(ds);
   function home() { viewer.camera.setView({ destination: Cesium.Rectangle.fromDegrees(104, 16, 132, 43) }); }
@@ -310,7 +484,7 @@
     return {
       start: $("p-start").value, days: +$("p-days").value, per_day: +$("p-perday").value,
       max_cloud: +$("p-cloud").value, max_off_nadir: +$("p-off").value, min_sun_el: +$("p-sun").value,
-      allow_missing_cloud: $("p-allow").checked, ports: p.list, sats: satReq(),
+      allow_missing_cloud: $("p-allow").checked, ports: p.list, sats: satReq(), custom_sats: customReq(), cloud_src: $("p-src").value,
     };
   }
   function post(url, body) {
@@ -327,7 +501,7 @@
       .then(function (j) {
         res = j; cmp = null; selPort = -1;
         if (tab === "cmp") tab = "sched";
-        renderKpi(); drawResult(); renderTab(); home();
+        renderKpi(); drawResult(); renderTab(); home(); ordersBar();
         $("btn-csv").disabled = !j.schedule.length;
         $("btn-rep").disabled = $("btn-print").disabled = $("btn-cmp").disabled = false;
         var msg = "完成（" + ((Date.now() - t0) / 1000).toFixed(1) + " 秒）：排入 " + j.summary.covered + " / " + j.summary.ports + " 個目標。";
@@ -551,7 +725,13 @@
     var d = c.defaults;
     $("p-start").value = d.start; $("p-days").value = d.days; $("p-perday").value = d.per_day;
     $("p-cloud").value = d.max_cloud; $("p-off").value = d.max_off_nadir; $("p-sun").value = d.min_sun_el;
+    $("p-src").innerHTML = (c.wx_sources || []).map(function (x) { return '<option value="' + x.key + '">' + esc(x.label) + "</option>"; }).join("");
+    var ls = null; try { ls = localStorage.getItem("atrdc_tasking_src"); } catch (e) {}
+    $("p-src").value = ls && [].some.call($("p-src").options, function (o) { return o.value === ls; }) ? ls : d.cloud_src || "met";
+    srcNote();
     $("ports").value = portsText(c.ports);
-    renderSats(); updateCount();
+    renderSats();
+    if (!takeOrders()) { try { sessionStorage.removeItem("atrdc_tasking_ordermap"); } catch (e) {} orderMap = null; }
+    updateCount(); ordersBar(); drawPorts(parsePorts().list);
   }).catch(function (e) { status("載入設定失敗：" + e.message, true); });
 })();

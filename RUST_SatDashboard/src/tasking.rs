@@ -3,7 +3,9 @@
 //! 條件：
 //! - 每顆衛星每天（台灣時間日曆日）最多拍 `per_day` 張（預設 1）；每個目標拍到 1 張即完成。
 //! - 拍攝時刻目標的離天底角 ≤ `max_off_nadir`（預設 15°）、目標太陽仰角 ≥ `min_sun_el`（預設 10°，光學需白天）。
-//! - 目標點雲量預報（MET Norway，與任務規劃頁同一來源與快取）< `max_cloud`（預設 20%）。
+//! - 目標點雲量預報 < `max_cloud`（預設 20%）。來源可選 MET Norway（預設）、Open-Meteo（NOAA GFS）或兩者取較保守值，
+//!   與任務規劃頁同一套快取（見 mission::WxSrc）。
+//! - 除內建 Vantor 衛星外，請求可帶 `custom_sats` 自選任一 NORAD（需在資料庫有 TLE；GSD／高度／價格等級自填）。
 //! - 解析度越高價格越貴：價格等級依天底全色 GSD 排序（WorldView-1 最便宜 … WorldView-3 最貴），可在請求中覆寫。
 //!
 //! 方案比較（`/api/tasking/compare`）：拍攝機會以最寬條件只算一次，再依各方案的角度、天數、雲量、名額重新指派。
@@ -93,10 +95,12 @@ pub fn lam_pre(max_off: f64) -> f64 {
 }
 const MAX_PORTS: usize = 60;
 const MAX_DAYS: i64 = 7;
+const MAX_CUSTOM_SATS: usize = 20;
 
 pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
     r.route("/tasking", get(page))
         .route("/api/tasking/config", get(config))
+        .route("/api/tasking/sat_lookup", get(sat_lookup))
         .route("/api/tasking/plan", post(plan))
         .route("/api/tasking/compare", post(compare))
 }
@@ -135,8 +139,33 @@ async fn config(State(st): State<Arc<AppState>>) -> Json<Value> {
             })
         }).collect::<Vec<_>>(),
         "ports": PORTS.iter().map(|&(n, la, lo)| json!({"name": n, "lat": la, "lon": lo})).collect::<Vec<_>>(),
-        "defaults": {"start": tomorrow, "days": 3, "per_day": 1, "max_cloud": 20.0, "max_off_nadir": 15.0, "min_sun_el": 10.0},
+        "defaults": {"start": tomorrow, "days": 3, "per_day": 1, "max_cloud": 20.0, "max_off_nadir": 15.0, "min_sun_el": 10.0,
+                     "cloud_src": "met"},
+        "wx_sources": crate::mission::wx_sources_json(),
+        "max_custom_sats": MAX_CUSTOM_SATS,
     }))
+}
+
+/// 自選衛星查詢：回傳名稱與是否有 TLE（頁面新增衛星時用）
+async fn sat_lookup(State(st): State<Arc<AppState>>, axum::extract::Query(q): axum::extract::Query<HashMap<String, String>>) -> Response {
+    let Some(n) = q.get("norad").and_then(|v| v.trim().parse::<u32>().ok()) else {
+        return jerr(StatusCode::BAD_REQUEST, "請輸入 NORAD 編號（數字）");
+    };
+    let idx = st.index();
+    let Some(s) = idx.sats.get(&n) else {
+        return Json(json!({"norad_id": n, "found": false, "in_index": false})).into_response();
+    };
+    let p = s.prop.as_ref();
+    // TLE 第 2 行第 53–63 欄平均運動（圈／天）→ 半長軸 → 平均高度（km）
+    let alt = s.line2.get(52..63).and_then(|x| x.trim().parse::<f64>().ok()).filter(|n| *n > 0.0).map(|n| {
+        let n_rad_s = n * std::f64::consts::TAU / 86400.0;
+        (398600.4418 / (n_rad_s * n_rad_s)).cbrt() - 6378.137
+    });
+    Json(json!({
+        "norad_id": n, "found": true, "in_index": p.is_some(), "name": s.name,
+        "tle_epoch": p.map(|p| p.epoch.and_utc().to_rfc3339()), "mean_alt_km": alt.map(r1),
+    }))
+    .into_response()
 }
 
 // ── 請求 ─────────────────────────────────────────────────────────────────────
@@ -154,6 +183,21 @@ pub struct SatIn {
     #[serde(default = "d_true")]
     pub enabled: bool,
     pub tier: Option<u8>,
+}
+
+/// 自選衛星（不在內建清單者）
+#[derive(Debug, Clone, Deserialize)]
+pub struct CustomSat {
+    pub norad: u32,
+    #[serde(default)]
+    pub label: String,
+    /// 天底全色 GSD（m）
+    pub gsd_m: f64,
+    /// 規格對應運轉高度（km）；未填用 500
+    pub h0_km: Option<f64>,
+    pub tier: Option<u8>,
+    #[serde(default = "d_true")]
+    pub enabled: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -177,6 +221,11 @@ pub struct Req {
     pub ports: Vec<PortIn>,
     #[serde(default)]
     pub sats: Vec<SatIn>,
+    #[serde(default)]
+    pub custom_sats: Vec<CustomSat>,
+    /// 雲量來源：met（預設）／om／max
+    #[serde(default)]
+    pub cloud_src: Option<String>,
 }
 
 fn d_true() -> bool {
@@ -349,13 +398,9 @@ pub fn gsd_at(gsd0: f64, h0: f64, rng_km: f64, el_deg: f64) -> f64 {
     k * gsd0 / inc.cos().max(0.05).sqrt()
 }
 
-/// MET Norway 序列中時刻 t 的總雲量（%）
+/// 雲量序列中時刻 t 的總雲量（%）
 fn cloud_at(v: &Value, t: i64) -> Option<f64> {
-    v["series"].as_array()?.iter().find_map(|r| {
-        let t0 = r[0].as_i64()?;
-        let st = r[6].as_i64().unwrap_or(1).max(1);
-        (t >= t0 && t < t0 + st * 3600).then(|| r[1].as_f64()).flatten()
-    })
+    crate::mission::wx_row_at(v, t)?[1].as_f64()
 }
 
 // ── 最小成本最大流 ───────────────────────────────────────────────────────────
@@ -485,7 +530,7 @@ fn jerr(s: StatusCode, m: impl Into<String>) -> Response {
     (s, Json(json!({"error": m.into()}))).into_response()
 }
 
-type SatRow = (u32, &'static str, f64, f64, u8);
+type SatRow = (u32, String, f64, f64, u8);
 
 /// 驗證、夾限後的請求
 struct Prep {
@@ -499,6 +544,7 @@ struct Prep {
     allow_missing: bool,
     ports: Vec<PortIn>,
     sats: Vec<SatRow>,
+    src: crate::mission::WxSrc,
 }
 
 fn prep(req: &Req) -> Result<Prep, Response> {
@@ -528,11 +574,28 @@ fn prep(req: &Req) -> Result<Prep, Response> {
     }
     // 衛星：預設全選、預設等級；請求可停用或改等級
     let over: HashMap<u32, &SatIn> = req.sats.iter().map(|s| (s.norad, s)).collect();
-    let sats: Vec<SatRow> = SATS
+    let mut sats: Vec<SatRow> = SATS
         .iter()
         .filter(|s| over.get(&s.0).is_none_or(|o| o.enabled))
-        .map(|&(n, l, g, h, t)| (n, l, g, h, over.get(&n).and_then(|o| o.tier).unwrap_or(t).clamp(1, 9)))
+        .map(|&(n, l, g, h, t)| (n, l.to_string(), g, h, over.get(&n).and_then(|o| o.tier).unwrap_or(t).clamp(1, 9)))
         .collect();
+    if req.custom_sats.len() > MAX_CUSTOM_SATS {
+        return Err(jerr(StatusCode::BAD_REQUEST, format!("自選衛星最多 {MAX_CUSTOM_SATS} 顆")));
+    }
+    for c in req.custom_sats.iter().filter(|c| c.enabled) {
+        if SATS.iter().any(|s| s.0 == c.norad) || sats.iter().any(|s| s.0 == c.norad) {
+            continue; // 內建衛星用上面的勾選／等級；重複的自選只取第一筆
+        }
+        if c.norad == 0 || !(0.05..=100.0).contains(&c.gsd_m) {
+            return Err(jerr(StatusCode::BAD_REQUEST, format!("自選衛星 {}：NORAD 需 > 0、GSD 需在 0.05–100 m", c.norad)));
+        }
+        let h0 = c.h0_km.unwrap_or(500.0);
+        if !(150.0..=2000.0).contains(&h0) {
+            return Err(jerr(StatusCode::BAD_REQUEST, format!("自選衛星 {}：高度需在 150–2000 km", c.norad)));
+        }
+        let label = if c.label.trim().is_empty() { format!("NORAD {}", c.norad) } else { c.label.trim().chars().take(40).collect() };
+        sats.push((c.norad, label, c.gsd_m, h0, c.tier.unwrap_or(3).clamp(1, 9)));
+    }
     if sats.is_empty() {
         return Err(jerr(StatusCode::BAD_REQUEST, "請至少選一顆衛星"));
     }
@@ -547,6 +610,7 @@ fn prep(req: &Req) -> Result<Prep, Response> {
         allow_missing: req.allow_missing_cloud,
         ports,
         sats,
+        src: crate::mission::WxSrc::parse(req.cloud_src.as_deref()),
     })
 }
 
@@ -619,7 +683,7 @@ async fn gather(st: &Arc<AppState>, p: &Prep, max_off: f64, days: i64) -> Result
     };
     opps.sort_by_key(|o| o.t);
 
-    // 2) 雲量：只查有白天機會的目標（每批 6 個並行，遵守 MET Norway 條款）
+    // 2) 雲量：只查有白天機會的目標（每批 6 個並行，遵守 MET Norway／Open-Meteo 條款）
     let need: Vec<usize> = {
         let mut v: Vec<usize> = opps.iter().filter(|o| o.sun_el >= p.min_sun).map(|o| o.port).collect();
         v.sort_unstable();
@@ -632,7 +696,8 @@ async fn gather(st: &Arc<AppState>, p: &Prep, max_off: f64, days: i64) -> Result
         let mut set = tokio::task::JoinSet::new();
         for &j in chunk {
             let (la, lo) = (p.ports[j].lat, p.ports[j].lon);
-            set.spawn(async move { (j, crate::mission::wx_series(la, lo, 0, true).await) });
+            let src = p.src;
+            set.spawn(async move { (j, crate::mission::wx_series_src(src, la, lo, 0, true).await) });
         }
         while let Some(Ok((j, r))) = set.join_next().await {
             match r {
@@ -786,7 +851,7 @@ async fn plan(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Response
                     "slots": sats.len() * n_days * per_day as usize, "usable_slots": usable_slots, "tier_sum": tier_sum,
                     "candidates": opps.len(), "ok_candidates": ok.iter().filter(|x| **x).count(),
                     "conf": {"high": conf_n("high"), "mid": conf_n("mid"), "low": conf_n("low")}},
-        "cloud": {"source": "MET Norway Locationforecast 2.0（CC BY 4.0）", "updated_at": g.updated, "stale": g.stale,
+        "cloud": {"source": p.src.label(), "src": p.src.key(), "updated_at": g.updated, "stale": g.stale,
                   "queried_ports": g.need.len(), "missing_ports": g.wx_missing, "error": g.wx_err,
                   "conf_rule": "預報時效 ≤ 48 小時：高；48–96 小時：中；> 96 小時：低"},
         "sats": slots,
@@ -886,7 +951,7 @@ async fn compare(State(st): State<Arc<AppState>>, Json(req): Json<Req>) -> Respo
     Json(json!({
         "ports": p.ports.len(),
         "variants": rows,
-        "cloud": {"updated_at": g.updated, "stale": g.stale, "missing_ports": g.wx_missing, "error": g.wx_err},
+        "cloud": {"source": p.src.label(), "src": p.src.key(), "updated_at": g.updated, "stale": g.stale, "missing_ports": g.wx_missing, "error": g.wx_err},
     }))
     .into_response()
 }

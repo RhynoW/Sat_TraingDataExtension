@@ -74,7 +74,7 @@
   }
 
   // ── 3. 雲量 ──
-  function wxBody(est) { return { step: +$("wx-step").value, mask: +$("wx-mask").value, days: +$("wx-days").value, estimate: est }; }
+  function wxBody(est) { return { step: +$("wx-step").value, mask: +$("wx-mask").value, days: +$("wx-days").value, estimate: est, src: $("wx-src").value }; }
   function planText(p) {
     return "地面 POI " + p.targets.length + " 個（" + p.targets.map(esc).join("、") + "）・過頂 " + p.passes + " 次・網格 " + p.cells.toLocaleString() +
       " 格＋單點 " + p.points + " 個・約 " + p.est_minutes + " 分鐘" + (p.missing_sats.length ? "・<span style=\"color:#d29922\">資料庫沒有：" + p.missing_sats.map(esc).join("、") + "</span>" : "");

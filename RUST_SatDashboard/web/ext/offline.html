@@ -76,6 +76,7 @@ code{background:#11161d;padding:1px 5px;border-radius:4px}
       <label>網格密度 <select id="wx-step"><option value="2">2°</option><option value="1" selected>1°</option><option value="0.5">0.5°</option></select></label>
       <label>仰角門檻 <input type="number" id="wx-mask" min="0" max="85" value="15"/>°</label>
       <label>過頂期間 <input type="number" id="wx-days" min="1" max="10" value="9"/> 天</label>
+      <label>雲量來源 <select id="wx-src"><option value="met" selected>MET Norway</option><option value="om">Open-Meteo（GFS）</option><option value="max">兩者都下載</option></select></label>
       <button id="wx-est">估算</button><button id="wx-run">下載</button><span id="wx-msg" class="msg"></span>
     </div>
     <div class="muted">任務規劃頁的雲量網格密度請選相同或較粗的密度（例：這裡下載 1°，離線時可用 1° 或 2°）。</div>
