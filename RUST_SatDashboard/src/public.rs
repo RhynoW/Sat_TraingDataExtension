@@ -66,9 +66,19 @@ fn head_block() -> String {
     format!("<style id=\"atrdc-public\">{HIDE_CSS}</style><script>window.ATRDC_PUBLIC=true;</script>")
 }
 
-/// 注入到 </head> 之前（沒有 </head> 則原樣）
+/// 模板裡寫給單機版的字樣（標題、noscript 介紹、按鈕提示）→ 公開網站版本
+const WORDING: &[(&str, &str)] = &[("SatDashboard 單機版", "SatDashboard"), ("（單機版）", ""), ("，僅單機版", "")];
+
+/// 注入到 </head> 之前並改掉單機版字樣（沒有 </head> 則原樣）
 fn inject(html: &str) -> Option<String> {
-    html.contains("</head>").then(|| html.replacen("</head>", &(head_block() + "</head>"), 1))
+    if !html.contains("</head>") {
+        return None;
+    }
+    let mut out = html.replacen("</head>", &(head_block() + "</head>"), 1);
+    for (a, b) in WORDING {
+        out = out.replace(a, b);
+    }
+    Some(out)
 }
 
 /// 中介層：公開模式下擋單機版專用路徑、對 HTML 注入旗標與隱藏 CSS
@@ -141,5 +151,7 @@ mod tests {
         assert!(out.contains("window.ATRDC_PUBLIC=true") && out.contains("#orders-link"));
         assert!(out.find("atrdc-public").unwrap() < out.find("</head>").unwrap());
         assert!(inject("no head").is_none());
+        let t = inject("<html><head><title>太空態勢儀表板 SatDashboard 單機版 — 3D</title></head><h1>X（單機版）</h1></html>").unwrap();
+        assert!(t.contains("<title>太空態勢儀表板 SatDashboard — 3D</title>") && t.contains("<h1>X</h1>"));
     }
 }

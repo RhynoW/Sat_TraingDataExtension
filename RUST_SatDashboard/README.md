@@ -330,6 +330,8 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 - 公開網站模式 `--public`（見「公開網站部署」），HF Space 改用 Rust 版
 - `SATDASH_FRAME_ANCESTORS`：允許指定來源以 iframe 嵌入（HF Space 頁面）
 - `/game` → `/games` 轉址
+- SEO 多語版（主機名含 i18n 或 `SEO_LANG=en`）：英文 meta／`<title>`／`html lang`，並注入 `window.SITE_LANG_DEFAULT='en'` 讓多語版預設英文介面（同網路版 seo.py）；兒童版 `/game1`～`/game4` 加入 meta 與 sitemap
+- 公開網站模式把頁面上的「單機版」字樣改為公開版（標題、noscript 介紹、按鈕提示）
 
 ### v0.5.0（2026-12-26）
 
