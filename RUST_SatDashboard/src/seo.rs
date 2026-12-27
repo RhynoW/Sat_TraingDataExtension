@@ -126,7 +126,8 @@ const PAGES_EN: &[(&str, &str, &str)] = &[
      "Interactive map of submarine cables with Taiwan cable routes and outage events."),
 ];
 /// 有英文介面的頁面：多語版預設英文介面（window.SITE_LANG_DEFAULT）且輸出英文 meta；其餘頁面介面為中文，meta 維持繁中
-const EN_UI: &[&str] = &["/", "/starlink", "/rpo", "/rpo/cases", "/games", "/game1", "/game2", "/game3", "/game4",
+/// （/games 是單機版的多分頁遊戲頁，介面只有中文，不列入；網路版的 /game 有中英日）
+const EN_UI: &[&str] = &["/", "/starlink", "/rpo", "/rpo/cases", "/game1", "/game2", "/game3", "/game4",
                          "/orbit", "/orbit-tuner", "/taipei", "/cable", "/track", "/tracker", "/forecast"];
 const LANG_SCRIPT: &str = "<script>window.SITE_LANG_DEFAULT='en';</script>";
 
@@ -432,7 +433,7 @@ mod tests {
         assert!(inject_html(html, "b", "/satadmin-x", None, "zh").is_none());
         // 英文介面清單以外的頁面：meta 維持繁中
         assert!(PAGES.iter().any(|p| p.0 == "/satadmin") && !EN_UI.contains(&"/satadmin"));
-        assert!(PAGES_EN.iter().all(|p| EN_UI.contains(&p.0) || p.0 == "/story"));
+        assert!(PAGES_EN.iter().all(|p| EN_UI.contains(&p.0) || p.0 == "/story" || p.0 == "/games"));
     }
 
     #[test]

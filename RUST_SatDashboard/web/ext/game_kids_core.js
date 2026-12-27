@@ -8,7 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var TW = 8 * 3600e3, ONLY = window.GAME_ONLY;
   var LANG = "zh";
-  try { LANG = localStorage.getItem("game_lang") || "zh"; } catch (e) { /* 私密模式 */ }
+  try { LANG = localStorage.getItem("game_lang") || (window.SITE_LANG_DEFAULT || "zh"); } catch (e) { /* 私密模式 */ }
   if (["zh", "en", "ja", "ms"].indexOf(LANG) < 0) LANG = "zh";
   window.SDG_LANG = LANG;
   var on = document.querySelector('#nav a[data-n="' + window.GAME_N + '"]');

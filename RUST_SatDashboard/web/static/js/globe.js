@@ -132,7 +132,7 @@ const GLOBE_I18N = {
   },
 };
 const GLOBE_LOCALE_MAP = {zh:'zh-TW', en:'en-US', ja:'ja-JP'};
-let GLOBE_LANG = localStorage.getItem('starlink_lang') || 'zh';
+let GLOBE_LANG = localStorage.getItem('starlink_lang') || (window.SITE_LANG_DEFAULT || 'zh');
 if(!GLOBE_I18N[GLOBE_LANG]) GLOBE_LANG = 'zh';
 
 function t(key){
