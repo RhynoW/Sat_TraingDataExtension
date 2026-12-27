@@ -326,7 +326,7 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 
 ## 版本紀錄
 
-### v0.5.0 後續（2026-12-27）
+### v0.5.1（2026-12-27）
 
 - 公開網站模式 `--public`（見「公開網站部署」），HF Space 改用 Rust 版
 - `SATDASH_FRAME_ANCESTORS`：允許指定來源以 iframe 嵌入（HF Space 頁面）
