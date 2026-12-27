@@ -11,7 +11,8 @@
 //!   · 變更類請求（非 GET/HEAD/OPTIONS）的 Origin 必須與 Host 相同（沒有 Origin 時看 Sec-Fetch-Site），
 //!     /api/ 的跨站 GET 一律拒絕；不設 CORS（前端與 API 同源）；
 //!   · 建立第一個管理者需輸入啟動時印在主控台的一次性代碼；
-//!   · 回應加 X-Content-Type-Options、X-Frame-Options、Referrer-Policy、CSP frame-ancestors。
+//!   · 回應加 X-Content-Type-Options、X-Frame-Options、Referrer-Policy、CSP frame-ancestors
+//!     （SATDASH_FRAME_ANCESTORS 可額外允許指定來源以 iframe 嵌入，此時不送 X-Frame-Options）。
 
 use std::collections::HashMap;
 use std::net::SocketAddr;
@@ -512,12 +513,41 @@ fn reject_cross_site(method: &Method, path: &str, headers: &axum::http::HeaderMa
     (!safe || path.starts_with("/api/")) && cross_site(headers)
 }
 
+/// 額外允許以 iframe 嵌入本站的來源（環境變數 SATDASH_FRAME_ANCESTORS，空白或逗號分隔，
+/// 例：`https://huggingface.co`）；只接受 http(s)://主機[:埠]，其餘忽略。未設定時只允許同源嵌入。
+fn parse_frame_ancestors(v: &str) -> Vec<String> {
+    v.split(|c: char| c == ',' || c.is_whitespace())
+        .map(|t| t.trim().trim_end_matches('/').to_ascii_lowercase())
+        .filter(|t| {
+            let rest = t.strip_prefix("https://").or_else(|| t.strip_prefix("http://"));
+            rest.is_some_and(|r| {
+                !r.is_empty() && r.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | ':' | '*'))
+            })
+        })
+        .collect()
+}
+
+/// (CSP 值, 是否加 X-Frame-Options: SAMEORIGIN)
+static FRAME_POLICY: once_cell::sync::Lazy<(HeaderValue, bool)> = once_cell::sync::Lazy::new(|| {
+    let extra = parse_frame_ancestors(&std::env::var("SATDASH_FRAME_ANCESTORS").unwrap_or_default());
+    if extra.is_empty() {
+        return (HeaderValue::from_static("frame-ancestors 'self'"), true);
+    }
+    tracing::info!("允許以 iframe 嵌入的來源：{}", extra.join(" "));
+    let v = format!("frame-ancestors 'self' {}", extra.join(" "));
+    // X-Frame-Options 只能表達 SAMEORIGIN，會擋掉額外來源，所以有設定時不送（以 CSP 為準）
+    (HeaderValue::from_str(&v).unwrap_or(HeaderValue::from_static("frame-ancestors 'self'")), false)
+});
+
 fn add_security_headers(r: &mut Response) {
+    let (csp, xfo) = &*FRAME_POLICY;
     let h = r.headers_mut();
     h.insert("x-content-type-options", HeaderValue::from_static("nosniff"));
-    h.insert("x-frame-options", HeaderValue::from_static("SAMEORIGIN"));
+    if *xfo {
+        h.insert("x-frame-options", HeaderValue::from_static("SAMEORIGIN"));
+    }
     h.insert("referrer-policy", HeaderValue::from_static("same-origin"));
-    h.entry("content-security-policy").or_insert(HeaderValue::from_static("frame-ancestors 'self'"));
+    h.entry("content-security-policy").or_insert(csp.clone());
 }
 
 pub async fn guard(State(st): State<Arc<AppState>>, req: Request, next: Next) -> Response {
@@ -806,6 +836,17 @@ async fn api_user_delete(State(st): St, Extension(c): Extension<Caller>, Path(na
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn frame_ancestors_parse() {
+        assert_eq!(
+            parse_frame_ancestors("https://huggingface.co/, HTTP://Example.com:8080  https://*.hf.space"),
+            vec!["https://huggingface.co", "http://example.com:8080", "https://*.hf.space"]
+        );
+        // 非 http(s) 來源、關鍵字、可注入其他指令的字元一律忽略
+        assert!(parse_frame_ancestors("'none' * javascript:x https://a.com;script-src https://").is_empty());
+        assert!(parse_frame_ancestors("").is_empty());
+    }
 
     fn tmp(name: &str) -> PathBuf {
         let d = std::env::temp_dir().join(format!("sd_auth_{name}_{}", std::process::id()));
