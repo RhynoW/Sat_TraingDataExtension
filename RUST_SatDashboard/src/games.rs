@@ -33,6 +33,8 @@ const J2: f64 = 1.08262668e-3;
 
 pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
     r.route("/games", get(page))
+        // 網路版（Python）的網址是 /game：舊連結與搜尋結果轉到 /games
+        .route("/game", get(|| async { axum::response::Redirect::permanent("/games") }))
         .route("/game1", get(|| kids_page(1)))
         .route("/game2", get(|| kids_page(2)))
         .route("/game3", get(|| kids_page(3)))

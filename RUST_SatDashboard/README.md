@@ -272,6 +272,16 @@ pwsh -File scripts\build.ps1     # 兩種架構都建置，輸出到 dist\
 cargo test --release             # 單元測試
 ```
 
+### 公開網站部署（HF Space，`--public`）
+
+線上版 HF Space（RhynoWu/ATRDC-SatDashboard 與 -i18n）自 2026-12-27 起改跑本程式：`scenario-advanced01/Dockerfile` 在建置時以
+sparse checkout 取本目錄指定 commit，於 Linux 編譯（DuckDB 連結官方預編 libduckdb，同 crate 版本；bundled 編譯超過 HF 30 分鐘上限），
+容器啟動時自 dataset `RhynoWu/satdashboard-db` 下載資料庫（資料庫更新後重啟 Space 即生效）。
+
+`--public`／`SATDASH_PUBLIC=1`（`src/public.rs`）：任務規劃、拍攝排程、訂單管理、離線準備、STK 資料更新、登入與帳號、線上更新、
+網路圖磚代理、Space-Track 帳密與 AIS 金鑰設定的頁面與 API 回 404，頁面注入 `window.ATRDC_PUBLIC` 與隱藏入口的 CSS；
+不開瀏覽器、不自動更新、不排程下載 AGI 星曆；本機連線也不給管理者權限。`/game` 轉到 `/games`（網路版舊網址）。
+
 ## 程式結構
 
 ```
@@ -314,6 +324,12 @@ config/         內建預設：classification_rules.yaml、ssn_stations.geojson�
 ```
 
 ## 版本紀錄
+
+### v0.5.0 後續（2026-12-27）
+
+- 公開網站模式 `--public`（見「公開網站部署」），HF Space 改用 Rust 版
+- `SATDASH_FRAME_ANCESTORS`：允許指定來源以 iframe 嵌入（HF Space 頁面）
+- `/game` → `/games` 轉址
 
 ### v0.5.0（2026-12-26）
 

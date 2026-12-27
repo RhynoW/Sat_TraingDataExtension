@@ -10,7 +10,8 @@ pub const CONTACT_URL: &str = "https://www.linkedin.com/in/rhyno-wu-6b766771/";
 
 pub fn json() -> Value {
     json!({
-        "app": "ATRDC SatDashboard — Rust 單機版",
+        "app": if crate::public::enabled() { "ATRDC SatDashboard" } else { "ATRDC SatDashboard — Rust 單機版" },
+        "public": crate::public::enabled(),
         "version": VERSION,
         "build_date": BUILD_DATE,
         "arch": std::env::consts::ARCH,

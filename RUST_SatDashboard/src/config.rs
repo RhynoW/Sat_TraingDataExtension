@@ -29,6 +29,8 @@ pub struct Config {
     pub restart_wait: Option<u32>,
     /// 額外允許的 Host 名稱（小寫，不含埠）；localhost 與 IP 位址一律允許（防 DNS rebinding，見 auth::host_ok）
     pub allowed_hosts: Vec<String>,
+    /// 公開網站模式（--public／SATDASH_PUBLIC=1）：隱藏並停用單機版專用功能（src/public.rs）
+    pub public: bool,
 }
 
 pub const RAW_TABLE: &str = "raw_tle_archive";
@@ -52,6 +54,8 @@ SatDashboard（Rust 單機版）
   --port <埠號>     HTTP 埠（預設 5013，被占用時自動往後找）
   --host <位址>     綁定位址（預設 127.0.0.1；區網分享用 0.0.0.0）
   --no-browser      啟動後不自動開啟瀏覽器
+  --public          公開網站模式（HF Space 等）：隱藏並停用單機版專用功能（任務規劃、拍攝排程、訂單、離線準備、
+                    STK 資料更新、登入與帳號、線上更新、網路圖磚代理），不開瀏覽器、不自動更新
   --no-update       不自動檢查新版資料庫與程式（頁面上仍可手動檢查）
   --update-manifest <網址或檔案>  更新來源 manifest（預設 HuggingFace RhynoWu/Rust_SatDashboard）
   --allow-host <名稱>  區網以電腦名稱連線時加入允許的主機名稱（例：my-pc；可重複；寫了埠號會自動去掉；
@@ -59,7 +63,7 @@ SatDashboard（Rust 單機版）
   --version         顯示版本（JSON）後結束
   -h, --help        顯示說明
 
-環境變數：SATDASH_DATA、DB_PATH、PORT、SATDASH_UPDATE_MANIFEST、SATDASH_NO_UPDATE、SATDASH_ALLOWED_HOSTS（逗號分隔）、SATDASH_FRAME_ANCESTORS（允許以 iframe 嵌入的來源，例 https://huggingface.co）、CONJ_THRESHOLD_KM、CONJ_TTL、SIGMA_R_KM、SIGMA_T_KM、
+環境變數：SATDASH_DATA、DB_PATH、PORT、SATDASH_UPDATE_MANIFEST、SATDASH_NO_UPDATE、SATDASH_ALLOWED_HOSTS（逗號分隔）、SATDASH_FRAME_ANCESTORS（允許以 iframe 嵌入的來源，例 https://huggingface.co）、SATDASH_PUBLIC（1＝--public）、CONJ_THRESHOLD_KM、CONJ_TTL、SIGMA_R_KM、SIGMA_T_KM、
           AISSTREAM_API_KEY（AIS 船舶圖層；也可在地球儀圖層面板輸入）、AIS_BBOX、AIS_MPB（0＝關閉航港局來源）、AIS_IDLE_SEC
 ";
 
@@ -77,6 +81,7 @@ impl Config {
             .map(|v| v.split(',').map(crate::auth::host_name).filter(|x| !x.is_empty()).collect())
             .unwrap_or_default();
 
+        let mut public = env::var("SATDASH_PUBLIC").is_ok_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "1" | "true" | "yes"));
         let mut args = env::args().skip(1);
         while let Some(a) = args.next() {
             match a.as_str() {
@@ -90,6 +95,7 @@ impl Config {
                 }
                 "--host" => host = args.next().unwrap_or(host),
                 "--no-browser" => open_browser = false,
+                "--public" => public = true,
                 "--no-update" => update_auto = false,
                 "--update-manifest" => update_manifest = args.next(),
                 "--restart-wait" => restart_wait = args.next().and_then(|v| v.parse().ok()),
@@ -114,6 +120,11 @@ impl Config {
             }
         }
 
+        if public {
+            // 公開網站：不開瀏覽器、不自動更新（資料庫由部署端在啟動前下載）
+            open_browser = false;
+            update_auto = false;
+        }
         let home = match data {
             Some(d) => d,
             None => discover_home(),
@@ -136,6 +147,7 @@ impl Config {
             update_auto,
             restart_wait,
             allowed_hosts,
+            public,
         })
     }
 

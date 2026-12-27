@@ -38,6 +38,7 @@ mod tasking;
 mod changes;
 mod obs;
 mod orders;
+mod public;
 mod offline;
 mod launch;
 mod state;
@@ -64,6 +65,7 @@ async fn main() -> anyhow::Result<()> {
         .init();
 
     let cfg = config::Config::from_args()?;
+    public::init(cfg.public);
     println!("══════════════════════════════════════════════════════");
     println!(
         " ATRDC SatDashboard — Rust 單機版 v{}（版本日期 {}，{}）",
@@ -73,6 +75,9 @@ async fn main() -> anyhow::Result<()> {
     );
     println!(" 聯絡：{}（LinkedIn）{}", about::CONTACT_NAME, about::CONTACT_URL);
     println!("══════════════════════════════════════════════════════");
+    if cfg.public {
+        tracing::info!("公開網站模式：已停用單機版專用功能（任務規劃、拍攝排程、訂單、離線準備、STK 資料更新、帳號、線上更新、網路圖磚）");
+    }
     tracing::info!("資料目錄：{}", cfg.home.display());
     match cfg.resolve_db() {
         Some(db) => tracing::info!("資料庫：{}", db.display()),
@@ -93,7 +98,9 @@ async fn main() -> anyhow::Result<()> {
 
     update::spawn_first_run(state.clone());
     update::spawn_auto_check(state.clone());
-    stkdata::spawn_auto(state.clone());
+    if !state.cfg.public {
+        stkdata::spawn_auto(state.clone());
+    }
     // 前端與 API 同源，不設 CORS（資安檢測 H-2）
     let setup_code = (!state.auth.enabled()).then(|| state.auth.setup_code());
     let app = api::router(state);

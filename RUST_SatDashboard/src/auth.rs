@@ -567,7 +567,9 @@ async fn guard_inner(st: Arc<AppState>, mut req: Request, next: Next) -> Respons
         .extensions()
         .get::<ConnectInfo<SocketAddr>>()
         .map(|c| c.0.ip().is_loopback())
-        .unwrap_or(false);
+        .unwrap_or(false)
+        // 公開網站模式：反向代理可能從本機轉送，一律不給本機管理者權限
+        && !crate::public::enabled();
     let path = req.uri().path().to_string();
     let enabled = st.auth.enabled();
     let caller = if !enabled {
@@ -633,7 +635,7 @@ fn session_cookie(token: &str, max_age: u64) -> HeaderValue {
 
 async fn api_me(State(st): St, ConnectInfo(a): ConnectInfo<SocketAddr>, req: Request) -> Response {
     let enabled = st.auth.enabled();
-    let loopback = a.ip().is_loopback();
+    let loopback = a.ip().is_loopback() && !crate::public::enabled();
     if !enabled {
         let role = if loopback { Role::Admin } else { Role::Viewer };
         return Json(json!({

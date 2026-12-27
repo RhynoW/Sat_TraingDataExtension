@@ -85,12 +85,15 @@
       var el = document.createElement("span");
       el.className = "sd-about" + (slot ? "" : " float");
       el.title = a.app + "（" + a.arch + "）";
-      el.innerHTML = "Rust 單機版 v" + a.version + "・版本日期 " + a.build_date + "・聯絡：" +
+      // 公開網站模式（src/public.rs 注入 window.ATRDC_PUBLIC）：不顯示「單機版」字樣與線上更新
+      var pub = !!(window.ATRDC_PUBLIC || a.public);
+      el.innerHTML = (pub ? "SatDashboard v" : "Rust 單機版 v") + a.version + "・版本日期 " + a.build_date + "・聯絡：" +
         '<a href="' + a.contact.url + '" target="_blank" rel="noopener">' + a.contact.name + "（LinkedIn）</a>";
+      (slot || document.body).appendChild(el);
+      if (pub) return;
       var upd = document.createElement("span");
       upd.className = "sd-upd";
       el.appendChild(upd);
-      (slot || document.body).appendChild(el);
       updater(upd, a);
     }).catch(function () { /* 舊版後端沒有 /api/about */ });
   }
@@ -167,7 +170,7 @@
     document.addEventListener("DOMContentLoaded", function () { if (location.pathname === "/" || document.getElementById("about-slot")) about(); });
   } else if (wantAbout) about();
   // 6. 啟動時的 AGI 星曆提示（agi_notice.js）：地球儀主頁載入
-  if (location.pathname === "/") {
+  if (location.pathname === "/" && !window.ATRDC_PUBLIC) {
     var sc = document.createElement("script");
     sc.src = "/ext/agi_notice.js";
     (document.head || document.documentElement).appendChild(sc);
