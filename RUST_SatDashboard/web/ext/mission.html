@@ -78,6 +78,12 @@ td.empty{color:var(--mute);white-space:normal;padding:10px 4px;line-height:1.6}
       <tbody id="passes"></tbody></table>
     <div class="hint">點選列可在地圖中跳至該次過頂（AOS 前 1 分鐘）並顯示 30 秒時間點；時間以台灣時間（UTC+8）顯示。時窗為台灣時間的整日（今天為現在到午夜）；TLE 外推越遠誤差越大，3 天以後的預報僅供參考。</div>
 
+    <h3>可視範圍邊界（選定過頂）</h3>
+    <div class="row"><label class="chk" style="margin:0"><input type="checkbox" id="fov-on" checked>顯示</label>
+      <label>離天底 °</label><input id="fov-deg" type="number" step="1" min="1" max="60" value="15" title="第一組邊界（青色）" style="border-color:#22d3ee">
+      <input id="fov-deg2" type="number" step="1" min="1" max="60" value="30" title="第二組邊界（黃色）" style="border-color:#fbbf24"></div>
+    <div class="hint" id="fov-note">地面軌跡（白色虛線）左右各畫兩組離天底角邊界（青色、黃色虛線），邊界之間是衛星側擺該角度內可拍攝的範圍。</div>
+
     <h3>衛星正下方雲量（選定過頂）</h3>
     <label class="chk"><input type="checkbox" id="wx-on">計算並顯示雲量預報（MET Norway，未來 3 天；預設關閉）</label>
     <label class="chk">雲量網格密度 <select id="wx-grid"><option value="2" selected>2°</option><option value="1">1°</option><option value="0.5">0.5°</option></select></label>

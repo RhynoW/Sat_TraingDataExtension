@@ -293,7 +293,8 @@
     if (!schedule) return;
     schedule.satellites.forEach(function (s, i) {
       var chosen = s.norad_id === selNorad;
-      // 選定的衛星用彩色，其餘灰色
+      // 選定的衛星用彩色，其餘灰色；已選定某顆時其餘灰線再淡化（尚未選定時維持可見，作為點選入口）
+      var dim = selNorad != null && !chosen;
       var col = chosen ? Cesium.Color.fromCssColorString(ORBIT_COLORS[i % ORBIT_COLORS.length]) : Cesium.Color.fromCssColorString("#9aa4b1");
       dayPasses(s.passes || []).forEach(function (ps) {
         if (!ps.arc || ps.arc.length < 2) return;
@@ -302,8 +303,8 @@
         var seg = [], prev = null;
         function flush() {
           if (seg.length >= 6) ds.entities.add({ name: title + "（點選以選定此次過頂）", properties: props, polyline: {
-            positions: Cesium.Cartesian3.fromDegreesArrayHeights(seg), width: chosen ? 3 : 2,
-            material: col.withAlpha(chosen ? 0.95 : 0.6) } });
+            positions: Cesium.Cartesian3.fromDegreesArrayHeights(seg), width: chosen ? 3 : dim ? 1.2 : 2,
+            material: col.withAlpha(chosen ? 0.95 : dim ? 0.18 : 0.6) } });
         }
         ps.arc.forEach(function (p) {
           if (prev && Math.abs(p[0] - prev[0]) > 180) { flush(); seg = []; }
@@ -315,10 +316,10 @@
         var tca = ps.tca, a0 = ps.arc[0];
         // TCA 圓點（多顆衛星都集中在地面站附近，不加標籤以免重疊）；名稱與 TCA 時刻標在軌道段起點
         ds.entities.add({ name: title, properties: props, position: Cesium.Cartesian3.fromDegrees(tca.lon, tca.lat, tca.alt_km * 1000),
-          point: { pixelSize: 6, color: col, outlineColor: Cesium.Color.BLACK, outlineWidth: 1 } });
+          point: { pixelSize: dim ? 4 : 6, color: col.withAlpha(dim ? 0.3 : 1), outlineColor: Cesium.Color.BLACK.withAlpha(dim ? 0.3 : 1), outlineWidth: 1 } });
         ds.entities.add({ name: title, properties: props, position: Cesium.Cartesian3.fromDegrees(a0[0], a0[1], a0[2] * 1000),
-          label: { text: s.label + " " + tw(ps.tca.t).slice(0, 5), font: "12px sans-serif", fillColor: col.withAlpha(0.85),
-            showBackground: true, backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, 0.6),
+          label: { text: s.label + " " + tw(ps.tca.t).slice(0, 5), font: "12px sans-serif", fillColor: col.withAlpha(dim ? 0.35 : 0.85),
+            showBackground: true, backgroundColor: Cesium.Color.fromAlpha(Cesium.Color.BLACK, dim ? 0.25 : 0.6),
             distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 3.0e7) } });
       });
     });
@@ -326,7 +327,7 @@
 
   // 選定過頂所在的那一圈（以 TCA 為中心前後各半圈，衛星高度）：過頂區間用 5 s 細軌跡、其餘用 30 s 全時窗軌跡，
   // 與 30 s 標點同一時刻、同一高度，兩者完全重合
-  function drawPassOrbit(ps, t0ms) {
+  function passOrbitPoints(ps, t0ms) {
     var a = RE_KM + (data.satellite.mean_alt_km || 500);
     var half = Math.PI * Math.sqrt(a * a * a / 398600.4418);          // 半個軌道週期（s）
     var aosS = (Date.parse(ps.aos.t) - t0ms) / 1000, losS = (Date.parse(ps.los.t) - t0ms) / 1000;
@@ -339,6 +340,11 @@
     data.ground_track.forEach(function (p) {
       if (p[0] > losS && p[0] <= tcaS + half) pts.push([p[0], p[1], p[2], p[3]]);
     });
+    return pts;
+  }
+
+  function drawPassOrbit(ps, t0ms) {
+    var pts = passOrbitPoints(ps, t0ms);
     var si = schedule ? schedule.satellites.findIndex(function (s) { return s.norad_id === selNorad; }) : -1;
     var col = Cesium.Color.fromCssColorString(ORBIT_COLORS[(si < 0 ? 0 : si) % ORBIT_COLORS.length]);
     var seg = [], prev = null;
@@ -353,6 +359,89 @@
       prev = p;
     });
     flush();
+  }
+
+  // ── 可視範圍邊界：選定過頂那一圈的地面軌跡（星下點）＋左右各「離天底角」的邊界線（兩組，預設 15°、30°）──
+  var FOV = [
+    { id: "fov-deg", key: "mission_offnadir_deg", def: 15, css: "#22d3ee", name: "青色" },
+    { id: "fov-deg2", key: "mission_offnadir_deg2", def: 30, css: "#fbbf24", name: "黃色" },
+  ];
+  function fovOn() { return $("fov-on").checked; }
+  function fovDeg(f) {
+    var v = parseFloat($(f.id).value);
+    return isFinite(v) ? Math.min(60, Math.max(1, v)) : f.def;
+  }
+  // 自 (lat, lon) 沿方位 brg（rad）走地心角 d（rad）的終點（球面）
+  function destPoint(lat, lon, brg, d) {
+    var f1 = lat * Math.PI / 180, l1 = lon * Math.PI / 180;
+    var f2 = Math.asin(Math.sin(f1) * Math.cos(d) + Math.cos(f1) * Math.sin(d) * Math.cos(brg));
+    var l2 = l1 + Math.atan2(Math.sin(brg) * Math.sin(d) * Math.cos(f1), Math.cos(d) - Math.sin(f1) * Math.sin(f2));
+    return [((l2 * 180 / Math.PI + 540) % 360) - 180, f2 * 180 / Math.PI];
+  }
+  function bearing(a, b) {                              // a、b：[lon, lat]（度）→ 初始方位（rad）
+    var f1 = a[1] * Math.PI / 180, f2 = b[1] * Math.PI / 180, dl = (b[0] - a[0]) * Math.PI / 180;
+    return Math.atan2(Math.sin(dl) * Math.cos(f2), Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl));
+  }
+  // 離天底角 eta（度）在高度 hKm 時的地面幾何：地心角、地面距離、入射角；超出地平回傳 null
+  function fovGeom(hKm, eta) {
+    var lam = groundAngle(hKm, eta * Math.PI / 180);
+    if (lam == null) return null;
+    return { lam: lam, km: lam * RE_KM, inc: eta + lam * 180 / Math.PI };
+  }
+  var FOV_BASE = "地面軌跡（白色虛線）左右各畫兩組離天底角邊界（青色、黃色虛線），邊界之間是衛星側擺該角度內可拍攝的範圍。";
+  function fovLine(h, f) {
+    var eta = fovDeg(f), g = fovGeom(h, eta);
+    return "<br><span style=\"color:" + f.css + "\">■</span> 離天底 " + eta + "° → " +
+      (g ? "左右各約 <b>" + g.km.toFixed(0) + " km</b>（地心角 " + (g.lam * 180 / Math.PI).toFixed(2) +
+        "°）、邊界入射角約 " + g.inc.toFixed(1) + "°、可拍攝帶寬約 " + (2 * g.km).toFixed(0) + " km"
+         : "超出地平，請改小角度");
+  }
+  function fovNote(ps) {
+    var el = $("fov-note");
+    if (!ps || !fovOn()) { el.textContent = FOV_BASE; return; }
+    var h = ps.tca.alt_km || data.satellite.mean_alt_km;
+    el.innerHTML = esc(FOV_BASE) + "<br>本次過頂 TCA 高度約 " + Math.round(h) + " km：" +
+      FOV.map(function (f) { return fovLine(h, f); }).join("") +
+      "<br><span style=\"opacity:.75\">球面幾何估算（各點依當時衛星高度計算），未計地形與姿態機動限制。</span>";
+  }
+  function drawSwath(ps, t0ms) {
+    var pts = passOrbitPoints(ps, t0ms);
+    if (pts.length < 3) return;
+    var name = data.satellite.name + "　過頂 #" + (selPass + 1);
+    var h0 = ps.tca.alt_km || data.satellite.mean_alt_km;
+    var desc = "以 TCA " + tw(ps.tca.t, true) + "（台灣）為中心前後各半圈；TCA 高度約 " + Math.round(h0) + " km" +
+      FOV.map(function (f) { return fovLine(h0, f); }).join("");
+    function line(arr, title, mat) {
+      var seg = [], prev = null;
+      function flush() {
+        if (seg.length >= 4) ds.entities.add({ name: title, description: desc,
+          polyline: { positions: Cesium.Cartesian3.fromDegreesArray(seg), width: 2, clampToGround: true, material: mat } });
+        seg = [];
+      }
+      arr.forEach(function (p) {
+        if (!p || (prev && Math.abs(p[0] - prev[0]) > 180)) flush();
+        if (p) seg.push(p[0], p[1]);
+        prev = p;
+      });
+      flush();
+    }
+    var brg = pts.map(function (p, i) {
+      var a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+      return bearing([a[1], a[2]], [b[1], b[2]]);
+    });
+    line(pts.map(function (p) { return [p[1], p[2]]; }), name + " 地面軌跡（星下點）",
+      new Cesium.PolylineDashMaterialProperty({ color: Cesium.Color.WHITE.withAlpha(0.85), dashLength: 14 }));
+    FOV.forEach(function (f) {
+      var eta = fovDeg(f), left = [], right = [];
+      pts.forEach(function (p, i) {
+        var g = fovGeom(p[3], eta);
+        left.push(g ? destPoint(p[2], p[1], brg[i] - Math.PI / 2, g.lam) : null);
+        right.push(g ? destPoint(p[2], p[1], brg[i] + Math.PI / 2, g.lam) : null);
+      });
+      var mat = new Cesium.PolylineDashMaterialProperty({ color: Cesium.Color.fromCssColorString(f.css).withAlpha(0.9), dashLength: 10 });
+      line(left, name + " 可視範圍邊界（左側，離天底 " + eta + "°）", mat);
+      line(right, name + " 可視範圍邊界（右側，離天底 " + eta + "°）", mat);
+    });
   }
 
   // 地面軌跡兩側 ±GRID_HALF° 的雲量網格（地表，白色、雲越多越不透明）
@@ -454,12 +543,14 @@
       });
       if (wxOn()) drawCloudGrid(ps);                    // 勾選雲量時：每次過頂都畫兩側雲量網格（已查到者）
       if (chosen) drawPassOrbit(ps, t0ms);
+      if (chosen && fovOn()) drawSwath(ps, t0ms);       // 地面軌跡＋左右離天底角邊界
       // 每次過頂都畫可接收弧段（時間線）；選定者較粗
       var arc = [];
       ps.track.forEach(function (t) { arc.push(t[4], t[3], t[5] * 1000); });
       ds.entities.add({ polyline: { positions: Cesium.Cartesian3.fromDegreesArrayHeights(arc), width: chosen ? 4 : 3,
         material: new Cesium.PolylineGlowMaterialProperty({ color: Cesium.Color.fromCssColorString("#3fb950"), glowPower: chosen ? 0.25 : 0.15 }) } });
     });
+    fovNote(list[selPass]);
 
     setClock(data.start, data.end);
   }
@@ -658,6 +749,15 @@
     renderWx();
     $("wx-grid").onchange = function () { renderWx(); draw(); loadGridClouds(); };
     $("wx-on").onchange = function () { renderWx(); renderPasses(); draw(); loadTcaClouds(); loadTrackClouds(); loadGridClouds(); };
+    FOV.forEach(function (f) {
+      try { var fs = localStorage.getItem(f.key); if (fs && +fs >= 1 && +fs <= 60) $(f.id).value = fs; } catch (e) { /* 私密模式 */ }
+      $(f.id).onchange = function () {
+        this.value = fovDeg(f);
+        try { localStorage.setItem(f.key, this.value); } catch (e) { /* 私密模式 */ }
+        if (data) draw();
+      };
+    });
+    $("fov-on").onchange = function () { if (data) draw(); else fovNote(null); };
     $("hide-night").onchange = function () { selPass = shown().length ? 0 : -1; renderSats(); renderPasses(); draw(); sky(); loadTrackClouds(); loadGridClouds(); };
     viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(121.0, 20.0, 2.2e7) });   // 2D：以台灣為中心、涵蓋各衛星整圈軌道便於點選
     run();
