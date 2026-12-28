@@ -100,7 +100,14 @@
         重複列順序隨平台而異（x86 SIMD 排序與 ARM64 結果不同）；atmospheric_drag、build_training_dataset、
         detection_timeline、maneuver_strategies_july 改 `kind="stable"`
   - [ ] 統一路由、L1/L2 說明、資料品質稽核、星系異常、艦隊 KPI（工具頁用，併入 P3）
+  - [x] `src/maneuver/tables.rs`：報表表格與文字（focus／event／assessment／segment／SK／catalog／low_conf 表、
+        KPI、摘要句、C 節方法說明、CSV、Markdown）13 顆 520 項輸出與 Python 逐字相同
 - [ ] P3 工具頁
+  - [x] `src/maneuver/api.rs`：`/maneuver`、`/api/maneuver/{search,range,report,l1}`；DB 優先找完整版 space_db.duckdb
+        （打不開退回 slim）；F10.7／Ap 先找外部 CSV、否則用內嵌副本；報表快取 10 分鐘、同時最多 2 份
+  - [x] `web/ext/maneuver.{html,js}`：三語介面、側欄互動門檻（只影響 P1–P6、D、E）、結果摘要、A–F、P1–P6 表與
+        有效門檻曲線、L2／ML／融合圖、根數與差值圖、深連結 `?norad&d0&d1&lang`；Plotly 3.3.1 以 gzip 內嵌
+  - [ ] 統一路由摘要、Model 2、ML 預測、⑤ MEME vs TLE、⑥ 資料品質、⑦ 星系異常、④ 艦隊統計、⑩ 合成 TLE、⑧ SSA-RAG
 - [ ] P4 PDF
 - [ ] P5 StoryMap
 - [ ] P6 研究支線

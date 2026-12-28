@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>衛星軌道機動偵測 — SatDashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--pn:#161b22;--bd:#30363d;--bd2:#21262d;--tx:#c9d1d9;--tx2:#8b949e;--hi:#e6edf3;--ac:#58a6ff;--ok:#3fb950;--bad:#f85149;--warn:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Segoe UI',Tahoma,'Microsoft JhengHei','Yu Gothic UI',sans-serif;font-size:13px}
+#hdr{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--pn);border-bottom:1px solid var(--bd2);flex-wrap:wrap}
+#hdr h1{font-size:16px;color:var(--hi);margin:0;font-weight:600}
+#hdr .sp{flex:1}
+a.btn,button{color:var(--ac);font-size:12px;text-decoration:none;border:1px solid var(--bd);border-radius:5px;padding:5px 10px;background:#21262d;cursor:pointer;font-family:inherit}
+button.pri{background:#238636;color:#fff;border-color:#2ea043}
+button:disabled{opacity:.5;cursor:default}
+#wrap{display:flex;align-items:flex-start}
+#side{width:300px;flex:none;padding:12px 14px;border-right:1px solid var(--bd2);background:#10151c;position:sticky;top:0;max-height:100vh;overflow:auto}
+#side h3{font-size:13px;color:var(--hi);margin:14px 0 6px}
+#side label{display:block;margin:8px 0 2px;color:var(--tx2);font-size:12px}
+#side input[type=range]{width:100%}
+#side .val{float:right;color:var(--hi);font-variant-numeric:tabular-nums}
+details{margin:6px 0;border:1px solid var(--bd2);border-radius:6px;padding:4px 8px;background:var(--pn)}
+details>summary{cursor:pointer;color:var(--hi);font-size:12.5px;padding:2px 0}
+main{flex:1;min-width:0;padding:14px 18px 60px;max-width:1500px}
+.card{background:var(--pn);border:1px solid var(--bd2);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.card h2{font-size:15px;color:var(--hi);margin:0 0 10px;font-weight:600}
+.card h3{font-size:13px;color:var(--hi);margin:14px 0 6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+input,select{background:var(--bg);color:var(--hi);border:1px solid var(--bd);border-radius:5px;padding:5px 8px;font-size:12.5px;font-family:inherit}
+.muted{color:var(--tx2);font-size:12px;line-height:1.55}
+.msg{font-size:12.5px}.msg.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--bd2);text-align:left;vertical-align:top}
+th{color:var(--tx2);font-weight:600;background:#11161d;position:sticky;top:0}
+.tw{max-height:520px;overflow:auto;border:1px solid var(--bd2);border-radius:6px;margin:6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.kpi{background:#11161d;border:1px solid var(--bd2);border-radius:8px;padding:10px 12px}
+.kpi .l{color:var(--tx2);font-size:12px}.kpi .v{color:var(--hi);font-size:22px;font-weight:600;margin:4px 0}.kpi .s{color:var(--tx2);font-size:11.5px}
+.chip{display:inline-block;padding:3px 9px;margin:2px 4px 2px 0;border:1px solid var(--bd);border-radius:12px;background:#11161d;cursor:pointer;font-size:12px}
+.chip:hover{border-color:var(--ac)}
+.md p{margin:6px 0;line-height:1.6}.md ul{margin:4px 0 4px 20px;padding:0}.md li{margin:2px 0;line-height:1.55}
+.md h4{color:var(--hi);margin:12px 0 4px;font-size:13px}
+.plot{width:100%;min-height:340px}
+.pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;margin-right:4px}
+.g-E3{background:#4a1515;color:#ff9b93}.g-E2{background:#3d2e0a;color:#e3b341}.g-E1{background:#12301c;color:#56d364}.g-D{background:#2b1f45;color:#c297ff}
+#busy{display:none;position:fixed;top:12px;right:16px;background:#1f6feb;color:#fff;padding:6px 12px;border-radius:6px;z-index:9}
+.note{border-left:3px solid var(--warn);padding:4px 10px;background:#1c1a10;margin:8px 0}
+@media (max-width:900px){#wrap{display:block}#side{width:auto;position:static;max-height:none;border-right:0}}
+</style>
+</head>
+<body>
+<div id="busy"></div>
+<div id="hdr">
+  <h1 data-i="title">🛰 衛星軌道機動偵測</h1>
+  <span class="muted" data-i="subtitle"></span>
+  <span class="sp"></span>
+  <select id="lang"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select>
+  <a class="btn" href="/orbit" data-i="nav_orbit">📈 軌道歷史</a>
+  <a class="btn" href="/" data-i="nav_globe">← 3D 地球儀</a>
+</div>
+<div id="wrap">
+<aside id="side">
+  <h3 data-i="query_h">查詢</h3>
+  <input id="q" style="width:100%" placeholder="NORAD / STARLINK-30273 / FORMOSAT*"/>
+  <div id="hits" style="max-height:150px;overflow:auto;margin-top:4px"></div>
+  <label data-i="d0">起日</label><input id="d0" type="date" style="width:100%"/>
+  <label data-i="d1">迄日</label><input id="d1" type="date" style="width:100%"/>
+  <div class="row" style="margin-top:8px"><button class="pri" id="run" data-i="run">分析</button><span id="msg" class="msg"></span></div>
+  <div id="rng" class="muted"></div>
+
+  <h3 data-i="thr_h">互動式門檻</h3>
+  <div class="muted" id="thr_note"></div>
+  <button id="reset" style="width:100%;margin:6px 0" data-i="reset">↺ 恢復預設門檻</button>
+  <div id="thr"></div>
+</aside>
+<main>
+  <div id="empty" class="card muted" data-i="empty">輸入 NORAD 編號或衛星名稱後按「分析」。</div>
+  <div id="result" style="display:none">
+    <div class="card" id="sec_sum">
+      <h2 data-i="sum_h">結果摘要</h2>
+      <div id="sum_head"></div>
+      <div id="kpis" class="kpis"></div>
+      <div id="sum_sent" class="md"></div>
+      <h3 data-i="sma_h">半長軸時序與候選事件</h3>
+      <div id="p_sma" class="plot"></div>
+      <div class="muted" data-i="sma_cap"></div>
+      <div id="alt_wrap"><h3 data-i="alt_h">遠地點／近地點高度歷史</h3><div id="alt_sum" class="muted"></div><div id="p_alt" class="plot"></div><div id="alt_note" class="muted"></div></div>
+      <div id="focus"></div>
+      <div class="note muted" data-i="limits"></div>
+    </div>
+    <div class="card" id="sec_a"><h2 data-i="a_h">A　候選事件與規則候選點清單</h2><div class="muted" data-i="a_cap"></div><div id="a_body"></div></div>
+    <div class="card" id="sec_b"><h2 data-i="b_h">B　阻力模型殘差／融合評分器與候選事件</h2><div id="p_b" class="plot"></div><div id="b_note" class="muted"></div></div>
+    <div class="card" id="sec_c"><h2 data-i="c_h">C　計數口徑與判定流程</h2><div id="c_body" class="md"></div></div>
+    <div class="card" id="sec_p"><h2 data-i="p_h">P1–P6 策略觸發數</h2><div class="muted" data-i="p_cap"></div>
+      <div id="p_tbl"></div>
+      <h3 data-i="curve_h">有效門檻曲線</h3><div id="p_curve" class="plot" style="min-height:320px"></div><div class="muted" data-i="curve_cap"></div></div>
+    <div class="card" id="sec_d"><h2 data-i="d_h">D　各層偵測器原始輸出</h2><div class="muted" data-i="d_cap"></div>
+      <div id="d_route"></div>
+      <div id="p_l2" class="plot" style="min-height:520px"></div>
+      <h3 data-i="ml_h">ML 逐窗偵測與 L3 融合評分器</h3><div id="p_ml" class="plot"></div><div id="ml_note" class="muted"></div></div>
+    <div class="card" id="sec_e"><h2 data-i="e_h">E　軌道根數連續變化與差值</h2><div id="p_el" class="plot" style="min-height:620px"></div><div id="p_dl" class="plot" style="min-height:420px"></div></div>
+    <div class="card" id="sec_f"><h2 data-i="f_h">F　分析註記</h2><div id="f_body" class="md"></div><div id="meta" class="muted" style="margin-top:10px"></div></div>
+  </div>
+</main>
+</div>
+<script src="/maneuver/plotly.js"></script>
+<script src="/ext/maneuver.js?v=__BUILD__"></script>
+</body>
+</html>

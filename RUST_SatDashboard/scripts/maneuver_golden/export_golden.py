@@ -11,6 +11,7 @@
 輸出：RUST_SatDashboard/testdata/maneuver/
   ref/f107_cache.csv、ref/space_weather_ap.csv   凍結當次使用的參考資料（Rust 測試以此為輸入）
   cases/<norad>.json                              每顆：輸入 TLE（期間內原始列，含重複）＋各層輸出
+                                                  ＋"tables"：報表表格與文字（版本雜湊、產生時間為固定值）
   msis21.json                                     pymsis（MSIS 2.1）隨機點值，驗證 Rust 版 MSIS 2.1
   msis21_storm.json                               同上，風暴模式（geomagnetic_activity=-1，ap 為 7 元素陣列）
   manifest.json                                   樣本清單、套件版本、產生時間
@@ -102,6 +103,54 @@ def df_cols(df: pd.DataFrame | None):
     return {"columns": cols, "attrs": jsonable(dict(df.attrs))}
 
 
+# ── 報表表格與文字（maneuver_report_builder 2027–2660 行；Rust src/maneuver/tables.rs 比對） ──────────
+
+# 報表版本雜湊與產生時間改為固定值，CSV／Markdown／附錄 C 才可逐字比對（Rust 端以參數傳入同值）
+TABLES_PIPELINE_VERSION = "0000000"
+TABLES_GENERATED_AT = "2026-01-01T00:00:00Z"
+
+
+def export_tables(rb, r: dict) -> dict:
+    """各表格函式的 (cols, rows) 與文字輸出。report_csv 解碼為文字（保留 BOM），
+    行尾統一為 \n（pandas 在 Windows 預設 os.linesep＝\r\n；正式環境 Linux 為 \n）。"""
+    rb._pipeline_version = lambda: TABLES_PIPELINE_VERSION
+    r = dict(r, generated_at=TABLES_GENERATED_AT)
+    tab = lambda ct: {"cols": list(ct[0]), "rows": [list(row) for row in ct[1]]}
+    ev = r.get("events", [])
+    segs = r.get("segments") or []
+    sk = r.get("station_keeping") or []
+    items, n_rest = rb.focus_items(r)
+    main, over = rb.focus_split(items)
+    out = {
+        "pipeline_version": TABLES_PIPELINE_VERSION, "generated_at": TABLES_GENERATED_AT,
+        "display_name": rb._display_name(r.get("name")),
+        "focus_items": {"n_rest": n_rest, "items": [
+            {k: jsonable(x[k]) for k in ("pid", "id", "tier", "grade", "net", "checks", "action", "status", "t")}
+            for x in items]},
+        "focus_split": {"main": [x["pid"] for x in main], "overflow": [x["pid"] for x in over]},
+        "focus_table": {f"iso={int(i)},short={s},compact={int(c)}": tab(rb.focus_table(items, iso=i, short=s, compact=c))
+                        for i in (False, True) for s in (None, 15, 24) for c in (False, True)},
+        "focus_table_main": {f"iso={int(i)}": tab(rb.focus_table(main, iso=i)) for i in (False, True)},
+        "catalog_review_table": {f"iso={int(i)}": tab(rb.catalog_review_table(ev, iso=i)) for i in (False, True)},
+        "station_keeping_table": {f"iso={int(i)}": tab(rb.station_keeping_table(sk, iso=i)) for i in (False, True)},
+        "event_table": {f"full={int(f)},iso={int(i)}": tab(rb.event_table(ev, full=f, iso=i))
+                        for f in (False, True) for i in (False, True)},
+        "assessment_table": tab(rb.assessment_table(ev)),
+        "segment_table": {f"iso={int(i)}": tab(rb.segment_table(segs, iso=i)) for i in (False, True)},
+        "low_conf_table": {f"iso={int(i)}": tab(rb.low_conf_table(r, iso=i)) for i in (False, True)},
+        "kpi_tiles": [list(t) for t in rb.kpi_tiles(r)],
+        "summary_sentences": {a: rb.summary_sentences(r, appendix_ref=a) for a in ("附錄 B", "B 節")},
+        "build_method_text": rb.build_method_text(r),
+        "detect_cap_lines": rb.detect_cap_lines(r),
+        "suppression_lines": rb._suppression_lines(r),
+        "altitude_summary": rb.altitude_summary(r),
+        "alt_history_note": rb.alt_history_note(r),
+        "report_csv": rb.report_csv(r).decode("utf-8").replace("\r\n", "\n"),
+        "report_markdown": rb.report_markdown(r),
+    }
+    return out
+
+
 # ── 擷取 ML／融合評分器的輸入特徵 ───────────────────────────────────────────
 
 class Capture:
@@ -164,6 +213,7 @@ def export_case(norad: int, d0s: str, d1s: str, note: str) -> dict:
     bo = sd.bocpd(detr)
     ss = sd.ssa(sma)
 
+    tables = export_tables(rb, r)
     report = {k: v for k, v in r.items() if k not in ("tle_df", "l2_raw", "fusion_df", "drag_df", "tr_df")}
     report.pop("generated_at", None)
 
@@ -185,6 +235,7 @@ def export_case(norad: int, d0s: str, d1s: str, note: str) -> dict:
         "fusion": df_cols(fusion),
         "model_calls": {k: [{"X": jsonable(x), "proba": jsonable(p)} for x, p in v] for k, v in cap.calls.items()},
         "report": jsonable(report),
+        "tables": tables,
     }
 
 

@@ -7,10 +7,12 @@
 //! - `stats`（P2）：CUSUM／BOCPD／SSA／3σ-MAD（run_all）
 //! - `features`（P2）：ML 特徵 compute_features 與 LightGBM 40 欄輸入（compute_ml_detection）
 //! - `msis21`：NRLMSIS 2.1 大氣模式（對照 pymsis 0.13 `version=2.1`，單精度，含風暴模式 ap(7)）
+//! - `tables`：報表表格與文字（重點複核項目、各表格、執行摘要、附錄 C、明細 CSV、Markdown；與 Python 逐字相同）
 //! - `num`：numpy／scipy 同語意的中位數、百分位、lgamma、SVD
 //! - `golden`（測試）：讀取 Python 比對基準 testdata/maneuver/（scripts/maneuver_golden/export_golden.py）
 #![allow(dead_code)]
 
+pub mod api;
 pub mod drag;
 pub mod events;
 pub mod features;
@@ -21,6 +23,7 @@ pub mod report;
 pub mod rules;
 pub mod stats;
 pub mod summary;
+pub mod tables;
 pub mod tle;
 pub mod trees;
 
