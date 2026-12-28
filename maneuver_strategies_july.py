@@ -171,7 +171,7 @@ def _j2_raan_deg(a, e, i_deg, dt_s):
 def build_transitions(df: pd.DataFrame, f107_lookup: dict | None = None) -> pd.DataFrame:
     """由連續 TLE（欄位 epoch, sma_km, inclination_deg, eccentricity, raan_deg[, bstar]）
     計算逐轉換 da/di/de/draan_res/dt/alt/f107。"""
-    d = df.sort_values("epoch").reset_index(drop=True)
+    d = df.sort_values("epoch", kind="stable").reset_index(drop=True)
     rows = []
     for i in range(1, len(d)):
         p, c = d.iloc[i - 1], d.iloc[i]

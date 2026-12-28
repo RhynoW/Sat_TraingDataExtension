@@ -63,7 +63,7 @@ def merge_episodes(df, kind):
         flagged["yplot"] = np.log10(np.clip(flagged["val"].to_numpy(), 1e-3, None))
     if flagged.empty:
         return []
-    flagged = flagged.sort_values("epoch").reset_index(drop=True)
+    flagged = flagged.sort_values("epoch", kind="stable").reset_index(drop=True)
     episodes = []
     cur_idx = [0]
     for i in range(1, len(flagged)):

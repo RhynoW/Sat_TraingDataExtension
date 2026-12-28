@@ -88,9 +88,18 @@
         fs7_l3_fusion_apply.py、lit_*_reproductions.py，P6 移植研究支線時一併處理
   - [x] `src/maneuver/msis21.rs`：NRLMSIS 2.1（f32，參數檔 config/maneuver/msis21.parm 內嵌）；日均 Ap 1,493/1,500 點、
         風暴模式 497/500 點與 pymsis 逐位相同，質量密度最大相對誤差 3.2e-6／8.1e-8（其餘點差 1–2 ULP）
-  - [ ] 阻力殘差（atmospheric_drag：軌道平均密度、ap(7)、ive、自我校準 B_eff）
-  - [ ] ML 特徵（compute_features）與 ML／融合管線
-  - [ ] 報表資料整體比對
+  - [x] `src/maneuver/drag.rs`：阻力殘差（單點＋軌道平均逐時積分、ap(7)、ive、B_eff、再入判定）；13 顆門檻觸發完全相同，
+        殘差差異 ≤5.4e-7×|Δa|（MSIS 單精度與 SGP4 末位）。SGP4 傳播時間依 Python sgp4 的 jdsatepoch／jdsatepochF
+        （日小數捨入 8 位）與 pandas to_julian_date 重現
+  - [x] `src/maneuver/features.rs`：ML 特徵（compute_features）32 欄逐位相同（numpy round 與 Python round 兩套規則分別重現）
+  - [x] `src/maneuver/l3.rs`：融合評分器（4,230 筆 4,217 逐位相同、門檻判定全同；餘為 SSA 之 SVD 末位差落在樹分割點）、
+        ML 逐窗偵測（2,618 點含 220 點抽樣與必評點全部逐位相同）
+  - [x] `src/maneuver/report.rs`：build_report／to_json／固定式文字敘述；端到端（阻力、融合、ML 全由 Rust 計算）
+        13 顆整份報表與 Python 相同（文字逐字相同，數值相對誤差 ≤4e-8）
+  - 修正 Python 排序（2026-12-28）：未去重 TLE 有大量完全重複 epoch（42920 達 221 對），numpy 預設排序不穩定，
+        重複列順序隨平台而異（x86 SIMD 排序與 ARM64 結果不同）；atmospheric_drag、build_training_dataset、
+        detection_timeline、maneuver_strategies_july 改 `kind="stable"`
+  - [ ] 統一路由、L1/L2 說明、資料品質稽核、星系異常、艦隊 KPI（工具頁用，併入 P3）
 - [ ] P3 工具頁
 - [ ] P4 PDF
 - [ ] P5 StoryMap

@@ -307,7 +307,7 @@ def drag_residual(df: pd.DataFrame, sw=None, method: str | None = None) -> pd.Da
     回傳 DataFrame(epoch, da_km, drag_pred_da, drag_resid_da) 與屬性 .attrs['B_eff']。
     """
     from scipy.special import ive
-    d = df.sort_values("epoch").reset_index(drop=True)
+    d = df.sort_values("epoch", kind="stable").reset_index(drop=True)   # 穩定排序：重複 epoch 保持原順序（numpy 預設排序結果隨平台而異）
     if len(d) < 4:
         return pd.DataFrame()
     a = d["sma_km"].to_numpy(float)
@@ -363,7 +363,7 @@ def is_reentry_decay(df: pd.DataFrame) -> bool:
     此守門辨識此狀態，讓上層直接判定「自然再入，機動=0」。
     可靠區分「再入(單調衰減)」與「reboost 太空站(週期性正跳)」。
     """
-    d = df.sort_values("epoch").reset_index(drop=True)
+    d = df.sort_values("epoch", kind="stable").reset_index(drop=True)   # 穩定排序：重複 epoch 保持原順序（numpy 預設排序結果隨平台而異）
     if len(d) < 5:
         return False
     a = d["sma_km"].to_numpy(float)

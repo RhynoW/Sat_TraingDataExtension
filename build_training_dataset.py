@@ -127,7 +127,7 @@ def j2_integrated_raan(sat_window: pd.DataFrame) -> float:
     if len(sat_window) < 2:
         return 0.0
     total = 0.0
-    rows = sat_window.sort_values("date_tag").reset_index(drop=True)
+    rows = sat_window.sort_values("date_tag", kind="stable").reset_index(drop=True)
     for k in range(len(rows) - 1):
         r1, r2 = rows.iloc[k], rows.iloc[k + 1]
         a_mid = 0.5 * (r1["sma_km"] + r2["sma_km"])
@@ -153,7 +153,7 @@ def compute_features(sat_tle: pd.DataFrame, t_from: pd.Timestamp,
     if sat_tle.empty:
         return None
 
-    sat_tle = sat_tle.sort_values("date_tag").reset_index(drop=True)
+    sat_tle = sat_tle.sort_values("date_tag", kind="stable").reset_index(drop=True)
 
     # ── current state (closest TLE to t_from) ─────────────────────────────
     cur = closest_row(sat_tle, t_from, max_gap_s=WINDOW_DAYS * 86400 * 0.5)
@@ -313,7 +313,7 @@ def extract_features_plan_b(
     if len(sat_tle) < 3:
         return None
 
-    sat_tle = sat_tle.sort_values("date_tag").reset_index(drop=True)
+    sat_tle = sat_tle.sort_values("date_tag", kind="stable").reset_index(drop=True)
     first   = sat_tle.iloc[0]
     a0      = float(first["sma_km"])
     i0      = float(first["inclination_deg"])
