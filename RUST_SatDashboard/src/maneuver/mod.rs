@@ -33,6 +33,7 @@ pub mod stats;
 pub mod story;
 pub mod book;
 pub mod meme;
+pub mod rag_local;
 pub mod summary;
 pub mod supgp;
 pub mod synth;

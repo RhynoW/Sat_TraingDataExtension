@@ -254,21 +254,39 @@ fn rag_auth(b: reqwest::RequestBuilder) -> reqwest::RequestBuilder {
     match std::env::var("SSA_RAG_TOKEN") { Ok(t) if !t.is_empty() => b.bearer_auth(t), _ => b }
 }
 
+/// url＝"local"，或留空且有內建索引 → 內建 RAG（rag_local）；否則轉送 SSA-RAG 服務
+fn use_local(url: Option<&str>) -> bool {
+    match url.map(str::trim).filter(|s| !s.is_empty()) {
+        Some(u) => u.eq_ignore_ascii_case("local"),
+        None => super::rag_local::available(),
+    }
+}
+
 async fn rag_health(Query(q): Query<HashMap<String, String>>) -> Response {
+    if use_local(q.get("url").map(String::as_str)) { return Json(super::rag_local::health().await).into_response(); }
     let base = match rag_base(q.get("url").map(String::as_str)) { Ok(b) => b, Err(e) => return bad(StatusCode::BAD_REQUEST, e) };
     let ok = match rag_auth(rag_client().get(format!("{base}/health")).timeout(std::time::Duration::from_secs(5))).send().await {
         Ok(r) if r.status().is_success() => r.text().await.ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()).and_then(|v| v.get("status").cloned()) == Some(json!("ok")),
         _ => false,
     };
-    Json(json!({"ok": ok, "url": base,
+    Json(json!({"ok": ok, "url": base, "engine": "proxy",
         "topics": ["sda", "cdm", "cola", "tle", "orbit", "od", "debris", "space_weather", "maneuver", "constellation", "general"]})).into_response()
 }
 
 async fn rag_ask(Json(body): Json<Value>) -> Response {
-    let base = match rag_base(body.get("url").and_then(Value::as_str)) { Ok(b) => b, Err(e) => return bad(StatusCode::BAD_REQUEST, e) };
     let Some(question) = body.get("question").and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty()) else {
         return bad(StatusCode::BAD_REQUEST, "question 必填");
     };
+    if question.chars().count() > 4000 { return bad(StatusCode::BAD_REQUEST, "問題最長 4000 字"); }
+    if use_local(body.get("url").and_then(Value::as_str)) {
+        let topic = body.get("topic").and_then(Value::as_str).filter(|s| !s.is_empty());
+        let explain = body.get("mode").and_then(Value::as_str) == Some("explain");
+        return match super::rag_local::ask_mode(question, topic, explain).await {
+            Ok(v) => Json(v).into_response(),
+            Err(e) => bad(StatusCode::BAD_GATEWAY, format!("內建 RAG：{e:#}")),
+        };
+    }
+    let base = match rag_base(body.get("url").and_then(Value::as_str)) { Ok(b) => b, Err(e) => return bad(StatusCode::BAD_REQUEST, e) };
     let mut payload = json!({"question": question, "client_id": "satdashboard_maneuver"});
     if let Some(t) = body.get("topic").and_then(Value::as_str).filter(|s| !s.is_empty()) { payload["topic"] = json!(t); }
     match rag_auth(rag_client().post(format!("{base}/ask")).header(header::CONTENT_TYPE, "application/json").body(payload.to_string())).send().await {

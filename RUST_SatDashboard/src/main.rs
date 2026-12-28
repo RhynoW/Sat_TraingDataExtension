@@ -69,6 +69,10 @@ async fn main() -> anyhow::Result<()> {
     if std::env::args().nth(1).as_deref() == Some("supgp-eval") {
         return maneuver::api::supgp_eval_cli(std::env::args().skip(2).collect());
     }
+    // 子命令：建內建 RAG 索引（需先啟動 bge-m3 的 llama-server --embedding）
+    if std::env::args().nth(1).as_deref() == Some("rag-index") {
+        return maneuver::rag_local::index_cli(&std::env::args().skip(2).collect::<Vec<_>>()).await;
+    }
     let cfg = config::Config::from_args()?;
     public::init(cfg.public);
     println!("══════════════════════════════════════════════════════");
@@ -105,6 +109,8 @@ async fn main() -> anyhow::Result<()> {
     update::spawn_auto_check(state.clone());
     if !state.cfg.public {
         stkdata::spawn_auto(state.clone());
+        // 內建 RAG 的 llama-server 旁掛（設了 SATDASH_LLAMA_SERVER 才啟動）
+        maneuver::rag_local::spawn_sidecars().await;
     }
     // 前端與 API 同源，不設 CORS（資安檢測 H-2）
     let setup_code = (!state.auth.enabled()).then(|| state.auth.setup_code());
@@ -158,5 +164,6 @@ async fn main() -> anyhow::Result<()> {
             tracing::info!("收到結束訊號，關閉中…");
         })
         .await?;
+    maneuver::rag_local::stop_sidecars();
     Ok(())
 }

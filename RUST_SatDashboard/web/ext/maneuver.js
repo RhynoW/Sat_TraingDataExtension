@@ -101,6 +101,7 @@ Object.assign(I18N, {"pdf_h": {"zh": "📄 產出 PDF 報告", "ja": "📄 PDF �
 Object.assign(I18N, {"nav_book": {"zh": "📚 專書", "ja": "📚 書籍", "en": "📚 Book"}, "nav_story": {"zh": "📖 StoryMap 案例", "ja": "📖 StoryMap 事例", "en": "📖 StoryMap cases"}});
 Object.assign(I18N, {"sec5_title": {"zh": "MEME vs TLE（僅 72h 模型，不做長時程外推）", "ja": "MEME vs TLE（72h モデルのみ、長期外挿は行わない）", "en": "MEME vs TLE (72 h model only; no long-term extrapolation)"}, "xaxis_meme_age": {"zh": "MEME 外推齡 (h, 0–72)", "ja": "MEME 外挿経過時間 (h, 0–72)", "en": "MEME propagation age (h, 0–72)"}, "yaxis_tle_meme_err": {"zh": "TLE-vs-MEME 位置誤差 (km)", "ja": "TLE-vs-MEME 位置誤差 (km)", "en": "TLE-vs-MEME position error (km)"}, "caption_meme_err": {"zh": "72h 內位置誤差中位 {med} km、P95 {p95} km", "ja": "72h 以内の位置誤差 中央値 {med} km、P95 {p95} km", "en": "Position error within 72 h: median {med} km, P95 {p95} km"}, "caption_no_meme": {"zh": "無 {sat} 的 MEME 星曆（data/raw/）。", "ja": "{sat} の MEME 暦（data/raw/）がありません。", "en": "No MEME ephemeris for {sat} (data/raw/)."}, "caption_meme_unavailable": {"zh": "MEME 比較不可得：{e}", "ja": "MEME 比較は利用できません：{e}", "en": "MEME comparison unavailable: {e}"}});
 Object.assign(I18N, {"rag_offline_auto": {"zh": "⚠️ SSA-RAG 服務未上線（{url}），略過自動解說。啟動方式：於 F:\\GitHub\\SSA-RAG 目錄執行 `uvicorn app.main:app`。", "ja": "⚠️ SSA-RAG サービスが起動していません（{url}）。自動解説をスキップします。起動方法：F:\\GitHub\\SSA-RAG ディレクトリで `uvicorn app.main:app` を実行。", "en": "⚠️ The SSA-RAG service is offline ({url}); skipping the automatic explanation. To start it, run `uvicorn app.main:app` in F:\\GitHub\\SSA-RAG."}, "rag_auto_title": {"zh": "🤖 SSA-RAG 自動解說", "ja": "🤖 SSA-RAG 自動解説", "en": "🤖 SSA-RAG automatic explanation"}, "rag_show_narrative": {"zh": "查看送出的偵測結果描述", "ja": "送信した検知結果の記述を表示", "en": "View the detection summary that was sent"}, "rag_spinner_auto": {"zh": "SSA-RAG 解說產生中…（首次呼叫需載入模型，約 10–30 秒）", "ja": "SSA-RAG の解説を生成中…（初回はモデル読み込みのため約 10–30 秒）", "en": "Generating the SSA-RAG explanation… (the first call loads the model, about 10–30 s)"}, "rag_query_failed": {"zh": "SSA-RAG 查詢失敗：{e}", "ja": "SSA-RAG のクエリに失敗しました：{e}", "en": "SSA-RAG query failed: {e}"}, "rag_confidence_line": {"zh": "{icon} 信心度：{conf}", "ja": "{icon} 信頼度：{conf}", "en": "{icon} Confidence: {conf}"}, "dlg_expander": {"zh": "💬 App 對話（↔ SSA-RAG Server）", "ja": "💬 アプリ対話（↔ SSA-RAG サーバー）", "en": "💬 App conversation (↔ SSA-RAG server)"}, "dlg_empty": {"zh": "（信箱尚無訊息）", "ja": "（メッセージはまだありません）", "en": "(No messages yet)"}, "dlg_recent": {"zh": "（僅顯示最近 {n} 則，共 {total} 則）", "ja": "（直近 {n} 件のみ表示、全 {total} 件）", "en": "(Showing the latest {n} of {total} messages)"}, "dlg_ack": {"zh": "（送達確認）", "ja": "（受信確認）", "en": "(delivery ack)"}, "dlg_end": {"zh": "（對話結束）", "ja": "（対話終了）", "en": "(end of dialogue)"}, "btn_refresh": {"zh": "🔄 重新整理", "ja": "🔄 再読み込み", "en": "🔄 Refresh"}, "input_message": {"zh": "訊息", "ja": "メッセージ", "en": "Message"}, "ph_message": {"zh": "例：可以傳送 SSA-RAG 測試了嗎?", "ja": "例：SSA-RAG のテストを送信してもよいですか？", "en": "e.g. Can I send the SSA-RAG test now?"}, "btn_send": {"zh": "送出", "ja": "送信", "en": "Send"}, "chk_rag_auto": {"zh": "執行後自動送 RAG 解說（③ 偵測結果）", "ja": "実行後に自動で RAG 解説を送信（③ 検知結果）", "en": "Auto-send RAG explanation after run (③ detection results)"}, "help_rag_auto": {"zh": "將 P1–P6／ML 偵測結果轉自然語言自動送 SSA-RAG；服務離線僅留提示", "ja": "P1–P6／ML の検知結果を自然言語に変換して SSA-RAG へ自動送信します。サービスが停止中の場合は通知のみ表示します", "en": "Converts P1–P6 / ML detection results into natural language and automatically sends them to SSA-RAG; only a notice is shown when the service is offline"}, "sidebar_rag_header": {"zh": "🤖 SSA-RAG 知識庫", "ja": "🤖 SSA-RAG ナレッジベース", "en": "🤖 SSA-RAG knowledge base"}, "llm_badge": {"zh": "僅撰寫解說文字，不參與機動判定", "ja": "説明文のみ作成、判定には関与しない", "en": "Writes text only; not used for decisions"}});
+Object.assign(I18N, {"rag_local_on": {"zh": "✅ 本機 LLM（內建 RAG）已就緒：{n} 段知識庫，模型由 llama-server 提供（{llm}）", "ja": "✅ ローカル LLM（内蔵 RAG）準備完了：知識ベース {n} 段落、モデルは llama-server（{llm}）", "en": "✅ Local LLM (built-in RAG) ready: {n} knowledge chunks, model served by llama-server ({llm})"}, "rag_local_off": {"zh": "⚠️ 內建 RAG 尚未就緒：索引 {ix}、生成模型 {c}、向量模型 {e}。請啟動 llama-server（見 docs/local_llm.md）或執行 `SatDashboard rag-index` 建索引。", "ja": "⚠️ 内蔵 RAG は未準備：索引 {ix}、生成モデル {c}、埋め込みモデル {e}。llama-server を起動するか（docs/local_llm.md）、`SatDashboard rag-index` で索引を作成してください。", "en": "⚠️ Built-in RAG not ready: index {ix}, generation model {c}, embedding model {e}. Start llama-server (see docs/local_llm.md) or build the index with `SatDashboard rag-index`."}, "rag_url_hint": {"zh": "留空＝自動（有本機索引就用內建 RAG）；local＝強制內建；http://127.0.0.1:8000＝Python SSA-RAG", "ja": "空欄＝自動（ローカル索引があれば内蔵 RAG）、local＝内蔵を強制、http://127.0.0.1:8000＝Python SSA-RAG", "en": "Empty = auto (built-in RAG when a local index exists); local = force built-in; http://127.0.0.1:8000 = Python SSA-RAG"}});
 const RAG_PROMPTS = {"sda": ["什麼是 Space Object Catalog（太空物件目錄），常由哪些機構維護？", "SSA 和 SDA 有什麼差別？SDA 比 SSA 多涵蓋哪些維度？", "為什麼大型 LEO 星座對 SSA 系統構成挑戰？"], "cdm": ["CDM 中哪個欄位代表碰撞機率（Pc）？", "Foster-1992 方法如何計算 Pc？", "COVARIANCE_METHOD = DEFAULT 為什麼需要特別小心？"], "cola": ["COLA 機動的最晚截止時間（Hard Deadline）通常是 TCA 前多少小時？", "為什麼 along-track 方向的避碰機動比 radial 或 out-of-plane 更常用？", "主星若不可機動，COLA 流程應該如何處理？"], "tle": ["BSTAR 代表什麼物理意義？它對 LEO 衛星有何重要性？", "SGP4 和 SDP4 的分界條件是什麼？", "TLE 資料齡對接近事件分析有什麼影響？"], "orbit": ["Walker Delta 和 Walker Star 有什麼差別？分別適合哪種任務？", "什麼是墓地軌道？GEO 衛星為什麼需要它？", "太陽同步軌道（SSO）是如何利用地球扁率效應的？"], "od": ["批次最小平方法和卡曼濾波在 OD 應用上各有什麼優缺點？", "追蹤弧段長度對軌道決定品質有什麼影響？", "為什麼碎片物件的 OD 品質通常比主衛星差？"], "debris": ["Kessler Syndrome 的觸發條件是什麼？哪個高度帶最危險？", "IADC 的 25 年規則是如何推導出來的？", "鈍化（Passivation）包含哪些具體操作？為什麼它很重要？"], "space_weather": ["F10.7 指數代表什麼？它如何影響 LEO 衛星的大氣阻力？", "地磁暴期間為什麼 CDM 的可信度可能下降？", "為什麼 SGP4 在強地磁暴後精度特別差？"], "maneuver": ["TLE Jump 是什麼？如何從連續兩版 TLE 判斷是否發生機動？", "如何從 TLE 跳變估算 Δv 的大小？", "為什麼衛星機動後 TLE 會失效？這對 conjunction screening 有什麼影響？"], "constellation": ["Walker 星座的 T/P/F 記法各代表什麼？", "大型 LEO 星座為什麼對 SSA 的 conjunction screening 能力構成挑戰？", "為什麼 500–600 km 是 LEO 通訊星座的常見甜蜜點？"], "general": ["什麼是 conjunction screening？它的輸出是什麼？", "衛星機動對 TLE 和接近事件分析有什麼影響？"]};
 let LANG = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('man_lang') || 'zh');
 if (!['zh', 'ja', 'en'].includes(LANG)) LANG = 'zh';
@@ -356,13 +357,14 @@ function renderSynth() {
 }
 // ── ⑧ SSA-RAG 知識問答（僅單機版；公開網站模式 API 被封鎖時整節隱藏）─────────────
 async function ragInit() {
-  const url = localStorage.getItem('man_rag_url') || 'http://127.0.0.1:8000';
+  const url = localStorage.getItem('man_rag_url') || '';
   let h;
   try { h = await api('/api/maneuver/rag/health', {url}); } catch (e) { $('rag_body').innerHTML = `<div class="msg bad">${esc(e.message)}</div>`; return; }
   if (h.ok === undefined) { $('sec_rag').style.display = 'none'; return; }
-  const urlBox = `<div class="row"><label class="muted">${esc(t('rag_url'))}</label><input id="rag_url" value="${esc(url)}" style="width:260px"/><button id="rag_re">↻</button></div>`;
-  if (!h.ok) { $('rag_body').innerHTML = urlBox + `<div class="note muted">${md(t('rag_offline_page', {url: h.url}))}</div>`; bindRagUrl(); return; }
-  $('rag_body').innerHTML = urlBox + `<div class="muted" style="color:var(--ok)">${esc(t('rag_online', {url: h.url}))}</div>
+  const urlBox = `<div class="row"><label class="muted">${esc(t('rag_url'))}</label><input id="rag_url" value="${esc(url)}" placeholder="auto" style="width:260px"/><button id="rag_re">↻</button></div><div class="muted" style="font-size:11.5px">${esc(t('rag_url_hint'))}</div>`;
+  const yn = b => b ? '✓' : '✗';
+  if (!h.ok) { $('rag_body').innerHTML = urlBox + `<div class="note muted">${md(h.engine === 'local' ? t('rag_local_off', {ix: yn(h.index), c: yn(h.llm_up), e: yn(h.embed_up)}) : t('rag_offline_page', {url: h.url}))}</div>`; bindRagUrl(); return; }
+  $('rag_body').innerHTML = urlBox + `<div class="muted" style="color:var(--ok)">${esc(h.engine === 'local' ? t('rag_local_on', {n: h.index.n_chunks, llm: h.llm_url}) : t('rag_online', {url: h.url}))}</div>
     <div class="row"><label class="muted">${esc(t('sel_topic'))}</label><select id="rag_topic"><option value="">${esc(t('opt_all'))}</option>${h.topics.map(x => `<option>${x}</option>`).join('')}</select>
     <label class="muted">${esc(t('sel_example_q'))}</label><select id="rag_prompt" style="max-width:520px"></select></div>
     <div class="row"><input id="rag_q" style="flex:1;min-width:300px" placeholder="${esc(t('rag_q'))}"/><button class="pri" id="rag_go">${esc(t('rag_send'))}</button></div><div id="rag_out"></div>`;
@@ -695,14 +697,14 @@ $('rag_auto').onchange = () => { localStorage.setItem('man_rag_auto', $('rag_aut
 async function ragAuto() {
   if (!CUR) return;
   const norad = CUR.norad, narrative = CUR.data.report.narrative;
-  const url = localStorage.getItem('man_rag_url') || 'http://127.0.0.1:8000';
+  const url = localStorage.getItem('man_rag_url') || '';
   CUR.ragAuto = {state: 'wait', narrative, url}; renderRagAuto();
   let st;
   try {
     const h = await api('/api/maneuver/rag/health', {url});
-    if (!h.ok) st = {state: 'offline', narrative, url: h.url || url};
+    if (!h.ok) st = {state: 'offline', narrative, url: h.url || url, h};
     else {
-      const r = await fetch('/api/maneuver/rag/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url, question: narrative, topic: 'maneuver'})});
+      const r = await fetch('/api/maneuver/rag/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url, question: narrative, topic: 'maneuver', mode: 'explain'})});
       const j = await r.json(); if (!r.ok) throw new Error(j.error || r.statusText);
       st = {state: 'ok', narrative, url, res: j};
     }
@@ -712,7 +714,7 @@ async function ragAuto() {
 function renderRagAuto() {
   const a = CUR && CUR.ragAuto, box = $('rag_auto_box');
   if (!a || !$('rag_auto').checked) { box.innerHTML = ''; return; }
-  if (a.state === 'offline') { box.innerHTML = `<div class="note muted">${md(t('rag_offline_auto', {url: a.url}))}</div>`; return; }
+  if (a.state === 'offline') { box.innerHTML = `<div class="note muted">${md(a.h && a.h.engine === 'local' ? t('rag_local_off', {ix: a.h.index ? '✓' : '✗', c: a.h.llm_up ? '✓' : '✗', e: a.h.embed_up ? '✓' : '✗'}) : t('rag_offline_auto', {url: a.url || 'http://127.0.0.1:8000'}))}</div>`; return; }
   let h = `<h3>🤖 ${esc(t('rag_auto_title'))} <span class="muted" style="font-weight:400;font-size:11.5px">LLM — ${esc(t('llm_badge'))}</span></h3>` +
     `<details><summary class="muted">${esc(t('rag_show_narrative'))}</summary><pre style="white-space:pre-wrap;font-size:12px">${esc(a.narrative)}</pre></details>`;
   if (a.state === 'wait') h += `<div class="muted">${esc(t('rag_spinner_auto'))}</div>`;
