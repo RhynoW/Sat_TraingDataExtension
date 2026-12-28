@@ -146,6 +146,9 @@
   - [x] 專書線上版：`src/maneuver/book.rs`（pulldown-cmark 伺服器端轉 HTML；粗體前處理、插敘框、圖說同 book_reader.py）、
         `web/ext/maneuver_book.{html,js}`（封面目錄、三語、上下章、KaTeX 0.16.47 內嵌）；`/maneuver/book?ch=&lang=`，
         `?mode=book` 舊連結轉址；書稿以 `scripts/sync_book.py` 由 data/book 同步到 config/maneuver/book（Docker 只取子目錄）
+  - [x] model2 重訓評估（2026-12-28）：App 不在執行時訓練 IsolationForest（只在離線腳本 ml_model2_anomaly.py），故不移植訓練器。
+        以修正後的 physical_residuals 重訓（80 顆、37,225 轉換、contamination 0.04）並與現行模型以同一套修正後特徵比較：
+        召回皆 1.000、FORMOSAT-3A 誤報皆 0，精確率重訓 0.493（1,489 點）vs 現行 0.670（3,164 點）→ **保留現行 model2**
   - [x] 案例 14 Block 3 即時重算：`gbdt_train.rs`（sklearn 1.8 HistGB 訓練器逐位重現，含 early stopping／分層切分 MT19937）＋
         `tasa_l3.rs::run_stack()`（23 星 LOSO＋θ_add×θ_veto 網格）；與 Python（pandas 3 秒單位修正後）逐星門檻／TP／FP／FN 全同、
         各折機率 |Δp|=0；release 約 1.3 秒（Python 約 94 秒）；`/api/maneuver/tasa/block3` 與 StoryMap 按鈕已接（三語實測）。
