@@ -6,11 +6,13 @@
     py -3.13 RUST_SatDashboard/scripts/maneuver_golden/export_golden.py            # 全部樣本
     py -3.13 RUST_SatDashboard/scripts/maneuver_golden/export_golden.py 42920      # 指定 NORAD
     py -3.13 RUST_SatDashboard/scripts/maneuver_golden/export_golden.py --msis     # 只匯出 MSIS 2.1 點值
+    py -3.13 RUST_SatDashboard/scripts/maneuver_golden/export_golden.py --msis-storm  # 只匯出 MSIS 2.1 風暴模式點值
 
 輸出：RUST_SatDashboard/testdata/maneuver/
   ref/f107_cache.csv、ref/space_weather_ap.csv   凍結當次使用的參考資料（Rust 測試以此為輸入）
   cases/<norad>.json                              每顆：輸入 TLE（期間內原始列，含重複）＋各層輸出
   msis21.json                                     pymsis（MSIS 2.1）隨機點值，驗證 Rust 版 MSIS 2.1
+  msis21_storm.json                               同上，風暴模式（geomagnetic_activity=-1，ap 為 7 元素陣列）
   manifest.json                                   樣本清單、套件版本、產生時間
 
 時間一律存成 UTC 奈秒整數（*_ns），避免字串解析誤差；NaN 存成 null。
@@ -213,9 +215,45 @@ def export_msis(n: int = 1500) -> dict:
     return out
 
 
+def export_msis_storm(n: int = 500) -> dict:
+    """風暴模式（開關 9 = -1，atmospheric_drag._storm_options）：ap 為 7 元素陣列
+    [日均 Ap, 當下 3h ap, -3h, -6h, -9h, 12–33h 平均, 36–57h 平均]。"""
+    import pymsis
+    from pymsis import msis
+    from atmospheric_drag import MSIS_VERSION
+    rng = np.random.default_rng(20261229)
+    base = np.datetime64("2026-01-01T00:00")
+    dates = base + (rng.uniform(0, 365 * 24 * 60, n)).astype("timedelta64[m]")
+    lon = rng.uniform(-180, 180, n)
+    lat = rng.uniform(-90, 90, n)
+    alt = rng.uniform(80, 1000, n)
+    f107 = rng.uniform(65, 250, n)
+    f107a = np.clip(f107 + rng.normal(0, 15, n), 65, 250)
+    # 3 小時 ap 取 NOAA 離散級距附近的值，含強風暴（最高 400）
+    ap7 = np.round(rng.gamma(1.2, 25.0, (n, 7)).clip(0, 400), 1)
+    ap7[:, 0] = ap7[:, 1:5].mean(axis=1)
+    opts = msis.create_options(geomagnetic_activity=-1)
+    out = {"version": float(MSIS_VERSION), "pymsis": pymsis.__version__, "options": opts, "points": []}
+    r = pymsis.calculate(dates, lon, lat, alt, f107, f107a, ap7, version=MSIS_VERSION, options=opts)
+    r = np.asarray(r).reshape(n, -1)
+    for i in range(n):
+        out["points"].append({"t_ns": int(pd.Timestamp(dates[i]).value), "lon": lon[i], "lat": lat[i],
+                              "alt_km": alt[i], "f107": f107[i], "f107a": f107a[i], "ap": ap7[i].tolist(),
+                              "out": jsonable(r[i].tolist())})
+    out["variables"] = [v.name for v in pymsis.Variable]
+    return out
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     args = [a for a in sys.argv[1:]]
+    if "--msis-storm" in args:  # 不動 ref/ 凍結資料
+        import os
+        os.chdir(ROOT)
+        p = OUT / "msis21_storm.json"
+        p.write_text(json.dumps(export_msis_storm(), separators=(",", ":"), allow_nan=False), encoding="utf-8")
+        print(f"MSIS storm → {p.relative_to(ROOT)}（{p.stat().st_size / 1e6:.2f} MB）")
+        return
     (OUT / "cases").mkdir(parents=True, exist_ok=True)
     (OUT / "ref").mkdir(parents=True, exist_ok=True)
     for f in ("f107_cache.csv", "space_weather_ap.csv"):

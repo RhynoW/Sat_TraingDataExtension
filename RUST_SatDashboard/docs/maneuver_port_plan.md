@@ -49,7 +49,7 @@
 4. **exe 體積**：模型、StoryMap 資料、PDF 字型（CJK 字型約 10–20 MB）內嵌後 exe 會明顯變大；字型可選子集化。
 5. **離線資料量**：工具頁需要的 TLE 歷史（raw_tle_archive 約 1,890 萬列）不適合整包放單機版；單機版沿用 slim DB，必要時按需下載。
 6. **工作量**：遠大於 SatDashboard 初版移植，分多個工作階段進行；每階段結束更新本文件進度。
-7. **MSIS 2.1 移植**：Fortran 原始碼與參數檔都不小；以 `testdata/maneuver/msis21.json`（pymsis 隨機點值）驗收，相對誤差目標 ≤1e-10。
+7. **MSIS 2.1 移植**：pymsis 0.13 以單精度建置（msis_constants.F90 未定義 DBLE → rp=4，輸入輸出皆 float32），Rust 亦以 f32 實作；以 `msis21.json`（日均 Ap 1,500 點）與 `msis21_storm.json`（風暴模式 500 點）驗收，質量密度相對誤差目標 ≤1e-5（原寫 1e-10 對單精度不可行）。
 8. **sklearn IsolationForest 以 float32 比較**：Rust 推論前先把輸入轉 f32（已實作並通過驗證）。
 
 ## 既有問題（Python 版本身，改寫時先照現況重現，另案修正）
@@ -77,8 +77,18 @@
   - [x] `src/maneuver/num.rs`：中位數、百分位、lgamma、Jacobi SVD 等數值工具
   - [x] BOCPD 暖機（2026-12-28）：前 3 點 short_prob 必然≈1，第 1 點局部極大是「1 比 1」的浮點平手；
         Python／Rust 都改為第 3 點起才報事件，重匯出基準後 13 顆事件完全相同（報表事件數不變）
-  - [ ] 事件合併與評估（build_candidate_events、assess_events、segments、station_keeping、catalog_checks…）
-  - [ ] NRLMSIS 2.1 移植＋阻力殘差
+  - [x] `src/maneuver/events.rs`：候選事件 48 小時合併、R3–R7 評估（SNR、類型、證據等級、狀態、行動）、編目檢查、
+        連續機動段、GEO 位置保持、落點清單、最大跳變、抑制揭露、資料品質；13 顆與 Python 相對誤差 ≤1.4e-16
+        （以 Python 的阻力／融合／ML 序列為輸入；numpy.sum 成對加總已逐位重現於 `num::np_sum`）
+  - [x] `src/maneuver/summary.rs`：阻力／融合事件數、只見於阻力殘差的變化、低置信複核項（含 L2 補漏、診斷標記、
+        72 小時案件）、偵測能力、營運先驗、遠地點／近地點高度歷史（SGP4 須用 WGS72＋IAU 恆星時，
+        對應 Python sgp4 預設 improved 模式；sgp4 crate 的 from_elements 是 WGS84）、相位殘差指標
+  - 修正 Python 相位殘差指標（2026-12-28）：pandas 3 的 epoch 為微秒解析度，`astype("int64")/1e9` 秒數小 1000 倍。
+        maneuver_report_builder 已改為先轉奈秒；**同樣寫法仍在** maneuver_app_2026*.py、l3_candidate.py、
+        fs7_l3_fusion_apply.py、lit_*_reproductions.py，P6 移植研究支線時一併處理
+  - [x] `src/maneuver/msis21.rs`：NRLMSIS 2.1（f32，參數檔 config/maneuver/msis21.parm 內嵌）；日均 Ap 1,493/1,500 點、
+        風暴模式 497/500 點與 pymsis 逐位相同，質量密度最大相對誤差 3.2e-6／8.1e-8（其餘點差 1–2 ULP）
+  - [ ] 阻力殘差（atmospheric_drag：軌道平均密度、ap(7)、ive、自我校準 B_eff）
   - [ ] ML 特徵（compute_features）與 ML／融合管線
   - [ ] 報表資料整體比對
 - [ ] P3 工具頁

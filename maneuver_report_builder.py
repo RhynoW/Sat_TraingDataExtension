@@ -220,7 +220,8 @@ def compute_phase_residual_experimental(df: pd.DataFrame, k: float = 6.0, n_iter
     a = d["sma_km"].to_numpy(float)
     u = (d["argp_deg"].to_numpy(float) + d["mean_anomaly_deg"].to_numpy(float)) % 360.0
     n = d["mean_motion"].to_numpy(float)
-    tsec = t.astype("int64").to_numpy() / 1e9
+    # pandas 3 的 epoch 可能是微秒解析度（datetime64[us]），先轉奈秒再換算秒（2026-12-28 修正：原寫法秒數小 1000 倍）
+    tsec = t.dt.as_unit("ns").astype("int64").to_numpy() / 1e9
 
     n_pts = len(a)
     resid = np.full(n_pts, np.nan)

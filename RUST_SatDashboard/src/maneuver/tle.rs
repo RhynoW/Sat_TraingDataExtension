@@ -17,6 +17,8 @@ pub struct Tle {
     pub raan_deg: f64,
     pub argp_deg: f64,
     pub ma_deg: f64,
+    /// 平均運動（圈／日）
+    pub mean_motion: f64,
     pub bstar: f64,
     pub line1: Option<String>,
     pub line2: Option<String>,
@@ -27,14 +29,14 @@ pub struct Tle {
 pub fn load_tle(con: &duckdb::Connection, norad: u32) -> anyhow::Result<Vec<Tle>> {
     let mut stmt = con.prepare(
         "SELECT epoch_us(epoch_utc), sma_km, inclination_deg, eccentricity, raan_deg, argp_deg, mean_anomaly_deg, \
-         bstar, line1, line2 FROM raw_tle_archive WHERE norad_id = ? \
+         mean_motion, bstar, line1, line2 FROM raw_tle_archive WHERE norad_id = ? \
          ORDER BY epoch_utc, line1 NULLS LAST, line2 NULLS LAST, sma_km")?;
     let f = |r: &duckdb::Row, i: usize| -> duckdb::Result<f64> { Ok(r.get::<_, Option<f64>>(i)?.unwrap_or(f64::NAN)) };
     let rows = stmt.query_map(duckdb::params![norad as i64], |r| {
         Ok(Tle {
             epoch_ns: r.get::<_, i64>(0)? * 1000,
             sma_km: f(r, 1)?, inc_deg: f(r, 2)?, ecc: f(r, 3)?, raan_deg: f(r, 4)?, argp_deg: f(r, 5)?,
-            ma_deg: f(r, 6)?, bstar: f(r, 7)?, line1: r.get(8)?, line2: r.get(9)?,
+            ma_deg: f(r, 6)?, mean_motion: f(r, 7)?, bstar: f(r, 8)?, line1: r.get(9)?, line2: r.get(10)?,
         })
     })?;
     Ok(rows.collect::<Result<Vec<_>, _>>()?)
@@ -102,10 +104,11 @@ pub mod test_util {
         let g = |k: &str| f64s(col(df, k));
         let (a, i, e, r, w, m, b) = (g("sma_km"), g("inclination_deg"), g("eccentricity"), g("raan_deg"),
                                      g("argp_deg"), g("mean_anomaly_deg"), g("bstar"));
+        let mm = g("mean_motion");
         let l1 = col(df, "line1").as_array().cloned().unwrap_or_default();
         let l2 = col(df, "line2").as_array().cloned().unwrap_or_default();
         (0..ep.len()).map(|k| Tle {
-            epoch_ns: ep[k], sma_km: a[k], inc_deg: i[k], ecc: e[k], raan_deg: r[k], argp_deg: w[k], ma_deg: m[k],
+            epoch_ns: ep[k], sma_km: a[k], inc_deg: i[k], ecc: e[k], raan_deg: r[k], argp_deg: w[k], ma_deg: m[k], mean_motion: mm[k],
             bstar: b[k],
             line1: l1.get(k).and_then(|v| v.as_str()).map(str::to_string),
             line2: l2.get(k).and_then(|v| v.as_str()).map(str::to_string),
@@ -145,7 +148,7 @@ mod tests {
             for (g, w) in got.iter().zip(&want) {
                 assert_eq!((g.epoch_ns, g.line1.as_deref(), g.line2.as_deref()),
                            (w.epoch_ns, w.line1.as_deref(), w.line2.as_deref()), "{id}");
-                assert!(g.sma_km == w.sma_km && (g.bstar == w.bstar || (g.bstar.is_nan() && w.bstar.is_nan())), "{id}");
+                assert!(g.sma_km == w.sma_km && (g.mean_motion == w.mean_motion || (g.mean_motion.is_nan() && w.mean_motion.is_nan())) && (g.bstar == w.bstar || (g.bstar.is_nan() && w.bstar.is_nan())), "{id}");
             }
         }
     }

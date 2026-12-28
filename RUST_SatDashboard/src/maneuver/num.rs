@@ -42,6 +42,47 @@ pub fn std(x: &[f64]) -> f64 {
     (x.iter().map(|v| (v - m) * (v - m)).sum::<f64>() / x.len() as f64).sqrt()
 }
 
+/// numpy.sum（float64 連續陣列）：成對加總，<8 筆逐項、≤128 筆 8 路累加、其餘對半遞迴
+/// （以 3,000 組亂數驗證與 np.sum 逐位相同）。淨 Δa 等加總須用此函式才能與 Python 逐位一致。
+pub fn np_sum(a: &[f64]) -> f64 {
+    let n = a.len();
+    if n < 8 {
+        let mut r = 0.0;
+        for &x in a { r += x; }
+        r
+    } else if n <= 128 {
+        let mut r = [0.0; 8];
+        r.copy_from_slice(&a[..8]);
+        let mut i = 8;
+        while i < n - n % 8 {
+            for j in 0..8 { r[j] += a[i + j]; }
+            i += 8;
+        }
+        let mut res = ((r[0] + r[1]) + (r[2] + r[3])) + ((r[4] + r[5]) + (r[6] + r[7]));
+        for &x in &a[i..] { res += x; }
+        res
+    } else {
+        let mut n2 = n / 2;
+        n2 -= n2 % 8;
+        np_sum(&a[..n2]) + np_sum(&a[n2..])
+    }
+}
+
+/// numpy.nansum：NaN 視為 0（numpy 以 0 取代 NaN 後再做成對加總）
+pub fn np_nansum(a: &[f64]) -> f64 {
+    let v: Vec<f64> = a.iter().map(|&x| if x.is_nan() { 0.0 } else { x }).collect();
+    np_sum(&v)
+}
+
+/// 1.4826·MAD；有限值 < 5 筆回傳 NaN（maneuver_report_builder._robust_sigma）
+pub fn robust_sigma(x: &[f64]) -> f64 {
+    let v: Vec<f64> = x.iter().copied().filter(|v| v.is_finite()).collect();
+    if v.len() < 5 { return f64::NAN; }
+    let m = median(&v);
+    let d: Vec<f64> = v.iter().map(|x| (x - m).abs()).collect();
+    1.4826 * median(&d)
+}
+
 /// numpy.polyfit(x, y, 1)，x = 0..n-1：回傳 (斜率, 截距)。以中心化求解，數值穩定。
 pub fn polyfit1_index(y: &[f64]) -> (f64, f64) {
     let n = y.len() as f64;

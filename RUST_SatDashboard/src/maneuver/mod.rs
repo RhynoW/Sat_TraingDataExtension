@@ -5,13 +5,17 @@
 //! - `tle`（P1）：TLE 序列、期間篩選與去重、F10.7 查表
 //! - `rules`（P2）：R7 規則 P1–P6、R7.1 高軌段（compute_l1）
 //! - `stats`（P2）：CUSUM／BOCPD／SSA／3σ-MAD（run_all）
+//! - `msis21`：NRLMSIS 2.1 大氣模式（對照 pymsis 0.13 `version=2.1`，單精度，含風暴模式 ap(7)）
 //! - `num`：numpy／scipy 同語意的中位數、百分位、lgamma、SVD
 //! - `golden`（測試）：讀取 Python 比對基準 testdata/maneuver/（scripts/maneuver_golden/export_golden.py）
 #![allow(dead_code)]
 
+pub mod events;
+pub mod msis21;
 pub mod num;
 pub mod rules;
 pub mod stats;
+pub mod summary;
 pub mod tle;
 pub mod trees;
 
