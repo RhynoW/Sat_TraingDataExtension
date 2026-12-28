@@ -103,6 +103,7 @@ Object.assign(I18N, {"sec5_title": {"zh": "MEME vs TLE（僅 72h 模型，不做
 Object.assign(I18N, {"rag_offline_auto": {"zh": "⚠️ SSA-RAG 服務未上線（{url}），略過自動解說。啟動方式：於 F:\\GitHub\\SSA-RAG 目錄執行 `uvicorn app.main:app`。", "ja": "⚠️ SSA-RAG サービスが起動していません（{url}）。自動解説をスキップします。起動方法：F:\\GitHub\\SSA-RAG ディレクトリで `uvicorn app.main:app` を実行。", "en": "⚠️ The SSA-RAG service is offline ({url}); skipping the automatic explanation. To start it, run `uvicorn app.main:app` in F:\\GitHub\\SSA-RAG."}, "rag_auto_title": {"zh": "🤖 SSA-RAG 自動解說", "ja": "🤖 SSA-RAG 自動解説", "en": "🤖 SSA-RAG automatic explanation"}, "rag_show_narrative": {"zh": "查看送出的偵測結果描述", "ja": "送信した検知結果の記述を表示", "en": "View the detection summary that was sent"}, "rag_spinner_auto": {"zh": "SSA-RAG 解說產生中…（首次呼叫需載入模型，約 10–30 秒）", "ja": "SSA-RAG の解説を生成中…（初回はモデル読み込みのため約 10–30 秒）", "en": "Generating the SSA-RAG explanation… (the first call loads the model, about 10–30 s)"}, "rag_query_failed": {"zh": "SSA-RAG 查詢失敗：{e}", "ja": "SSA-RAG のクエリに失敗しました：{e}", "en": "SSA-RAG query failed: {e}"}, "rag_confidence_line": {"zh": "{icon} 信心度：{conf}", "ja": "{icon} 信頼度：{conf}", "en": "{icon} Confidence: {conf}"}, "dlg_expander": {"zh": "💬 App 對話（↔ SSA-RAG Server）", "ja": "💬 アプリ対話（↔ SSA-RAG サーバー）", "en": "💬 App conversation (↔ SSA-RAG server)"}, "dlg_empty": {"zh": "（信箱尚無訊息）", "ja": "（メッセージはまだありません）", "en": "(No messages yet)"}, "dlg_recent": {"zh": "（僅顯示最近 {n} 則，共 {total} 則）", "ja": "（直近 {n} 件のみ表示、全 {total} 件）", "en": "(Showing the latest {n} of {total} messages)"}, "dlg_ack": {"zh": "（送達確認）", "ja": "（受信確認）", "en": "(delivery ack)"}, "dlg_end": {"zh": "（對話結束）", "ja": "（対話終了）", "en": "(end of dialogue)"}, "btn_refresh": {"zh": "🔄 重新整理", "ja": "🔄 再読み込み", "en": "🔄 Refresh"}, "input_message": {"zh": "訊息", "ja": "メッセージ", "en": "Message"}, "ph_message": {"zh": "例：可以傳送 SSA-RAG 測試了嗎?", "ja": "例：SSA-RAG のテストを送信してもよいですか？", "en": "e.g. Can I send the SSA-RAG test now?"}, "btn_send": {"zh": "送出", "ja": "送信", "en": "Send"}, "chk_rag_auto": {"zh": "執行後自動送 RAG 解說（③ 偵測結果）", "ja": "実行後に自動で RAG 解説を送信（③ 検知結果）", "en": "Auto-send RAG explanation after run (③ detection results)"}, "help_rag_auto": {"zh": "將 P1–P6／ML 偵測結果轉自然語言自動送 SSA-RAG；服務離線僅留提示", "ja": "P1–P6／ML の検知結果を自然言語に変換して SSA-RAG へ自動送信します。サービスが停止中の場合は通知のみ表示します", "en": "Converts P1–P6 / ML detection results into natural language and automatically sends them to SSA-RAG; only a notice is shown when the service is offline"}, "sidebar_rag_header": {"zh": "🤖 SSA-RAG 知識庫", "ja": "🤖 SSA-RAG ナレッジベース", "en": "🤖 SSA-RAG knowledge base"}, "llm_badge": {"zh": "僅撰寫解說文字，不參與機動判定", "ja": "説明文のみ作成、判定には関与しない", "en": "Writes text only; not used for decisions"}});
 Object.assign(I18N, {"satinfo_h": {"zh": "衛星基本資料（N2YO／KeepTrack 自動查詢）", "ja": "衛星基本情報（N2YO／KeepTrack 自動取得）", "en": "Satellite info (auto-fetched from N2YO / KeepTrack)"}, "satinfo_f": {"zh": "欄位", "ja": "項目", "en": "Field"}, "satinfo_v": {"zh": "值", "ja": "値", "en": "Value"}, "satinfo_s": {"zh": "來源", "ja": "出典", "en": "Source"}, "satinfo_none": {"zh": "未取得外部基本資料。", "ja": "外部の基本情報は取得できなかった。", "en": "No external satellite information was retrieved."}, "satinfo_status": {"zh": "查詢狀態（{d}）：", "ja": "取得状況（{d}）：", "en": "Lookup status ({d}): "}, "satinfo_tail": {"zh": "。外部資料僅供識別參考，與本報表 TLE 分析結果無關。", "ja": "。外部データは識別の参考に過ぎず、本レポートの TLE 解析結果とは無関係。", "en": ". External data are for identification only and unrelated to this report's TLE analysis."}, "satinfo_off": {"zh": "單機版預設不連外查詢；設定環境變數 SATDASH_SAT_INFO=1 後重新啟動即可自動查詢（結果快取於 data/cache/sat_info，7 天）。", "ja": "単機版は既定で外部照会しない。環境変数 SATDASH_SAT_INFO=1 を設定して再起動すると自動取得する（結果は data/cache/sat_info に 7 日間キャッシュ）。", "en": "The desktop edition does not query external sites by default; set SATDASH_SAT_INFO=1 and restart to enable lookups (cached in data/cache/sat_info for 7 days)."}});
 Object.assign(I18N, {"rag_local_on": {"zh": "✅ 本機 LLM（內建 RAG）已就緒：{n} 段知識庫，模型由 llama-server 提供（{llm}）", "ja": "✅ ローカル LLM（内蔵 RAG）準備完了：知識ベース {n} 段落、モデルは llama-server（{llm}）", "en": "✅ Local LLM (built-in RAG) ready: {n} knowledge chunks, model served by llama-server ({llm})"}, "rag_local_off": {"zh": "⚠️ 內建 RAG 尚未就緒：索引 {ix}、生成模型 {c}、向量模型 {e}。請啟動 llama-server（見 docs/local_llm.md）或執行 `SatDashboard rag-index` 建索引。", "ja": "⚠️ 内蔵 RAG は未準備：索引 {ix}、生成モデル {c}、埋め込みモデル {e}。llama-server を起動するか（docs/local_llm.md）、`SatDashboard rag-index` で索引を作成してください。", "en": "⚠️ Built-in RAG not ready: index {ix}, generation model {c}, embedding model {e}. Start llama-server (see docs/local_llm.md) or build the index with `SatDashboard rag-index`."}, "rag_url_hint": {"zh": "留空＝自動（有本機索引就用內建 RAG）；local＝強制內建；http://127.0.0.1:8000＝Python SSA-RAG", "ja": "空欄＝自動（ローカル索引があれば内蔵 RAG）、local＝内蔵を強制、http://127.0.0.1:8000＝Python SSA-RAG", "en": "Empty = auto (built-in RAG when a local index exists); local = force built-in; http://127.0.0.1:8000 = Python SSA-RAG"}});
+Object.assign(I18N, {"pair_title": {"zh": "兩星相對運動重建（TLE＋SGP4）", "ja": "2 機の相対運動再構成（TLE＋SGP4）", "en": "Two-object relative motion (TLE + SGP4)"}, "pair_exp": {"zh": "展開：任選主星與副星，重建距離、RTN 相對位置與高度序列", "ja": "開く：主衛星と副衛星を選び、距離・RTN 相対位置・高度系列を再構成", "en": "Open: pick a primary and a secondary to reconstruct range, RTN position and altitude"}, "pair_p": {"zh": "主星 NORAD", "ja": "主衛星 NORAD", "en": "Primary NORAD"}, "pair_s": {"zh": "副星 NORAD", "ja": "副衛星 NORAD", "en": "Secondary NORAD"}, "pair_d0": {"zh": "起日（空白＝重疊窗）", "ja": "開始日（空欄＝重複期間）", "en": "Start (blank = overlap)"}, "pair_d1": {"zh": "迄日（空白＝重疊窗）", "ja": "終了日（空欄＝重複期間）", "en": "End (blank = overlap)"}, "pair_go": {"zh": "▶ 重建相對運動", "ja": "▶ 相対運動を再構成", "en": "▶ Reconstruct"}, "pair_busy": {"zh": "計算中…（雙星 TLE 逐點 SGP4，約 1 秒）", "ja": "計算中…（2 機の TLE を逐次 SGP4、約 1 秒）", "en": "Computing… (SGP4 on both TLE sets, ~1 s)"}, "pair_need": {"zh": "請輸入主星與副星 NORAD 編號。", "ja": "主衛星と副衛星の NORAD 番号を入力してください。", "en": "Enter both primary and secondary NORAD IDs."}, "pair_dmin": {"zh": "最近距離", "ja": "最接近距離", "en": "Closest approach"}, "pair_dfirst": {"zh": "窗首距離", "ja": "期間開始時の距離", "en": "Range at start"}, "pair_dlast": {"zh": "窗尾距離", "ja": "期間終了時の距離", "en": "Range at end"}, "pair_step": {"zh": "取樣", "ja": "サンプリング", "en": "Sampling"}, "pair_step_v": {"zh": "{n} 點 @ {m} 分", "ja": "{n} 点 @ {m} 分", "en": "{n} pts @ {m} min"}, "pair_dist": {"zh": "① 相對距離（對數軸；虛線＝事件）", "ja": "① 相対距離（対数軸、破線＝イベント）", "en": "① Range vs time (log axis; dashed = events)"}, "pair_rtn": {"zh": "② 副星在主星 RTN 座標系的位置（R 徑向／T 沿軌／N 法向）", "ja": "② 主衛星 RTN 座標系における副衛星の位置（R 動径／T 軌道方向／N 法線）", "en": "② Secondary in the primary's RTN frame (R radial / T along-track / N cross-track)"}, "pair_3d": {"zh": "③ 主星視角 3D 相對軌跡（顏色＝時間先後）", "ja": "③ 主衛星視点の 3D 相対軌跡（色＝時間）", "en": "③ 3D relative trajectory seen from the primary (colour = time)"}, "pair_alt": {"zh": "④ 雙星平均高度（a−R⊕）", "ja": "④ 2 機の平均高度（a−R⊕）", "en": "④ Mean altitude of both objects (a−R⊕)"}, "pair_timeline": {"zh": "事件時間軸（預設案例）", "ja": "イベント時系列（既定事例）", "en": "Event timeline (preset case)"}, "pair_cap": {"zh": "方法：兩星各以最近一筆 TLE 用 SGP4 傳播到同一時刻；相對位置投影到主星 RTN 座標系；range-rate＝d̂·Δv；高度＝a−R⊕。TLE／SGP4 位置不確定度約 1–5 km（沿軌最大），次公里距離落在雜訊內，屬幾何重建，不是作業用碰撞機率。", "ja": "方法：両機をそれぞれ最寄りの TLE から SGP4 で同一時刻へ伝播し、相対位置を主衛星の RTN 座標系へ投影。range-rate＝d̂·Δv、高度＝a−R⊕。TLE／SGP4 の位置不確かさは約 1–5 km（軌道方向が最大）で、1 km 未満の距離はノイズ内。幾何学的再構成であり、運用上の衝突確率ではない。", "en": "Method: each object is propagated with SGP4 from its nearest elset to a common clock; relative position is projected onto the primary's RTN frame; range-rate = d̂·Δv; altitude = a−R⊕. TLE/SGP4 positions carry ~1–5 km uncertainty (largest along-track), so sub-km ranges sit within the noise — a geometry reconstruction, not an operational Pc."}});
 const RAG_PROMPTS = {"sda": ["什麼是 Space Object Catalog（太空物件目錄），常由哪些機構維護？", "SSA 和 SDA 有什麼差別？SDA 比 SSA 多涵蓋哪些維度？", "為什麼大型 LEO 星座對 SSA 系統構成挑戰？"], "cdm": ["CDM 中哪個欄位代表碰撞機率（Pc）？", "Foster-1992 方法如何計算 Pc？", "COVARIANCE_METHOD = DEFAULT 為什麼需要特別小心？"], "cola": ["COLA 機動的最晚截止時間（Hard Deadline）通常是 TCA 前多少小時？", "為什麼 along-track 方向的避碰機動比 radial 或 out-of-plane 更常用？", "主星若不可機動，COLA 流程應該如何處理？"], "tle": ["BSTAR 代表什麼物理意義？它對 LEO 衛星有何重要性？", "SGP4 和 SDP4 的分界條件是什麼？", "TLE 資料齡對接近事件分析有什麼影響？"], "orbit": ["Walker Delta 和 Walker Star 有什麼差別？分別適合哪種任務？", "什麼是墓地軌道？GEO 衛星為什麼需要它？", "太陽同步軌道（SSO）是如何利用地球扁率效應的？"], "od": ["批次最小平方法和卡曼濾波在 OD 應用上各有什麼優缺點？", "追蹤弧段長度對軌道決定品質有什麼影響？", "為什麼碎片物件的 OD 品質通常比主衛星差？"], "debris": ["Kessler Syndrome 的觸發條件是什麼？哪個高度帶最危險？", "IADC 的 25 年規則是如何推導出來的？", "鈍化（Passivation）包含哪些具體操作？為什麼它很重要？"], "space_weather": ["F10.7 指數代表什麼？它如何影響 LEO 衛星的大氣阻力？", "地磁暴期間為什麼 CDM 的可信度可能下降？", "為什麼 SGP4 在強地磁暴後精度特別差？"], "maneuver": ["TLE Jump 是什麼？如何從連續兩版 TLE 判斷是否發生機動？", "如何從 TLE 跳變估算 Δv 的大小？", "為什麼衛星機動後 TLE 會失效？這對 conjunction screening 有什麼影響？"], "constellation": ["Walker 星座的 T/P/F 記法各代表什麼？", "大型 LEO 星座為什麼對 SSA 的 conjunction screening 能力構成挑戰？", "為什麼 500–600 km 是 LEO 通訊星座的常見甜蜜點？"], "general": ["什麼是 conjunction screening？它的輸出是什麼？", "衛星機動對 TLE 和接近事件分析有什麼影響？"]};
 let LANG = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('man_lang') || 'zh');
 if (!['zh', 'ja', 'en'].includes(LANG)) LANG = 'zh';
@@ -192,7 +193,7 @@ async function loadRange(norad, autorun) {
   } catch (e) { $('rng').textContent = e.message; }
 }
 $('run').onclick = () => run();
-$('lang').onchange = () => { LANG = $('lang').value; localStorage.setItem('man_lang', LANG); applyLang(); renderKpi(); renderSynth(); if ($('rag_body').innerHTML) ragInit(); if (CUR) { renderAll(); renderPdf(); renderRagAuto(); renderSupgp(); renderUnified(); renderMeme(); renderQuality(); renderC7(); } };
+$('lang').onchange = () => { LANG = $('lang').value; localStorage.setItem('man_lang', LANG); applyLang(); renderKpi(); renderSynth(); if ($('rag_body').innerHTML) ragInit(); if (CUR) { renderAll(); renderPdf(); renderRagAuto(); renderSupgp(); renderUnified(); renderMeme(); renderQuality(); renderC7(); } renderPairForm(); renderPair(); };
 
 async function run() {
   let q = $('q').value.trim();
@@ -288,6 +289,7 @@ async function fetchTools(norad, d0, d1) {
   try { CUR.quality = await api('/api/maneuver/quality', {norad, d0, d1}); renderQuality(); }
   catch (e) { $('q_body').innerHTML = `<div class="msg bad">${esc(e.message)}</div>`; }
   CUR.c7 = null; renderC7();
+  PAIR.p = String(norad); if ($('pair_p')) $('pair_p').value = PAIR.p;
 }
 // ⑤ MEME vs TLE（72 小時；星曆檔只在本機 data/raw）
 function renderMeme() {
@@ -355,6 +357,64 @@ function renderSynth() {
       $('syn_msg').innerHTML = `${esc(t('succ_synth_done', {n_sat: q.n_sat, n_man: r.headers.get('x-synth-n-man'), n_tles: r.headers.get('x-synth-n-tles')}))} <a class="btn" download="synthetic.tle" href="${url}">${esc(t('btn_download_synth'))}</a>`;
     } catch (e) { $('syn_msg').innerHTML = `<span class="msg bad">${esc(e.message)}</span>`; }
   };
+}
+// ── 兩星相對運動重建（conjunction_viz.compute_pair_series；/api/maneuver/pair）──────────
+const PAIR = {p: '', s: '', d0: '', d1: '', data: null, err: ''};
+const PAIR_COL = {'--crit': '#f85149', '--sec': '#58a6ff', '--prim': '#e3b341', '--ok': '#3fb950'};
+function renderPairForm() {
+  const inp = (k, type, w) => `<label class="muted">${esc(t('pair_' + k))}<br><input id="pair_${k}" type="${type}" value="${esc(PAIR[k])}" style="width:${w}"/></label>`;
+  $('pair_form').innerHTML = `<div class="row" style="align-items:flex-end;margin-top:8px">${inp('p', 'text', '110px')}${inp('s', 'text', '110px')}${inp('d0', 'date', '150px')}${inp('d1', 'date', '150px')}
+    <button class="pri" id="pair_go">${esc(t('pair_go'))}</button></div>`;
+  for (const k of ['p', 's', 'd0', 'd1']) $('pair_' + k).oninput = e => { PAIR[k] = e.target.value.trim(); };
+  $('pair_s').onkeydown = e => { if (e.key === 'Enter') pairGo(); };
+  $('pair_go').onclick = pairGo;
+}
+async function pairGo() {
+  if (!/^\d+$/.test(PAIR.p) || !/^\d+$/.test(PAIR.s)) { PAIR.data = null; PAIR.err = t('pair_need'); renderPair(); return; }
+  const q = {p: PAIR.p, s: PAIR.s}; if (PAIR.d0) q.d0 = PAIR.d0; if (PAIR.d1) q.d1 = PAIR.d1;
+  $('pair_go').disabled = true; $('pair_out').innerHTML = `<div class="muted">${esc(t('pair_busy'))}</div>`;
+  try { PAIR.data = await api('/api/maneuver/pair', q); PAIR.err = ''; } catch (e) { PAIR.data = null; PAIR.err = e.message; }
+  $('pair_go').disabled = false;
+  renderPair();
+}
+function renderPair() {
+  const box = $('pair_out');
+  if (PAIR.err) { box.innerHTML = `<div class="msg bad">${esc(PAIR.err)}</div>`; return; }
+  const D = PAIR.data; if (!D) { box.innerHTML = ''; return; }
+  const m = D.meta, s = D.summary, R = D.rel;
+  const km = v => v == null ? '—' : (v < 10 ? (+v).toFixed(3) : (+v).toFixed(1)) + ' km';
+  const tm = x => String(x).slice(0, 16).replace('T', ' ') + 'Z';
+  box.innerHTML = `<div style="color:var(--hi);margin:10px 0 2px"><b>${esc(m.title)}</b></div><div class="muted">${esc(m.subtitle)}</div>
+    <div class="muted">${m.primId} ${esc(m.primName)} × ${m.secId} ${esc(m.secName)}｜${tm(m.window[0])} → ${tm(m.window[1])}</div>
+    <div class="kpis">${kpiTile(t('pair_dmin'), km(s.d_min), tm(s.d_min_t))}${kpiTile(t('pair_dfirst'), km(s.d_first))}${kpiTile(t('pair_dlast'), km(s.d_last))}${kpiTile(t('pair_step'), t('pair_step_v', {n: s.n, m: s.step_min}))}</div>
+    <h3>${esc(t('pair_dist'))}</h3><div id="p_pair_d" class="plot" style="min-height:300px"></div>
+    <h3>${esc(t('pair_rtn'))}</h3><div id="p_pair_rtn" class="plot" style="min-height:280px"></div>
+    <h3>${esc(t('pair_3d'))}</h3><div id="p_pair_3d" class="plot" style="min-height:440px"></div>
+    <h3>${esc(t('pair_alt'))}</h3><div id="p_pair_alt" class="plot" style="min-height:280px"></div>` +
+    ((m.timeline || []).length ? `<details><summary>${esc(t('pair_timeline'))}</summary>${m.timeline.map(r => `<div class="muted" style="margin:4px 0"><b style="color:${PAIR_COL['--' + r.c] || 'var(--hi)'}">${esc(r.d)}</b>　${r.t}</div>`).join('')}</details>` : '') +
+    `<div class="muted" style="margin-top:8px">${esc(t('pair_cap'))}</div>`;
+  const x = R.map(p => p.t);
+  const ev = (m.events || []).map(e => ({x: iso(Date.parse(e.t)), c: PAIR_COL[e.color] || '#8b949e', l: e.label}));
+  const L1 = LAYOUT();
+  Object.assign(L1, {height: 300, margin: Object.assign(L1.margin, {t: 52}), yaxis: Object.assign(L1.yaxis, {title: 'km', type: 'log'}),
+    shapes: ev.map(e => ({type: 'line', xref: 'x', yref: 'paper', x0: e.x, x1: e.x, y0: 0, y1: 1, line: {color: e.c, dash: 'dash', width: 1}})),
+    annotations: ev.map((e, i) => ({x: e.x, y: 1, xref: 'x', yref: 'paper', yanchor: 'bottom', yshift: (i % 3) * 12, text: esc(e.l), showarrow: false, font: {size: 10, color: e.c}}))});
+  plot('p_pair_d', [{x, y: R.map(p => Math.max(p.d, 1e-3)), customdata: R.map(p => p.rr), mode: 'lines', name: 'range', line: {color: '#e3b341', width: 1.6},
+    hovertemplate: '%{y:.3f} km<br>ṙ %{customdata:.4f} km/s<extra></extra>'}], L1);
+  const L2 = LAYOUT(); Object.assign(L2, {height: 280, yaxis: Object.assign(L2.yaxis, {title: 'km'})});
+  plot('p_pair_rtn', [['R', '#f85149'], ['T', '#58a6ff'], ['N', '#3fb950']].map(([k, c]) => ({x, y: R.map(p => p[k]), mode: 'lines', name: k, line: {color: c, width: 1.3}})), L2);
+  const L3 = LAYOUT(); delete L3.xaxis; delete L3.yaxis;
+  const ax = text => ({title: {text}, gridcolor: '#30363d', zerolinecolor: '#8b949e', backgroundcolor: '#0d1117', showbackground: true});
+  Object.assign(L3, {height: 440, hovermode: 'closest', margin: {l: 0, r: 0, t: 10, b: 0}, showlegend: false,
+    scene: {xaxis: ax('T (km)'), yaxis: ax('N (km)'), zaxis: ax('R (km)'), aspectmode: 'cube'}});
+  plot('p_pair_3d', [
+    {type: 'scatter3d', mode: 'lines+markers', x: R.map(p => p.T), y: R.map(p => p.N), z: R.map(p => p.R), text: x,
+     marker: {size: 2, color: R.map((p, i) => i), colorscale: 'Viridis'}, line: {color: '#30363d', width: 1},
+     hovertemplate: '%{text}<br>R %{z:.3f} · T %{x:.3f} · N %{y:.3f} km<extra></extra>'},
+    {type: 'scatter3d', mode: 'markers', x: [0], y: [0], z: [0], marker: {size: 5, color: '#f85149', symbol: 'diamond'}, hovertemplate: m.primName + '<extra></extra>'}], L3);
+  const L4 = LAYOUT(); Object.assign(L4, {height: 280, yaxis: Object.assign(L4.yaxis, {title: 'km'})});
+  plot('p_pair_alt', [[D.altP, m.primName, '#e3b341'], [D.altS, m.secName, '#58a6ff']].map(([a, n, c]) => ({x: a.map(p => p.t), y: a.map(p => p.a), mode: 'lines+markers', name: n,
+    line: {color: c, width: 1.2}, marker: {size: 3, color: c}})), L4);
 }
 // ── ⑧ SSA-RAG 知識問答（僅單機版；公開網站模式 API 被封鎖時整節隱藏）─────────────
 async function ragInit() {
@@ -816,6 +876,7 @@ $('pdf_go').onclick = pdfGo;
 applyLang();
 fleetKpi();
 renderSynth();
+renderPairForm();
 // 公開網站模式封鎖 /api/maneuver/rag/（單機版專用），整節隱藏
 fetch('/api/maneuver/rag/health?url=http://127.0.0.1:8000').then(r => {
   if (r.status === 403 || r.status === 404) { $('sec_rag').style.display = 'none'; RAG_LOCAL = false; return; }

@@ -157,6 +157,9 @@
         statsmodels 0.14.6 LOWESS 逐位重現）＋ `/api/maneuver/tasa/{status,block1,curve,successdef}`（僅完整版 space_db.duckdb、
         公開模式封鎖、快取 30 分鐘、一次一個）；StoryMap JS 依按鈕文字換成真按鈕。與 Python（pandas 3 秒單位、
         同 epoch 排序平手修正後）23 星×12 方法偵測時刻、P/R/F1 全同；Block 1 約 1.2 秒（Python 約 25 秒）
+  - [x] 會合視覺化（conjunction_viz.compute_pair_series）：`pair.rs`＋`/api/maneuver/pair?p&s&d0&d1&step`（≤400 天、≤1400 點、
+        同時 2 件）＋工具頁「兩星相對運動重建」（距離／RTN／3D／高度，三語）；TLE 同 epoch 依 line1 定序（Python 同步修正）；
+        58204×43874、25544×68689、58573×59884 三組與 Python JSON 逐字相同（含 ±0）；約 0.05–0.3 秒（Python 0.6–2.9 秒）
 - [ ] P7 SupGP 機動標籤
   - [x] `supgp.rs`：SupGP 連續擬合（product=fit）→ 參考事件（跳變／24 小時持續變化、扣基準變化率、抵銷型突波排除、
         低軌衰減守門）→ 與 TLE L1 比對；`SatDashboard supgp-eval` 全艦隊召回報告（docs/eval/）；工具頁 SupGP 節與 SMA 圖疊加

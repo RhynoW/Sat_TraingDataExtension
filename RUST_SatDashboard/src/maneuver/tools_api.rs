@@ -3,6 +3,7 @@
 //! - `/api/maneuver/constellation?norad&days`：⑦ 星系級異常（constellation_anomaly；依名稱判斷所屬星系）
 //! - `/api/maneuver/kpi`：頁首艦隊 KPI（url_registry.csv 艦隊；MEME 真值另附檔，缺檔時對應卡片顯示無資料）
 //! - `/api/maneuver/fleet_stats`：④ 艦隊機動率＋bootstrap 95% CI（Python 版目前隱藏，保留 API）
+//! - `/api/maneuver/pair?p&s&d0&d1&step`：任兩顆衛星相對運動重建（conjunction_viz.compute_pair_series；pair.rs）
 //! - `/api/maneuver/synth?…`：⑩ 合成 TLE（numpy default_rng 同序列，結果與 Python 逐字相同）
 //! - `/api/maneuver/rag/{health,ask}`：⑧ SSA-RAG 知識問答代理（僅單機版；只轉送本機或 SSA_RAG_URL 指定的服務）
 
@@ -31,6 +32,7 @@ pub fn routes() -> Router<Arc<AppState>> {
         .route("/api/maneuver/kpi", get(kpi))
         .route("/api/maneuver/fleet_stats", get(fleet_stats))
         .route("/api/maneuver/synth", get(synth))
+        .route("/api/maneuver/pair", get(pair))
         .route("/api/maneuver/rag/health", get(rag_health))
         .route("/api/maneuver/rag/ask", axum::routing::post(rag_ask))
         .route("/api/maneuver/dialogue", get(dialogue_read).post(dialogue_send))
@@ -196,6 +198,37 @@ async fn fleet_stats() -> Response {
         let (m, lo, hi) = super::fleet::bootstrap_ci(&rates, 2000, 0.05, 0);
         Ok(json!({"available": true, "n": rates.len(), "mean": m, "lo": lo, "hi": hi, "rates": fv(&rates)}))
     }).await)
+}
+
+/// 相對運動重建：`/api/maneuver/pair?p&s&d0&d1&step`（d0、d1 為 YYYY-MM-DD，省略用兩者 TLE 重疊窗；
+/// 時間窗上限 400 天、最多 1400 點；Python ValueError 對應 404，訊息相同）
+async fn pair(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<String, String>>) -> Response {
+    let pn = |k: &str| q.get(k).and_then(|s| s.trim().parse::<u32>().ok());
+    let (Some(p), Some(s)) = (pn("p"), pn("s")) else { return bad(StatusCode::BAD_REQUEST, "p、s 參數必填且需為 NORAD 整數") };
+    let day = |k: &str| -> Result<Option<i64>, ()> {
+        match q.get(k).map(|v| v.trim()).filter(|v| !v.is_empty()) {
+            None => Ok(None),
+            Some(v) => NaiveDate::parse_from_str(v, "%Y-%m-%d").map(|d| Some(d.and_hms_opt(0, 0, 0).unwrap().and_utc().timestamp() * 1_000_000))
+                .map_err(|_| ()),
+        }
+    };
+    let (Ok(d0), Ok(d1)) = (day("d0"), day("d1")) else { return bad(StatusCode::BAD_REQUEST, "d0、d1 需為 YYYY-MM-DD") };
+    let step = q.get("step").and_then(|v| v.parse::<f64>().ok()).filter(|v| v.is_finite()).unwrap_or(30.0).clamp(1.0, 1440.0);
+    let o = super::pair::PairOpts { start_us: d0, end_us: d1, step_min: step, max_pts: 1400, alt_pad_days: 20.0, max_span_days: Some(400.0) };
+    static SEM: OnceLock<tokio::sync::Semaphore> = OnceLock::new();
+    let Ok(_permit) = SEM.get_or_init(|| tokio::sync::Semaphore::new(2)).acquire().await else {
+        return bad(StatusCode::SERVICE_UNAVAILABLE, "忙碌中");
+    };
+    let r = tokio::task::spawn_blocking(move || -> anyhow::Result<Result<Value, String>> {
+        let (con, _) = open_db(&st)?;
+        super::pair::compute_pair_series(&con, p, s, &o)
+    }).await;
+    match r {
+        Ok(Ok(Ok(v))) => Json(v).into_response(),
+        Ok(Ok(Err(msg))) => bad(StatusCode::NOT_FOUND, msg),
+        Ok(Err(e)) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+        Err(e) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+    }
 }
 
 async fn synth(Query(q): Query<HashMap<String, String>>) -> Response {

@@ -167,6 +167,12 @@ impl Satrec {
         let tsince = (jd - self.jdsatepoch) * 1440.0 + (fr - self.jdsatepoch_f) * 1440.0;
         self.c.propagate(sgp4::MinutesSinceEpoch(tsince)).ok().map(|p| p.position)
     }
+
+    /// sat.sgp4(jd, fr)：TEME 位置 (km)、速度 (km/s)；錯誤回傳 None
+    pub fn sgp4_rv(&self, jd: f64, fr: f64) -> Option<([f64; 3], [f64; 3])> {
+        let tsince = (jd - self.jdsatepoch) * 1440.0 + (fr - self.jdsatepoch_f) * 1440.0;
+        self.c.propagate(sgp4::MinutesSinceEpoch(tsince)).ok().map(|p| (p.position, p.velocity))
+    }
 }
 
 /// sgp4.api.jday 的日期部分（當日 0 時 JD）
@@ -180,7 +186,7 @@ fn parts(t_ns: i64) -> chrono::NaiveDateTime {
 }
 
 /// sgp4.api.jday(年, 月, 日, 時, 分, 秒 + 微秒/1e6)
-fn jday(t_ns: i64) -> (f64, f64) {
+pub(super) fn jday(t_ns: i64) -> (f64, f64) {
     let t = parts(t_ns);
     let sec = t.second() as f64 + (t.nanosecond() / 1000) as f64 / 1e6;
     (jday_midnight(t.year(), t.month(), t.day()), (sec + t.minute() as f64 * 60.0 + t.hour() as f64 * 3600.0) / 86400.0)

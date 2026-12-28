@@ -26,6 +26,7 @@ pub mod model2;
 pub mod msis21;
 pub mod nprng;
 pub mod num;
+pub mod pair;
 pub mod pdf;
 pub mod quality;
 pub mod report;

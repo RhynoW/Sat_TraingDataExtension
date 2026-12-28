@@ -95,8 +95,8 @@ _PRESETS = {
 def _load_tles(con, nid):
     df = con.execute(
         "SELECT epoch_utc, object_name, line1, line2, sma_km FROM raw_tle_archive "
-        "WHERE norad_id=? AND line1 IS NOT NULL AND sma_km IS NOT NULL ORDER BY epoch_utc",
-        [int(nid)]).fetchdf()
+        "WHERE norad_id=? AND line1 IS NOT NULL AND sma_km IS NOT NULL ORDER BY epoch_utc, line1",
+        [int(nid)]).fetchdf()  # 同 epoch 依 line1 定序（DuckDB 同值順序不固定；與 Rust pair.rs 一致）
     if df.empty:
         return df, None
     df["epoch_utc"] = pd.to_datetime(df["epoch_utc"], utc=True)
