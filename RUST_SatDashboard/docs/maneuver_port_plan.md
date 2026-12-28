@@ -171,3 +171,11 @@
         parquet＋CSV（1,918 件、1,853 件計分）＋召回報告；只含推導事件摘要，不轉載 CelesTrak SupGP 根數。
         更新：`SatDashboard supgp-eval --out <dir>` 後上傳新日期檔
 - [ ] P8 上線
+  - [x] 公開模式範圍：`SATDASH_PUBLIC=1` 時偵測工具、StoryMap（42 案）、線上書、PDF／CSV 匯出可用；本機 RAG 問答、
+        TASA 研究支線重算（`/api/maneuver/tasa/*`、`/api/rag/*` 回 404）、N2YO／KeepTrack 線上查詢（`SATDASH_SAT_INFO`）只在單機版
+  - [x] `SATDASH_HOME=/maneuver`：根路徑 307 導向（保留查詢字串）；SEO 三頁中英 meta、sitemap；i18n 主機預設英文
+  - [x] 部署檔 `deploy/maneuver_space_rust/`：Rust `Dockerfile`（RUST_REF 指定 commit）、`Dockerfile.python`（現行 Streamlit 版回退）、
+        `README.md`（Space 卡片）、`push_space.py`（上傳三檔→等 RUNNING＋sha→驗證頁面；`--rollback` 換回 Streamlit）
+  - [ ] 部署 maneuver-detection-i18n Space（待使用者確認）
+  - [ ] ATRDC 兩 Space：scenario-advanced01/Dockerfile RUST_REF 改 ca428df → push_hf_spaces.py（待使用者確認）
+  - [ ] 操作手冊／App 操作手冊更新機動偵測三頁
