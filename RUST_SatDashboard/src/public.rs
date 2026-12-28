@@ -40,6 +40,7 @@ const API_PREFIXES: &[&str] = &[
     "/api/auth/",
     "/api/maneuver/rag/",
     "/api/maneuver/dialogue",
+    "/api/maneuver/tasa/",
 ];
 /// 公開模式仍開放的例外
 const API_ALLOW: &[&str] = &["/api/auth/me"];
@@ -133,7 +134,7 @@ mod tests {
                   "/api/orders", "/api/orders/ORD-2026-0001", "/api/orders/export", "/api/tasking/plan",
                   "/api/mission/weather", "/api/offline/status", "/api/stkdata", "/api/stkdata/current",
                   "/api/update/status", "/api/tiles/xyz/a/1/2", "/api/auth/users", "/api/auth/login",
-                  "/api/ephemeris/spacetrack", "/api/ais/key"] {
+                  "/api/ephemeris/spacetrack", "/api/ais/key", "/api/maneuver/tasa/block1", "/api/maneuver/tasa/status"] {
             assert!(blocked(p), "{p} 應停用");
         }
     }

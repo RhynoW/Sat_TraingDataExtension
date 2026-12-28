@@ -359,7 +359,8 @@ fn report_cache() -> &'static ReportCache {
 }
 
 /// 計算報表（給 API 與 PDF 共用）。d0/d1 為 None 時以最後一筆 TLE 往前 30 天。
-pub fn compute(st: &AppState, norad: u32, d0: Option<NaiveDate>, d1: Option<NaiveDate>, params: Params)
+pub fn compute(st: &AppState, norad: u32, d0: Option<NaiveDate>, d1: Option<NaiveDate>, params: Params,
+               sat_info: Option<Value>)
                -> anyhow::Result<Result<(Report, Value), String>> {
     let (con, db) = open_db(st)?;
     let rows = load_tle(&con, norad)?;
@@ -368,7 +369,8 @@ pub fn compute(st: &AppState, norad: u32, d0: Option<NaiveDate>, d1: Option<Naiv
     let d1 = d1.unwrap_or(last);
     let d0 = d0.unwrap_or(d1 - Duration::days(30));
     if d0 > d1 { return Ok(Err("起日需早於迄日".into())); }
-    let name = satellite_name(&con, norad);
+    // 本地編目查不到名稱時以外部基本資料（N2YO／KeepTrack）名稱補上（同 Python build_report_data）
+    let name = satellite_name(&con, norad).or_else(|| sat_info.as_ref().and_then(super::sat_info::name_of));
     let home_cfg = st.cfg.override_file("");
     let e = engine(Some(&home_cfg));
     let ctx = Context {
@@ -378,7 +380,8 @@ pub fn compute(st: &AppState, norad: u32, d0: Option<NaiveDate>, d1: Option<Naiv
         params,
     };
     match build_report(norad, name, &rows, d0, d1, &ctx) {
-        Ok(r) => {
+        Ok(mut r) => {
+            r.sat_info = sat_info;
             let raw = super::tle::window(&rows, d0, d1);
             let m2 = e.model2.as_ref().and_then(|m| super::model2::compute_model2(&raw, &e.sw, m)).map(|m| json!({
                 "t": m.epoch_ns.iter().map(|&x| ms(x)).collect::<Vec<_>>(), "z_drag": fv(&m.z_drag), "z_di": fv(&m.z_di),
@@ -392,6 +395,7 @@ pub fn compute(st: &AppState, norad: u32, d0: Option<NaiveDate>, d1: Option<Naiv
                 "f107_src": e.f107_src, "sw_src": e.sw_src,
                 "fusion_model": e.fusion.is_some(), "ml_model": e.ml.is_some(),
                 "db": db.file_name().map(|f| f.to_string_lossy().to_string()),
+                "public": st.cfg.public, "sat_info_online": !st.cfg.public && super::sat_info::online_enabled(),
             });
             Ok(Ok((r, meta)))
         }
@@ -423,8 +427,9 @@ async fn report(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<String,
         Err(_) => return bad(StatusCode::SERVICE_UNAVAILABLE, "忙碌中"),
     };
     let t0 = Instant::now();
+    let info = super::sat_info::get(st.cfg.public, norad).await;
     let r = tokio::task::spawn_blocking(move || -> anyhow::Result<Result<Value, String>> {
-        Ok(compute(&st, norad, d0, d1, params)?.map(|(rep, meta)| {
+        Ok(compute(&st, norad, d0, d1, params, info)?.map(|(rep, meta)| {
             let mut meta = meta;
             meta["params"] = params_json(&params);
             meta["defaults"] = params_json(&Params::default());
@@ -471,8 +476,9 @@ async fn pdf(State(st): State<Arc<AppState>>, headers: axum::http::HeaderMap,
         Ok(p) => p,
         Err(_) => return bad(StatusCode::SERVICE_UNAVAILABLE, "忙碌中"),
     };
+    let info = super::sat_info::get(st.cfg.public, norad).await;
     let r = tokio::task::spawn_blocking(move || -> anyhow::Result<Result<(Vec<u8>, String, &'static str), String>> {
-        let (rep, _) = match compute(&st, norad, d0, d1, Params::default())? { Ok(x) => x, Err(m) => return Ok(Err(m)) };
+        let (rep, _) = match compute(&st, norad, d0, d1, Params::default(), info)? { Ok(x) => x, Err(m) => return Ok(Err(m)) };
         let ver = env!("CARGO_PKG_VERSION");
         let now = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%SZ").to_string();
         let base = format!("maneuver_report_{norad}_{}_{}", rep.d0.format("%Y%m%d"), rep.d1.format("%Y%m%d"));

@@ -69,6 +69,8 @@ pub struct Report {
     pub phase_residual: PhaseResidual,
     pub narrative: String,
     pub analysis_notes: String,
+    /// 外部基本資料（sat_info.rs；由呼叫端填入，build_report 一律 None）
+    pub sat_info: Option<Value>,
 }
 
 #[derive(Debug)]
@@ -131,7 +133,7 @@ pub fn build_report(norad: u32, name: Option<String>, df_full: &[Tle], d0: Naive
         fusion_events: fusion_episode_count(fusion.as_ref()),
         l1, l2, drag, fusion, ml, events, segments, station_keeping, catalog, alt_km_avg, high_orbit, in_domain, prior,
         landing, first_last_da, max_jump: mj, drag_only, drag_accum, detect_cap, low_conf, low_conf_suppressed,
-        narrative, analysis_notes, df,
+        narrative, analysis_notes, df, sat_info: None,
     })
 }
 
@@ -389,7 +391,7 @@ pub fn to_json(r: &Report) -> Value {
                 "apogee_range": [a.apogee_range.0, a.apogee_range.1], "perigee_range": [a.perigee_range.0, a.perigee_range.1],
                 "n_days": a.n_days, "n_tle": a.n_tle})
         }),
-        "sat_info": Value::Null,
+        "sat_info": r.sat_info.clone().unwrap_or(Value::Null),
         "catalog": {"catnum_mismatch": r.catalog.catnum_mismatch, "intl_ids": r.catalog.intl_ids,
                     "intl_changes": r.catalog.intl_changes.iter().map(|&x| t(x)).collect::<Vec<_>>()},
         "period_days": ((r.d1 - r.d0).num_days() + 1).max(1),

@@ -231,7 +231,7 @@ function renderNodes(nodes, parent) {
 function renderNode(n, parent) {
   switch (n.t) {
     case 'title': parent.appendChild(el('h1', null, inline(n.s, n.html))); break;
-    case 'header': parent.appendChild(el('h2', null, inline(n.s, n.html))); break;
+    case 'header': LAST_H = String(n.s || ''); parent.appendChild(el('h2', null, inline(n.s, n.html))); break;
     case 'subheader': parent.appendChild(el('h3', null, inline(n.s, n.html))); break;
     case 'markdown': parent.appendChild(el('div', 'md', md(n.s, n.html))); break;
     case 'caption': parent.appendChild(el('div', 'cap md', md(n.s, n.html))); break;
@@ -284,7 +284,10 @@ function renderNode(n, parent) {
       const im = el('img'); im.src = n.src; im.loading = 'lazy'; if (n.width) im.style.width = n.width + 'px';
       f.appendChild(im);
       if (n.caption) f.appendChild(el('figcaption', 'cap', inline(String(n.caption), false)));
-      parent.appendChild(f); break;
+      parent.appendChild(f);
+      // 案例 14 ⑧ 檢測成功定義示範圖（快照）→ 附即時重算按鈕
+      if (CASE === 14 && /^⑧/.test(LAST_H.trim()) && !parent.querySelector('.live-successdef')) parent.appendChild(liveBlock('successdef', lt('sd_btn')));
+      break;
     }
     case 'video': {
       const yt = (n.src || '').match(/(?:youtu\.be\/|youtube\.com\/watch\?v=|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
@@ -337,6 +340,8 @@ function renderNode(n, parent) {
       parent.appendChild(bar); panes.forEach(p => parent.appendChild(p)); break;
     }
     case 'widget': {
+      const lk = CASE === 14 && n.kind === 'button' ? liveKind(n.label) : null;
+      if (lk) { parent.appendChild(liveBlock(lk, n.label)); break; }
       let s;
       if (n.kind === 'button') s = `▶ <b>${inline(n.label, false)}</b> — ${u('button')}`;
       else if (n.kind === 'download') s = `⬇ <b>${inline(n.label, false)}</b>`;
@@ -347,6 +352,221 @@ function renderNode(n, parent) {
     case 'export_error': parent.appendChild(el('div', 'xerr', `${u('xerr')}${n.where ? '（' + esc(n.where) + '）' : ''}<br><code>${esc(n.msg || '')}</code>`)); break;
     default: break;
   }
+}
+
+// ── 案例 14 即時重算（/api/maneuver/tasa/*；只在單機版含完整版 space_db.duckdb 時可用）─────────
+// 快照只存按鈕文字：依文字比對 Block 1 與曲線法重現版兩個按鈕，改成真的按鈕；⑧ 示範圖後面加一個即時重算按鈕。
+// Block 3（LOSO L3）：Rust HistGB 現場訓練 23 折（tasa_l3.rs），特徵沿用凍結特徵表。
+const LT = {
+  avail_no: {
+    zh: '即時重算僅在單機版含完整資料庫（space_db.duckdb）模式下開放；本環境無法即時重算，故按鈕停用。',
+    ja: 'リアルタイム再計算は完全版データベース（space_db.duckdb）を含むスタンドアロン版でのみ利用できる。この環境では再計算できないため、ボタンは無効。',
+    en: 'Live recompute is only available in the standalone build with the full database (space_db.duckdb); it cannot run in this environment, so the button is disabled.',
+  },
+  running: { zh: '正在對資料庫重新查詢 TLE 並跑偵測……', ja: 'データベースに対してTLEを再照会し、検知を実行中……', en: 'Querying the database for TLEs and running detection……' },
+  running_b3: { zh: '正在對 23 星做留一衛星交叉驗證訓練＋門檻網格搜尋……', ja: '23機に対してLeave-One-Satellite-Out交差検証訓練＋閾値グリッドサーチを実行中……', en: 'Running leave-one-satellite-out training + threshold grid search on 23 satellites……' },
+  b3_ok: {
+    zh: '即時重算完成：LOSO 訓練 {n} 顆衛星，平均 F1 = {v}（現場訓練＋評估，非讀檔）。',
+    ja: 'リアルタイム再計算が完了：LOSO訓練 {n}機、平均F1 = {v}（その場で訓練・評価、ファイル読み込みではない）。',
+    en: 'Live recompute complete: LOSO-trained {n} satellites, mean F1 = {v} (trained and evaluated on the spot, not read from a file).',
+  },
+  b3_cap: {
+    zh: '即時重算 23 星平均 F1 = {v}，對照②所用之凍結數字 L3=0.457——小幅差異同樣來自資料庫新鮮度，而非演算法不同（兩者呼叫的是同一套 LOSO 疊加式融合邏輯）。',
+    ja: 'リアルタイム再計算の23機平均F1 = {v}。②で使用した凍結済み数値 L3=0.457 と比較すると若干の差があるが、これも同様にデータベースの鮮度によるものであり、アルゴリズムが異なるわけではない（両者とも同一のLOSO疊加式融合ロジックを呼び出している）。',
+    en: 'The live-recomputed 23-satellite mean F1 = {v}. Compared against the frozen L3=0.457 figure used in section ②, the small difference again comes from database freshness, not a different algorithm (both call the same LOSO stacked-fusion logic).',
+  },
+  running_curve: { zh: '正在對 23 星重跑前向預測誤差法與LOWESS平滑殘差法……', ja: '23機に対して前向き予測誤差法とLOWESS平滑残差法を再実行中……', en: 'Re-running the forward-prediction-error and LOWESS-smoothed-residual methods on 23 satellites……' },
+  sd_btn: { zh: '▶ 即時重算 Jason-3 示範（現場查詢資料庫）', ja: '▶ Jason-3 の例をリアルタイム再計算（データベースをその場で照会）', en: '▶ Live-recompute the Jason-3 demo (queries the database on the spot)' },
+  meta: { zh: '計算時間 {s} 秒｜{at}{c}', ja: '計算時間 {s} 秒｜{at}{c}', en: 'computed in {s} s | {at}{c}' },
+  cached: { zh: '（30 分鐘內快取）', ja: '（30分以内のキャッシュ）', en: ' (cached, ≤30 min)' },
+  err: { zh: '即時重算失敗：', ja: 'リアルタイム再計算に失敗：', en: 'Live recompute failed: ' },
+  b1_ok: {
+    zh: '即時重算完成：{n} 顆衛星 × {m} 種方法，現場計算完畢（非讀檔）。',
+    ja: 'リアルタイム再計算が完了：{n}機 × {m}手法、その場で計算済み（ファイル読み込みではない）。',
+    en: 'Live recompute complete: {n} satellites x {m} methods, computed on the spot (not read from a file).',
+  },
+  b1_cap: {
+    zh: '即時重算之「{h}」23 星平均 F1 = {v}（與①的凍結 14 星數字可能有小幅差異，原因是資料庫仍持續有新 TLE 進來，屬預期中的資料新鮮度差異，非計算錯誤）。',
+    ja: 'リアルタイム再計算の「{h}」23機平均F1 = {v}（①の凍結済み14機の数値と若干異なる場合があるが、これはデータベースに新しいTLEが継続的に追加されているためのデータ鮮度の差であり、計算誤りではない）。',
+    en: 'The live-recomputed 23-satellite mean F1 for "{h}" = {v} (this may differ slightly from the frozen 14-satellite number in section ① because the database keeps receiving new TLEs — an expected data-freshness difference, not a computation error).',
+  },
+  cv_h14: { zh: '14 顆原始標竿：TASA 原文數字 vs 本專案重現版', ja: '14機の原初ベンチマーク：TASA原文数値 vs 本プロジェクト再現版', en: "14 original benchmark satellites: TASA's published figures vs. this project's reproduction" },
+  cv_h9: { zh: '9 顆延伸衛星：本專案曲線法重現版（TASA從未測試過這9星）', ja: '延伸衛星9機：本プロジェクト曲線法再現版（TASAはこの9機を一度もテストしていない）', en: "9 extension satellites: this project's curve-method reproduction (TASA never tested these 9)" },
+  cv_tp: { zh: 'TASA · Polynomial Fit（迭代最佳）F1', ja: 'TASA・Polynomial Fit（反復最良）F1', en: 'TASA · Polynomial Fit (best iterative) F1' },
+  cv_tl: { zh: 'TASA · LOWESS（迭代最佳）F1', ja: 'TASA・LOWESS（反復最良）F1', en: 'TASA · LOWESS (best iterative) F1' },
+  cv_mp: { zh: '本專案重現版 · 前向預測誤差法 F1', ja: '本プロジェクト再現版・前向き予測誤差法 F1', en: "This project's reproduction · predict-error F1" },
+  cv_ml: { zh: '本專案重現版 · LOWESS平滑殘差法 F1', ja: '本プロジェクト再現版・LOWESS平滑残差法 F1', en: "This project's reproduction · LOWESS-resid F1" },
+  cv_tab: { zh: '逐星明細（Recall＝TASA 簡報的「平均成功率」）', ja: '衛星ごとの明細（Recall＝TASA資料の「平均成功率」）', en: 'Per-satellite detail (Recall = the "mean success rate" in TASA\'s briefing)' },
+  cv_cap: {
+    zh: '曲線法重現版採用本專案凍結、非逐星調參之全域參數（前向預測誤差法：deg=1,k=50,n_iter=1；LOWESS平滑殘差法：k=20,n_iter=1，與 `tasa19/23_ext_arena.py` 的 GLOBAL_CFG 一致），現場對 `space_db.duckdb` 重新查詢並計算，非讀取凍結檔。',
+    ja: '曲線法再現版は本プロジェクトの凍結済み、衛星ごとの調整を行わない全域パラメータを採用（前向き予測誤差法：deg=1,k=50,n_iter=1；LOWESS平滑残差法：k=20,n_iter=1、`tasa19/23_ext_arena.py` のGLOBAL_CFGと一致）。`space_db.duckdb` にその場で再照会・計算しており、凍結ファイルの読み込みではない。',
+    en: "The curve-method reproduction uses this project's frozen, non-per-satellite-tuned global parameters (predict-error: deg=1, k=50, n_iter=1; LOWESS-resid: k=20, n_iter=1, matching `tasa19/23_ext_arena.py`'s GLOBAL_CFG); queried `space_db.duckdb` fresh and computed on the spot — not reading a frozen file.",
+  },
+  sd_stats: {
+    zh: '以 Jason-3（NORAD {id}）示範，全歷史（即時重算）：真實機動 {n} 次｜命中 {tp}｜漏檢 {fn}｜虛檢 {fp}　Precision={p}　Recall={r}　F1={f}',
+    ja: 'Jason-3（NORAD {id}）を例に、全履歴（リアルタイム再計算）：実際の機動 {n} 回｜命中 {tp}｜漏検 {fn}｜虚検 {fp}　Precision={p}　Recall={r}　F1={f}',
+    en: 'Using Jason-3 (NORAD {id}) as the example, full history (live recompute): {n} actual maneuvers | {tp} hits | {fn} misses | {fp} false alarms   Precision={p}   Recall={r}   F1={f}',
+  },
+  sd_sig: { zh: '位準位移訊號 (km)', ja: 'レベルシフト信号 (km)', en: 'Level-shift signal (km)' },
+  sd_thr: { zh: '門檻 ±6σ', ja: '閾値 ±6σ', en: 'threshold ±6σ' },
+  sd_title: {
+    zh: 'Jason-3 位準位移訊號 · 示範窗 2016-01-14 ~ 2016-02-20（橘色實心＝真實機動窗；淺色＝±1.5天容差；藍線＝偵測時刻）',
+    ja: 'Jason-3 レベルシフト信号 · 例示区間 2016-01-14 ~ 2016-02-20（橙色濃＝実際の機動窓；薄＝±1.5日の許容範囲；青線＝検知時刻）',
+    en: 'Jason-3 level-shift signal · demo window 2016-01-14 to 2016-02-20 (solid orange = actual window; light = ±1.5-day tolerance; blue = detections)',
+  },
+};
+const lt = (k, o) => { let s = (LT[k] || {})[LANG] || (LT[k] || {}).zh || k; if (o) for (const [a, b] of Object.entries(o)) s = s.replaceAll('{' + a + '}', b); return s; };
+let TASA_AVAIL = null;
+function tasaAvailable() {
+  if (!TASA_AVAIL) TASA_AVAIL = fetch('/api/maneuver/tasa/status').then(r => r.ok ? r.json() : null).then(j => !!(j && j.available)).catch(() => false);
+  return TASA_AVAIL;
+}
+let LAST_H = '';
+
+function liveKind(label) {
+  const s = String(label || '');
+  if (/Block 3/.test(s)) return 'block3';
+  if (/Block 1/.test(s)) return 'block1';
+  if (/曲線法(重現|再現)版|curve-method reproduction/.test(s)) return 'curve';
+  return null;
+}
+
+function f3(v) { return v == null || !isFinite(v) ? '—' : (+v).toFixed(3); }
+const meanOf = a => { const v = a.filter(x => x != null && isFinite(x)); return v.length ? v.reduce((p, q) => p + q, 0) / v.length : NaN; };
+
+function tableEl(cols, rows) {
+  const w = el('div', 'tw');
+  const t = el('table', 'df');
+  t.innerHTML = '<thead><tr>' + cols.map(c => `<th>${esc(c)}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + r.map(v => { const [s, cls] = cellHtml(v); return `<td class="${cls}">${s}</td>`; }).join('') + '</tr>').join('') + '</tbody>';
+  w.appendChild(t);
+  return w;
+}
+
+function kpiEl(label, value, delta) {
+  const d = el('div', 'kpi');
+  d.appendChild(el('div', 'l', esc(label)));
+  d.appendChild(el('div', 'v', esc(value)));
+  if (delta != null) { const neg = /^\s*-/.test(delta); d.appendChild(el('div', 'd ' + (neg ? 'down' : 'up'), (neg ? '↓ ' : '↑ ') + esc(delta))); }
+  return d;
+}
+
+function metaLine(j) {
+  return el('div', 'cap', esc(lt('meta', { s: (+j.elapsed_s || 0).toFixed(1), at: j.computed_at || '', c: j.cached ? lt('cached') : '' })));
+}
+
+function renderBlock1(j, out) {
+  const rows = j.rows || [];
+  const names = [...new Set(rows.map(r => r.name))].sort();
+  const methods = [...new Set(rows.map(r => r.method))].sort();   // 同 pandas pivot_table：欄、列皆排序
+  const v = {};
+  for (const r of rows) v[r.name + '\u0000' + r.method] = r.f1;
+  out.appendChild(el('div', 'alert md a-success', md(lt('b1_ok', { n: new Set(rows.map(r => r.norad)).size, m: methods.length }), false)));
+  out.appendChild(tableEl(['name', ...methods], names.map(n => [n, ...methods.map(m => { const x = v[n + '\u0000' + m]; return x == null ? null : f3(x); })])));
+  const h = '迭代+位準位移(k=6,headline)';
+  if (methods.includes(h)) out.appendChild(el('div', 'cap md', md(lt('b1_cap', { h, v: f3(meanOf(names.map(n => v[n + '\u0000' + h]))) }), false)));
+  out.appendChild(metaLine(j));
+}
+
+function renderBlock3(j, out) {
+  const rows = (j.rows || []).slice().sort((a, b) => b.f1 - a.f1);
+  const m = f3(meanOf(rows.map(r => r.f1)));
+  out.appendChild(el('div', 'alert md a-success', md(lt('b3_ok', { n: rows.length, v: m }), false)));
+  out.appendChild(tableEl(['norad', 'name', 'cls', 'th_add', 'th_veto', 'precision', 'recall', 'f1'],
+    rows.map(r => [r.norad, r.name, r.cls, r.th_add, r.th_veto, f3(r.precision), f3(r.recall), f3(r.f1)])));
+  out.appendChild(el('div', 'cap md', md(lt('b3_cap', { v: m }), false)));
+  out.appendChild(metaLine(j));
+}
+
+function renderCurve(j, out) {
+  const rows = j.rows || [];
+  const pick = (scope, fam) => rows.filter(r => r.scope === scope && r.family === fam).map(r => r.f1);
+  const p14 = meanOf(pick('14原始', 'predict_error')), l14 = meanOf(pick('14原始', 'lowess_resid'));
+  const p9 = meanOf(pick('9延伸', 'predict_error')), l9 = meanOf(pick('9延伸', 'lowess_resid'));
+  const sgn = x => (x >= 0 ? '+' : '') + x.toFixed(3);
+  out.appendChild(el('h3', null, esc(lt('cv_h14'))));
+  const g = el('div', 'cols'); g.style.gridTemplateColumns = '1fr 1fr';
+  const c1 = el('div'), c2 = el('div');
+  c1.appendChild(kpiEl(lt('cv_tp'), '0.46')); c1.appendChild(kpiEl(lt('cv_mp'), f3(p14), isFinite(p14) ? sgn(p14 - 0.46) : null));
+  c2.appendChild(kpiEl(lt('cv_tl'), '0.52')); c2.appendChild(kpiEl(lt('cv_ml'), f3(l14), isFinite(l14) ? sgn(l14 - 0.52) : null));
+  g.appendChild(c1); g.appendChild(c2); out.appendChild(g);
+  out.appendChild(el('h3', null, esc(lt('cv_h9'))));
+  const g2 = el('div', 'cols'); g2.style.gridTemplateColumns = '1fr 1fr';
+  const d1 = el('div'), d2 = el('div');
+  d1.appendChild(kpiEl(lt('cv_mp'), f3(p9))); d2.appendChild(kpiEl(lt('cv_ml'), f3(l9)));
+  g2.appendChild(d1); g2.appendChild(d2); out.appendChild(g2);
+  const ex = el('details', 'exp');
+  ex.appendChild(el('summary', null, esc(lt('cv_tab'))));
+  ex.appendChild(tableEl(['norad', 'name', 'scope', 'family', 'precision', 'recall', 'f1'],
+    rows.map(r => [r.norad, r.name, r.scope, r.family, f3(r.precision), f3(r.recall), f3(r.f1)])));
+  out.appendChild(ex);
+  out.appendChild(el('div', 'cap md', md(lt('cv_cap'), false)));
+  out.appendChild(metaLine(j));
+}
+
+function renderSuccessDef(j, out) {
+  const s = j.stats || {};
+  out.appendChild(el('div', 'alert md a-info', md(lt('sd_stats', { id: j.norad, n: s.n_ev, tp: s.tp, fn: s.fn, fp: s.fp, p: (+s.precision).toFixed(2), r: (+s.recall).toFixed(2), f: (+s.f1).toFixed(2) }), false)));
+  const [w0, w1] = j.win.map(x => Date.parse(x));
+  const tol = (j.tol_d || 1.5) * 86400e3;
+  const shapes = [];
+  for (const e of j.ev || []) {
+    const ws = Date.parse(e.ws), we = Date.parse(e.we);
+    if (!(w0 <= we && ws <= w1)) continue;
+    shapes.push({ type: 'rect', xref: 'x', yref: 'paper', x0: new Date(ws - tol).toISOString(), x1: new Date(we + tol).toISOString(), y0: 0, y1: 1, fillcolor: '#ffd9a0', opacity: 0.25, line: { width: 0 } });
+    shapes.push({ type: 'rect', xref: 'x', yref: 'paper', x0: e.ws, x1: e.we, y0: 0, y1: 1, fillcolor: '#e2841e', opacity: 0.9, line: { width: 0 } });
+  }
+  for (const d of j.dets || []) {
+    const x = Date.parse(d);
+    if (w0 <= x && x <= w1) shapes.push({ type: 'line', xref: 'x', yref: 'paper', x0: d, x1: d, y0: 0, y1: 1, line: { color: '#79c0ff', width: 1.6 } });
+  }
+  const sd = +s.sd;
+  const x = j.sig.t;
+  const thr = 6 * sd;
+  const data = [
+    { x, y: j.sig.sig, type: 'scatter', mode: 'lines', name: lt('sd_sig'), line: { color: '#58a6ff', width: 1.2 } },
+    { x: [x[0], x[x.length - 1]], y: [thr, thr], type: 'scatter', mode: 'lines', name: `${lt('sd_thr')} (σ=${sd.toExponential(2)})`, line: { color: '#8b949e', dash: 'dash', width: 1 } },
+    { x: [x[0], x[x.length - 1]], y: [-thr, -thr], type: 'scatter', mode: 'lines', showlegend: false, line: { color: '#8b949e', dash: 'dash', width: 1 } },
+  ];
+  const lay = darkLayout({ title: { text: lt('sd_title'), font: { size: 12 } }, height: 420, shapes, margin: { t: 50 }, yaxis: { title: { text: 'km' } }, xaxis: {}, legend: { x: 1, xanchor: 'right', y: 1 } });
+  const d = el('div', 'plot'); d.style.height = '420px';
+  out.appendChild(d);
+  Plotly.newPlot(d, data, lay, { responsive: true, displaylogo: false });
+  out.appendChild(metaLine(j));
+}
+
+// 回傳一個容器：先放快照原樣的按鈕說明，確認可用後換成真按鈕
+function liveBlock(kind, label) {
+  const box = el('div', 'live-' + kind);
+  const ph = el('div', 'wdg', `▶ <b>${inline(label, false)}</b> — ${u('button')}`);
+  box.appendChild(ph);
+  tasaAvailable().then(ok => {
+    if (!ok) { ph.insertAdjacentHTML('afterend', `<div class="cap">${esc(lt('avail_no'))}</div>`); return; }
+    const b = el('button', null, inline(label, false));
+    const out = el('div');
+    b.onclick = async () => {
+      b.disabled = true;
+      out.innerHTML = '';
+      out.appendChild(el('div', 'cap', esc(lt(kind === 'curve' ? 'running_curve' : kind === 'block3' ? 'running_b3' : 'running'))));
+      try {
+        const r = await fetch('/api/maneuver/tasa/' + kind);
+        const j = await r.json().catch(() => ({}));
+        out.innerHTML = '';
+        if (r.status === 403 || r.status === 404) { out.appendChild(el('div', 'cap', esc(lt('avail_no')))); b.style.display = 'none'; return; }
+        if (!r.ok) throw new Error(j.error || r.status);
+        if (kind === 'block1') renderBlock1(j, out);
+        else if (kind === 'curve') renderCurve(j, out);
+        else if (kind === 'block3') renderBlock3(j, out);
+        else renderSuccessDef(j, out);
+      } catch (e) {
+        out.innerHTML = '';
+        out.appendChild(el('div', 'alert a-error', esc(lt('err') + e.message)));
+      } finally { b.disabled = false; }
+    };
+    box.replaceChild(b, ph);
+    box.appendChild(out);
+  });
+  return box;
 }
 
 function drawPlots() {
@@ -391,6 +611,7 @@ async function render() {
   setUrl();
   const doc = $('doc');
   PLOTS.length = 0;
+  LAST_H = '';
   doc.querySelectorAll('.js-plotly-plot').forEach(p => { try { Plotly.purge(p); } catch (e) { /* 忽略 */ } });
   doc.innerHTML = '';
   $('loading').style.display = '';

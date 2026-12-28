@@ -3,7 +3,7 @@
 //! 對照 maneuver_report_builder.py `_render_pdf_unlocked`（matplotlib PdfPages、A4 直式、72 DPI）：
 //! 頁序、標題、段落、表格欄位與欄寬比例、顏色與大致位置照 Python；圖表由本模組自繪（chart.rs），
 //! 不求逐像素相同。文字內容一律取自 tables.rs（與 Python 逐字相同）。
-//! 外部基本資料（sat_info）在 Rust 版一律視為未取得；生成式摘要（SSA-RAG）不接，附錄 F 註明未連線。
+//! 外部基本資料（sat_info）由 Report.sat_info 帶入（sat_info.rs）；生成式摘要（SSA-RAG）不接，附錄 F 註明未連線。
 
 mod canvas;
 mod chart;
@@ -392,10 +392,31 @@ impl<'a> Ctx<'a> {
             let t = wrap_display(&format!("藍線＝遠地點、紅線＝近地點、淡色帶＝候選事件時段。{}", alt_history_note(r)), 0.88 * PAGE_W_PT, 7.5);
             ftext(&mut c, 0.06, 0.515, &t, 7.5, mute(), Ha::Left, Va::Top);
         }
-        let y = 0.465;
+        let mut y = 0.465;
         ftext(&mut c, 0.06, y, &format!("{}衛星基本資料（外部公開來源自動查詢）", self.tag), 10.5, head(), Ha::Left, Va::Top);
-        // Rust 版不查外部基本資料（sat_info 一律為 None）
-        ftext(&mut c, 0.06, y - 0.03, "未取得外部基本資料。", 9.0, Rgb::BLACK, Ha::Left, Va::Top);
+        y -= 0.03;
+        let info = r.sat_info.as_ref();
+        let rows: Vec<Vec<String>> = crate::maneuver::sat_info::info_rows(info).into_iter().take(16).map(|[k, v, s]| {
+            let v = if v.chars().count() <= 60 { v } else { format!("{}…", v.chars().take(59).collect::<String>()) };
+            vec![k, v, s]
+        }).collect();
+        if !rows.is_empty() {
+            let h = 0.0175 * (rows.len() + 1) as f64;
+            let cols: Vec<String> = ["欄位", "值", "來源"].iter().map(|s| s.to_string()).collect();
+            draw_table(&mut c, [0.06, y - h, 0.88, h], &cols, &rows, &[0.20, 0.62, 0.18], 7.3, None);
+            y -= h + 0.015;
+        } else {
+            ftext(&mut c, 0.06, y, "未取得外部基本資料。", 9.0, Rgb::BLACK, Ha::Left, Va::Top);
+            y -= 0.03;
+        }
+        if let Some(info) = info {
+            let st: Vec<String> = info["sources"].as_object().map(|m| m.iter().map(|(k, v)| {
+                format!("{k}：{}（{}）", v["status"].as_str().unwrap_or(""), v["url"].as_str().unwrap_or(""))
+            }).collect()).unwrap_or_default();
+            let t = wrap_display(&format!("查詢狀態（{}）：{}。外部資料僅供識別參考，與本報表 TLE 分析結果無關；欄位以來源網站原文呈現。",
+                                          info["fetched_at"].as_str().unwrap_or(""), st.join("；")), 0.88 * PAGE_W_PT, 7.5);
+            ftext(&mut c, 0.06, y, &t, 7.5, mute(), Ha::Left, Va::Top);
+        }
         c
     }
 

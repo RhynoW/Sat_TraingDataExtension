@@ -2,7 +2,7 @@
 //! 重點複核項目（優先序 D／P1／P2）、各表格 (欄名, 列)、重點指標、執行摘要、附錄 C 計數口徑、
 //! 偵測能力條列、明細 CSV 與 Markdown。網頁工具頁與 PDF 共用，文字須與 Python 逐字相同：
 //! f-string 的 `:+.1f`／`:.0%`／`:,.0f`、NaN 顯示（nan）、pandas to_csv 的浮點 repr 與引號規則都照 Python。
-//! 分析流程版本（_pipeline_version）與產生時間（generated_at）由呼叫端傳入；外部基本資料（sat_info）一律視為未取得。
+//! 分析流程版本（_pipeline_version）與產生時間（generated_at）由呼叫端傳入；外部基本資料（sat_info）由 Report.sat_info 帶入（未取得時照 Python 寫「未取得」）。
 
 use super::events::*;
 use super::report::{fmt_da, Report};
@@ -745,7 +745,7 @@ const CSV_COLS: [&str; 45] = ["norad", "name", "period_start", "period_end", "re
 
 /// report_csv：報表明細長表（record_type 區分 event／segment／sk_segment／low_conf／alt_daily／
 /// detection_capability／rule_point），UTF-8 含 BOM，行尾 \n（同 Linux 上的 pandas）。
-/// 外部基本資料（sat_info）列不輸出（視為未取得）。
+/// 外部基本資料（sat_info）有取得時以 record_type=sat_info 列輸出（id＝欄位、value＝值、aux_channels＝來源）。
 pub fn report_csv(r: &Report, pipeline_version: &str) -> String {
     let cols = &CSV_COLS;
     let base = |m: &mut HashMap<&'static str, Cell>| {
@@ -864,6 +864,15 @@ pub fn report_csv(r: &Report, pipeline_version: &str) -> String {
             m.insert("value", Cell::S(format!("definition={}", ah.definition)));
             rows.push(m);
         }
+    }
+    for [k, v, s] in super::sat_info::info_rows(r.sat_info.as_ref()) {
+        let mut m = HashMap::new();
+        base(&mut m);
+        m.insert("record_type", st("sat_info"));
+        m.insert("id", Cell::S(k));
+        m.insert("value", Cell::S(v));
+        m.insert("aux_channels", Cell::S(s));
+        rows.push(m);
     }
     if let Some(dc) = &r.detect_cap {
         let mut m = HashMap::new();
@@ -994,8 +1003,15 @@ pub fn report_markdown(r: &Report, pipeline_version: &str, generated_at: &str) -
     out.push(md_table(&s(&["指標", "數值", "說明"]), &kpi, &[]));
     out.push(e());
     out.extend(head("satellite-info"));
-    // sat_info 未取得（Rust 版不連外）
-    out.extend(["未取得外部基本資料。".to_string(), e()]);
+    let irows: Vec<Vec<String>> = super::sat_info::info_rows(r.sat_info.as_ref()).into_iter().map(|x| x.to_vec()).collect();
+    if irows.is_empty() {
+        out.extend(["未取得外部基本資料。".to_string(), e()]);
+    } else {
+        out.extend([md_table(&s(&["欄位", "值", "來源"]), &irows, &[]), e()]);
+    }
+    if let Some(info) = &r.sat_info {
+        out.extend([super::sat_info::status_line(info), e()]);
+    }
     out.extend(head("altitude-history"));
     out.extend([altitude_summary(r), e()]);
     if let Some(ah) = &r.alt_history {

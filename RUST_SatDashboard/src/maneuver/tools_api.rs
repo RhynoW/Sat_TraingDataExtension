@@ -34,6 +34,7 @@ pub fn routes() -> Router<Arc<AppState>> {
         .route("/api/maneuver/rag/health", get(rag_health))
         .route("/api/maneuver/rag/ask", axum::routing::post(rag_ask))
         .route("/api/maneuver/dialogue", get(dialogue_read).post(dialogue_send))
+        .merge(super::tasa::routes())
 }
 
 fn reply(r: Result<anyhow::Result<Value>, tokio::task::JoinError>) -> Response {

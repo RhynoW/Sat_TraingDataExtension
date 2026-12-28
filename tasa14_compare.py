@@ -37,6 +37,13 @@ def tai2utc(ts):
     return t - pd.to_timedelta(off, unit="s")
 
 
+def tsec_of(t):
+    """DatetimeIndex/Series → UTC 秒(float)。
+    pandas 3 起由 datetime 物件建立的時間解析度為 us,`t.astype("int64")/1e9` 會得到 1000 倍
+    過小的「秒」(MIN_GAP_HR 稀釋、MERGE_D 合併全部失準);一律先轉 ns 再除。"""
+    return pd.DatetimeIndex(t).as_unit("ns").asi8 / 1e9
+
+
 def load_events():
     d = pd.read_csv(TRUTH)
     d = d.dropna(subset=["norad"])
@@ -58,12 +65,14 @@ def load_a(nid):
             if i == 5: raise
             time.sleep(2.0 * (i + 1))
     r = con.execute("SELECT epoch_utc, sma_km FROM raw_tle_archive "
-                    "WHERE norad_id=? AND sma_km IS NOT NULL ORDER BY epoch_utc", [nid]).fetchall()
+                    "WHERE norad_id=? AND sma_km IS NOT NULL ORDER BY epoch_utc, sma_km", [nid]).fetchall()
     con.close()
+    # 註:同一 epoch 常有多筆(不同來源)TLE;僅 ORDER BY epoch_utc 時 DuckDB 對平手的排列不固定,
+    # 稀釋保留哪一筆 sma 會隨執行而變 → 結果不可重現。加 sma_km 為次排序鍵使其確定。
     if not r: return None, None
     t = pd.to_datetime([x[0] for x in r], utc=True)
     a = np.array([float(x[1]) for x in r])
-    ts = t.astype("int64").to_numpy() / 1e9
+    ts = tsec_of(t)
     keep = [0]
     for i in range(1, len(ts)):
         if ts[i] - ts[keep[-1]] >= MIN_GAP_HR * 3600:
@@ -92,7 +101,7 @@ def detect(t, a, thr_abs):
     idx = np.where(flag & np.isfinite(s))[0]
     if len(idx) == 0: return []
     # 合併 MERGE_D 天內的連續旗標為單一偵測(取最大 |s| 的時刻)
-    tsec = te.astype("int64").to_numpy() / 1e9
+    tsec = tsec_of(te)
     dets, grp = [], [idx[0]]
     for j in idx[1:]:
         if tsec[j] - tsec[grp[-1]] <= MERGE_D * 86400:
@@ -126,7 +135,7 @@ def _shift_signal(a, tsec, mask):
 def detect_iter(t, a, k, n_iter=3):
     """迭代 + 位準位移偵測:每輪偵測→遮罩→重估 σ 與阻力斜率→再偵測。回傳偵測時刻。"""
     n = len(a)
-    tsec = t.astype("int64").to_numpy() / 1e9
+    tsec = tsec_of(t)
     mask = np.zeros(n, bool)
     sig = _shift_signal(a, tsec, mask)
     for _ in range(n_iter):
@@ -186,7 +195,7 @@ def detect_iter2(t, a, k, n_iter=3):
     (偵測時刻改報位移窗內 |Δa| 最大步階之後一點,對齊真實跳點)。
     其餘(迭代遮罩、非極大抑制)與 detect_iter 相同。"""
     n = len(a)
-    tsec = t.astype("int64").to_numpy() / 1e9
+    tsec = tsec_of(t)
     w = adaptive_lw(tsec)
     mask = np.zeros(n, bool)
     sig = _shift_signal_w(a, tsec, mask, w)

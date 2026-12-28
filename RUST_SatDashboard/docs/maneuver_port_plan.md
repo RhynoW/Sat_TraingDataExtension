@@ -116,6 +116,9 @@
         全部與 Python 逐位／逐字相同；`tools_api.rs` 接上 `/api/maneuver/{quality,constellation,kpi,fleet_stats,synth}`
   - Python 修正：艦隊 KPI 與 ④ 的 pandas µs（48 小時合併門檻放大 1000 倍）、⑩ Enum（幾乎必失敗）、
         data_quality_audit／constellation_anomaly 穩定排序與 SQL 次序鍵
+  - [x] 衛星基本資料（`sat_info.rs`，取代 sat_info_fetch.py）：N2YO 網頁解析＋KeepTrack v4 API（KEEPTRACK_API_KEY），快取與 Python 共用
+        data/cache/sat_info；**連外預設關閉**（SATDASH_SAT_INFO=1 才查，否則只讀快取），公開模式不查；本地無名稱時以外部名稱補；
+        工具頁展開框、PDF 第 2 頁表格、CSV record_type=sat_info、Markdown；Selenium 不移植。N2YO 實頁解析與 Python 相同
   - [x] 內建 RAG（`rag_local.rs`；docs/local_llm.md）：llama-server 旁掛 Breeze2-3B Q8_0＋bge-m3，檢索／向量庫／提示詞在 Rust，
         `SatDashboard rag-index` 建索引（三語、同語言檢索）；⑧ 問答與 F 節自動解說自動切換；評估 docs/eval/local_rag_breeze2_20261228.md
   - [x] SSA-RAG 自動解說（F 節；narrative 送 topic=maneuver，側欄可關）、App 對話信箱（`/api/maneuver/dialogue`，JSONL，與 app_dialogue_client 互通；公開模式封鎖）
@@ -139,6 +142,14 @@
   - [x] 專書線上版：`src/maneuver/book.rs`（pulldown-cmark 伺服器端轉 HTML；粗體前處理、插敘框、圖說同 book_reader.py）、
         `web/ext/maneuver_book.{html,js}`（封面目錄、三語、上下章、KaTeX 0.16.47 內嵌）；`/maneuver/book?ch=&lang=`，
         `?mode=book` 舊連結轉址；書稿以 `scripts/sync_book.py` 由 data/book 同步到 config/maneuver/book（Docker 只取子目錄）
+  - [x] 案例 14 Block 3 即時重算：`gbdt_train.rs`（sklearn 1.8 HistGB 訓練器逐位重現，含 early stopping／分層切分 MT19937）＋
+        `tasa_l3.rs::run_stack()`（23 星 LOSO＋θ_add×θ_veto 網格）；與 Python（pandas 3 秒單位修正後）逐星門檻／TP／FP／FN 全同、
+        各折機率 |Δp|=0；release 約 1.3 秒（Python 約 94 秒）；`/api/maneuver/tasa/block3` 與 StoryMap 按鈕已接（三語實測）。
+        Python 修正：tasa14_l3_fusion.py 10 處 pandas µs 秒單位改用 tasa14_compare.tsec_of
+  - [x] 案例 14 Block 1／曲線法重現版／⑧ 成功定義示範即時重算：`tasa.rs`（tasa14_compare／l2_compare／pdf_baseline 與
+        statsmodels 0.14.6 LOWESS 逐位重現）＋ `/api/maneuver/tasa/{status,block1,curve,successdef}`（僅完整版 space_db.duckdb、
+        公開模式封鎖、快取 30 分鐘、一次一個）；StoryMap JS 依按鈕文字換成真按鈕。與 Python（pandas 3 秒單位、
+        同 epoch 排序平手修正後）23 星×12 方法偵測時刻、P/R/F1 全同；Block 1 約 1.2 秒（Python 約 25 秒）
 - [ ] P7 SupGP 機動標籤
   - [x] `supgp.rs`：SupGP 連續擬合（product=fit）→ 參考事件（跳變／24 小時持續變化、扣基準變化率、抵銷型突波排除、
         低軌衰減守門）→ 與 TLE L1 比對；`SatDashboard supgp-eval` 全艦隊召回報告（docs/eval/）；工具頁 SupGP 節與 SMA 圖疊加

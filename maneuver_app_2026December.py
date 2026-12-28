@@ -8017,11 +8017,11 @@ def load_case14_success_def_demo_data() -> dict:
 
     if case14_live_backend_ok():
         try:
-            from tasa14_compare import load_events, load_a, detect_iter, _shift_signal, TOL_D as _TOL
+            from tasa14_compare import load_events, load_a, detect_iter, _shift_signal, tsec_of, TOL_D as _TOL
 
             events = load_events()
             t, a = load_a(_SUCCESSDEF_NID)
-            tsec = t.astype("int64").to_numpy() / 1e9
+            tsec = tsec_of(t)  # pandas 3：us 解析度，不能直接 astype(int64)/1e9
             ev_all = events[_SUCCESSDEF_NID]
             lo = max(t.min(), ev_all["ws"].min()); hi = min(t.max(), ev_all["we"].max())
             ev = ev_all[(ev_all["ws"] >= lo) & (ev_all["ws"] <= hi)].reset_index(drop=True)

@@ -90,9 +90,9 @@ def augment_q23(df):
     out = []
     for nid, g in df.groupby("norad", sort=False):
         t, _ = load_a(nid)
-        tsec = t.astype("int64").to_numpy() / 1e9
+        tsec = tc.tsec_of(t)
         g = g.copy()
-        csec = g["epoch"].astype("int64").to_numpy() / 1e9
+        csec = tc.tsec_of(g["epoch"])
         med_cad = float(g["cadence_d"].iloc[0])
         lg = np.empty(len(g))
         for i, cs in enumerate(csec):
@@ -114,7 +114,7 @@ def augment_q23(df):
 def signal_ls(t, a):
     """位準位移 SNR 序列(單輪遮罩後重估,與 detect_iter2 同構)。"""
     n = len(a)
-    tsec = t.astype("int64").to_numpy() / 1e9
+    tsec = tc.tsec_of(t)
     w = adaptive_lw(tsec)
     mask = np.zeros(n, bool)
     sig = _shift_signal_w(a, tsec, mask, w)
@@ -137,7 +137,7 @@ def signal_ls(t, a):
 
 def signal_pe(t, a):
     """前向預測誤差 SNR 序列(deg1,自適應 w;單輪剔除後重估)。"""
-    tsec = t.astype("int64").to_numpy() / 1e9
+    tsec = tc.tsec_of(t)
     w = _adaptive_w(tsec)
     bad = np.zeros(len(a), bool)
     e = _pred_error(tsec, a, w, 1, bad)
@@ -208,7 +208,7 @@ def build_features(rebuild=False):
         evw = ev[(ev["ws"] >= lo) & (ev["ws"] <= hi)].reset_index(drop=True)
         if len(evw) == 0:
             continue
-        tsec = t.astype("int64").to_numpy() / 1e9
+        tsec = tc.tsec_of(t)
         gaps = np.diff(tsec) / 86400.0
         cad = float(np.median(gaps[gaps > 0]))
         z_ls = signal_ls(t, a)
@@ -221,10 +221,10 @@ def build_features(rebuild=False):
             cands += list(l2.merge_epochs(evs[c]))
         cands = l2.merge_epochs(cands, CAND_MERGE_D)
         cands = pd.to_datetime([c for c in cands if lo <= c <= hi])
-        csec = cands.astype("int64").to_numpy() / 1e9
+        csec = tc.tsec_of(cands)
         # 強偵測器同意旗標
-        it2 = pd.to_datetime(detect_iter2(t, a, 8)).astype("int64").to_numpy() / 1e9
-        prd = pd.to_datetime(detect_pred(t, a, 12, 1, 1)).astype("int64").to_numpy() / 1e9
+        it2 = tc.tsec_of(pd.to_datetime(detect_iter2(t, a, 8)))
+        prd = tc.tsec_of(pd.to_datetime(detect_pred(t, a, 12, 1, 1)))
         near = lambda arr, cs: bool(len(arr)) and bool(np.min(np.abs(arr - cs)) <= 0.75 * 86400)
         for ce, cs in zip(cands, csec):
             m = np.abs(tsec - cs) <= 1.0 * 86400
@@ -330,8 +330,8 @@ def stacked_dets(n, proba, sub, th_add, th_veto, base):
     """疊加式偵測：iter2(k=8) 基底(base[n]) ∪ 高信心補入(θ_add) − 低信心否決(θ_veto)。
     自 main_stack() 內部閉包提出為模組層級函式，供外部（如 App 即時重算）直接呼叫。"""
     b = base[n]
-    bsec = b.astype("int64").to_numpy() / 1e9
-    csec = sub["epoch"].astype("int64").to_numpy() / 1e9
+    bsec = tc.tsec_of(b)
+    csec = tc.tsec_of(sub["epoch"])
     keep_b = np.ones(len(b), bool)
     if th_veto > 0 and len(b):
         for i, bs in enumerate(bsec):

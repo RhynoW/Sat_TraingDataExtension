@@ -16,7 +16,7 @@ try: sys.stdout.reconfigure(encoding="utf-8")
 except Exception: pass
 
 import statistical_detectors as sd
-from tasa14_compare import load_events, load_a, SATS, TOL_D, MERGE_D
+from tasa14_compare import load_events, load_a, SATS, TOL_D, MERGE_D, tsec_of
 
 WIN, STEP, EDGE = 150, 100, 4       # 滑動窗點數 / 步長 / 邊緣裁切
 CHANS = ["cusum", "bocpd", "ssa", "mad3sig"]
@@ -46,14 +46,14 @@ def windowed_l2_iter(t, a):
     """④ 迭代化 L2:每通道先跑一趟,將自身事件 ±1 天之點自序列剔除後重跑
     (統計量不再被事件污染;事件本身在接縫處仍可被偵測)。回傳第二趟事件。"""
     ch1 = windowed_l2(t, a)
-    tsec = t.astype("int64").to_numpy() / 1e9
+    tsec = tsec_of(t)
     out = {}
     for c in CHANS:
         ev1 = merge_epochs(ch1[c])
         if not len(ev1):
             out[c] = []
             continue
-        esec = ev1.astype("int64").to_numpy() / 1e9
+        esec = tsec_of(ev1)
         mask = np.zeros(len(a), bool)
         for e in esec:
             mask |= np.abs(tsec - e) <= 1.0 * 86400
@@ -69,7 +69,7 @@ def windowed_l2_iter(t, a):
 def merge_epochs(epochs, merge_d=MERGE_D):
     if not len(epochs): return pd.to_datetime([])
     e = pd.to_datetime(sorted(pd.to_datetime(epochs)))
-    sec = e.astype("int64").to_numpy() / 1e9
+    sec = tsec_of(e)
     keep = [e[0]]; last = sec[0]
     for i in range(1, len(e)):
         if sec[i] - last > merge_d * 86400:

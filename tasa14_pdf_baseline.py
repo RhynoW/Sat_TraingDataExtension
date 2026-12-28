@@ -31,7 +31,7 @@ from statsmodels.nonparametric.smoothers_lowess import lowess as sm_lowess
 try: sys.stdout.reconfigure(encoding="utf-8")
 except Exception: pass
 
-from tasa14_compare import load_a, load_events, evaluate, SATS, MERGE_D
+from tasa14_compare import load_a, load_events, evaluate, SATS, MERGE_D, tsec_of
 
 N_ITER = 3
 
@@ -55,7 +55,7 @@ def _fit_curve(tsec, a, mask, frac):
 def detect_pdf(t, a, k, channel="resid", n_iter=N_ITER):
     """LOWESS 曲線法偵測。channel='resid'(ΔSMA)或 'rate'(ΔSMA/Δt)。"""
     n = len(a)
-    tsec = t.astype("int64").to_numpy() / 1e9
+    tsec = tsec_of(t)
     w = _adaptive_w(tsec)
     frac = min(1.0, max(w / n, 5.0 / n))
     mask = np.zeros(n, bool)
@@ -161,7 +161,7 @@ def _pred_error(tsec, a, w, deg, bad):
 def detect_pred(t, a, k, deg=1, n_iter=N_ITER):
     """前向預測誤差偵測(v2 主族)。迭代:旗標點剔除出擬合窗+重估 MAD。"""
     n = len(a)
-    tsec = t.astype("int64").to_numpy() / 1e9
+    tsec = tsec_of(t)
     w = _adaptive_w(tsec)
     bad = np.zeros(n, bool)
     sd = np.nan
