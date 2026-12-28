@@ -23,7 +23,7 @@ const UI = {
   err: {zh: '載入失敗：', en: 'Failed to load: ', ja: '読み込み失敗：'},
 };
 const P = new URLSearchParams(location.search);
-let LANG = ['zh', 'ja', 'en'].includes(P.get('lang')) ? P.get('lang') : (localStorage.getItem('man_lang') || 'zh');
+let LANG = ['zh', 'ja', 'en'].includes(P.get('lang')) ? P.get('lang') : (localStorage.getItem('man_lang') || window.SITE_LANG_DEFAULT || 'zh');
 if (!['zh', 'ja', 'en'].includes(LANG)) LANG = 'zh';
 let CH = P.get('ch') || 'cover';
 const u = (k, kw) => { let s = UI[k][LANG] || UI[k].zh; if (kw) for (const [a, b] of Object.entries(kw)) s = s.replace('{' + a + '}', b); return s; };

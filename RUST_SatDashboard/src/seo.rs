@@ -61,6 +61,11 @@ const PAGES: &[(&str, &str, &str)] = &[
     ("/tasking", "拍攝排程模擬 — 多目標 × Vantor 光學衛星", "多個地面目標的光學衛星拍攝排程：每顆衛星每日名額、雲量、離天底角與價格等級，求最多目標、最低成本的拍攝順序。"),
     ("/orders", "訂單管理 — 拍攝訂單追蹤", "拍攝訂單的建立、狀態追蹤與匯入匯出，可一鍵帶入拍攝排程並回寫預計衛星與時刻。"),
     ("/offline", "離線準備 — 底圖與資料下載", "預先下載底圖與資料，供無網路環境使用。"),
+    ("/maneuver", "衛星軌道機動偵測 — 公開 TLE 規則、統計、阻力殘差與 ML 融合",
+     "以公開 TLE 偵測衛星軌道機動：P1–P6 高度自適應規則、CUSUM／BOCPD／SSA 統計偵測、NRLMSIS 大氣阻力殘差、機器學習與融合評分器、SupGP 參考事件；可產出 PDF 報告。中／英／日。"),
+    ("/maneuver/story", "機動偵測 StoryMap — 40 多個太空態勢感知案例",
+     "以真實資料回答衛星機動偵測的技術問題：演算法架構、AI 與非 AI 方法比較、外部標竿驗證、中國衛星與 Starlink 案例，以及 SupGP 參考標籤召回評估。"),
+    ("/maneuver/book", "衛星軌道機動偵測專書（線上版）", "衛星軌道機動偵測專書線上閱讀：方法、驗證與案例，中／英／日三語。"),
     ("/manual", "SatDashboard 操作手冊", "ATRDC SatDashboard 太空態勢儀表板完整操作說明，另有可下載的 PDF 版。"),
     ("/game1", "天文觀測夢魘（兒童版）— 衛星越來越多，望遠鏡拍到什麼？",
      "給 12 歲兒童的太空小遊戲：選地點、望遠鏡與衛星數量，拍一張模擬星空照片，看衛星光跡。中／英／日／馬來文。"),
@@ -79,6 +84,7 @@ const SITEMAP: &[(&str, &str)] = &[
     ("/rpo/cases", "0.7"), ("/rpo", "0.6"), ("/lab", "0.6"), ("/orbit-tuner", "0.6"),
     ("/satadmin", "0.6"), ("/launch", "0.6"), ("/obs", "0.5"), ("/taipei", "0.5"), ("/cable", "0.5"),
     ("/orbit", "0.5"), ("/track", "0.5"), ("/manual", "0.7"),
+    ("/maneuver", "0.9"), ("/maneuver/story", "0.8"), ("/maneuver/book", "0.7"),
 ];
 
 // ── 英文版（多語版 Space：主機名含 i18n，或 SEO_LANG=en）──────────────────────
@@ -124,11 +130,17 @@ const PAGES_EN: &[(&str, &str, &str)] = &[
      "Timeline of satellite passes over Taipei by category, elevation distribution and ground-station coverage."),
     ("/cable", "Global Submarine Cables — Taiwan Cables & Outages",
      "Interactive map of submarine cables with Taiwan cable routes and outage events."),
+    ("/maneuver", "Satellite Maneuver Detection — Rules, Statistics, Drag Residuals & ML from Public TLEs",
+     "Detect satellite orbital maneuvers from public TLE data: altitude-adaptive P1–P6 rules, CUSUM/BOCPD/SSA change-point detection, NRLMSIS drag residuals, machine learning and a fusion scorer, SupGP reference events and PDF reports. English, Chinese and Japanese."),
+    ("/maneuver/story", "Maneuver Detection StoryMap — 40+ Space Situational Awareness Case Studies",
+     "Technical questions on satellite maneuver detection answered with real data: algorithm architecture, AI vs non-AI methods, external benchmark validation, Chinese satellite and Starlink cases, and SupGP reference-label recall."),
+    ("/maneuver/book", "Satellite Maneuver Detection — Online Book", "Read the satellite maneuver detection book online: methods, validation and case studies in English, Chinese and Japanese."),
 ];
 /// 有英文介面的頁面：多語版預設英文介面（window.SITE_LANG_DEFAULT）且輸出英文 meta；其餘頁面介面為中文，meta 維持繁中
 /// （/games 是單機版的多分頁遊戲頁，介面只有中文，不列入；網路版的 /game 有中英日）
 const EN_UI: &[&str] = &["/", "/starlink", "/rpo", "/rpo/cases", "/game1", "/game2", "/game3", "/game4",
-                         "/orbit", "/orbit-tuner", "/taipei", "/cable", "/track", "/tracker", "/forecast"];
+                         "/orbit", "/orbit-tuner", "/taipei", "/cable", "/track", "/tracker", "/forecast",
+                         "/maneuver", "/maneuver/story", "/maneuver/book"];
 const LANG_SCRIPT: &str = "<script>window.SITE_LANG_DEFAULT='en';</script>";
 
 fn og_locale(lang: &str) -> &'static str {

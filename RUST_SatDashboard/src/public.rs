@@ -84,8 +84,22 @@ fn inject(html: &str) -> Option<String> {
     Some(out)
 }
 
+/// 首頁導向路徑：SATDASH_HOME 須以 "/" 開頭、不是 "/" 本身、不含 "//" 與 "\\"（避免開放式轉址）
+pub fn home_path() -> Option<String> {
+    let h = std::env::var("SATDASH_HOME").ok()?;
+    let h = h.trim();
+    (h.starts_with('/') && h.len() > 1 && !h.contains("//") && !h.contains('\\') && !h.contains("://")).then(|| h.to_string())
+}
+
 /// 中介層：公開模式下擋單機版專用路徑、對 HTML 注入旗標與隱藏 CSS
 pub async fn layer(req: Request, next: Next) -> Response {
+    // SATDASH_HOME（如 /maneuver）：首頁導向指定頁（機動偵測 Space 用；保留查詢字串）
+    if req.uri().path() == "/" {
+        if let Some(h) = home_path() {
+            let q = req.uri().query().map(|q| format!("?{q}")).unwrap_or_default();
+            return axum::response::Redirect::temporary(&format!("{h}{q}")).into_response();
+        }
+    }
     if !enabled() {
         return next.run(req).await;
     }

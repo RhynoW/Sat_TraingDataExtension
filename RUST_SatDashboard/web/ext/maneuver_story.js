@@ -3,7 +3,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const P = new URLSearchParams(location.search);
-let LANG = P.get('lang') || localStorage.getItem('man_lang') || 'zh';
+let LANG = P.get('lang') || localStorage.getItem('man_lang') || window.SITE_LANG_DEFAULT || 'zh';
 if (!['zh', 'ja', 'en'].includes(LANG)) LANG = 'zh';
 const MAX_CASE = 42;   // 1–41：Streamlit 快照；42 起：Rust 原生案例（index.json 標 native）
 let CASE = parseCase(P.get('case'));
