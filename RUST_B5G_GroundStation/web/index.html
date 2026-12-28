@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B5G／福衛地面站監控</title>
+<link rel="icon" type="image/png" href="nthu_seal_64.png">
+<script>window.CESIUM_BASE_URL = "/cesium/";</script>
+<link rel="stylesheet" href="/cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="/style.css">
+<script src="/cesium/Cesium.js"></script>
+</head>
+<body>
+<header>
+  <button id="btnMenu" class="menuBtn" title="收起側欄（快捷鍵 \）">☰</button>
+  <div class="org" title="國立清華大學 太空工程研究所"><img src="nthu_seal_64.png" alt="國立清華大學校徽"><img src="nthu_ise_64.png" alt="清華大學太空工程研究所標誌"><span>國立清華大學<br><small>太空工程研究所</small></span></div>
+  <div class="brand">B5G／福衛地面站監控</div>
+  <div id="stnName" class="stn"></div>
+  <div class="chips">
+    <span id="chipHorizon" class="chip">地形：—</span>
+    <span id="chipAgi" class="chip">AGI：—</span>
+    <span id="chipNext" class="chip">下一次可用過頂：—</span>
+  </div>
+  <div class="clock"><span id="clkLocal">—</span><small id="clkUtc">—</small></div>
+</header>
+<main>
+  <aside>
+    <nav class="tabs">
+      <button data-tab="stn" class="on">地面站</button>
+      <button data-tab="sats">衛星</button>
+      <button data-tab="passes">過頂預報</button>
+      <button data-tab="data">資料更新</button>
+    </nav>
+
+    <section id="tab-stn" class="tab on">
+      <form id="fStn" autocomplete="off">
+        <label>站名<input name="name" maxlength="80"></label>
+        <div class="row2">
+          <label>緯度 (°N)<input name="lat" type="number" step="0.00001" required></label>
+          <label>經度 (°E)<input name="lon" type="number" step="0.00001" required></label>
+        </div>
+        <button type="button" id="btnPick" class="ghost">在 3D 地球上點選位置</button>
+        <div class="row2">
+          <label>地面海拔 (m)<input name="ground_m" type="number" step="0.1" placeholder="空白＝DEM 自動"></label>
+          <label>天線離地高度 (m)<input name="mast_m" type="number" step="0.1" min="0" required></label>
+        </div>
+        <div class="hint" id="groundHint"></div>
+        <div class="row2">
+          <label>作業最低仰角 (°)<input name="min_el" type="number" step="0.1" required></label>
+          <label>大地起伏 N (m)<input name="geoid_m" type="number" step="0.1" required></label>
+        </div>
+        <div class="row2">
+          <label>預設下行頻率 (MHz)<input name="freq_mhz" type="number" step="0.000001" min="0"></label>
+          <label>預設上行頻率 (MHz)<input name="uplink_mhz" type="number" step="0.000001" min="0"></label>
+        </div>
+        <div class="hint">都卜勒頻移用；個別衛星頻率可在「衛星」分頁設定。</div>
+        <div class="row2">
+          <label>keyhole 警示仰角 (°)<input name="keyhole_el" type="number" step="0.5"></label>
+          <label>顯示時區 (UTC±h)<input name="tz_hours" type="number" step="0.5"></label>
+        </div>
+        <label class="chk"><input name="use_terrain" type="checkbox">套用 DEM 地形遮蔽</label>
+        <fieldset>
+          <legend>近場遮蔽（屋頂設備、樹、建物；DTM 不含這些）</legend>
+          <table class="mini" id="obsTable"><thead><tr><th>起方位°</th><th>迄方位°</th><th>仰角°</th><th>說明</th><th></th></tr></thead><tbody></tbody></table>
+          <button type="button" id="btnObsAdd" class="ghost">＋ 新增一筆</button>
+        </fieldset>
+        <div class="actions"><button type="submit">儲存並重算</button><span id="stnMsg" class="msg"></span></div>
+      </form>
+      <h3>地形遮蔽</h3>
+      <div id="horizonInfo" class="hint"></div>
+      <table class="mini" id="horizonTable"></table>
+    </section>
+
+    <section id="tab-sats" class="tab">
+      <form id="fAdd" class="inline">
+        <input id="addIds" placeholder="NORAD ID（可多個，以逗號或空白分隔）">
+        <button type="submit">新增並下載</button>
+      </form>
+      <div class="actions">
+        <button id="btnCt" class="ghost">重新下載 CelesTrak</button>
+        <button id="btnAgi" class="ghost">檢查 AGI 星曆</button>
+        <span id="satMsg" class="msg"></span>
+      </div>
+      <div class="row2 small">
+        <label>TLE 選用規則
+          <select id="tlePref">
+            <option value="newest">曆元較新者（CelesTrak／AGI）</option>
+            <option value="celestrak">CelesTrak 優先</option>
+            <option value="agi">AGI 優先</option>
+          </select>
+        </label>
+        <label class="chk"><input id="autoAgi" type="checkbox">自動抓 AGI（6 小時）</label>
+      </div>
+      <label class="chk small"><input id="autoCt" type="checkbox">自動下載 CelesTrak（每顆 2 小時）</label>
+      <table class="list" id="satTable">
+        <thead><tr><th>#</th><th>NORAD</th><th>名稱</th><th>TLE</th><th>齡(天)</th><th>頻率 MHz</th><th>方位/仰角</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="hint">清單順序＝排程優先序（越上面越優先）。手動 TLE 一律優先於下載來源。頻率欄顯示「下行／上行」，按 ✎ 設定該衛星頻率（粗體＝個別設定）。</div>
+      <details>
+        <summary>手動輸入 TLE（B5G 發射前的設計軌道、TASA 提供的初始軌道）</summary>
+        <input id="manName" placeholder="名稱（例：B5G-1）">
+        <textarea id="manText" rows="4" placeholder="1 xxxxxU ...&#10;2 xxxxx ..."></textarea>
+        <button id="btnManual">加入</button>
+      </details>
+    </section>
+
+    <section id="tab-passes" class="tab">
+      <div class="actions">
+        <label class="inline">天數
+          <select id="days"><option>1</option><option selected>3</option><option>7</option><option>14</option></select>
+        </label>
+        <button id="btnPasses">計算</button>
+        <a id="lnkCsv" class="btn ghost" href="#" download>下載 CSV</a>
+        <label class="chk small"><input id="onlyUsable" type="checkbox" checked>只列可用</label>
+      </div>
+      <div id="passSummary" class="hint"></div>
+      <table class="list" id="passTable">
+        <thead><tr><th>衛星</th><th>AOS</th><th>LOS</th><th>最大仰角</th><th>可用</th><th title="可用時段內下行都卜勒頻移最大值">都卜勒</th><th>排程</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <fieldset id="rptBox">
+        <legend>過頂時間報表（列印／存成 PDF、CSV）</legend>
+        <div class="row2">
+          <label>起始日期<input id="rptDate" type="date"></label>
+          <label>天數<select id="rptDays"><option>1</option><option selected>3</option><option>7</option><option>14</option></select></label>
+        </div>
+        <label>衛星 NORAD（空白＝全部追蹤衛星，逗號分隔）<input id="rptSats" placeholder="例：42920,66666"></label>
+        <div class="row2">
+          <label>最大仰角 ≥ (°)<input id="rptMinEl" type="number" step="1" placeholder="不限"></label>
+          <div>
+            <label class="chk"><input id="rptUsable" type="checkbox" checked>只列可用</label>
+            <label class="chk"><input id="rptSched" type="checkbox">只列排入排程</label>
+          </div>
+        </div>
+        <div class="actions"><button type="button" id="btnReport">產生報表</button><a id="lnkRptCsv" class="btn ghost" href="#" download>下載報表 CSV</a></div>
+      </fieldset>
+    </section>
+
+    <section id="tab-data" class="tab">
+      <h3>AGI DataUpdate 星曆</h3>
+      <div id="agiInfo" class="kv"></div>
+      <h3>DEM</h3>
+      <div id="demInfo" class="kv"></div>
+      <h3>事件紀錄</h3>
+      <div id="events" class="events"></div>
+      <h3>資料出處</h3>
+      <div class="hint">
+        地形：內政部 20 公尺網格數值地形模型 DTM（政府資料開放授權）；Copernicus GLO-30 DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA。<br>
+        軌道：CelesTrak GP（T.S. Kelso）、AGI STK DataUpdate（僅供本機使用，不轉發）。底圖：Natural Earth II（離線）、OpenStreetMap、Esri。
+      </div>
+    </section>
+  </aside>
+
+  <div id="globeWrap">
+    <div id="globe"></div>
+    <button id="btnAside" class="asideTgl" title="收起側欄（快捷鍵 \）">◀</button>
+    <div class="overlay tl">
+      <select id="baseLayer">
+        <option value="ne">底圖：離線 Natural Earth</option>
+        <option value="esri">底圖：Esri 衛星影像（線上）</option>
+        <option value="osm">底圖：OpenStreetMap（線上）</option>
+      </select>
+      <button id="btnHome" class="ghost">回到地面站</button>
+      <button id="btnNow" class="ghost">回到現在</button>
+      <label class="chk"><input id="showFoot" type="checkbox" checked>可見範圍</label>
+      <label class="chk"><input id="showFence" type="checkbox" checked>遮蔽牆</label>
+    </div>
+    <div class="overlay br">
+      <canvas id="sky" width="300" height="300"></canvas>
+      <div id="skyInfo" class="hint"></div>
+    </div>
+    <div class="overlay tr" id="selInfo" hidden></div>
+    <div class="overlay bl" id="dopBox" hidden>
+      <div class="dophead"><b>都卜勒頻移預測</b><span id="dopTitle"></span><button class="x" id="dopClose" title="關閉">✕</button></div>
+      <canvas id="dop" width="480" height="220"></canvas>
+      <div id="dopInfo" class="hint"></div>
+    </div>
+    <div id="pickHint" class="overlay tc" hidden>在地球上點一下設定地面站位置（Esc 取消）</div>
+  </div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

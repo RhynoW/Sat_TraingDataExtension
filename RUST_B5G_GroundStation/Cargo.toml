@@ -1,0 +1,37 @@
+[package]
+name = "b5g_groundstation"
+version = "0.2.0"
+edition = "2021"
+description = "B5G／福衛系列衛星地面站監控程式（Rust 單機版；地形遮蔽、過頂預報、天線指向、3D 展示）"
+license = "Proprietary"
+
+[[bin]]
+name = "B5G_GroundStation"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+mime_guess = "2"
+once_cell = "1"
+open = "5"
+parking_lot = "0.12"
+rayon = "1.10"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+rust-embed = { version = "8", features = ["include-exclude"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sgp4 = "2.3"
+tiff = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+zip = { version = "9.6", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true

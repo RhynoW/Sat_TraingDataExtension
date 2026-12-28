@@ -1,0 +1,10 @@
+/target
+/dist
+/data/agi
+/data/tle_cache.json
+/data/settings.json
+/data/settings.json.bad
+/data/dem/copernicus/*.tif
+/data/dem/copernicus/*.none
+/data/dem/moi20/*.zip
+B5G_GroundStation_panic.txt
