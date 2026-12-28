@@ -163,8 +163,10 @@ def bocpd(y: np.ndarray, hazard_lambda: float = 100.0,
 
     # 事件：MAP run-length 重置（穩定段落被打斷）或 short_prob 局部尖峰
     # （後者對「近連續機動」的忙碌序列較敏感，不需先有長穩定段）。
+    # 暖機：前 _SHORT 點的 short_prob 必然≈1（run-length 不可能 ≥3），局部極大只是 1 和 1
+    # 比大小的浮點平手，不具意義；從第 _SHORT 點才開始報事件（2026-12-28，Rust 移植對齊）。
     events: list[int] = []
-    for i in range(1, n):
+    for i in range(_SHORT, n):
         reset = rl_map[i - 1] > 3 and rl_map[i] <= 1
         lo = short_prob[i - 1]
         hi = short_prob[i + 1] if i < n - 1 else 0.0

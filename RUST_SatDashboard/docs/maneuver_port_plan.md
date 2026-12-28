@@ -75,8 +75,8 @@
   - [x] `src/maneuver/rules.rs`：L1 七策略（P1～P6、R7）、軌道分類、傾角族群、閾值、說明文字；13 顆全部旗標完全一致
   - [x] `src/maneuver/stats.rs`：L2 CUSUM／BOCPD／SSA／MAD 3σ 與阻力去趨勢；分數差 ≤1e-7（SSA ≤1e-5）
   - [x] `src/maneuver/num.rs`：中位數、百分位、lgamma、Jacobi SVD 等數值工具
-  - 已知差異：BOCPD 在序列第 1 點常剛好落在判斷門檻上（浮點平手），13 顆中 9 顆該點 Python／Rust 判定相反；
-        根源是 numpy polyfit（LAPACK）與 Rust 最小平方的末位差。待決定：兩邊都加暖機（略過前幾點）或接受差異。
+  - [x] BOCPD 暖機（2026-12-28）：前 3 點 short_prob 必然≈1，第 1 點局部極大是「1 比 1」的浮點平手；
+        Python／Rust 都改為第 3 點起才報事件，重匯出基準後 13 顆事件完全相同（報表事件數不變）
   - [ ] 事件合併與評估（build_candidate_events、assess_events、segments、station_keeping、catalog_checks…）
   - [ ] NRLMSIS 2.1 移植＋阻力殘差
   - [ ] ML 特徵（compute_features）與 ML／融合管線

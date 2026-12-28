@@ -112,8 +112,9 @@ pub fn bocpd(y: &[f64]) -> Bocpd {
         }
         mu = mu_n; kappa = ka_n; alpha = al_n; beta = be_n;
     }
+    // 暖機：前 3 點 short_prob 必然≈1，局部極大只是浮點平手；從第 3 點起才報事件（與 Python 同步）
     let mut events = Vec::new();
-    for i in 1..n {
+    for i in 3..n {
         let reset = rl_map[i - 1] > 3 && rl_map[i] <= 1;
         let lo = short[i - 1];
         let hi = if i < n - 1 { short[i + 1] } else { 0.0 };
@@ -199,7 +200,7 @@ mod tests {
     }
 
     /// 事件集合必須相同；唯一容許的例外是浮點平手造成的進出：
-    /// 門檻型（SSA、MAD、CUSUM）分數離門檻 ≤ 1e-7；BOCPD 的局部極大比較兩邊相差 ≤ 1e-12。
+    /// 門檻型（SSA、MAD、CUSUM）分數離門檻 ≤ 1e-7。BOCPD 加暖機（第 3 點起）後必須完全相同。
     fn events_eq(id: u32, name: &str, got: &[usize], want: &[usize], scores: &[f64], thr: Option<f64>) {
         if got == want { return; }
         let gs: std::collections::BTreeSet<_> = got.iter().collect();
@@ -207,11 +208,6 @@ mod tests {
         for &&i in gs.symmetric_difference(&ws) {
             let ok = match thr {
                 Some(t) => (scores[i] - t).abs() <= 1e-7,
-                None if name == "bocpd" => {
-                    let near = |j: Option<usize>| j.and_then(|j| scores.get(j))
-                        .is_some_and(|&v| (scores[i] - v).abs() <= 1e-12);
-                    near(i.checked_sub(1)) || near(Some(i + 1)) || (scores[i] - 0.4).abs() <= 1e-12
-                }
                 None => false,
             };
             assert!(ok, "{id} {name}：事件不同 {got:?} vs {want:?}（索引 {i}）");
