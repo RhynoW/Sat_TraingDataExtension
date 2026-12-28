@@ -111,7 +111,12 @@
         `routing.rs`（detect() 13 顆逐欄相同；全歷史）；接上 `/api/maneuver/unified` 與 D 節
   - Python 修正：ml_model2_anomaly.physical_residuals 的 pandas µs 錯誤（J2 RAAN 修正幾乎沒扣；13 顆異常 58→53）與穩定排序；
         orbit_anomaly_detector._tle 重複 epoch 排序固定。model2.pkl 宜以修正版重訓。
-  - [ ] ⑥ 資料品質、⑦ 星系異常、④ 艦隊統計、⑩ 合成 TLE、⑤ MEME vs TLE、⑧ SSA-RAG
+  - [x] ⑥ 資料品質（quality.rs）、⑦ 星系異常（constellation.rs）、④ 艦隊統計＋bootstrap 與頁首 KPI（fleet.rs）、
+        ⑩ 合成 TLE（synth.rs）；numpy default_rng（PCG64＋SeedSequence＋ziggurat）以 nprng.rs 逐位重現；
+        全部與 Python 逐位／逐字相同；`tools_api.rs` 接上 `/api/maneuver/{quality,constellation,kpi,fleet_stats,synth}`
+  - Python 修正：艦隊 KPI 與 ④ 的 pandas µs（48 小時合併門檻放大 1000 倍）、⑩ Enum（幾乎必失敗）、
+        data_quality_audit／constellation_anomaly 穩定排序與 SQL 次序鍵
+  - [ ] ⑤ MEME vs TLE（星曆檔只在本機 data/raw）、⑧ SSA-RAG（外部 HTTP 服務）
 - [ ] P4 PDF
 - [ ] P5 StoryMap
 - [ ] P6 研究支線

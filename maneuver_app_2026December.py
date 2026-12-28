@@ -1260,7 +1260,7 @@ def fleet_suspected_deorbiting(fleet_tle: pd.DataFrame, window_days: int = 7) ->
         return 0, 0
     n_flagged, n_checked = 0, 0
     for _, g in fleet_tle.groupby("norad_id"):
-        g = g.sort_values("epoch")
+        g = g.sort_values("epoch", kind="stable")
         latest_t = g["epoch"].max()
         window = g[g["epoch"] >= latest_t - pd.Timedelta(days=window_days)]
         if len(window) < 3:
@@ -1292,7 +1292,7 @@ def fleet_monthly_maneuver_count(truth: pd.DataFrame, days: int = 30) -> tuple[i
         return 0, 0, latest
     n_events, n_sats = 0, 0
     for _, g in med.groupby("sat_name"):
-        tt = np.sort(g["t_to"].astype("int64").to_numpy())
+        tt = np.sort(g["t_to"].dt.as_unit("ns").astype("int64").to_numpy())  # pandas 3 為 µs，先轉 ns（2026-12-28）
         n_ep = 1 + int((np.diff(tt) > 48 * 3.6e12).sum()) if len(tt) > 1 else 1
         n_events += n_ep
         n_sats += 1
@@ -18743,7 +18743,7 @@ if _SHOW_FLEET_STATS:
         med = truth[truth["da_severity"].isin(["medium", "large"])].copy()
         rates = []
         for s, g in med.groupby("sat_name"):
-            tt = np.sort(g["t_to"].astype("int64").to_numpy())
+            tt = np.sort(g["t_to"].dt.as_unit("ns").astype("int64").to_numpy())  # pandas 3 為 µs，先轉 ns（2026-12-28）
             span_d = max((tt[-1] - tt[0]) / 3.6e12 / 24, 1) if len(tt) > 1 else 1
             n_ep = 1 + int((np.diff(tt) > 48 * 3.6e12).sum()) if len(tt) > 1 else len(tt)
             rates.append(n_ep / span_d * 30)  # 每 30 天episode數
@@ -18797,7 +18797,7 @@ with st.expander(t("exp_synth")):
                         bstar=rng.uniform(1e-5, 3e-4), norad_id=90000 + k)
                     if rng.random() < man_frac:
                         mp = ManeuverParams(
-                            maneuver_type=rng.choice(mtypes),
+                            maneuver_type=mtypes[int(rng.integers(0, len(mtypes)))],  # rng.choice(list) 會轉成 numpy 字串陣列而失去 Enum（2026-12-28 修正；亂數消耗相同）
                             dv_m_s=float(rng.uniform(dv_lo, dv_hi)),
                             delta_t_days=float(rng.uniform(n_days * 0.3, n_days * 0.7)),
                             dv_prograde_fraction=1.0, target_sma_km=None)

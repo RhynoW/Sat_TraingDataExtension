@@ -73,7 +73,7 @@ def load_constellation(db: str, pattern: str, date0, date1) -> pd.DataFrame:
         "SELECT norad_id, object_name, epoch_utc, sma_km, inclination_deg, raan_deg, "
         "argp_deg, mean_anomaly_deg FROM raw_tle_archive "
         "WHERE UPPER(object_name) LIKE ? AND sma_km IS NOT NULL "
-        "AND epoch_utc BETWEEN ? AND ? ORDER BY norad_id, epoch_utc",
+        "AND epoch_utc BETWEEN ? AND ? ORDER BY norad_id, epoch_utc, sma_km",  # 同 epoch 固定順序（2026-12-28）
         [pattern, str(date0), str(date1)]).fetchdf()
     con.close()
     if not df.empty:
@@ -104,7 +104,7 @@ def analyze(df: pd.DataFrame, K: int | None = None) -> dict:
                            "inc_mean": round(float(g["inc1"].mean()), 3),
                            "di_std_deg": round(float(g["di"].std(ddof=0)), 4),
                            "di_absmax_deg": round(float(g["di"].abs().max()), 4)})
-    planes = pd.DataFrame(plane_rows).sort_values("di_std_deg", ascending=False)
+    planes = pd.DataFrame(plane_rows).sort_values("di_std_deg", ascending=False, kind="stable")
     di_thr = float(planes["di_std_deg"].median() + 3 * planes["di_std_deg"].std(ddof=0)) if len(planes) else 0
     planes["flag_plane_incoherent"] = planes["di_std_deg"] > max(di_thr, 0.01)
 
@@ -114,7 +114,7 @@ def analyze(df: pd.DataFrame, K: int | None = None) -> dict:
     d["day"] = d["epoch"].dt.date
     man = d[d["da"].abs() > DA_MANEUVER_KM]
     batch = (man.groupby("day")["norad_id"].nunique()
-             .rename("n_maneuvering").reset_index().sort_values("n_maneuvering", ascending=False))
+             .rename("n_maneuvering").reset_index().sort_values("n_maneuvering", ascending=False, kind="stable"))
     # 批量事件＝同天顯著機動衛星數異常偏高：相對門檻 = mean + 3σ（非固定 K，避開例行機動基線）
     if K is None and len(batch):
         K = float(batch["n_maneuvering"].mean() + 3 * batch["n_maneuvering"].std(ddof=0))
@@ -138,7 +138,7 @@ def analyze(df: pd.DataFrame, K: int | None = None) -> dict:
         outliers = int((np.abs(resid) > max(3 * rstd, 2.0)).sum())
         form_rows.append({"plane": pid, "n": N, "slot_deg": round(float(exp), 2),
                           "phase_resid_std_deg": round(rstd, 3), "n_outliers": outliers})
-    formation = pd.DataFrame(form_rows).sort_values("phase_resid_std_deg", ascending=False)
+    formation = pd.DataFrame(form_rows).sort_values("phase_resid_std_deg", ascending=False, kind="stable")
 
     return {"snap": snap, "planes": planes, "batch": batch, "formation": formation, "K": K}
 

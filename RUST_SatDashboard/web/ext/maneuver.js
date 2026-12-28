@@ -78,6 +78,7 @@ const I18N = {
   s_none: {zh: '本期間 SupGP 無參考事件（{n} 筆擬合，σ_Δa {s} km）。', ja: 'この期間 SupGP の参照イベントなし（フィット {n} 件、σ_Δa {s} km）。', en: 'No SupGP reference events in this period ({n} fits, σ_Δa {s} km).'},
   meta: {zh: '計算 {ms} ms｜資料庫 {db}｜F10.7：{f}｜Ap：{s}', ja: '計算 {ms} ms｜DB {db}｜F10.7：{f}｜Ap：{s}', en: 'Computed in {ms} ms | DB {db} | F10.7: {f} | Ap: {s}'},
 };
+Object.assign(I18N, {"kpi_monthly_maneuvers": {"zh": "近 30 天機動事件數", "ja": "直近30日のマヌーバ件数", "en": "Maneuver events (last 30 days)"}, "kpi_monthly_maneuvers_caption": {"zh": "medium/large，{n} 顆有事件", "ja": "medium/large、{n} 機で検出", "en": "medium/large, {n} satellites"}, "kpi_monthly_maneuvers_stale": {"zh": "MEME 真值最新至 {d}，非近 30 天（真值資料有滯後）", "ja": "MEME真値の最新日は{d}、直近30日分ではない（真値データに遅延あり）", "en": "MEME ground truth latest as of {d} (older than 30 days — truth data lags)"}, "kpi_quality_good_pct": {"zh": "資料品質 good 比例", "ja": "データ品質 good 比率", "en": "Data quality: good %"}, "kpi_quality_good_caption": {"zh": "近 30 天 {n} 筆 TLE 稽核", "ja": "直近30日 {n} 件のTLEを監査", "en": "{n} TLEs audited (last 30 days)"}, "kpi_deorbiting": {"zh": "疑似離軌顆數（da_monotonic_decay）", "ja": "離軌疑いの機数（da_monotonic_decay）", "en": "Suspected deorbiting (da_monotonic_decay)"}, "kpi_deorbiting_caption": {"zh": "近 7 天窗，全艦隊 {n} 顆", "ja": "直近7日窓、艦隊全 {n} 機中", "en": "7-day window, fleet of {n}"}, "kpi_no_data": {"zh": "－", "ja": "－", "en": "–"}, "sec6_title": {"zh": "資料品質稽核（quality_flag：good / suspect / rejected）", "ja": "データ品質監査（quality_flag：good / suspect / rejected）", "en": "Data quality audit (quality_flag: good / suspect / rejected)"}, "metric_q_good": {"zh": "良好 good", "ja": "良好 good", "en": "Good"}, "metric_q_suspect": {"zh": "存疑 suspect", "ja": "要確認 suspect", "en": "Suspect"}, "metric_q_rejected": {"zh": "剔除 rejected", "ja": "除外 rejected", "en": "Rejected"}, "metric_q_dup": {"zh": "重複移除 (≤60s)", "ja": "重複除去 (≤60s)", "en": "Duplicates removed (≤60 s)"}, "metric_q_topreason": {"zh": "主因", "ja": "主な要因", "en": "Top reasons"}, "plot_q_title": {"zh": "半長軸時序（依 quality_flag 著色）", "ja": "軌道長半径の時系列（quality_flag で色分け）", "en": "Semi-major axis time series (colored by quality_flag)"}, "caption_bad_count": {"zh": "非 good 共 {n} 筆（可下載複核）：", "ja": "good 以外は計 {n} 件（ダウンロードして再確認できます）：", "en": "{n} TLE records are not classified as “good” (downloadable for review):"}, "caption_all_good": {"zh": "此日期範圍內 TLE 全部判定為 good。", "ja": "この期間の TLE はすべて good と判定されました。", "en": "All TLEs in this date range are classified as good."}, "caption_q_rules": {"zh": "規則：**rejected**＝e∉[0,1)／sma≤R⊕／inc∉[0,180]／checksum 錯；**suspect**＝TLE 缺口>48h（J2 外推誤差，見 NORAD 44349 案例）／單步 Δi>3°／|B\\*|>1；重複 epoch（≤60s）已移除另計，不影響品質判定。全庫稽核：`python data_quality_audit.py`。", "ja": "ルール：**rejected**＝e∉[0,1)／sma≤R⊕／inc∉[0,180]／チェックサム誤り。**suspect**＝TLE 欠測>48h（J2 外挿誤差、NORAD 44349 の事例を参照）／1 ステップの Δi>3°／|B\\*|>1。重複 epoch（≤60s）は別途除去済みで、品質判定には影響しません。全データベース監査：`python data_quality_audit.py`。", "en": "Rules: **rejected** = e ∉ [0,1) / sma ≤ R⊕ / inc ∉ [0,180] / bad checksum; **suspect** = TLE gap > 48 h (J2 propagation error, see the NORAD 44349 case) / single-step Δi > 3° / |B\\*| > 1. Duplicate epochs (≤60 s) are removed and counted separately and do not affect the quality verdict. Full-database audit: `python data_quality_audit.py`."}, "sec7_title": {"zh": "星系級異常分析（軌道面 Δi std／批量機動／陣型誤差）", "ja": "コンステレーション規模の異常解析（軌道面 Δi std／一斉マヌーバ／編隊誤差）", "en": "Constellation-level anomaly analysis (per-plane Δi std / batch maneuvers / formation error)"}, "caption_not_constellation": {"zh": "「{sat}」不屬於已知星系清單，略過。已知：{known}", "ja": "「{sat}」は既知のコンステレーション一覧に含まれないためスキップします。既知：{known}", "en": "“{sat}” is not in the known constellation list; skipping. Known: {known}"}, "slider_analysis_window": {"zh": "分析窗（天）", "ja": "解析ウィンドウ（日）", "en": "Analysis window (days)"}, "btn_run_constellation": {"zh": "▶ 執行 {cn} 星系級分析（大型星系需 10–20 秒）", "ja": "▶ {cn} のコンステレーション解析を実行（大規模な場合 10–20 秒）", "en": "▶ Run {cn} constellation-level analysis (10–20 s for large constellations)"}, "spinner_constellation": {"zh": "{cn} 星系級分析中…", "ja": "{cn} のコンステレーション解析中…", "en": "Running {cn} constellation-level analysis…"}, "warn_constellation_insufficient": {"zh": "星系資料不足。", "ja": "コンステレーションのデータが不足しています。", "en": "Insufficient constellation data."}, "caption_constellation_scope": {"zh": "{cn}：**{n}** 顆，窗 {d0} ~ {d1}", "ja": "{cn}：**{n}** 機、期間 {d0} ~ {d1}", "en": "{cn}: **{n}** satellites, window {d0} – {d1}"}, "metric_c1": {"zh": "① 異常軌道面", "ja": "① 異常な軌道面", "en": "① Incoherent orbital planes"}, "metric_c1_delta": {"zh": "{n} 面", "ja": "{n} 面", "en": "{n} planes"}, "metric_c2": {"zh": "② 批量事件日", "ja": "② 一斉マヌーバイベント日", "en": "② Batch event days"}, "metric_c3": {"zh": "③ 相位離群衛星", "ja": "③ 位相外れ衛星", "en": "③ Phase-outlier satellites"}, "exp_c1": {"zh": "① 軌道面一致性（同 RAAN 面 Δi 標準差，降冪）", "ja": "① 軌道面の整合性（同一 RAAN 面の Δi 標準偏差、降順）", "en": "① Plane coherence (Δi standard deviation within each RAAN plane, descending)"}, "exp_c2": {"zh": "② 批量機動識別（同天顯著 |Δa|>2km 機動衛星數）", "ja": "② 一斉マヌーバの識別（同日に |Δa|>2km の顕著なマヌーバを行った衛星数）", "en": "② Batch maneuver identification (number of satellites with a significant |Δa| > 2 km on the same day)"}, "exp_c3": {"zh": "③ 陣型誤差（同面緯度幅角相位殘差 std，降冪）", "ja": "③ 編隊誤差（同一面内の緯度引数における位相残差 std、降順）", "en": "③ Formation error (std of argument-of-latitude phase residuals within a plane, descending)"}, "caption_constellation_note": {"zh": "① Δi std 過高＝協同傾角機動/星系重組；② 同天機動數 > mean+3σ＝批量部署/重組；③ 緯度幅角偏離均勻間隔＝相位保持失效/戰術移相。對應事件分類：批量部署／星系重組／戰術機動。", "ja": "① Δi std が過大＝協調的な傾斜角マヌーバ／コンステレーション再編。② 同日のマヌーバ件数 > mean+3σ＝一斉配備／再編。③ 緯度引数が均等間隔から外れる＝位相保持の失敗／戦術的な位相変更。対応するイベント分類：一斉配備／コンステレーション再編／戦術的マヌーバ。", "en": "① Excessive Δi std = coordinated inclination maneuvers / constellation restructuring; ② same-day maneuver count > mean + 3σ = batch deployment / restructuring; ③ argument of latitude departing from uniform spacing = loss of phase keeping / tactical phasing. Corresponding event classes: batch deployment / constellation restructuring / tactical maneuver."}, "sec10_title": {"zh": "合成 TLE 批次生成", "ja": "合成TLEの一括生成", "en": "Batch synthetic TLE generation"}, "exp_synth": {"zh": "展開合成資料生成器（依條件批次產生）", "ja": "合成データ生成器を開く（条件を指定して一括生成）", "en": "Open the synthetic data generator (batch generation by criteria)"}, "num_n_sat": {"zh": "衛星數", "ja": "衛星数", "en": "Number of satellites"}, "num_n_days": {"zh": "天數", "ja": "日数", "en": "Number of days"}, "num_cadence": {"zh": "TLE 間隔 (h)", "ja": "TLE 間隔 (h)", "en": "TLE cadence (h)"}, "slider_man_frac": {"zh": "含機動比例", "ja": "マヌーバを含む割合", "en": "Fraction containing maneuvers"}, "slider_alt_range": {"zh": "高度範圍 (km)", "ja": "高度範囲 (km)", "en": "Altitude range (km)"}, "slider_inc_range": {"zh": "傾角範圍 (deg)", "ja": "軌道傾斜角範囲 (deg)", "en": "Inclination range (deg)"}, "slider_dv_range": {"zh": "ΔV 範圍 (m/s)", "ja": "ΔV 範囲 (m/s)", "en": "ΔV range (m/s)"}, "sel_noise": {"zh": "雜訊等級", "ja": "ノイズレベル", "en": "Noise level"}, "num_seed": {"zh": "亂數種子", "ja": "乱数シード", "en": "Random seed"}, "btn_gen_synth": {"zh": "生成並下載 synthetic.tle", "ja": "synthetic.tle を生成してダウンロード", "en": "Generate and download synthetic.tle"}, "succ_synth_done": {"zh": "完成：{n_sat} 顆（含機動 {n_man} 顆），每顆 ~{n_tles} 筆 TLE。", "ja": "完了：{n_sat} 機（うちマヌーバあり {n_man} 機）、1 機あたり約 {n_tles} 件の TLE。", "en": "Done: {n_sat} satellites ({n_man} with maneuvers), about {n_tles} TLEs each."}, "btn_download_synth": {"zh": "下載 synthetic.tle", "ja": "synthetic.tle をダウンロード", "en": "Download synthetic.tle"}, "tools_h": {"zh": "其他分析工具", "ja": "その他の分析ツール", "en": "Other analysis tools"}, "kpi_h": {"zh": "艦隊概況（url_registry 艦隊，近 30 天）", "ja": "フリート概況（url_registry、直近 30 日）", "en": "Fleet overview (url_registry fleet, last 30 days)"}});
 let LANG = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('man_lang') || 'zh');
 if (!['zh', 'ja', 'en'].includes(LANG)) LANG = 'zh';
 const t = (k, v) => { let s = (I18N[k] || {})[LANG] ?? (I18N[k] || {}).zh ?? k; for (const [a, b] of Object.entries(v || {})) s = s.replaceAll('{' + a + '}', b); return s; };
@@ -166,7 +167,7 @@ async function loadRange(norad, autorun) {
   } catch (e) { $('rng').textContent = e.message; }
 }
 $('run').onclick = () => run();
-$('lang').onchange = () => { LANG = $('lang').value; localStorage.setItem('man_lang', LANG); applyLang(); if (CUR) { renderAll(); renderSupgp(); renderUnified(); } };
+$('lang').onchange = () => { LANG = $('lang').value; localStorage.setItem('man_lang', LANG); applyLang(); renderKpi(); renderSynth(); if (CUR) { renderAll(); renderSupgp(); renderUnified(); renderQuality(); renderC7(); } };
 
 async function run() {
   let q = $('q').value.trim();
@@ -192,6 +193,7 @@ async function run() {
     $('empty').style.display = 'none'; $('result').style.display = '';
     renderAll();
     fetchSide(norad, CUR.d0, CUR.d1);
+    fetchTools(norad, CUR.d0, CUR.d1);
   } catch (e) { $('msg').textContent = e.message; $('msg').className = 'msg bad'; }
   finally { busy(false); }
 }
@@ -230,6 +232,89 @@ function renderSupgp() {
     g.episodes.map((e, i) => [i + 1, `${e.start} ～ ${e.end}`, e.kind, e.severity, (+e.net_da).toFixed(2), (+e.max_da).toFixed(2),
       e.matched == null ? '—' : e.matched ? '✓' : '✗', e.lag_h != null ? (+e.lag_h).toFixed(1) : '—'])]) +
     `<div class="muted">${g.n_fits} fits｜σ_Δa ${sig} km</div>` : `<div class="muted">${t('s_none', {n: g.n_fits, s: sig})}</div>`;
+}
+// ── 其他分析工具：⑥ 資料品質、⑦ 星系異常、⑩ 合成 TLE；頁首艦隊 KPI ─────────────
+const kpiTile = (l, v, s) => `<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div>${s ? `<div class="s">${esc(s)}</div>` : ''}</div>`;
+async function fleetKpi() {
+  try {
+    const k = await api('/api/maneuver/kpi', {});
+    if (!k.registry) { $('fleet_kpi').innerHTML = ''; return; }
+    CUR_KPI = k; renderKpi();
+  } catch (e) { $('fleet_kpi').innerHTML = ''; }
+}
+let CUR_KPI = null;
+function renderKpi() {
+  const k = CUR_KPI; if (!k) return;
+  const noData = t('kpi_no_data');
+  const c1 = (k.truth_stale || k.truth_empty || !k.truth) ? kpiTile(t('kpi_monthly_maneuvers'), noData, k.truth_stale ? t('kpi_monthly_maneuvers_stale', {d: k.latest_truth}) : '')
+           : kpiTile(t('kpi_monthly_maneuvers'), k.n_events, t('kpi_monthly_maneuvers_caption', {n: k.n_sats_with_events}));
+  const c2 = kpiTile(t('kpi_quality_good_pct'), k.n_audited ? (k.good_pct * 100).toFixed(1) + '%' : noData, k.n_audited ? t('kpi_quality_good_caption', {n: k.n_audited}) : '');
+  const c3 = kpiTile(t('kpi_deorbiting'), k.n_checked ? k.n_deorbit : noData, k.n_checked ? t('kpi_deorbiting_caption', {n: k.n_checked}) : '');
+  $('fleet_kpi').innerHTML = c1 + c2 + c3;
+}
+async function fetchTools(norad, d0, d1) {
+  $('q_kpi').innerHTML = ''; $('q_body').innerHTML = `<div class="muted">${t('busy')}</div>`;
+  try { CUR.quality = await api('/api/maneuver/quality', {norad, d0, d1}); renderQuality(); }
+  catch (e) { $('q_body').innerHTML = `<div class="msg bad">${esc(e.message)}</div>`; }
+  CUR.c7 = null; renderC7();
+}
+function renderQuality() {
+  const Q = CUR.quality; if (!Q) return;
+  const s = Q.summary;
+  $('q_kpi').innerHTML = kpiTile(t('metric_q_good'), s.good, isFinite(s.frac_good) ? (s.frac_good * 100).toFixed(1) + '%' : '') + kpiTile(t('metric_q_suspect'), s.suspect) +
+    kpiTile(t('metric_q_rejected'), s.rejected) + kpiTile(t('metric_q_dup'), s.n_dup) +
+    kpiTile(t('metric_q_topreason'), s.top_reason.map(([k, v]) => `${k}:${v}`).join('、') || '—');
+  const col = {good: '#3fb950', suspect: '#e3b341', rejected: '#f85149'};
+  const data = Object.entries(Q.points).filter(([, p]) => p.t.length).map(([f, p]) => ({x: p.t.map(iso), y: p.sma_km, text: p.reason, mode: 'markers', name: f,
+    marker: {size: 5, color: col[f]}, hovertemplate: '%{x}<br>sma=%{y:.3f} km<br>%{text}<extra>' + f + '</extra>'}));
+  const L = LAYOUT(); Object.assign(L, {height: 300, hovermode: 'closest', title: {text: t('plot_q_title'), font: {size: 12}}, yaxis: Object.assign(L.yaxis, {title: 'sma (km)'})});
+  plot('p_q', data, L);
+  const nb = Q.bad[1].length;
+  $('q_body').innerHTML = nb ? `<div class="muted">${esc(t('caption_bad_count', {n: nb}))}</div>${tbl(Q.bad, 300)}` : `<div class="muted">${esc(t('caption_all_good'))}</div>`;
+  $('q_rules').innerHTML = md(t('caption_q_rules'));
+}
+function renderC7() {
+  const box = $('c7_body'), c = CUR.c7;
+  const days = +(localStorage.getItem('man_c7_days') || 30);
+  let h = `<div class="row"><label class="muted">${esc(t('slider_analysis_window'))}</label><input type="range" id="c7_days" min="7" max="60" value="${days}"/><span id="c7_dv">${days}</span>
+    <button id="c7_go">${esc(t('btn_run_constellation', {cn: c && c.constellation ? c.constellation : '…'}))}</button></div>`;
+  if (c && c.constellation === null) h = `<div class="muted">${esc(t('caption_not_constellation', {sat: c.name || CUR.data.report.name || '', known: c.known.join('、')}))}</div>`;
+  else if (c && c.insufficient) h += `<div class="note muted">${esc(t('warn_constellation_insufficient'))}</div>`;
+  else if (c && c.planes) {
+    h += `<div class="muted">${esc(t('caption_constellation_scope', {cn: c.constellation, n: c.nsat, d0: c.d0, d1: c.d1}))}</div><div class="kpis">` +
+      kpiTile(t('metric_c1'), c.n_incoherent, t('metric_c1_delta', {n: c.n_planes})) + kpiTile(t('metric_c2'), c.n_batch, `K=${Math.round(c.k)}`) + kpiTile(t('metric_c3'), c.n_outliers) + '</div>' +
+      `<details><summary>${esc(t('exp_c1'))}</summary>${tbl(c.planes)}</details><details><summary>${esc(t('exp_c2'))}</summary>${tbl(c.batch)}</details>` +
+      `<details><summary>${esc(t('exp_c3'))}</summary>${tbl(c.formation)}</details><div class="muted md">${md(t('caption_constellation_note'))}</div>`;
+  }
+  box.innerHTML = h;
+  const sl = $('c7_days'); if (!sl) return;
+  sl.oninput = () => { $('c7_dv').textContent = sl.value; localStorage.setItem('man_c7_days', sl.value); };
+  $('c7_go').onclick = async () => {
+    $('c7_go').disabled = true; $('c7_go').textContent = t('spinner_constellation', {cn: c && c.constellation || ''});
+    try { CUR.c7 = await api('/api/maneuver/constellation', {norad: CUR.norad, days: sl.value}); } catch (e) { CUR.c7 = null; alert(e.message); }
+    renderC7();
+  };
+}
+const SYN = [['n_sat', 'num_n_sat', 1, 500, 1, 10], ['n_days', 'num_n_days', 3, 120, 1, 26], ['cadence_h', 'num_cadence', 1, 24, 1, 8], ['man_frac', 'slider_man_frac', 0, 1, 0.1, 0.5],
+             ['alt_lo', 'slider_alt_range', 300, 1200, 10, 500], ['alt_hi', 'slider_alt_range', 300, 1200, 10, 600], ['inc_lo', 'slider_inc_range', 0, 100, 1, 52], ['inc_hi', 'slider_inc_range', 0, 100, 1, 55],
+             ['dv_lo', 'slider_dv_range', 0.1, 50, 0.1, 0.5], ['dv_hi', 'slider_dv_range', 0.1, 50, 0.1, 5], ['seed', 'num_seed', 0, 99999, 1, 42]];
+function renderSynth() {
+  const cur = {}; document.querySelectorAll('#syn_form [data-s]').forEach(el => cur[el.dataset.s] = el.value);
+  $('syn_form').innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:8px 0">' +
+    SYN.map(([k, lab, lo, hi, st, dv]) => `<label class="muted">${esc(t(lab))}${k.endsWith('_lo') ? ' ↓' : k.endsWith('_hi') ? ' ↑' : ''}<br><input type="number" data-s="${k}" min="${lo}" max="${hi}" step="${st}" value="${cur[k] ?? dv}" style="width:100%"/></label>`).join('') +
+    `<label class="muted">${esc(t('sel_noise'))}<br><select data-s="noise" style="width:100%">${['LOW', 'MEDIUM', 'HIGH'].map(n => `<option${(cur.noise || 'MEDIUM') === n ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>` +
+    `<button class="pri" id="syn_go">${esc(t('btn_gen_synth'))}</button>`;
+  $('syn_go').onclick = async () => {
+    const q = {}; document.querySelectorAll('#syn_form [data-s]').forEach(el => q[el.dataset.s] = el.value);
+    $('syn_msg').textContent = t('busy');
+    try {
+      const r = await fetch('/api/maneuver/synth?' + new URLSearchParams(q));
+      if (!r.ok) throw new Error(r.statusText);
+      const txt = await r.text();
+      const url = URL.createObjectURL(new Blob([txt], {type: 'text/plain'}));
+      $('syn_msg').innerHTML = `${esc(t('succ_synth_done', {n_sat: q.n_sat, n_man: r.headers.get('x-synth-n-man'), n_tles: r.headers.get('x-synth-n-tles')}))} <a class="btn" download="synthetic.tle" href="${url}">${esc(t('btn_download_synth'))}</a>`;
+    } catch (e) { $('syn_msg').innerHTML = `<span class="msg bad">${esc(e.message)}</span>`; }
+  };
 }
 let l1Timer = 0;
 function scheduleL1() { if (!CUR) return; clearTimeout(l1Timer); l1Timer = setTimeout(async () => { await fetchL1(); renderInteractive(); }, 250); }
@@ -532,6 +617,8 @@ function plotElems(rp, S, tr) {
 
 // ── 啟動：深層連結 ?norad=&d0=&d1=&lang= ───────────────────────────────────────
 applyLang();
+fleetKpi();
+renderSynth();
 const P0 = new URLSearchParams(location.search);
 if (P0.get('d0')) $('d0').value = P0.get('d0');
 if (P0.get('d1')) $('d1').value = P0.get('d1');

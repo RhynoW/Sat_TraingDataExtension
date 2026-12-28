@@ -37,6 +37,7 @@ pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
         .route("/api/maneuver/l1", get(l1))
         .route("/api/maneuver/supgp", get(supgp))
         .route("/api/maneuver/unified", get(unified))
+        .merge(super::tools_api::routes())
 }
 
 /// Plotly（plotly.js 3.x 完整版，預先 gzip 內嵌；瀏覽器皆支援 gzip）
@@ -68,7 +69,7 @@ const F107_EMBED: &str = include_str!("../../config/maneuver/f107_cache.csv");
 const SW_EMBED: &str = include_str!("../../config/maneuver/space_weather_ap.csv");
 
 /// 依序找外部 CSV：資料目錄 config\ → 目前目錄與執行檔目錄的每一層上層
-fn find_csv(home_cfg: Option<&Path>, name: &str) -> Option<PathBuf> {
+pub(super) fn find_csv(home_cfg: Option<&Path>, name: &str) -> Option<PathBuf> {
     let mut c: Vec<PathBuf> = Vec::new();
     if let Some(h) = home_cfg { c.push(h.join(name)); }
     if let Ok(cwd) = std::env::current_dir() {
@@ -104,7 +105,7 @@ pub fn engine(home_cfg: Option<&Path>) -> &'static Engine {
     })
 }
 
-fn bad(code: StatusCode, msg: impl Into<String>) -> Response {
+pub(super) fn bad(code: StatusCode, msg: impl Into<String>) -> Response {
     (code, Json(json!({"error": msg.into()}))).into_response()
 }
 
@@ -119,7 +120,7 @@ fn db_candidates(st: &AppState) -> Vec<PathBuf> {
     c
 }
 
-fn open_db(st: &AppState) -> anyhow::Result<(duckdb::Connection, PathBuf)> {
+pub(super) fn open_db(st: &AppState) -> anyhow::Result<(duckdb::Connection, PathBuf)> {
     let mut last = anyhow::anyhow!("找不到資料庫");
     for p in db_candidates(st) {
         match open_ro(&p) {
@@ -218,7 +219,7 @@ async fn search(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<String,
     }
 }
 
-fn parse_norad(q: &HashMap<String, String>) -> Option<u32> {
+pub(super) fn parse_norad(q: &HashMap<String, String>) -> Option<u32> {
     q.get("norad").and_then(|v| v.trim().parse::<u32>().ok())
 }
 
@@ -269,10 +270,10 @@ pub fn params_json(p: &Params) -> Value {
     })
 }
 
-fn ms(ns: i64) -> i64 { ns.div_euclid(1_000_000) }
+pub(super) fn ms(ns: i64) -> i64 { ns.div_euclid(1_000_000) }
 
 /// 非有限值 → null（JSON 不能放 NaN）
-fn fv(v: &[f64]) -> Value { Value::Array(v.iter().map(|x| if x.is_finite() { json!(x) } else { Value::Null }).collect()) }
+pub(super) fn fv(v: &[f64]) -> Value { Value::Array(v.iter().map(|x| if x.is_finite() { json!(x) } else { Value::Null }).collect()) }
 
 /// L1 轉換序列＋各策略旗標（P1–P6 表、有效門檻曲線、D／E 節）
 pub fn tr_json(l1: &super::rules::L1) -> Value {

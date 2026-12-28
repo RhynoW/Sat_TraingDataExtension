@@ -1,0 +1,205 @@
+//! 工具頁「其他分析工具」與頁首艦隊 KPI 的 API：
+//! - `/api/maneuver/quality?norad&d0&d1`：⑥ TLE 資料品質稽核（data_quality_audit）
+//! - `/api/maneuver/constellation?norad&days`：⑦ 星系級異常（constellation_anomaly；依名稱判斷所屬星系）
+//! - `/api/maneuver/kpi`：頁首艦隊 KPI（url_registry.csv 艦隊；MEME 真值另附檔，缺檔時對應卡片顯示無資料）
+//! - `/api/maneuver/fleet_stats`：④ 艦隊機動率＋bootstrap 95% CI（Python 版目前隱藏，保留 API）
+//! - `/api/maneuver/synth?…`：⑩ 合成 TLE（numpy default_rng 同序列，結果與 Python 逐字相同）
+
+use std::collections::HashMap;
+use std::path::PathBuf;
+use std::sync::{Arc, Mutex, OnceLock};
+use std::time::Instant;
+
+use axum::extract::{Query, State};
+use axum::http::{header, HeaderValue, StatusCode};
+use axum::response::{IntoResponse, Response};
+use axum::routing::get;
+use axum::{Json, Router};
+use chrono::NaiveDate;
+use serde_json::{json, Value};
+
+use super::api::{bad, find_csv, fv, ms, open_db, parse_norad, satellite_name};
+use super::tle::{load_tle, window};
+use crate::state::AppState;
+
+pub fn routes() -> Router<Arc<AppState>> {
+    Router::new()
+        .route("/api/maneuver/quality", get(quality))
+        .route("/api/maneuver/constellation", get(constellation))
+        .route("/api/maneuver/kpi", get(kpi))
+        .route("/api/maneuver/fleet_stats", get(fleet_stats))
+        .route("/api/maneuver/synth", get(synth))
+}
+
+fn reply(r: Result<anyhow::Result<Value>, tokio::task::JoinError>) -> Response {
+    match r {
+        Ok(Ok(v)) => Json(v).into_response(),
+        Ok(Err(e)) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+        Err(e) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+    }
+}
+
+fn iso_min(ns: i64) -> String {
+    chrono::DateTime::<chrono::Utc>::from_timestamp_nanos(ns).format("%Y-%m-%d %H:%M").to_string()
+}
+
+async fn quality(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<String, String>>) -> Response {
+    let Some(norad) = parse_norad(&q) else { return bad(StatusCode::BAD_REQUEST, "norad 參數必填且需為整數") };
+    let pd = |k: &str| q.get(k).and_then(|s| NaiveDate::parse_from_str(s, "%Y-%m-%d").ok());
+    let (Some(d0), Some(d1)) = (pd("d0"), pd("d1")) else { return bad(StatusCode::BAD_REQUEST, "d0、d1 必填（YYYY-MM-DD）") };
+    reply(tokio::task::spawn_blocking(move || -> anyhow::Result<Value> {
+        let (con, _) = open_db(&st)?;
+        let rows = window(&load_tle(&con, norad)?, d0, d1);
+        let a = super::quality::audit_tles(&rows, true);
+        let s = super::quality::summarize(&a);
+        let pts = |f: super::quality::Flag| {
+            let v: Vec<&super::quality::AuditedTle> = a.rows.iter().filter(|r| r.flag == f).collect();
+            json!({"t": v.iter().map(|r| ms(r.tle.epoch_ns)).collect::<Vec<_>>(),
+                   "sma_km": fv(&v.iter().map(|r| r.tle.sma_km).collect::<Vec<_>>()),
+                   "reason": v.iter().map(|r| r.reason.clone()).collect::<Vec<_>>()})
+        };
+        use super::quality::Flag;
+        let bad_rows: Vec<Vec<String>> = a.rows.iter().filter(|r| r.flag != Flag::Good).map(|r| vec![
+            iso_min(r.tle.epoch_ns), format!("{:.3}", r.tle.sma_km), format!("{:.4}", r.tle.inc_deg),
+            if r.tle.bstar.is_finite() { format!("{:.3e}", r.tle.bstar) } else { "—".into() },
+            r.flag.as_str().to_string(), r.reason.clone()]).collect();
+        Ok(json!({
+            "summary": {"n": s.n, "good": s.good, "suspect": s.suspect, "rejected": s.rejected, "n_dup": s.n_dup,
+                        "frac_good": s.frac_good, "top_reason": s.top_reason},
+            "points": {"good": pts(Flag::Good), "suspect": pts(Flag::Suspect), "rejected": pts(Flag::Rejected)},
+            "bad": [["epoch", "sma_km", "inclination_deg", "bstar", "quality_flag", "quality_reason"], bad_rows],
+        }))
+    }).await)
+}
+
+async fn constellation(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<String, String>>) -> Response {
+    let Some(norad) = parse_norad(&q) else { return bad(StatusCode::BAD_REQUEST, "norad 參數必填且需為整數") };
+    let days = q.get("days").and_then(|v| v.parse::<i64>().ok()).unwrap_or(30).clamp(7, 60);
+    static C: OnceLock<Mutex<HashMap<(String, i64), (Instant, Value)>>> = OnceLock::new();
+    reply(tokio::task::spawn_blocking(move || -> anyhow::Result<Value> {
+        let (con, _) = open_db(&st)?;
+        let name = satellite_name(&con, norad).unwrap_or_default();
+        let known: Vec<&str> = super::constellation::CONSTELLATIONS.iter().map(|(n, _)| *n).collect();
+        let Some(cn) = super::constellation::detect_constellation(&name) else {
+            return Ok(json!({"constellation": null, "name": name, "known": known}));
+        };
+        let key = (cn.to_string(), days);
+        let cache = C.get_or_init(Default::default);
+        if let Some((t, v)) = cache.lock().unwrap().get(&key) {
+            if t.elapsed().as_secs() < 1800 { return Ok(v.clone()); }
+        }
+        let v = match super::constellation::run_constellation(&con, cn, days)? {
+            None => json!({"constellation": cn, "name": name, "insufficient": true}),
+            Some((r, nsat, d0, d1)) => {
+                let day = |ns: i64| super::tle::utc_date(ns).to_string();
+                let f4 = |x: f64| if x.is_finite() { format!("{x:.4}") } else { "nan".into() };
+                json!({
+                    "constellation": cn, "name": name, "nsat": nsat, "d0": day(d0), "d1": day(d1), "k": r.k,
+                    "n_planes": r.planes.len(),
+                    "n_incoherent": r.planes.iter().filter(|p| p.flag_plane_incoherent).count(),
+                    "n_batch": r.batch.iter().filter(|b| b.flag_batch).count(),
+                    "n_outliers": r.formation.iter().map(|f| f.n_outliers).sum::<usize>(),
+                    "planes": [["plane", "n", "raan_mean", "inc_mean", "di_std_deg", "di_absmax_deg", "flag_plane_incoherent"],
+                        r.planes.iter().take(15).map(|p| vec![p.plane.clone(), p.n.to_string(), f4(p.raan_mean), f4(p.inc_mean),
+                            f4(p.di_std_deg), f4(p.di_absmax_deg), p.flag_plane_incoherent.to_string()]).collect::<Vec<_>>()],
+                    "batch": [["day", "n_maneuvering", "flag_batch"],
+                        r.batch.iter().take(15).map(|b| vec![b.day.to_string(), b.n_maneuvering.to_string(), b.flag_batch.to_string()]).collect::<Vec<_>>()],
+                    "formation": [["plane", "n", "slot_deg", "phase_resid_std_deg", "n_outliers"],
+                        r.formation.iter().take(15).map(|f| vec![f.plane.clone(), f.n.to_string(), f4(f.slot_deg),
+                            f4(f.phase_resid_std_deg), f.n_outliers.to_string()]).collect::<Vec<_>>()],
+                })
+            }
+        };
+        cache.lock().unwrap().insert(key, (Instant::now(), v.clone()));
+        Ok(v)
+    }).await)
+}
+
+/// url_registry.csv 與 meme_truth 目錄：往上層找 data\
+fn data_paths() -> (Option<PathBuf>, Option<PathBuf>) {
+    let reg = find_csv(None, "data/url_registry.csv").or_else(|| find_csv(None, "url_registry.csv"));
+    let truth = find_csv(None, "data/meme_truth").filter(|p| p.is_dir())
+        .or_else(|| {
+            // find_csv 只認檔案；目錄另找
+            let mut cur = std::env::current_dir().ok();
+            while let Some(d) = cur {
+                let p = d.join("data").join("meme_truth");
+                if p.is_dir() { return Some(p); }
+                cur = d.parent().map(PathBuf::from);
+            }
+            None
+        });
+    (reg, truth)
+}
+
+async fn kpi(State(st): State<Arc<AppState>>) -> Response {
+    static C: OnceLock<Mutex<Option<(Instant, Value)>>> = OnceLock::new();
+    let cache = C.get_or_init(Default::default);
+    if let Some((t, v)) = cache.lock().unwrap().as_ref() {
+        if t.elapsed().as_secs() < 3600 { return Json(v.clone()).into_response(); }
+    }
+    let r = tokio::task::spawn_blocking(move || -> anyhow::Result<Value> {
+        let (reg, truth_dir) = data_paths();
+        let ids: Vec<u32> = match &reg { Some(p) => super::fleet::load_registry_names(p)?.into_keys().collect(), None => Vec::new() };
+        let truth = match &truth_dir { Some(d) => super::fleet::load_truth(d).unwrap_or_default(), None => Vec::new() };
+        let fleet = if ids.is_empty() { Vec::new() } else {
+            let (con, _) = open_db(&st)?;
+            super::fleet::load_fleet_recent_tle(&con, &ids, 30)?
+        };
+        let now = chrono::Utc::now().timestamp_nanos_opt().unwrap_or(0);
+        let k = super::fleet::fleet_kpi(&fleet, &truth, now);
+        Ok(json!({
+            "n_fleet": ids.len(), "registry": reg.is_some(), "truth": truth_dir.is_some(),
+            "n_events": k.n_events, "n_sats_with_events": k.n_sats_with_events,
+            "latest_truth": k.latest_truth_ns.map(|t| super::tle::utc_date(t).to_string()),
+            "truth_stale": k.truth_stale, "truth_empty": k.truth_empty,
+            "good_pct": if k.good_pct.is_finite() { json!(k.good_pct) } else { Value::Null }, "n_audited": k.n_audited,
+            "n_deorbit": k.n_deorbit, "n_checked": k.n_checked,
+        }))
+    }).await;
+    if let Ok(Ok(v)) = &r { *cache.lock().unwrap() = Some((Instant::now(), v.clone())); }
+    reply(r)
+}
+
+async fn fleet_stats() -> Response {
+    reply(tokio::task::spawn_blocking(move || -> anyhow::Result<Value> {
+        let (_, truth_dir) = data_paths();
+        let Some(d) = truth_dir else { return Ok(json!({"available": false})) };
+        let truth = super::fleet::load_truth(&d)?;
+        let rates = super::fleet::episode_rates(&truth);
+        let (m, lo, hi) = super::fleet::bootstrap_ci(&rates, 2000, 0.05, 0);
+        Ok(json!({"available": true, "n": rates.len(), "mean": m, "lo": lo, "hi": hi, "rates": fv(&rates)}))
+    }).await)
+}
+
+async fn synth(Query(q): Query<HashMap<String, String>>) -> Response {
+    let mut p = super::synth::SynthParams::default();
+    let g = |k: &str| q.get(k).and_then(|v| v.parse::<f64>().ok()).filter(|v| v.is_finite());
+    if let Some(v) = g("n_sat") { p.n_sat = (v as usize).clamp(1, 500); }
+    if let Some(v) = g("n_days") { p.n_days = (v as u32).clamp(3, 120); }
+    if let Some(v) = g("cadence_h") { p.cadence_h = v.clamp(1.0, 24.0); }
+    if let Some(v) = g("man_frac") { p.man_frac = v.clamp(0.0, 1.0); }
+    if let Some(v) = g("alt_lo") { p.alt_lo = v.clamp(300.0, 1200.0); }
+    if let Some(v) = g("alt_hi") { p.alt_hi = v.clamp(300.0, 1200.0); }
+    if let Some(v) = g("inc_lo") { p.inc_lo = v.clamp(0.0, 100.0); }
+    if let Some(v) = g("inc_hi") { p.inc_hi = v.clamp(0.0, 100.0); }
+    if let Some(v) = g("dv_lo") { p.dv_lo = v.clamp(0.1, 50.0); }
+    if let Some(v) = g("dv_hi") { p.dv_hi = v.clamp(0.1, 50.0); }
+    if let Some(v) = g("seed") { p.seed = (v as u64).min(99_999); }
+    if let Some(n) = q.get("noise").and_then(|s| super::synth::NoiseLevel::parse(s)) { p.noise = n; }
+    let info = q.contains_key("info");
+    let r = tokio::task::spawn_blocking(move || super::synth::generate_batch(&p)).await;
+    match r {
+        Ok(res) if info => Json(json!({"n_man": res.n_man, "n_tles": res.n_tles, "bytes": res.text.len()})).into_response(),
+        Ok(res) => {
+            let mut resp = res.text.into_response();
+            let h = resp.headers_mut();
+            h.insert(header::CONTENT_TYPE, HeaderValue::from_static("text/plain; charset=utf-8"));
+            h.insert(header::CONTENT_DISPOSITION, HeaderValue::from_static("attachment; filename=\"synthetic.tle\""));
+            h.insert("x-synth-n-man", HeaderValue::from(res.n_man as u64));
+            h.insert("x-synth-n-tles", HeaderValue::from(res.n_tles as u64));
+            resp
+        }
+        Err(e) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+    }
+}

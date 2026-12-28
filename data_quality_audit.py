@@ -68,7 +68,7 @@ def audit_tles(df: pd.DataFrame) -> pd.DataFrame:
     df 需含 epoch, sma_km, inclination_deg, eccentricity；選用 raan_deg, bstar, line1, line2。
     回傳原 df + 欄位 quality_flag, quality_reason（分號分隔），依 epoch 排序。
     """
-    d = df.sort_values("epoch").reset_index(drop=True).copy()
+    d = df.sort_values("epoch", kind="stable").reset_index(drop=True).copy()  # 同 epoch 保留原順序（2026-12-28）
     # 先去除重複/近重複 epoch（≤60s，儲存冗餘非資料品質問題）；另計 n_dup。
     _dts = pd.to_datetime(d["epoch"], utc=True).diff().dt.total_seconds()
     _keep = _dts.isna() | (_dts >= 60.0)

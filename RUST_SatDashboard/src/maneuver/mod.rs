@@ -13,22 +13,28 @@
 #![allow(dead_code)]
 
 pub mod api;
+pub mod constellation;
 pub mod drag;
 pub mod events;
 pub mod features;
+pub mod fleet;
 pub mod forecast;
 pub mod l3;
 pub mod model2;
 pub mod msis21;
+pub mod nprng;
 pub mod num;
+pub mod quality;
 pub mod report;
 pub mod routing;
 pub mod rules;
 pub mod stats;
 pub mod summary;
 pub mod supgp;
+pub mod synth;
 pub mod tables;
 pub mod tle;
+pub mod tools_api;
 pub mod trees;
 
 #[cfg(test)]

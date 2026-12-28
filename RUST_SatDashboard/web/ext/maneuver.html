@@ -75,6 +75,7 @@ th{color:var(--tx2);font-weight:600;background:#11161d;position:sticky;top:0}
   <div id="thr"></div>
 </aside>
 <main>
+  <div id="fleet_kpi" class="kpis" style="margin-top:0"></div>
   <div id="empty" class="card muted" data-i="empty">輸入 NORAD 編號或衛星名稱後按「分析」。</div>
   <div id="result" style="display:none">
     <div class="card" id="sec_sum">
@@ -106,6 +107,10 @@ th{color:var(--tx2);font-weight:600;background:#11161d;position:sticky;top:0}
       <h3 data-i="m2_h">Model 2（NRLMSIS 物理殘差＋Isolation Forest）</h3><div id="p_m2" class="plot" style="min-height:300px"></div><div id="m2_note" class="muted"></div></div>
     <div class="card" id="sec_e"><h2 data-i="e_h">E　軌道根數連續變化與差值</h2><div id="p_el" class="plot" style="min-height:620px"></div><div id="p_dl" class="plot" style="min-height:420px"></div></div>
     <div class="card" id="sec_f"><h2 data-i="f_h">F　分析註記</h2><div id="f_body" class="md"></div><div id="meta" class="muted" style="margin-top:10px"></div></div>
+    <h2 style="color:var(--hi);font-size:16px;margin:22px 0 10px" data-i="tools_h">其他分析工具</h2>
+    <div class="card" id="sec_q"><h2 data-i="sec6_title"></h2><div id="q_kpi" class="kpis"></div><div id="p_q" class="plot" style="min-height:300px"></div><div id="q_body"></div><div class="muted md" id="q_rules"></div></div>
+    <div class="card" id="sec_c7"><h2 data-i="sec7_title"></h2><div id="c7_body"></div></div>
+    <div class="card" id="sec_syn"><h2 data-i="sec10_title"></h2><details><summary data-i="exp_synth"></summary><div id="syn_form"></div><div id="syn_msg" class="muted"></div></details></div>
   </div>
 </main>
 </div>
