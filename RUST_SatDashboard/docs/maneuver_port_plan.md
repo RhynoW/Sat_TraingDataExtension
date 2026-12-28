@@ -161,11 +161,13 @@
   - [x] 會合視覺化（conjunction_viz.compute_pair_series）：`pair.rs`＋`/api/maneuver/pair?p&s&d0&d1&step`（≤400 天、≤1400 點、
         同時 2 件）＋工具頁「兩星相對運動重建」（距離／RTN／3D／高度，三語）；TLE 同 epoch 依 line1 定序（Python 同步修正）；
         58204×43874、25544×68689、58573×59884 三組與 Python JSON 逐字相同（含 ±0）；約 0.05–0.3 秒（Python 0.6–2.9 秒）
-- [ ] P7 SupGP 機動標籤（只剩對外發布）
+- [x] P7 SupGP 機動標籤
   - [x] `supgp.rs`：SupGP 連續擬合（product=fit）→ 參考事件（跳變／24 小時持續變化、扣基準變化率、抵銷型突波排除、
         低軌衰減守門）→ 與 TLE L1 比對；`SatDashboard supgp-eval` 全艦隊召回報告（docs/eval/）；工具頁 SupGP 節與 SMA 圖疊加
   - 2026-12-28 首次評估（38 天、11,976 顆）：small 0.496、medium 0.850、large 0.965（Starlink 為主；最終規則重跑）
   - [x] StoryMap 案例 42（Rust 原生頁）：SupGP 參考標籤與分級召回；`scripts/storymap_export/make_case42_supgp.py` 讀最新
         docs/eval/supgp_recall_*.md 產生三語 42_{zh,ja,en}.json.zst 並更新 index.json（`native: true`，頁首改顯示原生案例說明）
-  - [ ] 事件表發布到 HF dataset（對外，須先確認）
+  - [x] 事件表發布到 HF dataset（2026-12-28 經同意）：公開 dataset `RhynoWu/supgp-maneuver-events`（CC BY 4.0），
+        parquet＋CSV（1,918 件、1,853 件計分）＋召回報告；只含推導事件摘要，不轉載 CelesTrak SupGP 根數。
+        更新：`SatDashboard supgp-eval --out <dir>` 後上傳新日期檔
 - [ ] P8 上線
