@@ -131,9 +131,12 @@
   - 已知：案例 14 在目前全庫資料下訊號全 NaN，Python 版 `render_case14_success_def_figure` 的 set_ylim 會拋錯；
         匯出器改用 App 內建 2026-09-13 凍結快照，Python 端待修
 - [ ] P6 研究支線
+  - [x] 專書線上版：`src/maneuver/book.rs`（pulldown-cmark 伺服器端轉 HTML；粗體前處理、插敘框、圖說同 book_reader.py）、
+        `web/ext/maneuver_book.{html,js}`（封面目錄、三語、上下章、KaTeX 0.16.47 內嵌）；`/maneuver/book?ch=&lang=`，
+        `?mode=book` 舊連結轉址；書稿以 `scripts/sync_book.py` 由 data/book 同步到 config/maneuver/book（Docker 只取子目錄）
 - [ ] P7 SupGP 機動標籤
   - [x] `supgp.rs`：SupGP 連續擬合（product=fit）→ 參考事件（跳變／24 小時持續變化、扣基準變化率、抵銷型突波排除、
         低軌衰減守門）→ 與 TLE L1 比對；`SatDashboard supgp-eval` 全艦隊召回報告（docs/eval/）；工具頁 SupGP 節與 SMA 圖疊加
-  - 2026-12-28 首次評估（38 天、11,976 顆）：small 0.497、medium 0.860、large 0.967（Starlink 為主）
+  - 2026-12-28 首次評估（38 天、11,976 顆）：small 0.496、medium 0.850、large 0.965（Starlink 為主；最終規則重跑）
   - [ ] StoryMap 新案例；事件表發布到 HF dataset（對外，須先確認）
 - [ ] P8 上線

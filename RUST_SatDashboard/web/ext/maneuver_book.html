@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>從衛星軌道論國家安全 — 專書線上版</title>
+<link rel="stylesheet" href="/static/vendor/katex/katex.min.css"/>
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--pn:#161b22;--bd:#30363d;--bd2:#21262d;--tx:#c9d1d9;--tx2:#8b949e;--hi:#e6edf3;--ac:#58a6ff;--warn:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Segoe UI',Tahoma,'Microsoft JhengHei','Yu Gothic UI',sans-serif;font-size:15px}
+#hdr{display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--pn);border-bottom:1px solid var(--bd2);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+#hdr h1{font-size:15px;color:var(--hi);margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+#hdr .sp{flex:1}
+a{color:var(--ac)}
+a.btn,button{color:var(--ac);font-size:12px;text-decoration:none;border:1px solid var(--bd);border-radius:5px;padding:5px 10px;background:#21262d;cursor:pointer;font-family:inherit}
+select{background:var(--bg);color:var(--hi);border:1px solid var(--bd);border-radius:5px;padding:5px 8px;font-size:12.5px;font-family:inherit;max-width:46vw}
+main{padding:18px 22px 80px;max-width:900px;margin:0 auto}
+.muted{color:var(--tx2);font-size:12.5px;line-height:1.6}
+#doc h1{font-size:27px;color:var(--hi);margin:10px 0 10px;line-height:1.35}
+#doc h2{font-size:21px;color:var(--hi);margin:30px 0 10px;padding-top:8px;border-top:1px solid var(--bd2);line-height:1.4}
+#doc h3{font-size:17px;color:var(--hi);margin:20px 0 8px;line-height:1.4}
+#doc h4{color:var(--hi);margin:14px 0 6px}
+.sub{font-size:17px;color:var(--tx);margin:0 0 14px;line-height:1.5}
+.md{line-height:1.85}
+.md p{margin:10px 0}
+.md ul,.md ol{margin:6px 0 6px 24px;padding:0}
+.md li{margin:4px 0}
+.md blockquote{margin:10px 0;padding:4px 14px;border-left:3px solid var(--bd);color:var(--tx2)}
+.md code{background:#1f2630;border-radius:4px;padding:1px 5px;font-size:.9em;color:#79c0ff}
+.md table{border-collapse:collapse;margin:10px 0;font-size:13.5px;display:block;overflow-x:auto;max-width:100%}
+.md th,.md td{border:1px solid var(--bd2);padding:6px 10px;text-align:left;vertical-align:top;line-height:1.6}
+.md th{background:#11161d;color:var(--hi)}
+figure{margin:16px 0}
+figure img{max-width:100%;border-radius:6px;display:block}
+figure img.portrait{max-width:40%}
+figcaption{color:var(--tx2);font-size:12.5px;line-height:1.6;margin-top:6px}
+.aside{border:1px solid var(--bd);border-radius:8px;padding:10px 16px;margin:16px 0;background:var(--pn)}
+.aside-h span{font-size:.8em;color:#8A96A6}
+.math-d{display:block;margin:12px 0;overflow-x:auto;text-align:center}
+.katex{font-size:1.08em}
+.share{margin:2px 0 14px;font-size:13px}
+.share code{display:block;margin-top:6px;background:#11161d;border:1px solid var(--bd2);border-radius:6px;padding:6px 10px;color:var(--tx);font-size:12.5px;word-break:break-all;user-select:all}
+.info{border-radius:8px;padding:10px 14px;margin:10px 0;background:rgba(56,139,253,.12);border:1px solid rgba(56,139,253,.35);font-size:13.5px}
+.metaline{line-height:1.8;font-size:14px}
+.toc{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.toc a{display:block;padding:9px 14px;border:1px solid var(--bd2);border-radius:6px;background:var(--pn);color:var(--hi);text-decoration:none}
+.toc a:hover{border-color:var(--ac)}
+.nav2{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin:34px 0 10px}
+.nav2 a{text-align:center;padding:9px 12px;font-size:13px}
+.nav2 .n{justify-self:end}
+#loading{color:var(--tx2);padding:30px 0}
+@media (max-width:700px){main{padding:12px}figure img.portrait{max-width:70%}.nav2{grid-template-columns:1fr}.nav2 .n{justify-self:stretch}}
+</style>
+</head>
+<body>
+<div id="hdr">
+  <h1 id="h_title">📚</h1>
+  <span class="sp"></span>
+  <select id="ch"></select>
+  <select id="lang"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select>
+  <a class="btn" id="b_tool" href="/maneuver">🛰 機動偵測工具</a>
+  <a class="btn" id="b_story" href="/maneuver/story">📖 StoryMap</a>
+</div>
+<main>
+  <div id="loading">…</div>
+  <div id="doc"></div>
+</main>
+<script src="/static/vendor/katex/katex.min.js"></script>
+<script src="/ext/maneuver_book.js?v=__BUILD__"></script>
+</body>
+</html>

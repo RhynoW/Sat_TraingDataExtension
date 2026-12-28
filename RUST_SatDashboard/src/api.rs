@@ -91,6 +91,7 @@ pub fn router(state: Arc<AppState>) -> Router {
     let r = crate::stkdata::extend(r);
     let r = crate::maneuver::api::extend(r);
     let r = crate::maneuver::story::extend(r);
+    let r = crate::maneuver::book::extend(r);
     r.fallback(fallback)
         // 公開網站模式擋單機版專用路徑（在 auth::guard 之內：Host 檢查與安全標頭照常套用）
         .layer(axum::middleware::from_fn(crate::public::layer))

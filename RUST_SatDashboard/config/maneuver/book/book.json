@@ -1,0 +1,184 @@
+{
+ "title": "從衛星軌道論國家安全",
+ "subtitle": "太空態勢感知的基礎：智慧化低軌通訊衛星軌道異常與太空事件偵測",
+ "author": "Sat_Dashboard",
+ "version": "v1.4",
+ "date": "2026.12.03",
+ "copyright": "©Sat_Dashboard",
+ "license": "請來信洽詢",
+ "chapters": [
+  {
+   "id": "01",
+   "title": "第 1 章　太空已成為國家安全疆域"
+  },
+  {
+   "id": "02",
+   "title": "第 2 章　看懂衛星軌道：從高度到軌道根數"
+  },
+  {
+   "id": "03",
+   "title": "第 3 章　低軌巨型星座的世界"
+  },
+  {
+   "id": "04",
+   "title": "第 4 章　衛星機動的物理與任務邏輯"
+  },
+  {
+   "id": "05",
+   "title": "第 5 章　大氣阻力、太空天氣與假機動"
+  },
+  {
+   "id": "06",
+   "title": "第 6 章　追蹤缺口、資料品質與假警報"
+  },
+  {
+   "id": "07",
+   "title": "第 7 章　三層偵測架構：規則、統計與機器學習"
+  },
+  {
+   "id": "08",
+   "title": "第 8 章　規則層：讓每一個警報都有理由"
+  },
+  {
+   "id": "09",
+   "title": "第 9 章　統計層：判斷「多不尋常」"
+  },
+  {
+   "id": "10",
+   "title": "第 10 章　融合評分器：五個證人，一個信心分數"
+  },
+  {
+   "id": "11",
+   "title": "第 11 章　物理作為第三方證人：NRLMSIS 與阻力殘差"
+  },
+  {
+   "id": "12",
+   "title": "第 12 章　再入守門：知道什麼時候不該用模型"
+  },
+  {
+   "id": "13",
+   "title": "第 13 章　從單星監測到星系級分析"
+  },
+  {
+   "id": "14",
+   "title": "第 14 章　機動時刻偵測：不只知道「有」，還知道「何時」"
+  },
+  {
+   "id": "15",
+   "title": "第 15 章　偵測極限：什麼樣的機動看不見"
+  },
+  {
+   "id": "16",
+   "title": "第 16 章　路由、降級與不適用場景"
+  },
+  {
+   "id": "17",
+   "title": "第 17 章　可重現、可審查與可維運的 AI 系統"
+  },
+  {
+   "id": "18",
+   "title": "第 18 章　實戰驗證：FORMOSAT、Starlink 與非合作目標"
+  },
+  {
+   "id": "19",
+   "title": "第 19 章　從軌道異常到國家安全決策"
+  },
+  {
+   "id": "20",
+   "title": "第 20 章　Starlink 主動下令約 1,000 顆衛星受控離軌，對台灣的啟示"
+  },
+  {
+   "id": "21",
+   "title": "第 21 章　未來：自主太空態勢感知與數位孿生"
+  },
+  {
+   "id": "22",
+   "title": "第 22 章　結語"
+  },
+  {
+   "id": "S1",
+   "title": "延伸篇 S1　碎片連鎖：一次解體會引發什麼"
+  },
+  {
+   "id": "S2",
+   "title": "延伸篇 S2　巨型星座的外部成本：壅擠與光害"
+  },
+  {
+   "id": "S3",
+   "title": "延伸篇 S3　兵棋推演：海纜中斷下的太空通訊韌性"
+  },
+  {
+   "id": "A1",
+   "title": "附錄　案例地圖"
+  },
+  {
+   "id": "A2",
+   "title": "附錄　參考文獻與延伸閱讀"
+  }
+ ],
+ "cover_credit": "封面照片：NASA（iss036e024096），國際太空站 Expedition 36 組員 Karen Nyberg 攝，2013-07-22 16:44:23 UTC，台灣夜間",
+ "i18n": {
+  "en": {
+   "title": "National Security from Satellite Orbits",
+   "subtitle": "Foundations of Space Situational Awareness: Intelligent Detection of Orbital Anomalies and Space Events for LEO Communication Satellites",
+   "cover_credit": "Cover photo: NASA (iss036e024096), taken by Expedition 36 crew member Karen Nyberg aboard the International Space Station, 2013-07-22 16:44:23 UTC, Taiwan at night",
+   "chapters": {
+    "01": "Chapter 1　Space Has Become a National Security Domain",
+    "02": "Chapter 2　Reading Satellite Orbits: From Altitude to Orbital Elements",
+    "03": "Chapter 3　The World of Low-Earth-Orbit Mega-Constellations",
+    "04": "Chapter 4　The Physics and Mission Logic of Satellite Maneuvers",
+    "05": "Chapter 5　Atmospheric Drag, Space Weather, and False Maneuvers",
+    "06": "Chapter 6　Tracking Gaps, Data Quality, and False Alarms",
+    "07": "Chapter 7　A Three-Layer Detection Architecture: Rules, Statistics, and Machine Learning",
+    "08": "Chapter 8　The Rule Layer: A Reason for Every Alert",
+    "09": "Chapter 9　The Statistical Layer: Judging \"How Unusual\"",
+    "10": "Chapter 10　The Fusion Scorer: Five Witnesses, One Confidence Score",
+    "11": "Chapter 11　Physics as a Third-Party Witness: NRLMSIS and Drag Residuals",
+    "12": "Chapter 12　The Reentry Gate: Knowing When Not to Use the Model",
+    "13": "Chapter 13　From Single-Satellite Monitoring to Constellation-Level Analysis",
+    "14": "Chapter 14　Maneuver Timing Detection: Knowing Not Just \"Whether,\" but \"When\"",
+    "15": "Chapter 15　Detection Limits: Which Maneuvers Go Unseen",
+    "16": "Chapter 16　Routing, Degradation, and Out-of-Scope Scenarios",
+    "17": "Chapter 17　Reproducible, Auditable, and Maintainable AI Systems",
+    "18": "Chapter 18　Field Validation: FORMOSAT, Starlink, and Non-Cooperative Targets",
+    "19": "Chapter 19　From Orbital Anomalies to National-Security Decisions",
+    "20": "Chapter 20　Starlink's Controlled Deorbit of About 1,000 Satellites: Lessons for Taiwan",
+    "21": "Chapter 21　The Future: Autonomous Space Situational Awareness and Digital Twins",
+    "22": "Chapter 22　Epilogue",
+    "A1": "Appendix　Case Map",
+    "A2": "Appendix　References and Further Reading"
+   }
+  },
+  "ja": {
+   "title": "衛星軌道から考える国家安全保障",
+   "subtitle": "宇宙状況把握の基礎：低軌道通信衛星の軌道異常と宇宙事象のインテリジェント検出",
+   "cover_credit": "表紙写真：NASA（iss036e024096）、国際宇宙ステーション第36次長期滞在クルー Karen Nyberg 撮影、2013-07-22 16:44:23 UTC、夜の台湾",
+   "chapters": {
+    "01": "第1章　宇宙は国家安全保障の領域となった",
+    "02": "第2章　衛星軌道を読み解く：高度から軌道要素まで",
+    "03": "第3章　低軌道巨大コンステレーションの世界",
+    "04": "第4章　衛星マヌーバの物理とミッションのロジック",
+    "05": "第5章　大気抵抗、宇宙天気と偽のマヌーバ",
+    "06": "第6章　追跡の空白、データ品質と誤警報",
+    "07": "第7章　三層検知アーキテクチャ：ルール、統計と機械学習",
+    "08": "第8章　ルール層：すべての警報に理由を持たせる",
+    "09": "第9章　統計層：「どれほど異常か」を判断する",
+    "10": "第10章　融合スコアラー：五人の証人、一つの信頼スコア",
+    "11": "第11章　第三者の証人としての物理：NRLMSIS と抗力残差",
+    "12": "第12章　再突入ゲート：モデルを使うべきでないときを知る",
+    "13": "第13章　単一衛星の監視からコンステレーション・レベルの分析へ",
+    "14": "第14章　マヌーバ時刻の検出：「あった」だけでなく「いつ」まで知る",
+    "15": "第15章　検出限界：どのようなマヌーバが見えないのか",
+    "16": "第16章　ルーティング、格下げと適用外の場面",
+    "17": "第17章　再現可能、審査可能、運用可能なAIシステム",
+    "18": "第18章　実戦検証：FORMOSAT、Starlinkと非協力対象",
+    "19": "第19章　軌道異常から国家安全保障上の意思決定へ",
+    "20": "第20章　Starlink が約1,000機の衛星に制御落下を自ら指示——台湾への示唆",
+    "21": "第21章　未来：自律的な宇宙状況把握とデジタルツイン",
+    "22": "第22章　結語",
+    "A1": "付録　事例マップ",
+    "A2": "付録　参考文献と関連文献"
+   }
+  }
+ }
+}

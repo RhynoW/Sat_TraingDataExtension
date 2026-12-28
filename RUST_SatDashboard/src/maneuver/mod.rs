@@ -31,6 +31,7 @@ pub mod routing;
 pub mod rules;
 pub mod stats;
 pub mod story;
+pub mod book;
 pub mod summary;
 pub mod supgp;
 pub mod synth;
