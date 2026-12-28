@@ -67,10 +67,14 @@
   - [x] Rust `src/maneuver/golden.rs`（測試）：讀取比對基準；13 顆樣本的真實 ML／融合輸入特徵
         LightGBM 2,618 筆、HistGB 4,230 筆與 Python 差 ≤1e-12
   - 樣本觀察：58651 在 06-01～10-31 只有 21 筆 TLE；ISS 09-01～10-31 無事件。必要時加寬區間重匯出。
-- [ ] P1 資料層（進行中）
+- [x] P1 資料層
   - [x] `src/maneuver/tle.rs`：`load_tle`（DuckDB raw_tle_archive，排序同 Python）；13 顆樣本與全庫逐列相同（`--ignored` 測試）
   - [x] 期間篩選、去重（相鄰 epoch <1 秒取後者）：13 顆 n_tle／n_dup 全對；F10.7 表（同日取最後一筆）
-  - [ ] HF 遠端 parquet 模式（公開站）
+  - [x] HF 遠端 parquet 模式（`hf_remote.rs`）：設 `HF_DATASET_REPO`（如 RhynoWu/starlink-maneuver-db）即在資料目錄建 VIEW-only stub
+        （`HF_STUB_PATH`，預設 DB/space_hf.duckdb；佈局同 Python `_HF_LAYOUT`，HF_TOKEN 建持久化 secret），優先於本機 DB；
+        衛星清單讀 catalog、名稱以 catalog 建 satcat VIEW；開 stub 後明確 LOAD httpfs，失敗退回本機 DB。
+        限制：DuckDB 1.5.6 沒有 windows_arm64 的 httpfs（本機 ARM64 無法實測，會自動退回）；linux_amd64 有（HF Space 可用）；
+        SQL 流程以 Python duckdb 照同一套語句驗證；catalog 為匯出時快照（新衛星要等資料集重匯出才搜得到，同 Python）
 - [ ] P2 偵測核心（進行中）
   - [x] `src/maneuver/rules.rs`：L1 七策略（P1～P6、R7）、軌道分類、傾角族群、閾值、說明文字；13 顆全部旗標完全一致
   - [x] `src/maneuver/stats.rs`：L2 CUSUM／BOCPD／SSA／MAD 3σ 與阻力去趨勢；分數差 ≤1e-7（SSA ≤1e-5）

@@ -18,6 +18,7 @@ pub mod drag;
 pub mod events;
 pub mod features;
 pub mod fleet;
+pub mod hf_remote;
 pub mod forecast;
 pub mod gbdt_train;
 pub mod l3;

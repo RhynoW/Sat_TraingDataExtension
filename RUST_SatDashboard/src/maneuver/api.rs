@@ -111,10 +111,11 @@ pub(super) fn bad(code: StatusCode, msg: impl Into<String>) -> Response {
     (code, Json(json!({"error": msg.into()}))).into_response()
 }
 
-/// 資料庫：MANEUVER_DB → 往上層找完整版 space_db.duckdb（TLE 歷史較長）→ 一般 resolve_db（slim）。
+/// 資料庫：HF_DATASET_REPO（遠端 Parquet stub，hf_remote.rs）→ MANEUVER_DB → 往上層找完整版 space_db.duckdb（TLE 歷史較長）→ 一般 resolve_db（slim）。
 /// 完整版被其他程式鎖住、打不開時退回下一個。
 fn db_candidates(st: &AppState) -> Vec<PathBuf> {
     let mut c: Vec<PathBuf> = Vec::new();
+    if let Some(p) = super::hf_remote::stub(&st.cfg.home) { c.push(p); }
     if let Some(p) = std::env::var_os("MANEUVER_DB").map(PathBuf::from).filter(|p| p.is_file()) { c.push(p); }
     if let Some(p) = find_csv(None, "space_db.duckdb") { c.push(p); }
     if let Some(p) = st.cfg.resolve_db() { c.push(p); }
@@ -126,6 +127,14 @@ pub(super) fn open_db(st: &AppState) -> anyhow::Result<(duckdb::Connection, Path
     let mut last = anyhow::anyhow!("找不到資料庫");
     for p in db_candidates(st) {
         match open_ro(&p) {
+            Ok(con) if super::hf_remote::is_stub(&p) => {
+                // 遠端 VIEW 需要 httpfs（建 stub 時已 INSTALL；read-only 連線明確 LOAD，不依賴自動載入）
+                match con.execute_batch("LOAD httpfs;") {
+                    Ok(()) if has_table(&con, "raw_tle_archive") => return Ok((con, p)),
+                    Ok(()) => last = anyhow::anyhow!("{} 無 raw_tle_archive", p.display()),
+                    Err(e) => last = anyhow::anyhow!("載入 httpfs 失敗：{e}"),
+                }
+            }
             Ok(con) if has_table(&con, "raw_tle_archive") => return Ok((con, p)),
             Ok(_) => last = anyhow::anyhow!("{} 無 raw_tle_archive", p.display()),
             Err(e) => last = e,
@@ -139,7 +148,9 @@ fn tle_norads(con: &duckdb::Connection, db: &Path) -> anyhow::Result<Arc<HashSet
     static C: OnceLock<Mutex<HashMap<PathBuf, Arc<HashSet<u32>>>>> = OnceLock::new();
     let m = C.get_or_init(Default::default);
     if let Some(s) = m.lock().unwrap().get(db) { return Ok(s.clone()); }
-    let mut stmt = con.prepare("SELECT DISTINCT norad_id FROM raw_tle_archive")?;
+    // HF 遠端：讀預先彙整的 catalog（避免對遠端全表 DISTINCT）
+    let sql = if super::hf_remote::is_stub(db) { "SELECT norad_id FROM catalog" } else { "SELECT DISTINCT norad_id FROM raw_tle_archive" };
+    let mut stmt = con.prepare(sql)?;
     let s: HashSet<u32> = stmt.query_map([], |r| r.get::<_, i64>(0))?.filter_map(Result::ok).map(|v| v as u32).collect();
     let s = Arc::new(s);
     m.lock().unwrap().insert(db.to_path_buf(), s.clone());
