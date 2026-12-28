@@ -27,7 +27,7 @@ python ci/ci_build_and_publish_slim.py --dataset-repo RhynoWu/starlink-maneuver-
 ```
 
 - `ci_daily_tle_update.py`：抓最新 TLE、更新 `starlink-maneuver-db` 之年度 parquet，
-  完成後重啟 `RhynoWu/maneuver-detection` 與 `RhynoWu/maneuver-detection-i18n` 兩個 Space。
+  完成後重啟 `RhynoWu/maneuver-detection-i18n` Space（舊 `RhynoWu/maneuver-detection` 2026-12-28 起不再重啟）。
 - `ci_build_and_publish_slim.py`：由上一步抓好的資料重建 `space_db_slim.duckdb`，
   供後續 `scenario-advanced01/tools/publish_db_to_dataset.py` 原樣上傳＋重啟
   SatDashboard 的兩個 Space。

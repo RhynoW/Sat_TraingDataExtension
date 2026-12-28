@@ -69,7 +69,7 @@ def main() -> int:
     ap.add_argument("--min-start-date", default="2026-01-01",
                      help="Dataset 完全空白時的起始抓取日期")
     ap.add_argument("--restart-maneuver-space", action="store_true", default=True,
-                     help="上傳後重啟 maneuver-detection Space（清掉 httpfs/快取狀態）")
+                     help="上傳後重啟 maneuver-detection-i18n Space（清掉 httpfs/快取狀態）")
     args = ap.parse_args()
 
     if not SPACE_TRACK_IDENTITY or not SPACE_TRACK_PASSWORD:
@@ -167,7 +167,7 @@ def main() -> int:
 
     print(f"[5/5] 保留臨時 DB 供下一步（build slim）使用：{ci_db}")
     if args.restart_maneuver_space:
-        for space in ("RhynoWu/maneuver-detection", "RhynoWu/maneuver-detection-i18n"):
+        for space in ("RhynoWu/maneuver-detection-i18n",):  # 舊 maneuver-detection（無 i18n）2026-12-28 起不再重啟
             try:
                 api.restart_space(space)
                 print(f"      已重啟 {space} Space")
