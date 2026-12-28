@@ -75,7 +75,7 @@
         衛星清單讀 catalog、名稱以 catalog 建 satcat VIEW；開 stub 後明確 LOAD httpfs，失敗退回本機 DB。
         限制：DuckDB 1.5.6 沒有 windows_arm64 的 httpfs（本機 ARM64 無法實測，會自動退回）；linux_amd64 有（HF Space 可用）；
         SQL 流程以 Python duckdb 照同一套語句驗證；catalog 為匯出時快照（新衛星要等資料集重匯出才搜得到，同 Python）
-- [ ] P2 偵測核心（進行中）
+- [x] P2 偵測核心
   - [x] `src/maneuver/rules.rs`：L1 七策略（P1～P6、R7）、軌道分類、傾角族群、閾值、說明文字；13 顆全部旗標完全一致
   - [x] `src/maneuver/stats.rs`：L2 CUSUM／BOCPD／SSA／MAD 3σ 與阻力去趨勢；分數差 ≤1e-7（SSA ≤1e-5）
   - [x] `src/maneuver/num.rs`：中位數、百分位、lgamma、Jacobi SVD 等數值工具
@@ -103,10 +103,11 @@
   - 修正 Python 排序（2026-12-28）：未去重 TLE 有大量完全重複 epoch（42920 達 221 對），numpy 預設排序不穩定，
         重複列順序隨平台而異（x86 SIMD 排序與 ARM64 結果不同）；atmospheric_drag、build_training_dataset、
         detection_timeline、maneuver_strategies_july 改 `kind="stable"`
-  - [ ] 統一路由、L1/L2 說明、資料品質稽核、星系異常、艦隊 KPI（工具頁用，併入 P3）
+  - [x] 統一路由、L1/L2 說明、資料品質稽核、星系異常、艦隊 KPI（併入 P3：routing／quality／constellation／fleet.rs）。
+        l1l2_explainer.py 只用於 StoryMap 案例 27 的互動動畫，Rust 版以 P5 快照重播（預設參數）呈現
   - [x] `src/maneuver/tables.rs`：報表表格與文字（focus／event／assessment／segment／SK／catalog／low_conf 表、
         KPI、摘要句、C 節方法說明、CSV、Markdown）13 顆 520 項輸出與 Python 逐字相同
-- [ ] P3 工具頁
+- [x] P3 工具頁
   - [x] `src/maneuver/api.rs`：`/maneuver`、`/api/maneuver/{search,range,report,l1}`；DB 優先找完整版 space_db.duckdb
         （打不開退回 slim）；F10.7／Ap 先找外部 CSV、否則用內嵌副本；報表快取 10 分鐘、同時最多 2 份
   - [x] `web/ext/maneuver.{html,js}`：三語介面、側欄互動門檻（只影響 P1–P6、D、E）、結果摘要、A–F、P1–P6 表與
@@ -142,7 +143,7 @@
   - 限制：數字凍結在匯出日（2026-12-28），資料更新須重跑匯出器並重新 build；互動控制項固定在預設值（12 處）
   - 已知：案例 14 在目前全庫資料下訊號全 NaN，Python 版 `render_case14_success_def_figure` 的 set_ylim 會拋錯；
         匯出器改用 App 內建 2026-09-13 凍結快照，Python 端待修
-- [ ] P6 研究支線
+- [x] P6 研究支線
   - [x] 專書線上版：`src/maneuver/book.rs`（pulldown-cmark 伺服器端轉 HTML；粗體前處理、插敘框、圖說同 book_reader.py）、
         `web/ext/maneuver_book.{html,js}`（封面目錄、三語、上下章、KaTeX 0.16.47 內嵌）；`/maneuver/book?ch=&lang=`，
         `?mode=book` 舊連結轉址；書稿以 `scripts/sync_book.py` 由 data/book 同步到 config/maneuver/book（Docker 只取子目錄）
@@ -160,7 +161,7 @@
   - [x] 會合視覺化（conjunction_viz.compute_pair_series）：`pair.rs`＋`/api/maneuver/pair?p&s&d0&d1&step`（≤400 天、≤1400 點、
         同時 2 件）＋工具頁「兩星相對運動重建」（距離／RTN／3D／高度，三語）；TLE 同 epoch 依 line1 定序（Python 同步修正）；
         58204×43874、25544×68689、58573×59884 三組與 Python JSON 逐字相同（含 ±0）；約 0.05–0.3 秒（Python 0.6–2.9 秒）
-- [ ] P7 SupGP 機動標籤
+- [ ] P7 SupGP 機動標籤（只剩對外發布）
   - [x] `supgp.rs`：SupGP 連續擬合（product=fit）→ 參考事件（跳變／24 小時持續變化、扣基準變化率、抵銷型突波排除、
         低軌衰減守門）→ 與 TLE L1 比對；`SatDashboard supgp-eval` 全艦隊召回報告（docs/eval/）；工具頁 SupGP 節與 SMA 圖疊加
   - 2026-12-28 首次評估（38 天、11,976 顆）：small 0.496、medium 0.850、large 0.965（Starlink 為主；最終規則重跑）
