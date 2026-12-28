@@ -75,6 +75,16 @@ th{color:var(--tx2);font-weight:600;background:#11161d;position:sticky;top:0}
   <div class="muted" id="thr_note"></div>
   <button id="reset" style="width:100%;margin:6px 0" data-i="reset">↺ 恢復預設門檻</button>
   <div id="thr"></div>
+  <div id="side_rag" style="display:none;margin-top:14px">
+    <h3 style="font-size:13px;color:var(--hi);margin:6px 0" data-i="sidebar_rag_header">🤖 SSA-RAG 知識庫</h3>
+    <label class="muted" id="rag_auto_lbl"><input type="checkbox" id="rag_auto" checked> <span data-i="chk_rag_auto">執行後自動送 RAG 解說</span></label>
+    <details id="dlg" style="margin-top:8px"><summary class="muted" data-i="dlg_expander">💬 App 對話（↔ SSA-RAG Server）</summary>
+      <div id="dlg_msgs" style="margin:6px 0;max-height:300px;overflow:auto;font-size:12px;line-height:1.55"></div>
+      <button type="button" id="dlg_ref" data-i="btn_refresh">🔄 重新整理</button>
+      <input id="dlg_in" style="width:100%;margin:6px 0"/>
+      <div style="display:flex;gap:6px"><button type="button" class="pri" id="dlg_send" data-i="btn_send" style="flex:1">送出</button><button type="button" id="dlg_over" style="flex:1">#Over#</button></div>
+    </details>
+  </div>
 </aside>
 <main>
   <div id="fleet_kpi" class="kpis" style="margin-top:0"></div>
@@ -119,7 +129,7 @@ th{color:var(--tx2);font-weight:600;background:#11161d;position:sticky;top:0}
       <div id="fc_wrap"></div>
       <h3 data-i="m2_h">Model 2（NRLMSIS 物理殘差＋Isolation Forest）</h3><div id="p_m2" class="plot" style="min-height:300px"></div><div id="m2_note" class="muted"></div></div>
     <div class="card" id="sec_e"><h2 data-i="e_h">E　軌道根數連續變化與差值</h2><div id="p_el" class="plot" style="min-height:620px"></div><div id="p_dl" class="plot" style="min-height:420px"></div></div>
-    <div class="card" id="sec_f"><h2 data-i="f_h">F　分析註記</h2><div id="f_body" class="md"></div><div id="meta" class="muted" style="margin-top:10px"></div></div>
+    <div class="card" id="sec_f"><h2 data-i="f_h">F　分析註記</h2><div id="f_body" class="md"></div><div id="rag_auto_box"></div><div id="meta" class="muted" style="margin-top:10px"></div></div>
     <h2 style="color:var(--hi);font-size:16px;margin:22px 0 10px" data-i="tools_h">其他分析工具</h2>
     <div class="card" id="sec_m5"><h2 data-i="sec5_title"></h2><div id="p_m5" class="plot" style="min-height:300px;display:none"></div><div id="m5_body" class="muted"></div></div>
     <div class="card" id="sec_q"><h2 data-i="sec6_title"></h2><div id="q_kpi" class="kpis"></div><div id="p_q" class="plot" style="min-height:300px"></div><div id="q_body"></div><div class="muted md" id="q_rules"></div></div>

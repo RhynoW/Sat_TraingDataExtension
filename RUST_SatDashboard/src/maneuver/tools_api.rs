@@ -33,6 +33,7 @@ pub fn routes() -> Router<Arc<AppState>> {
         .route("/api/maneuver/synth", get(synth))
         .route("/api/maneuver/rag/health", get(rag_health))
         .route("/api/maneuver/rag/ask", axum::routing::post(rag_ask))
+        .route("/api/maneuver/dialogue", get(dialogue_read).post(dialogue_send))
 }
 
 fn reply(r: Result<anyhow::Result<Value>, tokio::task::JoinError>) -> Response {
@@ -291,5 +292,71 @@ mod tests {
         assert!(rag_base(Some("http://localhost:9000")).is_ok());
         assert!(rag_base(Some("http://127.0.0.1.evil.com")).is_err());
         assert!(rag_base(Some("https://example.com")).is_err());
+    }
+}
+
+// ── App 對話信箱（↔ SSA-RAG Server；app_dialogue_client.py 的移植）──────────────────
+// 純 JSONL 信箱，雙方各自 append 與輪詢；不碰 RAG 管線。路徑：SSA_RAG_DIALOGUE_LOG，預設同 Python 版。
+// 記錄：{"timestamp": ISO-8601 UTC, "sender": "client"|"server", "message": str}；"#Over#" 結束、"#Echo#" 為送達確認。
+// 公開網站模式由 public.rs 封鎖（單機版專用）。
+
+fn dialogue_path() -> PathBuf {
+    std::env::var("SSA_RAG_DIALOGUE_LOG").map(PathBuf::from)
+        .unwrap_or_else(|_| PathBuf::from(r"F:\GitHub\SSA-RAG\logs\app_dialogue.jsonl"))
+}
+
+/// 讀全部記錄（損壞行跳過，同 DialogueClient.read_all）
+fn dialogue_records(p: &std::path::Path) -> Vec<Value> {
+    let Ok(text) = std::fs::read(p) else { return Vec::new() };
+    String::from_utf8_lossy(&text).lines()
+        .map(|l| l.trim().trim_matches('\0'))
+        .filter(|l| !l.is_empty())
+        .filter_map(|l| serde_json::from_str::<Value>(l).ok())
+        .filter(|v| v.is_object())
+        .collect()
+}
+
+async fn dialogue_read(Query(q): Query<HashMap<String, String>>) -> Response {
+    let n: usize = q.get("n").and_then(|s| s.parse().ok()).unwrap_or(12).clamp(1, 200);
+    let p = dialogue_path();
+    let recs = dialogue_records(&p);
+    let total = recs.len();
+    let last: Vec<Value> = recs.into_iter().skip(total.saturating_sub(n)).collect();
+    Json(json!({"path": p.display().to_string(), "exists": p.is_file(), "total": total, "records": last})).into_response()
+}
+
+async fn dialogue_send(Json(body): Json<Value>) -> Response {
+    let msg = body["message"].as_str().unwrap_or("").trim().to_string();
+    if msg.is_empty() { return bad(StatusCode::BAD_REQUEST, "message 必填"); }
+    if msg.chars().count() > 2000 { return bad(StatusCode::BAD_REQUEST, "訊息最長 2000 字"); }
+    let p = dialogue_path();
+    let rec = json!({
+        "timestamp": chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Micros, false),
+        "sender": "client", "message": msg,
+    });
+    let r = (|| -> std::io::Result<()> {
+        use std::io::Write;
+        if let Some(d) = p.parent() { std::fs::create_dir_all(d)?; }
+        let mut f = std::fs::OpenOptions::new().create(true).append(true).open(&p)?;
+        writeln!(f, "{}", serde_json::to_string(&rec).unwrap_or_default())
+    })();
+    match r {
+        Ok(()) => Json(json!({"ok": true, "record": rec})).into_response(),
+        Err(e) => bad(StatusCode::INTERNAL_SERVER_ERROR, format!("寫入信箱失敗（{}）：{e}", p.display())),
+    }
+}
+
+#[cfg(test)]
+mod dialogue_tests {
+    use super::*;
+
+    #[test]
+    fn records_skip_corrupt_lines() {
+        let d = std::env::temp_dir().join(format!("dlg_test_{}.jsonl", std::process::id()));
+        std::fs::write(&d, "{\"timestamp\":\"t\",\"sender\":\"server\",\"message\":\"#Echo#\"}\n{broken\n\n[1]\n{\"sender\":\"client\",\"message\":\"hi\"}\n").unwrap();
+        let r = dialogue_records(&d);
+        assert_eq!(r.len(), 2);
+        assert_eq!(r[1]["message"], "hi");
+        let _ = std::fs::remove_file(&d);
     }
 }

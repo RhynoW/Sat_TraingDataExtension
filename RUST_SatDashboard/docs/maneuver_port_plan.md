@@ -116,6 +116,7 @@
         全部與 Python 逐位／逐字相同；`tools_api.rs` 接上 `/api/maneuver/{quality,constellation,kpi,fleet_stats,synth}`
   - Python 修正：艦隊 KPI 與 ④ 的 pandas µs（48 小時合併門檻放大 1000 倍）、⑩ Enum（幾乎必失敗）、
         data_quality_audit／constellation_anomaly 穩定排序與 SQL 次序鍵
+  - [x] SSA-RAG 自動解說（F 節；narrative 送 topic=maneuver，側欄可關）、App 對話信箱（`/api/maneuver/dialogue`，JSONL，與 app_dialogue_client 互通；公開模式封鎖）
   - [x] ⑧ SSA-RAG：`/api/maneuver/rag/{health,ask}` 代理（只允許 localhost 或 SSA_RAG_URL；公開模式封鎖、整節隱藏）
   - [x] ⑤ MEME vs TLE（`meme.rs`、`/api/maneuver/meme`）：每檔第一筆狀態、限 72 小時、逐時刻選 epoch≤t 的 TLE，
         SGP4→phase2 TEME→GCRF；STARLINK-11204 八點與 Python（skyfield）差 ≤6 m，中位 1.023 km、P95 8.50 km 相同；

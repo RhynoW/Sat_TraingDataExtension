@@ -39,6 +39,7 @@ const API_PREFIXES: &[&str] = &[
     "/api/ais/key",
     "/api/auth/",
     "/api/maneuver/rag/",
+    "/api/maneuver/dialogue",
 ];
 /// 公開模式仍開放的例外
 const API_ALLOW: &[&str] = &["/api/auth/me"];
