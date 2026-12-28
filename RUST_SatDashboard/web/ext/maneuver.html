@@ -89,6 +89,8 @@ th{color:var(--tx2);font-weight:600;background:#11161d;position:sticky;top:0}
       <div id="focus"></div>
       <div class="note muted" data-i="limits"></div>
     </div>
+    <div class="card" id="sec_s" style="display:none"><h2 data-i="s_h">SupGP 參考事件（營運者星曆）</h2><div class="muted" data-i="s_cap"></div>
+      <div id="p_sup" class="plot"></div><div id="s_body"></div></div>
     <div class="card" id="sec_a"><h2 data-i="a_h">A　候選事件與規則候選點清單</h2><div class="muted" data-i="a_cap"></div><div id="a_body"></div></div>
     <div class="card" id="sec_b"><h2 data-i="b_h">B　阻力模型殘差／融合評分器與候選事件</h2><div id="p_b" class="plot"></div><div id="b_note" class="muted"></div></div>
     <div class="card" id="sec_c"><h2 data-i="c_h">C　計數口徑與判定流程</h2><div id="c_body" class="md"></div></div>
@@ -96,9 +98,12 @@ th{color:var(--tx2);font-weight:600;background:#11161d;position:sticky;top:0}
       <div id="p_tbl"></div>
       <h3 data-i="curve_h">有效門檻曲線</h3><div id="p_curve" class="plot" style="min-height:320px"></div><div class="muted" data-i="curve_cap"></div></div>
     <div class="card" id="sec_d"><h2 data-i="d_h">D　各層偵測器原始輸出</h2><div class="muted" data-i="d_cap"></div>
+      <div id="d_unified" class="card" style="background:#11161d"></div>
       <div id="d_route"></div>
       <div id="p_l2" class="plot" style="min-height:520px"></div>
-      <h3 data-i="ml_h">ML 逐窗偵測與 L3 融合評分器</h3><div id="p_ml" class="plot"></div><div id="ml_note" class="muted"></div></div>
+      <h3 data-i="ml_h">ML 逐窗偵測與 L3 融合評分器</h3><div id="p_ml" class="plot"></div><div id="ml_note" class="muted"></div>
+      <div id="fc_wrap"></div>
+      <h3 data-i="m2_h">Model 2（NRLMSIS 物理殘差＋Isolation Forest）</h3><div id="p_m2" class="plot" style="min-height:300px"></div><div id="m2_note" class="muted"></div></div>
     <div class="card" id="sec_e"><h2 data-i="e_h">E　軌道根數連續變化與差值</h2><div id="p_el" class="plot" style="min-height:620px"></div><div id="p_dl" class="plot" style="min-height:420px"></div></div>
     <div class="card" id="sec_f"><h2 data-i="f_h">F　分析註記</h2><div id="f_body" class="md"></div><div id="meta" class="muted" style="margin-top:10px"></div></div>
   </div>

@@ -107,9 +107,17 @@
         （打不開退回 slim）；F10.7／Ap 先找外部 CSV、否則用內嵌副本；報表快取 10 分鐘、同時最多 2 份
   - [x] `web/ext/maneuver.{html,js}`：三語介面、側欄互動門檻（只影響 P1–P6、D、E）、結果摘要、A–F、P1–P6 表與
         有效門檻曲線、L2／ML／融合圖、根數與差值圖、深連結 `?norad&d0&d1&lang`；Plotly 3.3.1 以 gzip 內嵌
-  - [ ] 統一路由摘要、Model 2、ML 預測、⑤ MEME vs TLE、⑥ 資料品質、⑦ 星系異常、④ 艦隊統計、⑩ 合成 TLE、⑧ SSA-RAG
+  - [x] `model2.rs`（13 顆 4,217 轉換異常旗標全同；z_drag ≤1e-6）、`forecast.rs`（機率逐位相同）、
+        `routing.rs`（detect() 13 顆逐欄相同；全歷史）；接上 `/api/maneuver/unified` 與 D 節
+  - Python 修正：ml_model2_anomaly.physical_residuals 的 pandas µs 錯誤（J2 RAAN 修正幾乎沒扣；13 顆異常 58→53）與穩定排序；
+        orbit_anomaly_detector._tle 重複 epoch 排序固定。model2.pkl 宜以修正版重訓。
+  - [ ] ⑥ 資料品質、⑦ 星系異常、④ 艦隊統計、⑩ 合成 TLE、⑤ MEME vs TLE、⑧ SSA-RAG
 - [ ] P4 PDF
 - [ ] P5 StoryMap
 - [ ] P6 研究支線
 - [ ] P7 SupGP 機動標籤
+  - [x] `supgp.rs`：SupGP 連續擬合（product=fit）→ 參考事件（跳變／24 小時持續變化、扣基準變化率、抵銷型突波排除、
+        低軌衰減守門）→ 與 TLE L1 比對；`SatDashboard supgp-eval` 全艦隊召回報告（docs/eval/）；工具頁 SupGP 節與 SMA 圖疊加
+  - 2026-12-28 首次評估（38 天、11,976 顆）：small 0.497、medium 0.860、large 0.967（Starlink 為主）
+  - [ ] StoryMap 新案例；事件表發布到 HF dataset（對外，須先確認）
 - [ ] P8 上線

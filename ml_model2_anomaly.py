@@ -57,7 +57,7 @@ def _j2_raan(a, e, i_deg, dt_s):
 def physical_residuals(df: pd.DataFrame, sw=None) -> pd.DataFrame:
     """逐轉換物理殘差通道（固定物理地板正規化）。
     df 欄位：epoch, sma_km, inclination_deg, eccentricity, raan_deg。"""
-    d = df.sort_values("epoch").reset_index(drop=True)
+    d = df.sort_values("epoch", kind="stable").reset_index(drop=True)   # 穩定排序：重複 epoch 保持原順序（numpy 預設排序結果隨平台而異）
     if len(d) < 5:
         return pd.DataFrame()
     _c = ["epoch", "sma_km"] + [c for c in ("eccentricity", "line1", "line2") if c in d.columns]
@@ -68,7 +68,8 @@ def physical_residuals(df: pd.DataFrame, sw=None) -> pd.DataFrame:
     inc = d["inclination_deg"].to_numpy(float)
     e = d["eccentricity"].to_numpy(float)
     raan = d["raan_deg"].to_numpy(float)
-    t_ns = pd.to_datetime(d["epoch"], utc=True).astype("int64").to_numpy()
+    # pandas 3 的 epoch 為 datetime64[us]，astype("int64") 是微秒；先轉奈秒（2026-12-28 修正，原 dt_s 小 1000 倍）
+    t_ns = pd.to_datetime(d["epoch"], utc=True).dt.as_unit("ns").astype("int64").to_numpy()
     dt_s = np.diff(t_ns) / 1e9
 
     di = np.diff(inc)

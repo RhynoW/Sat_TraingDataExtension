@@ -65,6 +65,10 @@ async fn main() -> anyhow::Result<()> {
         .with_ansi(ansi_ok && std::io::IsTerminal::is_terminal(&std::io::stdout()))
         .init();
 
+    // 子命令：SupGP 參考事件 × TLE L1 召回評估（P7），不啟動伺服器
+    if std::env::args().nth(1).as_deref() == Some("supgp-eval") {
+        return maneuver::api::supgp_eval_cli(std::env::args().skip(2).collect());
+    }
     let cfg = config::Config::from_args()?;
     public::init(cfg.public);
     println!("══════════════════════════════════════════════════════");

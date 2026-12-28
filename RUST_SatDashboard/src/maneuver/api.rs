@@ -35,6 +35,8 @@ pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
         .route("/api/maneuver/range", get(range))
         .route("/api/maneuver/report", get(report))
         .route("/api/maneuver/l1", get(l1))
+        .route("/api/maneuver/supgp", get(supgp))
+        .route("/api/maneuver/unified", get(unified))
 }
 
 /// Plotly（plotly.js 3.x 完整版，預先 gzip 內嵌；瀏覽器皆支援 gzip）
@@ -56,6 +58,8 @@ pub struct Engine {
     pub sw: SpaceWeather,
     pub fusion: Option<(HistGb, f64)>,
     pub ml: Option<(LightGbm, f64)>,
+    pub model2: Option<super::model2::Model2>,
+    pub forecast: Option<(LightGbm, f64)>,
     pub f107_src: String,
     pub sw_src: String,
 }
@@ -94,7 +98,9 @@ pub fn engine(home_cfg: Option<&Path>) -> &'static Engine {
         let (st, ss) = load_text(home_cfg, "space_weather_ap.csv", SW_EMBED);
         let fusion = super::l3::fusion_model().map_err(|e| tracing::warn!("融合評分器載入失敗：{e}")).ok();
         let ml = super::l3::ml_model().map_err(|e| tracing::warn!("ML 模型載入失敗：{e}")).ok();
-        Engine { f107: F107::from_csv(&ft), sw: SpaceWeather::from_csv(&st), fusion, ml, f107_src: fs, sw_src: ss }
+        let model2 = super::model2::model2_model().map_err(|e| tracing::warn!("Model 2 載入失敗：{e}")).ok();
+        let forecast = super::forecast::forecast_model().map_err(|e| tracing::warn!("ML 預測模型載入失敗：{e}")).ok();
+        Engine { f107: F107::from_csv(&ft), sw: SpaceWeather::from_csv(&st), fusion, ml, model2, forecast, f107_src: fs, sw_src: ss }
     })
 }
 
@@ -370,7 +376,15 @@ pub fn compute(st: &AppState, norad: u32, d0: Option<NaiveDate>, d1: Option<Naiv
     };
     match build_report(norad, name, &rows, d0, d1, &ctx) {
         Ok(r) => {
+            let raw = super::tle::window(&rows, d0, d1);
+            let m2 = e.model2.as_ref().and_then(|m| super::model2::compute_model2(&raw, &e.sw, m)).map(|m| json!({
+                "t": m.epoch_ns.iter().map(|&x| ms(x)).collect::<Vec<_>>(), "z_drag": fv(&m.z_drag), "z_di": fv(&m.z_di),
+                "z_de": fv(&m.z_de), "z_draan": fv(&m.z_draan), "decision": fv(&m.decision), "anomaly": m.anomaly,
+            }));
+            let fc = e.forecast.as_ref().and_then(|(m, _)| super::forecast::compute_forecast(&raw, &e.f107, m))
+                .map(|f| json!({"t_from": ms(f.t_from_ns), "f107": f.f107, "prob": f.prob}));
             let meta = json!({
+                "model2": m2, "forecast": fc,
                 "first": utc_date(rows[0].epoch_ns).to_string(), "last": last.to_string(), "n_total": rows.len(),
                 "f107_src": e.f107_src, "sw_src": e.sw_src,
                 "fusion_model": e.fusion.is_some(), "ml_model": e.ml.is_some(),
@@ -452,6 +466,87 @@ async fn l1(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<String, Str
         Ok(Err(e)) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
         Err(e) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
     }
+}
+
+/// 統一偵測摘要（orbit_anomaly_detector.detect：全歷史、依軌域與領域路由）；每顆快取 10 分鐘
+async fn unified(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<String, String>>) -> Response {
+    let Some(norad) = parse_norad(&q) else { return bad(StatusCode::BAD_REQUEST, "norad 參數必填且需為整數") };
+    static C: OnceLock<Mutex<HashMap<u32, (Instant, Value)>>> = OnceLock::new();
+    let cache = C.get_or_init(Default::default);
+    if let Some((t, v)) = cache.lock().unwrap().get(&norad) {
+        if t.elapsed().as_secs() < 600 { return Json(v.clone()).into_response(); }
+    }
+    let r = tokio::task::spawn_blocking(move || -> anyhow::Result<Value> {
+        let (con, _) = open_db(&st)?;
+        let rows = load_tle(&con, norad)?;
+        let name = satellite_name(&con, norad).unwrap_or_default();
+        let home_cfg = st.cfg.override_file("");
+        let e = engine(Some(&home_cfg));
+        let hist = super::routing::prepare_history(&rows);
+        let m2 = e.model2.as_ref().and_then(|m| super::model2::count_anomalies(&hist, &e.sw, m));
+        let s = super::routing::detect(norad, &name, &rows, &e.sw, e.fusion.as_ref().map(|(m, t)| (m, *t)), m2);
+        let mut v = serde_json::to_value(&s)?;
+        if let Some(p) = v.get("routed_primary").and_then(Value::as_str).map(|p| super::routing::primary_short(p).to_string()) {
+            v["primary_short"] = json!(p);
+        }
+        Ok(v)
+    }).await;
+    match r {
+        Ok(Ok(v)) => { cache.lock().unwrap().insert(norad, (Instant::now(), v.clone())); Json(v).into_response() }
+        Ok(Err(e)) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+        Err(e) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+    }
+}
+
+/// P7：單顆衛星的 SupGP 參考事件與 TLE L1 比對（無 supgp_history.duckdb 時回 available=false）
+async fn supgp(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<String, String>>) -> Response {
+    let Some(norad) = parse_norad(&q) else { return bad(StatusCode::BAD_REQUEST, "norad 參數必填且需為整數") };
+    let pd = |k: &str| q.get(k).and_then(|s| NaiveDate::parse_from_str(s, "%Y-%m-%d").ok());
+    let (Some(d0), Some(d1)) = (pd("d0"), pd("d1")) else { return bad(StatusCode::BAD_REQUEST, "d0、d1 必填（YYYY-MM-DD）") };
+    let r = tokio::task::spawn_blocking(move || -> anyhow::Result<Value> {
+        let (con, db) = open_db(&st)?;
+        let Some(sp) = super::supgp::find_db(Some(&db)) else { return Ok(json!({"available": false})) };
+        let scon = open_ro(&sp)?;
+        let fits = super::supgp::load_fits(&scon, norad)?;
+        if fits.is_empty() { return Ok(json!({"available": true, "n_fits": 0})); }
+        let rows = load_tle(&con, norad)?;
+        let home_cfg = st.cfg.override_file("");
+        let e = engine(Some(&home_cfg));
+        let mut v = super::supgp::sat_json(&fits, &super::tle::window(&rows, d0, d1), &e.f107, d0, d1);
+        v["available"] = json!(true);
+        v["first"] = json!(super::tle::utc_date(fits[0].epoch_ns).to_string());
+        v["last"] = json!(super::tle::utc_date(fits[fits.len() - 1].epoch_ns).to_string());
+        Ok(v)
+    }).await;
+    match r {
+        Ok(Ok(v)) => Json(v).into_response(),
+        Ok(Err(e)) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+        Err(e) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+    }
+}
+
+/// `SatDashboard supgp-eval [--file starlink] [--out 目錄] [--db TLE資料庫] [--supgp supgp_history.duckdb]`
+pub fn supgp_eval_cli(args: Vec<String>) -> anyhow::Result<()> {
+    let get = |k: &str| args.iter().position(|a| a == k).and_then(|i| args.get(i + 1)).cloned();
+    let file = get("--file");
+    let out = PathBuf::from(get("--out").unwrap_or_else(|| ".".into()));
+    let tle_db = get("--db").map(PathBuf::from).or_else(|| find_csv(None, "space_db.duckdb"))
+        .ok_or_else(|| anyhow::anyhow!("找不到 space_db.duckdb，請以 --db 指定"))?;
+    let sup_db = get("--supgp").map(PathBuf::from).or_else(|| super::supgp::find_db(Some(&tle_db)))
+        .ok_or_else(|| anyhow::anyhow!("找不到 supgp_history.duckdb，請以 --supgp 指定"))?;
+    let e = engine(None);
+    println!("TLE：{}\nSupGP：{}\nF10.7：{}", tle_db.display(), sup_db.display(), e.f107_src);
+    let t0 = Instant::now();
+    let r = super::supgp::evaluate(&open_ro(&tle_db)?, &open_ro(&sup_db)?, &e.f107, file.as_deref())?;
+    let now = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%SZ").to_string();
+    let md = super::supgp::eval_markdown(&r, &now);
+    std::fs::create_dir_all(&out)?;
+    let tag = chrono::Utc::now().format("%Y%m%d").to_string();
+    let suffix = file.map(|f| format!("_{f}")).unwrap_or_default();
+    std::fs::write(out.join(format!("supgp_recall{suffix}_{tag}.md")), &md)?;
+    std::fs::write(out.join(format!("supgp_episodes{suffix}_{tag}.csv")), super::supgp::eval_csv(&r))?;
+    println!("{md}\n完成（{:.1} 秒），輸出於 {}", t0.elapsed().as_secs_f64(), out.display());
+    Ok(())
 }
 
 #[cfg(test)]

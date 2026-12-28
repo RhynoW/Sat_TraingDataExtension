@@ -67,7 +67,10 @@ class OrbitAnomalyDetector:
         df = con.execute(
             "SELECT epoch_utc AS epoch, sma_km, inclination_deg, eccentricity, raan_deg, "
             "argp_deg, mean_anomaly_deg, bstar, object_name FROM raw_tle_archive "
-            "WHERE norad_id=? AND sma_km IS NOT NULL ORDER BY epoch_utc", [int(nid)]).fetchdf()
+            "WHERE norad_id=? AND sma_km IS NOT NULL "
+            # 同一 epoch 多筆時固定順序（與 maneuver_report_builder.load_tle 相同；原只排 epoch_utc，
+            # 重複 epoch 的順序不固定，影響 L2 分數與融合旗標，2026-12-28）
+            "ORDER BY epoch_utc, line1 NULLS LAST, line2 NULLS LAST, sma_km", [int(nid)]).fetchdf()
         con.close()
         if not df.empty:
             df["epoch"] = pd.to_datetime(df["epoch"], utc=True, format="ISO8601")

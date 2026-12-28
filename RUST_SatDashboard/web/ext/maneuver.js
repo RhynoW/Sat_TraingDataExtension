@@ -58,6 +58,24 @@ const I18N = {
   route_in: {zh: 'Starlink 領域：ML（Model 1）為主判，阻力殘差與融合評分器輔助。', ja: 'Starlink ドメイン：ML（Model 1）が主判定、抗力残差と融合スコアが補助。', en: 'Starlink domain: ML (Model 1) is primary; drag residual and fusion scorer assist.'},
   route_out: {zh: '非 Starlink（領域外）：ML 僅供參考，以 NRLMSIS 阻力殘差與 L1 規則為主。', ja: 'Starlink 以外（ドメイン外）：ML は参考のみ、NRLMSIS 抗力残差と L1 ルールが主。', en: 'Out of domain (not Starlink): ML is indicative only; NRLMSIS drag residual and L1 rules lead.'},
   reentry: {zh: '再入衰減型態：半長軸單調下降，候選事件需特別複核。', ja: '再突入減衰パターン：長半径が単調減少、候補イベントは特に要確認。', en: 'Re-entry decay pattern: SMA monotonically decreasing; review candidates carefully.'},
+  m2_h: {zh: 'Model 2（NRLMSIS 物理殘差＋Isolation Forest，無監督）', ja: 'Model 2（NRLMSIS 物理残差＋Isolation Forest、教師なし）', en: 'Model 2 (NRLMSIS physical residuals + Isolation Forest, unsupervised)'},
+  m2_note: {zh: '異常 {n} 點／{m} 個轉換（decision < 0 為異常）。通用任何軌道類別，對純衰減不誤報。', ja: '異常 {n} 点／遷移 {m} 件（decision < 0 で異常）。軌道クラスを問わず、純粋な減衰では誤報しない。', en: '{n} anomalies / {m} transitions (decision < 0 = anomaly). Regime-agnostic; no false alarms on pure decay.'},
+  m2_na: {zh: 'Model 2：TLE 少於 8 筆或模型未載入。', ja: 'Model 2：TLE が 8 件未満、またはモデル未読込。', en: 'Model 2: fewer than 8 TLEs or model not loaded.'},
+  unified_title: {zh: '🎯 統一偵測摘要（依軌域自動路由，全歷史）', ja: '🎯 統合検知サマリー（軌道領域による自動ルーティング、全履歴）', en: '🎯 Unified detection summary (auto-routed by orbit regime, full history)'},
+  metric_regime_domain: {zh: '軌域 · 域', ja: '軌道クラス · 領域', en: 'Orbit class · domain'},
+  metric_routed_primary: {zh: '路由主判', ja: 'ルーティング先の主判定', en: 'Routed primary detector'},
+  metric_fusion_flags: {zh: '融合旗標', ja: '融合フラグ', en: 'Fusion flags'},
+  metric_model2_anomaly: {zh: 'Model 2 異常', ja: 'Model 2 異常', en: 'Model 2 anomalies'},
+  routed_to: {zh: '路由至 {p} — {v}', ja: '{p} へルーティング — {v}', en: 'Routed to {p} — {v}'},
+  reentry_verdict: {zh: '⚠️ 偵測到自然再入衰減模式 → 判定「{v}」（機動 = 0，不套用機動模型）', ja: '⚠️ 自然再入・減衰パターンを検知 → 判定「{v}」（マヌーバ件数 = 0）', en: '⚠️ Natural re-entry decay detected → verdict "{v}" (maneuvers = 0; maneuver models not applied)'},
+  layer2: {zh: 'Layer 2 統計事件：{n}。Starlink LEO→Model 1＋融合；非 Starlink／衰減軌道→Model 2＋NRLMSIS；再入→物理閘門抑制。', ja: 'Layer 2 統計イベント：{n}。Starlink LEO→Model 1＋融合；Starlink 以外／減衰軌道→Model 2＋NRLMSIS；再突入→物理ゲートで抑制。', en: 'Layer 2 statistical events: {n}. Starlink LEO → Model 1 + fusion; non-Starlink / decaying → Model 2 + NRLMSIS; re-entry → physics gate.'},
+  unified_na: {zh: '統一偵測摘要無法計算：{e}', ja: '統合検知サマリーを計算できない：{e}', en: 'Unified summary unavailable: {e}'},
+  fc_h: {zh: 'ML forecast（未來 1 天機動機率）', ja: 'ML forecast（今後 1 日のマヌーバ確率）', en: 'ML forecast (maneuver probability within 1 day)'},
+  fc_p: {zh: '未來 1 天內出現 ≥5 km 機動之機率', ja: '今後 1 日以内に ≥5 km のマヌーバが発生する確率', en: 'Probability of a ≥5 km maneuver within 1 day'},
+  fc_s: {zh: '以期間最後一筆 TLE（{t}）為起點；F10.7 {f} sfu；訓練於 Starlink MEME，領域外僅供參考。', ja: '期間最後の TLE（{t}）を起点；F10.7 {f} sfu；Starlink MEME で学習、ドメイン外は参考値。', en: 'From the last TLE in the period ({t}); F10.7 {f} sfu; trained on Starlink MEME, indicative only out of domain.'},
+  s_h: {zh: 'SupGP 參考事件（營運者星曆）', ja: 'SupGP 参照イベント（運用者軌道暦）', en: 'SupGP reference events (operator ephemerides)'},
+  s_cap: {zh: '營運者發布的 SupGP 連續擬合：相鄰 |Δa| ≥ 1 km 且 ≥ 5σ，或 24 小時內累積達同門檻，視為參考事件；方向相反且抵銷的跳變為擬合異常排除。命中＝事件前 24 小時至結束後 72 小時內 TLE L1 有候選點。SupGP 是營運者擬合產品，不是獨立量測。', ja: '運用者の SupGP 連続フィット：隣接 |Δa| ≥ 1 km かつ ≥ 5σ、または 24 時間以内の累積が同閾値なら参照イベント。逆向きで相殺する跳びはフィット異常として除外。命中＝開始 24 時間前〜終了 72 時間後に TLE L1 候補点あり。SupGP は運用者のフィット製品で独立観測ではない。', en: 'Operator SupGP fits: adjacent |Δa| ≥ 1 km and ≥ 5σ, or the same within 24 h cumulatively, form reference events; opposite cancelling jumps are fit artefacts. Hit = TLE L1 candidate from 24 h before to 72 h after the event. SupGP is an operator fit product, not an independent measurement.'},
+  s_none: {zh: '本期間 SupGP 無參考事件（{n} 筆擬合，σ_Δa {s} km）。', ja: 'この期間 SupGP の参照イベントなし（フィット {n} 件、σ_Δa {s} km）。', en: 'No SupGP reference events in this period ({n} fits, σ_Δa {s} km).'},
   meta: {zh: '計算 {ms} ms｜資料庫 {db}｜F10.7：{f}｜Ap：{s}', ja: '計算 {ms} ms｜DB {db}｜F10.7：{f}｜Ap：{s}', en: 'Computed in {ms} ms | DB {db} | F10.7: {f} | Ap: {s}'},
 };
 let LANG = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('man_lang') || 'zh');
@@ -148,7 +166,7 @@ async function loadRange(norad, autorun) {
   } catch (e) { $('rng').textContent = e.message; }
 }
 $('run').onclick = () => run();
-$('lang').onchange = () => { LANG = $('lang').value; localStorage.setItem('man_lang', LANG); applyLang(); if (CUR) renderAll(); };
+$('lang').onchange = () => { LANG = $('lang').value; localStorage.setItem('man_lang', LANG); applyLang(); if (CUR) { renderAll(); renderSupgp(); renderUnified(); } };
 
 async function run() {
   let q = $('q').value.trim();
@@ -165,6 +183,7 @@ async function run() {
     const data = await api('/api/maneuver/report', Object.assign({norad}, d0 ? {d0} : {}, d1 ? {d1} : {}));
     const rp = data.report;
     CUR = {norad, d0: rp.start_date, d1: rp.end_date, data, l1: null};
+    $('sec_s').style.display = 'none';
     $('d0').value = rp.start_date; $('d1').value = rp.end_date;
     if (!$('rng').textContent) $('rng').textContent = t('range', {a: data.meta.first, b: data.meta.last, n: data.meta.n_total});
     const u = new URL(location); u.searchParams.set('norad', norad); u.searchParams.set('d0', CUR.d0); u.searchParams.set('d1', CUR.d1);
@@ -172,8 +191,45 @@ async function run() {
     await fetchL1();
     $('empty').style.display = 'none'; $('result').style.display = '';
     renderAll();
+    fetchSide(norad, CUR.d0, CUR.d1);
   } catch (e) { $('msg').textContent = e.message; $('msg').className = 'msg bad'; }
   finally { busy(false); }
+}
+// 次要資料（不阻塞主報表）：SupGP 參考事件、統一偵測摘要（全歷史）
+async function fetchSide(norad, d0, d1) {
+  api('/api/maneuver/supgp', {norad, d0, d1}).then(j => { if (CUR && CUR.norad === norad) { CUR.supgp = j; renderSupgp(); plotSma(CUR.data.report, CUR.data.series); } }).catch(() => {});
+  $('d_unified').innerHTML = `<div class="muted">${t('busy')}</div>`;
+  api('/api/maneuver/unified', {norad}).then(j => { if (CUR && CUR.norad === norad) { CUR.unified = j; renderUnified(); } })
+    .catch(e => { $('d_unified').innerHTML = `<div class="muted">${esc(t('unified_na', {e: e.message}))}</div>`; });
+}
+function renderUnified() {
+  const u = CUR.unified; if (!u) return;
+  if (u.status !== 'ok') { $('d_unified').innerHTML = `<div class="muted">${esc(t('unified_na', {e: u.status}))}</div>`; return; }
+  const k = (l, v, s) => `<div class="kpi"><div class="l">${esc(l)}</div><div class="v" style="font-size:17px">${esc(v)}</div>${s ? `<div class="s">${esc(s)}</div>` : ''}</div>`;
+  $('d_unified').innerHTML = `<div style="color:var(--hi);font-weight:600">${t('unified_title')}</div><div class="kpis">` +
+    k(t('metric_regime_domain'), `${u.orbit_class} · ${u.domain}`) + k(t('metric_routed_primary'), u.primary_short || u.routed_primary) +
+    k(t('metric_fusion_flags'), u.fusion_flags ?? '—', u.fusion_max_prob != null ? `max_p=${u.fusion_max_prob}` : '') +
+    k(t('metric_model2_anomaly'), u.model2_anomalies ?? '—') + '</div>' +
+    `<div class="note muted">${esc(u.reentry ? t('reentry_verdict', {v: u.verdict}) : t('routed_to', {p: u.routed_primary, v: u.verdict}))}</div>` +
+    `<div class="muted">${esc(t('layer2', {n: JSON.stringify(u.layer2_statistical_events)}))}</div>`;
+}
+function renderSupgp() {
+  const g = CUR.supgp;
+  const on = g && g.available && g.n_fits > 0;
+  $('sec_s').style.display = on ? '' : 'none';
+  if (!on) return;
+  const L = LAYOUT();
+  const shapes = (g.episodes || []).map(e => ({type: 'rect', xref: 'x', yref: 'paper', x0: iso(e.t_start), x1: iso(e.t_end), y0: 0, y1: 1,
+    fillcolor: e.matched ? '#3fb950' : e.matched === false ? '#f85149' : '#8b949e', opacity: 0.18, line: {width: 0}}));
+  const S = CUR.data.series;
+  Object.assign(L, {height: 320, shapes, yaxis: Object.assign(L.yaxis, {title: 'SMA (km)'})});
+  plot('p_sup', [{x: g.t.map(iso), y: g.sma_km, name: 'SupGP fit', mode: 'lines+markers', marker: {size: 3}, line: {color: '#f0883e', width: 1}},
+                 {x: S.tle.t.map(iso), y: S.tle.sma_km, name: 'TLE', mode: 'markers', marker: {size: 3, color: '#58a6ff'}}], L);
+  const sig = g.sigma_km != null ? (+g.sigma_km).toFixed(3) : '—';
+  $('s_body').innerHTML = g.episodes.length ? tbl([['#', 'UTC', 'kind', 'severity', 'net Δa (km)', 'max Δa (km)', 'TLE L1', 'lag (h)'],
+    g.episodes.map((e, i) => [i + 1, `${e.start} ～ ${e.end}`, e.kind, e.severity, (+e.net_da).toFixed(2), (+e.max_da).toFixed(2),
+      e.matched == null ? '—' : e.matched ? '✓' : '✗', e.lag_h != null ? (+e.lag_h).toFixed(1) : '—'])]) +
+    `<div class="muted">${g.n_fits} fits｜σ_Δa ${sig} km</div>` : `<div class="muted">${t('s_none', {n: g.n_fits, s: sig})}</div>`;
 }
 let l1Timer = 0;
 function scheduleL1() { if (!CUR) return; clearTimeout(l1Timer); l1Timer = setTimeout(async () => { await fetchL1(); renderInteractive(); }, 250); }
@@ -270,6 +326,7 @@ function plotSma(rp, S) {
   fl.forEach((b, i) => { if (b) { lx.push(iso(tr.t[i])); ly.push(tr.sma_km[i]); } });
   const data = [{x: S.tle.t.map(iso), y: S.tle.sma_km, mode: 'lines+markers', marker: {size: 3}, line: {color: '#58a6ff', width: 1.2}, name: 'SMA (km)'},
                 {x: lx, y: ly, mode: 'markers', marker: {size: 8, color: '#f85149', symbol: 'circle-open', line: {width: 2}}, name: 'L1'}];
+  if (CUR.supgp && CUR.supgp.n_fits) data.push({x: CUR.supgp.t.map(iso), y: CUR.supgp.sma_km, mode: 'lines', name: 'SupGP fit', line: {color: '#f0883e', width: 1, dash: 'dot'}});
   Object.assign(L, {shapes, annotations: ann, height: 380, yaxis: Object.assign(L.yaxis, {title: 'SMA (km)'})});
   plot('p_sma', data, L);
 }
@@ -421,8 +478,25 @@ function plotMl(rp, S) {
   }
   Object.assign(L, {shapes, annotations: ann, height: 340, yaxis: Object.assign(L.yaxis, {range: [0, 1.05], title: 'p'})});
   plot('p_ml', data, L);
+  plotM2(rp, CUR.data.meta.model2);
+  const fc = CUR.data.meta.forecast;
+  $('fc_wrap').innerHTML = fc ? `<h3>${t('fc_h')}</h3><div class="kpis"><div class="kpi"><div class="l">${t('fc_p')}</div><div class="v">${(fc.prob * 100).toFixed(1)}%</div>
+    <div class="s">${esc(t('fc_s', {t: iso(fc.t_from).slice(0, 16).replace('T', ' '), f: isFinite(fc.f107) ? (+fc.f107).toFixed(0) : '—'}))}</div></div></div>` : '';
   const l3 = rp.l3;
   $('ml_note').textContent = `ML: ${l3.ml_available ? (l3.ml_n_flagged ?? 0) + ' flags' : 'n/a'}｜Fusion max p = ${l3.fusion_max_prob != null ? (+l3.fusion_max_prob).toFixed(3) : '—'}${l3.fusion_thr != null ? ' (thr ' + (+l3.fusion_thr).toFixed(3) + ')' : ''}`;
+}
+
+function plotM2(rp, m) {
+  if (!m) { Plotly.purge($('p_m2')); $('p_m2').style.display = 'none'; $('m2_note').textContent = t('m2_na'); return; }
+  $('p_m2').style.display = '';
+  const x = m.t.map(iso), L = LAYOUT();
+  const {shapes} = eventShapes(rp, 'paper', false);
+  shapes.push({type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 0, y1: 0, line: {color: '#f85149', dash: 'dash', width: 1}});
+  const ax = [], ay = []; m.anomaly.forEach((b, i) => { if (b) { ax.push(x[i]); ay.push(m.decision[i]); } });
+  Object.assign(L, {shapes, height: 300, yaxis: Object.assign(L.yaxis, {title: 'decision'})});
+  plot('p_m2', [{x, y: m.decision, name: 'IForest decision', mode: 'lines', line: {color: '#8b949e', width: 1}},
+                {x: ax, y: ay, name: 'anomaly', mode: 'markers', marker: {color: '#f85149', size: 8, symbol: 'diamond'}}], L);
+  $('m2_note').textContent = t('m2_note', {n: ax.length, m: m.t.length});
 }
 
 function plotElems(rp, S, tr) {
