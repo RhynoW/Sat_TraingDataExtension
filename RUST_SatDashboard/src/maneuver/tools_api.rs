@@ -4,6 +4,7 @@
 //! - `/api/maneuver/kpi`：頁首艦隊 KPI（url_registry.csv 艦隊；MEME 真值另附檔，缺檔時對應卡片顯示無資料）
 //! - `/api/maneuver/fleet_stats`：④ 艦隊機動率＋bootstrap 95% CI（Python 版目前隱藏，保留 API）
 //! - `/api/maneuver/synth?…`：⑩ 合成 TLE（numpy default_rng 同序列，結果與 Python 逐字相同）
+//! - `/api/maneuver/rag/{health,ask}`：⑧ SSA-RAG 知識問答代理（僅單機版；只轉送本機或 SSA_RAG_URL 指定的服務）
 
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -29,6 +30,8 @@ pub fn routes() -> Router<Arc<AppState>> {
         .route("/api/maneuver/kpi", get(kpi))
         .route("/api/maneuver/fleet_stats", get(fleet_stats))
         .route("/api/maneuver/synth", get(synth))
+        .route("/api/maneuver/rag/health", get(rag_health))
+        .route("/api/maneuver/rag/ask", axum::routing::post(rag_ask))
 }
 
 fn reply(r: Result<anyhow::Result<Value>, tokio::task::JoinError>) -> Response {
@@ -201,5 +204,71 @@ async fn synth(Query(q): Query<HashMap<String, String>>) -> Response {
             resp
         }
         Err(e) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+    }
+}
+
+// ── ⑧ SSA-RAG 知識問答（ssa_rag_client.SSARAGClient 的轉送）───────────────────
+
+const RAG_DEFAULT: &str = "http://127.0.0.1:8000";
+
+/// 只允許本機服務或環境變數 SSA_RAG_URL 指定的網址（避免被當成任意轉送代理）
+fn rag_base(req: Option<&str>) -> Result<String, String> {
+    let env = std::env::var("SSA_RAG_URL").ok().map(|s| s.trim_end_matches('/').to_string());
+    let want = req.map(|s| s.trim().trim_end_matches('/').to_string()).filter(|s| !s.is_empty())
+        .or_else(|| env.clone()).unwrap_or_else(|| RAG_DEFAULT.to_string());
+    let local = ["http://127.0.0.1", "http://localhost", "http://[::1]"].iter()
+        .any(|p| want == *p || want.starts_with(&format!("{p}:")) || want.starts_with(&format!("{p}/")));
+    if local || env.as_deref() == Some(want.as_str()) { Ok(want) } else {
+        Err("只允許本機 SSA-RAG 服務（127.0.0.1／localhost）或環境變數 SSA_RAG_URL 指定的網址".into())
+    }
+}
+
+fn rag_client() -> &'static reqwest::Client {
+    static C: OnceLock<reqwest::Client> = OnceLock::new();
+    C.get_or_init(|| reqwest::Client::builder().timeout(std::time::Duration::from_secs(120)).build().expect("reqwest"))
+}
+
+fn rag_auth(b: reqwest::RequestBuilder) -> reqwest::RequestBuilder {
+    match std::env::var("SSA_RAG_TOKEN") { Ok(t) if !t.is_empty() => b.bearer_auth(t), _ => b }
+}
+
+async fn rag_health(Query(q): Query<HashMap<String, String>>) -> Response {
+    let base = match rag_base(q.get("url").map(String::as_str)) { Ok(b) => b, Err(e) => return bad(StatusCode::BAD_REQUEST, e) };
+    let ok = match rag_auth(rag_client().get(format!("{base}/health")).timeout(std::time::Duration::from_secs(5))).send().await {
+        Ok(r) if r.status().is_success() => r.text().await.ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()).and_then(|v| v.get("status").cloned()) == Some(json!("ok")),
+        _ => false,
+    };
+    Json(json!({"ok": ok, "url": base,
+        "topics": ["sda", "cdm", "cola", "tle", "orbit", "od", "debris", "space_weather", "maneuver", "constellation", "general"]})).into_response()
+}
+
+async fn rag_ask(Json(body): Json<Value>) -> Response {
+    let base = match rag_base(body.get("url").and_then(Value::as_str)) { Ok(b) => b, Err(e) => return bad(StatusCode::BAD_REQUEST, e) };
+    let Some(question) = body.get("question").and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty()) else {
+        return bad(StatusCode::BAD_REQUEST, "question 必填");
+    };
+    let mut payload = json!({"question": question, "client_id": "satdashboard_maneuver"});
+    if let Some(t) = body.get("topic").and_then(Value::as_str).filter(|s| !s.is_empty()) { payload["topic"] = json!(t); }
+    match rag_auth(rag_client().post(format!("{base}/ask")).header(header::CONTENT_TYPE, "application/json").body(payload.to_string())).send().await {
+        Ok(r) if r.status().is_success() => match r.text().await.map_err(|e| e.to_string()).and_then(|t| serde_json::from_str::<Value>(&t).map_err(|e| e.to_string())) {
+            Ok(v) => Json(json!({"answer": v.get("answer"), "confidence": v.get("confidence"),
+                                 "sources": v.get("sources").cloned().unwrap_or(json!([]))})).into_response(),
+            Err(e) => bad(StatusCode::BAD_GATEWAY, e.to_string()),
+        },
+        Ok(r) => bad(StatusCode::BAD_GATEWAY, format!("SSA-RAG 回應 {}", r.status())),
+        Err(e) => bad(StatusCode::BAD_GATEWAY, e.to_string()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::rag_base;
+
+    #[test]
+    fn rag_base_only_local() {
+        assert_eq!(rag_base(Some("http://127.0.0.1:8000/")).unwrap(), "http://127.0.0.1:8000");
+        assert!(rag_base(Some("http://localhost:9000")).is_ok());
+        assert!(rag_base(Some("http://127.0.0.1.evil.com")).is_err());
+        assert!(rag_base(Some("https://example.com")).is_err());
     }
 }

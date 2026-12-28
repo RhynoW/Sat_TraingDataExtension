@@ -1,0 +1,2865 @@
+{
+ "exported": "2026-12-28",
+ "source": "maneuver_app_2026December.py",
+ "cases": [
+  {
+   "case": 0,
+   "title": {
+    "zh": "📖 太空態勢感知 StoryMap",
+    "ja": "📖 SSA StoryMap",
+    "en": "📖 SSA StoryMap"
+   },
+   "subtitle": {
+    "zh": "用真實資料回答本專案最常被問到的技術問題——不是簡報結論，是可重跑、可複核的完整推導過程。",
+    "ja": "実データで本プロジェクトに最もよく寄せられる技術的疑問に答える——スライドの結論ではなく、再実行・再検証可能な完全な導出過程である。",
+    "en": "Answering this project's most frequently asked technical questions with real data — not slide-deck conclusions, but a complete, rerunnable, re-checkable derivation."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 19254,
+     "zst": 7545,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "caption": 3,
+      "markdown": 42,
+      "container": 41,
+      "subheader": 41
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 23969,
+     "zst": 8527,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "caption": 3,
+      "markdown": 42,
+      "container": 41,
+      "subheader": 41
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 21865,
+     "zst": 7945,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "caption": 3,
+      "markdown": 42,
+      "container": 41,
+      "subheader": 41
+     }
+    }
+   }
+  },
+  {
+   "case": 1,
+   "title": {
+    "zh": "案例一：從 TLE 偵測機動，到底可不可行？——演算法架構與流程全貌",
+    "ja": "事例一：TLEでマヌーバを検知することは、そもそも可能なのか？——アルゴリズム全体構成とワークフロー概観",
+    "en": "Case 1: Is It Really Feasible to Detect Orbital Maneuvers from TLEs? — Algorithm Architecture and Full Pipeline Overview"
+   },
+   "subtitle": {
+    "zh": "整體架構流程圖＋多種方法一併說明：規則式、統計變點偵測、物理阻力殘差、機器學習、融合評分器怎麼組合起來，並用 14+9 顆衛星真值驗證可行性。",
+    "ja": "全体構成のフローチャート＋複数の手法をまとめて説明：ルールベース、統計的変化点検知、物理的抵抗残差、機械学習、融合スコアリングモデルがどう組み合わさっているかを示し、14+9機の衛星真値で実行可能性を検証する。",
+    "en": "The full architecture pipeline diagram plus an overview of every method — how rule-based detection, statistical change-point detection, physical drag residuals, machine learning, and the fusion scoring model combine — validated for feasibility against 14+9 satellites of ground truth."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 14439,
+     "zst": 5276,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 13,
+      "header": 2,
+      "plotly": 2,
+      "alert": 2
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 16766,
+     "zst": 5808,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 13,
+      "header": 2,
+      "plotly": 2,
+      "alert": 2
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 15837,
+     "zst": 5365,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 13,
+      "header": 2,
+      "plotly": 2,
+      "alert": 2
+     }
+    }
+   }
+  },
+  {
+   "case": 2,
+   "title": {
+    "zh": "案例二：我們的方法，哪些用了 AI？哪些沒有？",
+    "ja": "事例二：我々の手法は、どこにAIを使い、どこに使っていないのか？",
+    "en": "Case 2: Which of Our Methods Use AI, and Which Don't?"
+   },
+   "subtitle": {
+    "zh": "把所有方法依「完全不是AI／傳統機器學習／深度學習（已放棄）」清楚分類，並用真實數字回答「加了 AI 到底差多少」。",
+    "ja": "すべての手法を「完全に非AI／経典機械学習／深層学習（放棄済み）」に明確に分類し、実データで「AIを加えると実際どれだけ違うのか」に答える。",
+    "en": "All methods clearly classified as \"not AI at all / classical machine learning / deep learning (abandoned),\" answering \"how much difference does adding AI actually make\" with real numbers."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 4549,
+     "zst": 2354,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 5,
+      "markdown": 8,
+      "header": 2,
+      "container": 3,
+      "plotly": 1,
+      "table": 1,
+      "alert": 2
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 6042,
+     "zst": 2709,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 5,
+      "markdown": 8,
+      "header": 2,
+      "container": 3,
+      "plotly": 1,
+      "table": 1,
+      "alert": 2
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 5181,
+     "zst": 2381,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 5,
+      "markdown": 8,
+      "header": 2,
+      "container": 3,
+      "plotly": 1,
+      "table": 1,
+      "alert": 2
+     }
+    }
+   }
+  },
+  {
+   "case": 3,
+   "title": {
+    "zh": "案例三：TLE 觀測窗要拉多長，才能抓到 Starlink 電推機動的明確證據？",
+    "ja": "事例三：TLEの観測窓をどれだけ長く取れば、Starlinkの電気推進マヌーバの明確な証拠をつかめるのか？",
+    "en": "Case 3: How Long Must the TLE Observation Window Be to Catch Clear Evidence of Starlink Electric-Propulsion Maneuvers?"
+   },
+   "subtitle": {
+    "zh": "用兩顆真實衛星的 TLE 資料＋一組校準過的模擬實驗回答：答案分兩種完全不同的情境。",
+    "ja": "2機の実衛星のTLEデータと較正済みのシミュレーション実験で答える：答えは2つのまったく異なる状況に分かれる。",
+    "en": "Answered using real TLE data from two satellites plus a calibrated simulation experiment: the answer splits into two completely different scenarios."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 24888,
+     "zst": 10622,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 9,
+      "header": 5,
+      "plotly": 3,
+      "alert": 4,
+      "columns": 2,
+      "metric": 6,
+      "widget": 2,
+      "table": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 28413,
+     "zst": 11351,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 9,
+      "header": 5,
+      "plotly": 3,
+      "alert": 4,
+      "columns": 2,
+      "metric": 6,
+      "widget": 2,
+      "table": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 26814,
+     "zst": 10490,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 9,
+      "header": 5,
+      "plotly": 3,
+      "alert": 4,
+      "columns": 2,
+      "metric": 6,
+      "widget": 2,
+      "table": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 4,
+   "title": {
+    "zh": "案例四：23 顆外部標竿衛星的機動真值，從哪裡來、怎麼處理？",
+    "ja": "事例四：23機の外部ベンチマーク衛星の機動真値は、どこから来て、どう処理されているのか？",
+    "en": "Case 4: Where Do the Maneuver Ground Truths for 23 External Benchmark Satellites Come From, and How Are They Processed?"
+   },
+   "subtitle": {
+    "zh": "14 顆開發樣本 + 9 顆從未參與開發的 hold-out 衛星——三個公開資料來源、免帳號下載，並用真實案例驗證 TLE 與獨立真值是否吻合。",
+    "ja": "開発用14機のサンプル＋開発に一切関与していないhold-out衛星9機——3つの公開データソース、アカウント登録不要でダウンロード可能。実際の事例を用いてTLEと独立した真値が一致するかを検証する。",
+    "en": "14 development-set satellites + 9 hold-out satellites that never participated in development — three public data sources, no account required, validated with a real case whether TLEs match independent ground truth."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 8098,
+     "zst": 3721,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 4,
+      "markdown": 4,
+      "alert": 3,
+      "plotly": 1,
+      "table": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 9548,
+     "zst": 4089,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 4,
+      "markdown": 4,
+      "alert": 3,
+      "plotly": 1,
+      "table": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 9152,
+     "zst": 3766,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 4,
+      "markdown": 4,
+      "alert": 3,
+      "plotly": 1,
+      "table": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 5,
+   "title": {
+    "zh": "案例五：怎麼分辨「主動機動」跟「大氣阻力自然衰減」？",
+    "ja": "事例五：「能動的な機動」と「大気抵抗による自然減衰」をどう区別するか？",
+    "en": "Case 5: How to Tell \"Active Maneuvering\" Apart from \"Natural Decay Due to Atmospheric Drag\""
+   },
+   "subtitle": {
+    "zh": "用 NRLMSIS 物理阻力模型逐衛星扣除自然衰減量——FORMOSAT-3A（純衰減）、Starlink（電推機動）、ISS（真實 reboost）、Van Allen A（再入）四顆真實衛星對照示範，含一個「差點誤報」的真實案例。",
+    "ja": "NRLMSIS物理抵抗モデルを用いて衛星ごとに自然減衰量を差し引く——FORMOSAT-3A（純粋な減衰）、Starlink（電気推進機動）、ISS（実際のリブースト）、Van Allen A（再突入）の4機の実衛星による対照実演。「誤検知になりかけた」実例も含む。",
+    "en": "Using the NRLMSIS physical drag model to subtract natural decay satellite-by-satellite — a side-by-side demonstration with four real satellites: FORMOSAT-3A (pure decay), Starlink (electric-propulsion maneuvering), the ISS (real reboosts), and Van Allen A (reentry), including one real case that nearly triggered a false alarm."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 444983,
+     "zst": 157189,
+     "downsampled_traces": 1,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 6,
+      "subheader": 7,
+      "header": 2,
+      "columns": 6,
+      "plotly": 6,
+      "metric": 16,
+      "alert": 3,
+      "table": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 447137,
+     "zst": 157743,
+     "downsampled_traces": 1,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 6,
+      "subheader": 7,
+      "header": 2,
+      "columns": 6,
+      "plotly": 6,
+      "metric": 16,
+      "alert": 3,
+      "table": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 445933,
+     "zst": 156177,
+     "downsampled_traces": 1,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 6,
+      "subheader": 7,
+      "header": 2,
+      "columns": 6,
+      "plotly": 6,
+      "metric": 16,
+      "alert": 3,
+      "table": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 6,
+   "title": {
+    "zh": "案例六：Starlink 這種巨型星系，抓得到「一次調整一整批衛星」嗎？",
+    "ja": "事例六：Starlinkのような巨大コンステレーションで、「一度に衛星群をまとめて調整する」ことを検知できるのか？",
+    "en": "Case 6: Can a Mega-Constellation Like Starlink Detect \"Adjusting an Entire Batch of Satellites at Once\"?"
+   },
+   "subtitle": {
+    "zh": "即時對上萬顆 Starlink 衛星做星系級分析：軌道面一致性、批量機動識別、隊形相位誤差——用真實資料回答「有沒有抓到批次事件」。",
+    "ja": "数万機のStarlink衛星に対してリアルタイムにコンステレーションレベルの分析を行う：軌道面の一貫性、一括機動の識別、フォーメーション位相誤差——実データを用いて「一括イベントを検知できたか」に答える。",
+    "en": "Real-time constellation-wide analysis across tens of thousands of Starlink satellites: orbital-plane coherence, batch-maneuver identification, formation-phase error — answering \"did we catch a batch event?\" with real data."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 11966,
+     "zst": 3788,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 3,
+      "subheader": 1,
+      "alert": 2,
+      "header": 3,
+      "plotly": 3
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 12706,
+     "zst": 3986,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 3,
+      "subheader": 1,
+      "alert": 2,
+      "header": 3,
+      "plotly": 3
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 12477,
+     "zst": 3684,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 3,
+      "subheader": 1,
+      "alert": 2,
+      "header": 3,
+      "plotly": 3
+     }
+    }
+   }
+  },
+  {
+   "case": 7,
+   "title": {
+    "zh": "案例七：兩顆衛星多近才算「危險接近」？Pc／TCA 怎麼算出來的？",
+    "ja": "事例七：2機の衛星がどれだけ近づけば「危険な接近」と言えるのか？Pc／TCAはどう算出されるのか？",
+    "en": "Case 7: How Close Do Two Satellites Have to Get Before It Counts as a \"Dangerous Approach\"? How Are Pc and TCA Calculated?"
+   },
+   "subtitle": {
+    "zh": "兩個真實案例對照：TJS-10 對 TJS-3 的 GEO 抵近偵察，以及 ISS 對 Cygnus 貨運飛船的正常對接——同樣的「近距接近」，意義完全不同。",
+    "ja": "2つの実際の事例を対比：TJS-10によるTJS-3へのGEO接近偵察、およびISSとCygnus貨物船の正常なドッキング——同じ「近接接近」でも、その意味はまったく異なる。",
+    "en": "Two real cases contrasted: TJS-10's GEO close-approach reconnaissance of TJS-3, versus the ISS's normal docking with the Cygnus cargo spacecraft — the same \"close approach,\" completely different meaning."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 63255,
+     "zst": 15938,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 5,
+      "subheader": 1,
+      "header": 2,
+      "plotly": 2,
+      "columns": 2,
+      "metric": 6,
+      "alert": 2
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 64746,
+     "zst": 16328,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 5,
+      "subheader": 1,
+      "header": 2,
+      "plotly": 2,
+      "columns": 2,
+      "metric": 6,
+      "alert": 2
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 64090,
+     "zst": 15683,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 5,
+      "subheader": 1,
+      "header": 2,
+      "plotly": 2,
+      "columns": 2,
+      "metric": 6,
+      "alert": 2
+     }
+    }
+   }
+  },
+  {
+   "case": 8,
+   "title": {
+    "zh": "案例八：這個資料庫本身的故事——3.4 萬顆衛星、跨度 55 年、一次目錄大擴編",
+    "ja": "事例八：このデータベース自体の物語——3.4万機の衛星、55年間の時間幅、一度の大規模カタログ拡張",
+    "en": "Case 8: The Story of the Database Itself — 34,000 Satellites, a 55-Year Span, and One Major Catalog Expansion"
+   },
+   "subtitle": {
+    "zh": "源自一次真實的使用者提問（「資料最早只到3月，分年parquet是不是沒啟用？」）——完整調查過程做成案例，即時查驗資料庫的真實跨度與一次目錄擴編事件。",
+    "ja": "ある実際のユーザーの質問（「データは今年の3月までしか遡れないが、年別parquetは有効になっていないのでは？」）から始まった——調査の全過程をそのまま事例にし、データベースの本当の時間幅と一度のカタログ拡張イベントをリアルタイムに確認する。",
+    "en": "Started from a real user question (\"the data only goes back to March — was yearly-partitioned parquet never enabled?\") — the full investigation was turned into this case, checking the database's true span and a one-time catalog-expansion event live."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 9789,
+     "zst": 2931,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 4,
+      "markdown": 2,
+      "header": 3,
+      "columns": 2,
+      "metric": 7,
+      "plotly": 1,
+      "alert": 3
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 10988,
+     "zst": 3244,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 4,
+      "markdown": 2,
+      "header": 3,
+      "columns": 2,
+      "metric": 7,
+      "plotly": 1,
+      "alert": 3
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 10270,
+     "zst": 2853,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 4,
+      "markdown": 2,
+      "header": 3,
+      "columns": 2,
+      "metric": 7,
+      "plotly": 1,
+      "alert": 3
+     }
+    }
+   }
+  },
+  {
+   "case": 9,
+   "title": {
+    "zh": "案例九：模型對「從沒看過的衛星」還準不準？三層擂台怎麼公平比較？",
+    "ja": "事例九：モデルは「一度も見たことのない衛星」に対してもなお正確なのか？三層アリーナはどう公平に比較するのか？",
+    "en": "Case 9: Is the Model Still Accurate on Satellites It Has Never Seen? How Does the Three-Layer Arena Compare Fairly?"
+   },
+   "subtitle": {
+    "zh": "56 顆衛星整組保留、完全不參與訓練——真實 unseen-satellite hold-out 測試結果，對照規則式／傳統 ML／融合模型三層架構。",
+    "ja": "56機の衛星をまとめて除外し、訓練に一切関与させない——実際のunseen-satellite hold-outテスト結果を、ルールベース／従来型ML／融合モデルの三層構成と対照する。",
+    "en": "56 satellites set aside as an entire group, never participating in training at all — real unseen-satellite hold-out test results, compared across the rule-based / classical-ML / fusion-model three-layer architecture."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 4920,
+     "zst": 2774,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 5,
+      "markdown": 3,
+      "header": 3,
+      "table": 2,
+      "plotly": 1,
+      "alert": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 6561,
+     "zst": 3225,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 5,
+      "markdown": 3,
+      "header": 3,
+      "table": 2,
+      "plotly": 1,
+      "alert": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 5699,
+     "zst": 2886,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 5,
+      "markdown": 3,
+      "header": 3,
+      "table": 2,
+      "plotly": 1,
+      "alert": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 10,
+   "title": {
+    "zh": "案例十：能不能用 TLE 反推大氣密度？一個誠實的負面結論",
+    "ja": "事例十：TLEだけを使って大気密度を逆推定することはできるのか？誠実な負の結論",
+    "en": "Case 10: Can Atmospheric Density Be Inferred Using TLEs Alone? An Honest Negative Conclusion"
+   },
+   "subtitle": {
+    "zh": "四次嘗試、三個根因——本專案沒有隱藏這次失敗：TLE 資料本身的限制，讓乾淨複現精密星曆等級的大氣密度斷層變得不可行，以及可行的下一步。",
+    "ja": "4回の試み、3つの根本原因——本プロジェクトはこの失敗を隠していない：TLEデータ自体の限界により、精密暦レベルの大気密度断面をクリーンに再現することは不可能であり、実行可能な次のステップも示す。",
+    "en": "Four attempts, three root causes — this project does not hide this failure: the limitations inherent to TLE data make it infeasible to cleanly reproduce a precise-ephemeris-grade atmospheric-density map, plus a feasible next step."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 13049,
+     "zst": 7484,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 4,
+      "markdown": 17,
+      "header": 3,
+      "plotly": 1,
+      "columns": 1,
+      "metric": 3,
+      "alert": 3
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 16357,
+     "zst": 8172,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 4,
+      "markdown": 17,
+      "header": 3,
+      "plotly": 1,
+      "columns": 1,
+      "metric": 3,
+      "alert": 3
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 15112,
+     "zst": 7480,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 4,
+      "markdown": 17,
+      "header": 3,
+      "plotly": 1,
+      "columns": 1,
+      "metric": 3,
+      "alert": 3
+     }
+    }
+   }
+  },
+  {
+   "case": 11,
+   "title": {
+    "zh": "案例十一：本專案站在哪些巨人的肩膀上？——文獻整理與回顧",
+    "ja": "事例十一：本プロジェクトはどの巨人の肩の上に立っているのか？——文献の整理とレビュー",
+    "en": "Case 11: Whose Shoulders Does This Project Stand On? — A Literature Review"
+   },
+   "subtitle": {
+    "zh": "既有 TLE 機動偵測研究的四條路線、本專案與既有工作的差異，以及完整分類文獻列表（30 篇，含 DOI）。",
+    "ja": "既存のTLE機動検知研究の4つの路線、本プロジェクトと既存研究との違い、そして完全な分類文献リスト（30篇、DOI付き）。",
+    "en": "Four existing lines of TLE maneuver-detection research, how this project differs from existing work, and a complete classified literature list (30 entries, with DOIs)."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 49402,
+     "zst": 18183,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 9,
+      "markdown": 135,
+      "header": 6,
+      "alert": 5,
+      "expander": 14,
+      "table": 2,
+      "plotly": 2
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 60668,
+     "zst": 20211,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 9,
+      "markdown": 135,
+      "header": 6,
+      "alert": 5,
+      "expander": 14,
+      "table": 2,
+      "plotly": 2
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 55511,
+     "zst": 18843,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 9,
+      "markdown": 135,
+      "header": 6,
+      "alert": 5,
+      "expander": 14,
+      "table": 2,
+      "plotly": 2
+     }
+    }
+   }
+  },
+  {
+   "case": 12,
+   "title": {
+    "zh": "案例十二：這套系統，在哪些軌道類型上能信？哪些還不能？",
+    "ja": "事例十二：このシステムは、どの軌道タイプで信頼でき、どこではまだ信頼できないのか？",
+    "en": "Case 12: On Which Orbit Types Can This System Be Trusted, and On Which Can It Not Yet?"
+   },
+   "subtitle": {
+    "zh": "誠實分級：已驗證有信心（Starlink LEO）、有特殊處理但驗證有限（再入判定）、有程式路徑缺量化驗證（GEO/MEO）、獨立支線未整合（Galileo）、已知不適用（HEO 全生命週期）與尚待測試的缺口（太陽同步）。",
+    "ja": "誠実な階層分け：検証済みで確信あり（Starlink LEO）、特殊な処理はあるが検証は限定的（再突入判定）、コードの経路はあるが定量的検証を欠く（GEO/MEO）、独立した支流が未統合（Galileo）、既知の適用不可（HEO全ライフサイクル）、そしてまだテストされていないギャップ（太陽同期軌道）。",
+    "en": "An honest tiering: validated with confidence (Starlink LEO), special handling but limited validation (reentry classification), a code path exists but lacks quantitative validation (GEO/MEO), an independent branch not yet integrated (Galileo), known not applicable (HEO's full life cycle), and a gap not yet tested (sun-synchronous orbits)."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 26952,
+     "zst": 10729,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 8,
+      "markdown": 12,
+      "header": 6,
+      "alert": 12,
+      "columns": 3,
+      "metric": 9,
+      "expander": 2,
+      "plotly": 3,
+      "table": 3
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 35314,
+     "zst": 11930,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 8,
+      "markdown": 12,
+      "header": 6,
+      "alert": 12,
+      "columns": 3,
+      "metric": 9,
+      "expander": 2,
+      "plotly": 3,
+      "table": 3
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 31682,
+     "zst": 11194,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 8,
+      "markdown": 12,
+      "header": 6,
+      "alert": 12,
+      "columns": 3,
+      "metric": 9,
+      "expander": 2,
+      "plotly": 3,
+      "table": 3
+     }
+    }
+   }
+  },
+  {
+   "case": 13,
+   "title": {
+    "zh": "案例十三：對幾十顆到上百顆 Starlink 跑 MEME 軌道外推，算出了什麼？",
+    "ja": "事例十三：数十機から百機規模のStarlink衛星に対してMEME軌道外挿を実行し、何が分かったのか？",
+    "en": "Case 13: What Did Running MEME Orbit Extrapolation Across Dozens to Hundreds of Starlink Satellites Reveal?"
+   },
+   "subtitle": {
+    "zh": "大規模計算的結果與兩個意外的方法論陷阱：瞬時半長軸的短週期振盪誤標 99.5%、SpaceX 把計畫機動預先編入星曆檔——以及機動污染讓外推誤差暴增 14 倍的真實對比。",
+    "ja": "大規模計算の結果と、2つの予期しなかった方法論的な落とし穴：瞬時軌道長半径の短周期振動により99.5%が誤ってラベル付けされたこと、SpaceXが計画済みの機動を暦ファイルに事前に組み込んでいたこと——そして機動汚染により外挿誤差が14倍に急増する実際の対比。",
+    "en": "The results of a large-scale computation and two unexpected methodological traps: a short-period oscillation in the osculating semi-major axis mislabeling 99.5% of samples, SpaceX pre-writing planned maneuvers into ephemeris files — plus a real comparison showing maneuver contamination causing a 14-fold spike in extrapolation error."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 8058,
+     "zst": 4089,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 4,
+      "header": 5,
+      "plotly": 2,
+      "alert": 4
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 10565,
+     "zst": 4696,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 4,
+      "header": 5,
+      "plotly": 2,
+      "alert": 4
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 9775,
+     "zst": 4210,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 4,
+      "header": 5,
+      "plotly": 2,
+      "alert": 4
+     }
+    }
+   }
+  },
+  {
+   "case": 14,
+   "title": {
+    "zh": "案例十四：本專案 vs 研究單位既有方法，同一擂台PK",
+    "ja": "事例十四：本プロジェクト vs 研究機関の既存手法、同一アリーナでのガチンコ対決",
+    "en": "Case 14: This Project vs. an Existing Method from a Research Institution — a Head-to-Head Contest in the Same Arena"
+   },
+   "subtitle": {
+    "zh": "14星原始標竿統計上打平，擴大到23星、9顆真正hold-out後才顯著勝出——樣本規模如何改變結論的真實案例。",
+    "ja": "14機の原初ベンチマークでは統計的に引き分けだったが、23機、9機の真のhold-outに拡大すると有意に勝利した——サンプル規模が結論をどう変えるかを示す実例。",
+    "en": "A statistical tie on the original 14-satellite benchmark, turning into a significant win once expanded to 23 satellites with 9 genuine hold-outs — a real case of how sample scale changes the conclusion."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 102097,
+     "zst": 67224,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 4,
+      "caption": 11,
+      "markdown": 13,
+      "alert": 5,
+      "header": 8,
+      "columns": 4,
+      "metric": 10,
+      "expander": 4,
+      "table": 10,
+      "widget": 3,
+      "image": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 105426,
+     "zst": 67757,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 4,
+      "caption": 11,
+      "markdown": 13,
+      "alert": 5,
+      "header": 8,
+      "columns": 4,
+      "metric": 10,
+      "expander": 4,
+      "table": 10,
+      "widget": 3,
+      "image": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 103605,
+     "zst": 66572,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 4,
+      "caption": 11,
+      "markdown": 13,
+      "alert": 5,
+      "header": 8,
+      "columns": 4,
+      "metric": 10,
+      "expander": 4,
+      "table": 10,
+      "widget": 3,
+      "image": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 15,
+   "title": {
+    "zh": "案例十五：從 TLE 反解機動的推力向量，能做到多準？",
+    "ja": "事例十五：TLEから機動の推力ベクトルを逆算する場合、どの程度の精度が得られるのか？",
+    "en": "Case 15: How Accurately Can a Maneuver's Thrust Vector Be Inverted from TLEs?"
+   },
+   "subtitle": {
+    "zh": "用IDS/DORIS官方認證ΔV真值逐一核對：脈衝式化學推進沿軌反解幾乎完美(r=0.975)，但垂直軌道面分量、鄰近污染、電推連續推力三種情境誠實失效。",
+    "ja": "IDS/DORISの公式認証済みΔV真値と一件ずつ照合：パルス式化学推進の沿軌道方向逆算はほぼ完璧(r=0.975)だが、軌道面垂直成分・近接汚染・電気推進の連続推力という3つの状況では誠実に失敗する。",
+    "en": "Checked one by one against IDS/DORIS officially certified ΔV ground truth: along-track inversion for impulsive chemical propulsion is nearly perfect (r=0.975), but honestly fails under three conditions — the cross-track component, contamination from nearby events, and continuous electric-propulsion thrust."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 8381,
+     "zst": 5824,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "markdown": 3,
+      "header": 2,
+      "alert": 2,
+      "plotly": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 9716,
+     "zst": 6211,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "markdown": 3,
+      "header": 2,
+      "alert": 2,
+      "plotly": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 9173,
+     "zst": 5757,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "markdown": 3,
+      "header": 2,
+      "alert": 2,
+      "plotly": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 16,
+   "title": {
+    "zh": "案例十六：為什麼深度學習序列模型在這個任務上會輸？",
+    "ja": "事例十六：なぜ深層学習の系列モデルはこのタスクで敗れたのか？",
+    "en": "Case 16: Why Does a Deep-Learning Sequence Model Lose at This Task?"
+   },
+   "subtitle": {
+    "zh": "bi-GRU（Model 3）完整負面結果剖析：逐點評估天花板AUC僅0.572，問題不在模型能力，在真值解析度本身。",
+    "ja": "bi-GRU（Model 3）の完全な負の結果分析：逐点評価の理論上の天井はAUCわずか0.572——問題はモデルの能力ではなく、真値の解像度そのものにある。",
+    "en": "A full post-mortem of the bi-GRU (Model 3) negative result: the point-wise evaluation ceiling is an AUC of only 0.572 — the problem isn't the model's capability, it's the ground-truth resolution itself."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 7242,
+     "zst": 3770,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 4,
+      "header": 5,
+      "alert": 4
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 10118,
+     "zst": 4386,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 4,
+      "header": 5,
+      "alert": 4
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 8875,
+     "zst": 3955,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 3,
+      "markdown": 4,
+      "header": 5,
+      "alert": 4
+     }
+    }
+   }
+  },
+  {
+   "case": 17,
+   "title": {
+    "zh": "案例十七：機動小到什麼程度，系統還抓得到？",
+    "ja": "事例十七：機動がどれだけ小さくなると、システムはもう検知できなくなるのか？",
+    "en": "Case 17: How Small Can a Maneuver Be and Still Be Caught?"
+   },
+   "subtitle": {
+    "zh": "FORMOSAT-7合成注入實驗（15,775次試驗）：把最小可偵測量級寫成一條有信賴區間、可被驗證的法則，而非單一數字。",
+    "ja": "FORMOSAT-7合成注入実験（15,775回の試行）：「最小検知可能量級」を単一の数字ではなく、信頼区間を持つ検証可能な法則として書き表す。",
+    "en": "The FORMOSAT-7 synthetic injection experiment (15,775 trials): writing \"minimum detectable magnitude\" as a verifiable law with a confidence interval, rather than a single number."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 6670,
+     "zst": 3102,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 4,
+      "subheader": 1,
+      "header": 3,
+      "plotly": 2,
+      "columns": 1,
+      "metric": 3,
+      "alert": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 8136,
+     "zst": 3437,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 4,
+      "subheader": 1,
+      "header": 3,
+      "plotly": 2,
+      "columns": 1,
+      "metric": 3,
+      "alert": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 7366,
+     "zst": 2995,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 4,
+      "subheader": 1,
+      "header": 3,
+      "plotly": 2,
+      "columns": 1,
+      "metric": 3,
+      "alert": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 18,
+   "title": {
+    "zh": "案例十八：TLE 的雜訊地板，在不同高度長什麼樣？",
+    "ja": "事例十八：TLEの雑音床は、高度によってどのように異なるのか？",
+    "en": "Case 18: What Does the TLE Noise Floor Look Like at Different Altitudes?"
+   },
+   "subtitle": {
+    "zh": "8顆被動測地球體橫跨800～19,126公里，以及一次差點被誤讀成「MEO本質上更雜」的月球攝動假訊號。",
+    "ja": "8機の受動測地球体が800〜19,126kmにわたる；そして「MEOは本質的により雑音が多い」と誤読されかけた月の摂動による偽信号。",
+    "en": "Eight passive geodetic spheres spanning 800–19,126 km, plus a lunar-perturbation false signal that was almost misread as \"MEO being inherently noisier.\""
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 5024,
+     "zst": 2796,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 4,
+      "markdown": 4,
+      "subheader": 1,
+      "plotly": 1,
+      "header": 1,
+      "alert": 2
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 6419,
+     "zst": 3160,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 4,
+      "markdown": 4,
+      "subheader": 1,
+      "plotly": 1,
+      "header": 1,
+      "alert": 2
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 5603,
+     "zst": 2808,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 4,
+      "markdown": 4,
+      "subheader": 1,
+      "plotly": 1,
+      "header": 1,
+      "alert": 2
+     }
+    }
+   }
+  },
+  {
+   "case": 19,
+   "title": {
+    "zh": "案例十九：編目突破 10 萬顆那天，程式碼準備好了嗎？",
+    "ja": "事例十九：カタログが10万機を突破するその日、コードは準備できているか？",
+    "en": "Case 19: The Day the Catalog Passes 100,000 Objects — Will the Code Be Ready?"
+   },
+   "subtitle": {
+    "zh": "6位數NORAD／Alpha-5遷移的真實工程故事：bug藏在資料入口的守門正則，而非顯眼的解析行；務實止血、誠實留白治本。",
+    "ja": "6桁NORAD／Alpha-5移行の実際の工学的物語：バグは目立つ解析行ではなく、データ入口の守門正規表現に潜んでいた；実務的な応急処置と、誠実に残された根本対応。",
+    "en": "The real engineering story of the 6-digit NORAD/Alpha-5 migration: the bug was hiding in the data-entry gatekeeping regex, not the obvious parsing line; a pragmatic fix, honestly leaving the root solution open."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 5434,
+     "zst": 2873,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "markdown": 4,
+      "columns": 1,
+      "metric": 3,
+      "header": 3,
+      "alert": 4
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 7763,
+     "zst": 3471,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "markdown": 4,
+      "columns": 1,
+      "metric": 3,
+      "header": 3,
+      "alert": 4
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 6672,
+     "zst": 3002,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "markdown": 4,
+      "columns": 1,
+      "metric": 3,
+      "header": 3,
+      "alert": 4
+     }
+    }
+   }
+  },
+  {
+   "case": 20,
+   "title": {
+    "zh": "案例二十：機動偵測能不能反過來，幫 Starlink 定位把關？",
+    "ja": "事例二十：機動検知を逆に使って、Starlinkの測位の信頼性を守れないか？",
+    "en": "Case 20: Can Maneuver Detection Be Turned Around to Safeguard Starlink Positioning?"
+   },
+   "subtitle": {
+    "zh": "延伸案例十三「TLE vs MEME差三個數量級」的結論，論證機動偵測作為LEO-PNT星曆可信度即時守門機制的應用價值與邊界。",
+    "ja": "事例十三の「TLE vs MEMEは3桁の差」という結論を延伸し、機動検知がLEO-PNTの暦の信頼性をリアルタイムに守るゲート機構としての応用価値と限界を論証する。",
+    "en": "Extending Case 13's conclusion that \"TLE vs. MEME differ by three orders of magnitude,\" arguing for maneuver detection's application value and limits as a real-time ephemeris-trustworthiness gatekeeping mechanism for LEO-PNT."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 4300,
+     "zst": 2183,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "markdown": 3,
+      "header": 3,
+      "columns": 1,
+      "metric": 3,
+      "alert": 3
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 6073,
+     "zst": 2648,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "markdown": 3,
+      "header": 3,
+      "columns": 1,
+      "metric": 3,
+      "alert": 3
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 5233,
+     "zst": 2203,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "markdown": 3,
+      "header": 3,
+      "columns": 1,
+      "metric": 3,
+      "alert": 3
+     }
+    }
+   }
+  },
+  {
+   "case": 21,
+   "title": {
+    "zh": "案例二十一：半長軸看不到的機動——相位殘差新通道",
+    "ja": "事例二十一：半長軸では見えない機動——位相残差の新チャネル",
+    "en": "Case 21: The Maneuver Semi-Major Axis Can't See — the New Phase-Residual Channel"
+   },
+   "subtitle": {
+    "zh": "從一次意外發現到新偵測通道：緯度幅角相位殘差法、一次自我修正的方法學錯誤、兩次全LEO廣泛掃描，以及「這是否為刻意規避偵測」的誠實評估。",
+    "ja": "偶然の発見から新しい検知チャネルへ：緯度引数の位相残差法、自ら修正した方法論上の誤り、2回の全LEO広域スキャン、そして「これは検知回避を意図したものか」という誠実な評価。",
+    "en": "From an accidental discovery to a new detection channel: the argument-of-latitude phase-residual method, one self-corrected methodological error, two full-LEO broad scans, and an honest assessment of whether this is deliberate detection evasion."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 14651,
+     "zst": 6680,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 8,
+      "markdown": 9,
+      "expander": 1,
+      "table": 3,
+      "plotly": 1,
+      "alert": 5
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 19294,
+     "zst": 7458,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 8,
+      "markdown": 9,
+      "expander": 1,
+      "table": 3,
+      "plotly": 1,
+      "alert": 5
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 17204,
+     "zst": 6868,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 8,
+      "markdown": 9,
+      "expander": 1,
+      "table": 3,
+      "plotly": 1,
+      "alert": 5
+     }
+    }
+   }
+  },
+  {
+   "case": 22,
+   "title": {
+    "zh": "案例二十二：機動偵測的核心構想——TLE 差分怎麼抓到偷偷動的衛星？",
+    "ja": "事例二十二：機動検知の核心構想——TLE差分でこっそり動いた衛星をどう捕まえるか？",
+    "en": "Case 22: The Core Concept of Maneuver Detection — How TLE Differencing Catches a Satellite That Quietly Moved"
+   },
+   "subtitle": {
+    "zh": "只用公開 TLE、不靠機密星曆：六項改進構想（P1–P6）如何一步步剔除大氣阻力誤報，並用兩種截然不同規模的實驗誠實驗證。",
+    "ja": "公開TLEのみを使い、機密暦に頼らない：6つの改良構想（P1–P6）が大気抵抗による誤検知をどう段階的に除去するか、規模の異なる2つの実験で誠実に検証する。",
+    "en": "Using only public TLEs, no confidential ephemerides: how six incremental concepts (P1–P6) strip away atmospheric-drag false positives, honestly validated across two experiments of very different scale."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 7933,
+     "zst": 4083,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 12,
+      "subheader": 1,
+      "header": 6,
+      "expander": 6,
+      "table": 2,
+      "alert": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 9898,
+     "zst": 4476,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 12,
+      "subheader": 1,
+      "header": 6,
+      "expander": 6,
+      "table": 2,
+      "alert": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 8613,
+     "zst": 3785,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 12,
+      "subheader": 1,
+      "header": 6,
+      "expander": 6,
+      "table": 2,
+      "alert": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 23,
+   "title": {
+    "zh": "案例二十三：教 AI 當太空偵探的構想——LightGBM 融合分類器與一次誠實抓漏",
+    "ja": "事例二十三：AIを宇宙探偵にする構想——LightGBM融合分類器と、自ら見つけたラベル漏洩",
+    "en": "Case 23: The Concept of Teaching AI to Be a Space Detective — the LightGBM Fusion Classifier and a Self-Caught Data Leak"
+   },
+   "subtitle": {
+    "zh": "20 個 TLE 聚合特徵、14,023 顆衛星——以及訓練途中自己抓到的一項標籤洩漏，修正後模型表現才是可信的。",
+    "ja": "20個のTLE集約特徴量、14,023機の衛星——そして学習中に自ら発見したラベル漏洩。修正後のモデル性能こそ信頼できる。",
+    "en": "20 aggregated TLE features across 14,023 satellites — and a label-leakage bug the team caught in its own training pipeline; only the post-fix numbers are trustworthy."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 6692,
+     "zst": 3426,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 6,
+      "markdown": 6,
+      "alert": 2,
+      "table": 2
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 8813,
+     "zst": 3896,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 6,
+      "markdown": 6,
+      "alert": 2,
+      "table": 2
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 7322,
+     "zst": 3221,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 6,
+      "markdown": 6,
+      "alert": 2,
+      "table": 2
+     }
+    }
+   }
+  },
+  {
+   "case": 24,
+   "title": {
+    "zh": "案例二十四：TLE 到底能看多細？——跨案例彙整的物理解析度極限總表",
+    "ja": "事例二十四：TLEはどこまで細かく見えるのか？——事例横断でまとめた物理分解能限界の総覧",
+    "en": "Case 24: How Fine Can TLEs Actually See? — A Cross-Case Summary of TLE's Physical Resolution Limits"
+   },
+   "subtitle": {
+    "zh": "本專案在四個不同角度都撞上了同一堵牆：雜訊地板、大氣阻力狀態、觀測盲區、反演天花板——七個案例的證據，第一次拼在同一張表上。",
+    "ja": "本プロジェクトは4つの異なる角度から同じ壁にぶつかった：雑音床、大気抵抗状態、観測の死角、逆解析の天井——7つの事例の証拠を初めて一つの表にまとめた。",
+    "en": "This project hit the same wall from four different angles: the noise floor, atmospheric-drag state, observational blind spots, and an inversion ceiling — evidence from seven cases, assembled into one table for the first time."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 8867,
+     "zst": 4308,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 1,
+      "header": 8,
+      "markdown": 6,
+      "alert": 2,
+      "table": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 11358,
+     "zst": 4863,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 1,
+      "header": 8,
+      "markdown": 6,
+      "alert": 2,
+      "table": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 10208,
+     "zst": 4399,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 1,
+      "header": 8,
+      "markdown": 6,
+      "alert": 2,
+      "table": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 25,
+   "title": {
+    "zh": "案例二十五：委員一句追問，戳破週別彙總誇大近 10 倍效應量的統計假象",
+    "ja": "事例二十五：委員の一言が暴いた、週別集計が効果量を約10倍誇張していた統計的錯覚",
+    "en": "Case 25: One Committee Question Exposes a Nearly 10x Inflated Effect from Weekly Aggregation"
+   },
+   "subtitle": {
+    "zh": "284 顆衛星 × MEME 真值本來看似證實太陽活動會影響 TLE 誤差，直到委員問了一句「MEME 不也該受影響嗎」。",
+    "ja": "284機×MEME真値は太陽活動がTLE誤差に影響すると裏付けたように見えたが、委員の「MEMEも影響を受けるはずでは」の一言で覆った。",
+    "en": "284 satellites × MEME ground truth seemed to confirm solar activity drives TLE error — until a committee member asked, \"shouldn't MEME show that too?\""
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 9204,
+     "zst": 4421,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 5,
+      "markdown": 5,
+      "table": 2,
+      "alert": 4
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 12123,
+     "zst": 5078,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 5,
+      "markdown": 5,
+      "table": 2,
+      "alert": 4
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 10631,
+     "zst": 4425,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 5,
+      "markdown": 5,
+      "table": 2,
+      "alert": 4
+     }
+    }
+   }
+  },
+  {
+   "case": 26,
+   "title": {
+    "zh": "案例二十六：委員一句話，逼出一台自製軌道傳播器——五次抓錯真凶後，真相藏在第三天",
+    "ja": "事例二十六：委員の一言が引き出した自作軌道伝播器——5回の誤認の末、真相は3日目に隠れていた",
+    "en": "Case 26: One Committee Question Forced Us to Build Our Own Orbit Propagator — After Five False Leads, the Truth Was Hiding on Day Three"
+   },
+   "subtitle": {
+    "zh": "SGP4 vs 完整物理模式，誰比較準？答案不是「哪個贏」，而是「各自的地盤在哪裡」——一場3顆衛星到100顆衛星的樣本數翻案記。",
+    "ja": "SGP4 vs 完全物理モデル、どちらが正確か？答えは「どちらが勝つか」ではなく「それぞれの得意な時間帯はどこか」——3機から100機へ、サンプル数がひっくり返した結論の記録。",
+    "en": "SGP4 vs. a full physics model — which is more accurate? The answer isn't \"which wins\" but \"which time window each owns\" — a record of how sample size flipped the conclusion, from 3 satellites to 100."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 9062,
+     "zst": 4444,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 7,
+      "markdown": 7,
+      "alert": 3,
+      "table": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 12235,
+     "zst": 5119,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 7,
+      "markdown": 7,
+      "alert": 3,
+      "table": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 10240,
+     "zst": 4371,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "caption": 2,
+      "header": 7,
+      "markdown": 7,
+      "alert": 3,
+      "table": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 27,
+   "title": {
+    "zh": "案例二十七：讓偵測法動起來——L1 規則閘門、L2 統計通道與 L3 融合決策的動畫",
+    "ja": "事例二十七：検出法を動かして見る——L1ルールゲート・L2統計チャネル・L3融合判定のアニメーション",
+    "en": "Case 27: Watch the Detectors Run — Animations of the L1 Rule Gates, L2 Statistical Channels and L3 Fusion Decision"
+   },
+   "subtitle": {
+    "zh": "輸入任何 NORAD ID（留空則用福衛五號＋一顆 Starlink），看 TLE 一筆筆進來時，P1–P6 規則與 CUSUM／BOCPD／SSA／MAD 如何各自亮燈。",
+    "ja": "任意のNORAD IDを入力（空欄ならFORMOSAT-5＋Starlink1機）。TLEが1件ずつ届くとき、P1–P6ルールとCUSUM／BOCPD／SSA／MADがどう点灯するかを見る。",
+    "en": "Enter any NORAD ID (blank = FORMOSAT-5 + one Starlink) and watch how the P1–P6 rules and CUSUM / BOCPD / SSA / MAD light up as TLEs arrive one by one."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 10396399,
+     "zst": 106041,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "caption": 3,
+      "header": 9,
+      "widget": 3,
+      "alert": 3,
+      "columns": 1,
+      "tabs": 1,
+      "markdown": 14,
+      "plotly": 6,
+      "table": 2
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 10400918,
+     "zst": 106585,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "caption": 3,
+      "header": 9,
+      "widget": 3,
+      "alert": 3,
+      "columns": 1,
+      "tabs": 1,
+      "markdown": 14,
+      "plotly": 6,
+      "table": 2
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 10397267,
+     "zst": 105634,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "caption": 3,
+      "header": 9,
+      "widget": 3,
+      "alert": 3,
+      "columns": 1,
+      "tabs": 1,
+      "markdown": 14,
+      "plotly": 6,
+      "table": 2
+     }
+    }
+   }
+  },
+  {
+   "case": 28,
+   "title": {
+    "zh": "案例二十八：VCM 與傳統 TLE，在衛星碰撞預測上到底差在哪？",
+    "ja": "事例二十八：VCMと従来のTLEは、衛星衝突予測において何が違うのか？",
+    "en": "Case 28: VCM vs. Classic TLE — What Actually Differs in Satellite Collision Prediction?"
+   },
+   "subtitle": {
+    "zh": "TLE 只描述名義軌道、沒有 covariance，因此算不出可信的碰撞機率。可調參數即時算 Pc，看同一個最近距離如何因不確定性差出好幾個數量級（含機率稀釋陷阱），並對照 2026-09 SpaceX 取得軍方 VCM 的報導。",
+    "ja": "TLEは公称軌道のみでcovarianceを持たないため、信頼できる衝突確率を算出できない。パラメータを変えてPcをその場で計算し、同じ最接近距離が不確実性によって数桁変わる様子（確率希釈の罠を含む）を確かめ、2026年9月のSpaceXによる軍のVCM取得報道と対照する。",
+    "en": "A TLE gives only a nominal orbit with no covariance, so it cannot yield a credible collision probability. Compute Pc live with adjustable inputs, see the same miss distance span orders of magnitude (including the probability-dilution trap), and read it against the Sept 2026 report of SpaceX gaining military VCM access."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 11800,
+     "zst": 6322,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 5,
+      "markdown": 7,
+      "subheader": 1,
+      "header": 6,
+      "table": 2,
+      "columns": 1,
+      "widget": 4,
+      "metric": 1,
+      "alert": 2,
+      "plotly": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 13548,
+     "zst": 6650,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 5,
+      "markdown": 7,
+      "subheader": 1,
+      "header": 6,
+      "table": 2,
+      "columns": 1,
+      "widget": 4,
+      "metric": 1,
+      "alert": 2,
+      "plotly": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 12146,
+     "zst": 5840,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 5,
+      "markdown": 7,
+      "subheader": 1,
+      "header": 6,
+      "table": 2,
+      "columns": 1,
+      "widget": 4,
+      "metric": 1,
+      "alert": 2,
+      "plotly": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 29,
+   "title": {
+    "zh": "案例二十九：一次真實的人工迴避機動——孟加拉衛星以自力計算躲過印度退役衛星碎片",
+    "ja": "事例二十九：実際に行われた手動の回避機動——バングラデシュの衛星が自力計算でインド退役衛星の破片を回避した",
+    "en": "Case 29: A Real Manual Collision-Avoidance Maneuver — Bangladesh's Satellite Dodged Indian Debris With Its Own Calculations"
+   },
+   "subtitle": {
+    "zh": "沒有 VCM、沒有商用避碰工具，孟加拉團隊靠公開預警與人工計算躲過碰撞——真實世界的對照案例，誠實揭露：本專案未分析此事件，純粹引用作為呼應案例二十八的前例。",
+    "ja": "VCMも商用の回避ツールもない中、バングラデシュのチームが公開の警告と手計算だけで衝突を回避した——実世界の対照例。誠実な開示：本プロジェクトはこの出来事を分析していない。事例二十八と響き合う実例として引用するのみである。",
+    "en": "With no VCM and no commercial avoidance tooling, a Bangladeshi team dodged a collision using a public warning and manual math alone — a real-world counterpart. Honest disclosure: this project did not analyze this event; it is cited only as a precedent echoing Case 28."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 5832,
+     "zst": 3070,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 2,
+      "markdown": 7,
+      "subheader": 1,
+      "header": 5
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 7727,
+     "zst": 3497,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 2,
+      "markdown": 7,
+      "subheader": 1,
+      "header": 5
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 6516,
+     "zst": 2993,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 2,
+      "markdown": 7,
+      "subheader": 1,
+      "header": 5
+     }
+    }
+   }
+  },
+  {
+   "case": 30,
+   "title": {
+    "zh": "案例三十：負的大氣阻力？——推力被藏進 TLE 的 B* 參數",
+    "ja": "事例三十：負の大気抵抗？——推力がTLEのB*パラメータに隠れている",
+    "en": "Case 30: Negative Drag? — Thrust Hiding Inside the TLE's B* Term"
+   },
+   "subtitle": {
+    "zh": "SGP4 沒有推力項，持續推進的衛星只能把推力擬合進阻力參數 B*，於是出現物理上不可能的負 B*。普查 2.3 萬個低軌物件並以 Starlink MEME 真值驗證，再檢查這件事對本專案偵測規則的實際影響——包括兩個被數據推翻的原始推測。",
+    "ja": "SGP4には推力項がないため、推進を続ける衛星は推力を抵抗パラメータB*に押し込むしかなく、物理的にあり得ない負のB*が現れる。低軌道の約2.3万物体を調査し、Starlink MEME真値で検証したうえで、本プロジェクトの検出規則への実際の影響を確かめる——データに覆された当初の推測2つも含めて。",
+    "en": "SGP4 has no thrust term, so a continuously thrusting satellite can only have its thrust fitted into the drag term B* — producing physically impossible negative B*. A census of ~23,000 LEO objects, validated against Starlink MEME truth, then a check of what this actually means for this project's detection rules — including two initial guesses the data overturned."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 55069,
+     "zst": 22115,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 13,
+      "subheader": 4,
+      "header": 5,
+      "plotly": 2,
+      "table": 3
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 57893,
+     "zst": 22548,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 13,
+      "subheader": 4,
+      "header": 5,
+      "plotly": 2,
+      "table": 3
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 55952,
+     "zst": 21476,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 13,
+      "subheader": 4,
+      "header": 5,
+      "plotly": 2,
+      "table": 3
+     }
+    }
+   }
+  },
+  {
+   "case": 31,
+   "title": {
+    "zh": "案例三十一：俄國軍事衛星 COSMOS 2612 逼近 ICEYE-X36——用公開 TLE 重建一次近距離交會",
+    "ja": "事例三十一：ロシア軍事衛星COSMOS 2612がICEYE-X36に接近——公開TLEで近接遭遇を再構成する",
+    "en": "Case 31: Russian Military Satellite COSMOS 2612 Closes In on ICEYE-X36 — Reconstructing a Close Approach from Public TLEs"
+   },
+   "subtitle": {
+    "zh": "2026 年 5 月進入同一軌道面、9/30 升軌調相位、10/15–16 進入繞飛、10/18 離開——以公開 TLE（至 10/22）現場重算高度與距離，搭配 SatDashboard RPO 檢視器的報告圖與 3D 回放，並把外部報導（LeoLabs、RUSI、ICEYE）與本專案判讀分開標示。",
+    "ja": "2026年5月に同じ軌道面へ入り、9月30日に高度を上げて位相を調整、10月15〜16日に周回へ入り、10月18日に離脱——公開TLE（10月22日まで）から高度と距離をその場で再計算し、SatDashboard RPOビューアのレポート図と3D再生を添え、外部報道（LeoLabs、RUSI、ICEYE）と本プロジェクトの判読を区別して示す。",
+    "en": "Into the same orbital plane in May 2026, a phasing climb on 30 Sep, circumnavigation on 15–16 Oct, departure on 18 Oct — altitude and distance recomputed live from public TLEs (through 22 Oct), with the SatDashboard RPO viewer's report and 3D replay, and external reporting (LeoLabs, RUSI, ICEYE) kept separate from this project's own reading."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 915146,
+     "zst": 580666,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 7,
+      "subheader": 1,
+      "alert": 2,
+      "header": 5,
+      "plotly": 3,
+      "table": 1,
+      "columns": 1,
+      "metric": 3,
+      "image": 2
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 917418,
+     "zst": 580815,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 7,
+      "subheader": 1,
+      "alert": 2,
+      "header": 5,
+      "plotly": 3,
+      "table": 1,
+      "columns": 1,
+      "metric": 3,
+      "image": 2
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 944695,
+     "zst": 602640,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 7,
+      "subheader": 1,
+      "alert": 2,
+      "header": 5,
+      "plotly": 3,
+      "table": 1,
+      "columns": 1,
+      "metric": 3,
+      "image": 2
+     }
+    }
+   }
+  },
+  {
+   "case": 32,
+   "title": {
+    "zh": "案例三十二：NOTSO、JCO、CIC 與 Space ISAC——美國太空軍如何與商業衛星業者共享威脅資訊",
+    "ja": "事例三十二：NOTSO、JCO、CIC と Space ISAC——米宇宙軍は商業衛星事業者と脅威情報をどう共有するか",
+    "en": "Case 32: NOTSO, JCO, CIC and Space ISAC — How the US Space Force Shares Threat Information with Commercial Satellite Operators"
+   },
+   "subtitle": {
+    "zh": "從 Orbital Watch 的單向非機密簡報，到 JCO 發布的 NOTSO、邀請制可含機密的 CIC，以及付費會員制的 Space ISAC——比較四者的參與門檻、資訊等級與角色，並說明 TraCSS 與它們的差異、機密共享的制度難題，以及公開 TLE 機動偵測在「非機密早期預警」層的位置與限制。",
+    "ja": "Orbital Watch の一方向の非機密ブリーフから、JCO が出す NOTSO、招待制で機密を含みうる CIC、有料会員制の Space ISAC まで——4 つの参加条件・情報区分・役割を比べ、TraCSS との違い、機密共有の制度的課題、そして公開 TLE による機動検出が「非機密の早期警戒」層で占める位置と限界を説明する。",
+    "en": "From Orbital Watch's one-way unclassified briefings to JCO's NOTSOs, the invitation-only and possibly classified CIC, and the paid-membership Space ISAC — comparing entry bars, classification levels and roles, how TraCSS differs, the institutional hurdles of classified sharing, and where public-TLE maneuver detection fits (and falls short) in the unclassified early-warning layer."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 11996,
+     "zst": 5491,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 10,
+      "subheader": 1,
+      "alert": 3,
+      "header": 9,
+      "table": 4
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 14684,
+     "zst": 5988,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 10,
+      "subheader": 1,
+      "alert": 3,
+      "header": 9,
+      "table": 4
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 13565,
+     "zst": 5274,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 10,
+      "subheader": 1,
+      "alert": 3,
+      "header": 9,
+      "table": 4
+     }
+    }
+   }
+  },
+  {
+   "case": 33,
+   "title": {
+    "zh": "案例三十三：Starlink 主動下令約 1,000 顆衛星受控離軌——提高安全標準，還是另有布局？",
+    "ja": "事例三十三：Starlink が約1,000機の衛星に制御落下を自ら指示——安全基準の引き上げか、別の狙いか？",
+    "en": "Case 33: Starlink Orders About 1,000 Satellites into Controlled Deorbit — A Higher Safety Bar, or Something More?"
+   },
+   "subtitle": {
+    "zh": "SpaceX 要求每顆 Starlink 衛星都必須與地面保持持續聯繫，做不到的約 1,000 顆分批受控離軌，下降時仍避撞、再入落在公海。宣布時間落在 FCC 核准 100 萬顆 Starmind 並暫緩 600 km 以上替代處置方式的 6–7 天後——整理時間線，區分已報導的事實與「回應 FCC」「法規護城河」等推論，並說明它在公開 TLE 上會留下什麼痕跡。",
+    "ja": "SpaceX はすべての Starlink 衛星に地上との常時接続を求め、満たせない約1,000機を段階的に制御落下させる。降下中も衝突回避を続け、再突入は公海上。発表は FCC が100万機の Starmind を承認し600 km以上の代替廃棄方法を保留した6〜7日後——時系列を整理し、報道された事実と「FCC への対応」「規制の堀」などの推論を区別し、公開 TLE に残る痕跡を説明する。",
+    "en": "SpaceX now requires every Starlink satellite to keep continuous contact with the ground; the roughly 1,000 that cannot will be deorbited in controlled batches, dodging conjunctions on the way down and reentering over open ocean. It came 6–7 days after the FCC approved 1 million Starmind satellites and deferred alternative disposal above 600 km — a timeline, a split between reported facts and inferences such as \"a response to the FCC\" or \"a regulatory moat\", and what it should look like in public TLEs."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 14615,
+     "zst": 6354,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 2,
+      "markdown": 10,
+      "subheader": 1,
+      "alert": 6,
+      "header": 7,
+      "table": 4
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 17439,
+     "zst": 6686,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 2,
+      "markdown": 10,
+      "subheader": 1,
+      "alert": 6,
+      "header": 7,
+      "table": 4
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 16056,
+     "zst": 6134,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 2,
+      "markdown": 10,
+      "subheader": 1,
+      "alert": 6,
+      "header": 7,
+      "table": 4
+     }
+    }
+   }
+  },
+  {
+   "case": 34,
+   "title": {
+    "zh": "案例三十四：SHIYAN 32-02——曾釋放子衛星的中國實驗衛星，與路透社報導的太空武器測試",
+    "ja": "事例三十四：SHIYAN 32-02——子衛星を放出した中国の実験衛星と、ロイターが報じた宇宙兵器試験",
+    "en": "Case 34: SHIYAN 32-02 — A Chinese Experimental Satellite That Released a Sub-Satellite, and Reuters' Space-Weapon Report"
+   },
+   "subtitle": {
+    "zh": "路透社 2026-12-01 引述匿名人士稱，中國 10 月下旬在低軌測試新型太空武器、未產生碎片場。公開 TLE 顯示：SHIYAN 32-02 在 2025-12-17 釋放子衛星（LeoLabs 證實）後升軌約 20 km；2026 年 10 月下旬，它與同批的 32-03 在約 440 km 共平面軌道上接近到約 90 km 後先後升軌分開。整理已報導的事實、本專案的軌道判讀，以及兩者之間仍未證實的連結。",
+    "ja": "ロイターは 2026-12-01、匿名の関係者の話として、中国が10月下旬に低軌道で新型宇宙兵器を試験し、デブリ場は生じなかったと報じた。公開 TLE では、SHIYAN 32-02 は 2025-12-17 に子衛星を放出（LeoLabs が確認）した後に約20 km 上昇し、2026年10月下旬には同じ打ち上げの 32-03 と高度約440 km の同一軌道面で約90 km まで接近した後、相次いで高度を上げて離れた。報道された事実、本プロジェクトの軌道判読、両者の間のまだ確認されていない関係を整理する。",
+    "en": "On 1 Dec 2026 Reuters, citing anonymous sources, reported that China tested a new space weapon in LEO in late October without creating a debris field. Public TLEs show SHIYAN 32-02 raising its orbit by about 20 km after releasing a sub-satellite on 17 Dec 2025 (confirmed by LeoLabs), and, in late October 2026, closing to about 90 km of its sibling 32-03 in a shared ~440 km plane before the two raised their orbits in turn and separated. This case separates reported facts, this project's orbit reading, and the still-unconfirmed link between them."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 23505,
+     "zst": 6614,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 4,
+      "markdown": 4,
+      "subheader": 1,
+      "alert": 5,
+      "header": 7,
+      "table": 3,
+      "plotly": 3
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 26117,
+     "zst": 7049,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 4,
+      "markdown": 4,
+      "subheader": 1,
+      "alert": 5,
+      "header": 7,
+      "table": 3,
+      "plotly": 3
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 24372,
+     "zst": 6321,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 4,
+      "markdown": 4,
+      "subheader": 1,
+      "alert": 5,
+      "header": 7,
+      "table": 3,
+      "plotly": 3
+     }
+    }
+   }
+  },
+  {
+   "case": 35,
+   "title": {
+    "zh": "案例三十五：COSMOS 2612——俄羅斯軍事衛星貼近 ICEYE-X36 雷達衛星，第二次 RPO 要來了嗎？",
+    "ja": "事例三十五：COSMOS 2612——ロシア軍事衛星が ICEYE-X36 レーダー衛星に接近、2回目の RPO は来るのか？",
+    "en": "Case 35: COSMOS 2612 — A Russian Military Satellite Shadows the ICEYE-X36 Radar Satellite. Is a Second RPO Coming?"
+   },
+   "subtitle": {
+    "zh": "2026 年 10 月 16–18 日，俄羅斯國防部的 COSMOS 2612 在未經同意下與美國註冊的商用雷達衛星 ICEYE-X36 共位約兩天，美方在聯合國稱其行為看起來符合在軌武器操作。公開 TLE 顯示它從 5 月就改到同一軌道面、9 月底調相，ICEYE-X36 全程沒有機動；之後它停在後方約 480–690 km 伴飛，11-11、11-27 又兩次修正。第二次 RPO 要來了嗎？",
+    "ja": "2026年10月16〜18日、ロシア国防省の COSMOS 2612 は同意なしに米国登録の商用レーダー衛星 ICEYE-X36 と約2日間共位し、米国は国連でその行動が軌道上兵器の運用と整合的に見えると述べた。公開 TLE では、5月に同じ軌道面へ移り、9月末に位相を調整しており、ICEYE-X36 は一度も機動していない。その後は後方約480〜690 km で随伴し、11-11 と 11-27 に2回修正した。2回目の RPO は来るのか。",
+    "en": "On 16–18 October 2026, Russia's Ministry of Defense satellite COSMOS 2612 co-located for about two days with the US-registered commercial radar satellite ICEYE-X36 without consent, and the US told the UN its behavior appeared consistent with an on-orbit weapons operation. Public TLEs show it moved into the same plane in May and phased from late September, while ICEYE-X36 never maneuvered; it has since trailed 480–690 km behind, correcting twice on 11 and 27 November. Is a second RPO coming?"
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 28851,
+     "zst": 7951,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 5,
+      "subheader": 1,
+      "alert": 5,
+      "header": 8,
+      "table": 4,
+      "plotly": 3
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 31287,
+     "zst": 8350,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 5,
+      "subheader": 1,
+      "alert": 5,
+      "header": 8,
+      "table": 4,
+      "plotly": 3
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 30103,
+     "zst": 7703,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 5,
+      "subheader": 1,
+      "alert": 5,
+      "header": 8,
+      "table": 4,
+      "plotly": 3
+     }
+    }
+   }
+  },
+  {
+   "case": 36,
+   "title": {
+    "zh": "案例三十六：PRC TEST SPACECRAFT 4——中國可重複使用試驗航天器、單飛的子物體，與不公開軌道的 OBJECT J",
+    "ja": "事例三十六：PRC TEST SPACECRAFT 4——中国の再使用型試験宇宙機、単独飛行する子物体、軌道が公開されない OBJECT J",
+    "en": "Case 36: PRC TEST SPACECRAFT 4 — China's Reusable Experimental Spacecraft, a Free-Flying Sub-Object, and an OBJECT J With No Public Orbit"
+   },
+   "subtitle": {
+    "zh": "中國第四次可重複使用試驗航天器任務 2026-02-07 入軌，停在約 592 km。公開 TLE 顯示同批的 OBJECT H 兩次離開又回到本體旁；9 月還多了一個 OBJECT J，是目前唯一不公開軌道的中國低軌物體。本專案的 10 月全面篩選把它列為路透社太空武器報導最值得追蹤的候選，但 10 月下旬公開資料上看不到它有任何動作。（2026-12-05 更正：路透社 12-04 點名的是 Shiyan-33，見案例三十七。）",
+    "ja": "中国の再使用型試験宇宙機の4回目の任務は 2026-02-07 に軌道投入され、約592 km にとどまっている。公開 TLE では、同じ打ち上げの OBJECT H が2回離れては本体の横に戻った。9月には OBJECT J が加わり、これは現在唯一軌道が公開されていない中国の低軌道物体である。本プロジェクトの10月の網羅的スクリーニングでは、ロイターの宇宙兵器報道で最も追跡する価値のある候補としたが、10月下旬の公開データにはこの宇宙機の動きは見えない。（2026-12-05 訂正：ロイターが12-04 に名指ししたのは Shiyan-33。事例三十七参照。）",
+    "en": "China's fourth reusable experimental spacecraft mission reached orbit on 7 Feb 2026 and sits at about 592 km. Public TLEs show OBJECT H from the same launch leaving and returning beside the main vehicle twice; in September an OBJECT J appeared — currently the only Chinese LEO object with no public orbit. This project's full October screening ranks it the candidate most worth tracking for the Reuters space-weapon report, though public data show no activity by it in late October. (Correction, 5 Dec 2026: Reuters named Shiyan-33 on 4 Dec; see Case 37.)"
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 31374,
+     "zst": 6482,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 6,
+      "subheader": 1,
+      "alert": 5,
+      "header": 8,
+      "table": 4,
+      "plotly": 2
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 33836,
+     "zst": 6900,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 6,
+      "subheader": 1,
+      "alert": 5,
+      "header": 8,
+      "table": 4,
+      "plotly": 2
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 32353,
+     "zst": 6299,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 6,
+      "subheader": 1,
+      "alert": 5,
+      "header": 8,
+      "table": 4,
+      "plotly": 2
+     }
+    }
+   }
+  },
+  {
+   "case": 37,
+   "title": {
+    "zh": "案例三十七：Shiyan-33（試驗三十三號）——路透社點名的天基攔截試驗衛星，公開 TLE 看得到什麼",
+    "ja": "事例三十七：Shiyan-33（試験33号）——ロイターが名指しした宇宙配備迎撃試験の衛星、公開 TLE で何が見えるか",
+    "en": "Case 37: Shiyan-33 — The Satellite Reuters Names in a Space-Based Intercept Test, and What Public TLEs Can See"
+   },
+   "subtitle": {
+    "zh": "路透社 2026-12-04 引述匿名人士：中國 10 月從 Shiyan-33 發射投射物，試圖攔截自地面發射的飛彈。公開 TLE 看得到它 10 月有三次 0.1–0.5 km 的小幅抬升，與 LeoLabs 的觀測相符，但大小和例行的高度維持相同；投射物、目標飛彈與攔截結果都不在公開編目裡。本頁也修正案例三十六的候選判斷。",
+    "ja": "ロイターは 2026-12-04、匿名の関係者の話として、中国が10月に Shiyan-33 から投射物を発射し、地上から発射されたミサイルの迎撃を試みたと報じた。公開 TLE では10月に0.1〜0.5 km の小さな上昇が3回見え、LeoLabs の観測と合うが、大きさは定例の高度維持と同じである。投射物、標的ミサイル、迎撃結果はいずれも公開カタログにない。本ページは事例三十六の候補判断も訂正する。",
+    "en": "Reuters reported on 4 Dec 2026, citing anonymous sources, that in October China fired a projectile from Shiyan-33 to try to intercept a ground-launched missile. Public TLEs show three small climbs of 0.1–0.5 km in October, consistent with LeoLabs' observations but the same size as routine altitude keeping; the projectile, target missile and outcome are all absent from the public catalog. This page also corrects Case 36's candidate judgment."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 28767,
+     "zst": 9199,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 6,
+      "subheader": 1,
+      "alert": 4,
+      "header": 8,
+      "table": 5,
+      "plotly": 2
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 32256,
+     "zst": 9685,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 6,
+      "subheader": 1,
+      "alert": 4,
+      "header": 8,
+      "table": 5,
+      "plotly": 2
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 30370,
+     "zst": 8961,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 3,
+      "markdown": 6,
+      "subheader": 1,
+      "alert": 4,
+      "header": 8,
+      "table": 5,
+      "plotly": 2
+     }
+    }
+   }
+  },
+  {
+   "case": 38,
+   "title": {
+    "zh": "案例三十八：星眼太空感知星座——中國商業太空態勢感知的首發星，公開 TLE 看得到什麼",
+    "ja": "事例三十八：星眼宇宙感知コンステレーション——中国の商業宇宙状況把握の初号機、公開 TLE で何が見えるか",
+    "en": "Case 38: The EyeSat Space-Sensing Constellation — China's First Commercial SSA Satellite, and What Public TLEs Can See"
+   },
+   "subtitle": {
+    "zh": "星圖測控規劃 2030 年前後部署 156 顆衛星，從太空編目低軌目標、識別衛星機動，並以訂閱方式出售碰撞預警；首發星眼 01 星 2026-11-07 入軌，暫定對應 NORAD 101294。業者稱它拍到德國 5 公分級口袋衛星 ERMINAZ-2U；本頁以公開 TLE 推算兩者曾接近到約 38–52 km，並對照星眼「30 分鐘更新、90 分鐘重新定軌」的規劃目標與公開 TLE 約半天一次的更新。",
+    "ja": "星図測控は2030年ごろまでに156機を配備し、宇宙から低軌道の物体をカタログ化して衛星の機動を識別し、衝突警報をサブスクリプションで販売する計画である。初号機の星眼01星は2026-11-07 に軌道に入り、暫定的に NORAD 101294 に対応する。事業者はドイツの5 cm 級ポケット衛星 ERMINAZ-2U を捉えたとしており、本ページは公開 TLE で両者が約38〜52 km まで接近したことを推算し、星眼の「30分更新、90分で軌道再決定」という計画目標と、約半日に1回という公開 TLE の更新を比べる。",
+    "en": "Geovis Insighter plans 156 satellites by around 2030 to catalogue low-orbit objects from space, identify satellite maneuvers and sell collision warnings by subscription. The first, EyeSat-01, reached orbit on 7 Nov 2026 and is provisionally NORAD 101294. The operator says it captured the German 5 cm-class pocket satellite ERMINAZ-2U; this page uses public TLEs to show the two came within about 38–52 km, and sets EyeSat's planned 30-minute updates and 90-minute re-determination against public TLEs that update about twice a day."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 30972,
+     "zst": 10662,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 10,
+      "subheader": 1,
+      "alert": 4,
+      "header": 9,
+      "table": 8,
+      "plotly": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 36510,
+     "zst": 11486,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 10,
+      "subheader": 1,
+      "alert": 4,
+      "header": 9,
+      "table": 8,
+      "plotly": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 33654,
+     "zst": 10795,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 6,
+      "markdown": 10,
+      "subheader": 1,
+      "alert": 4,
+      "header": 9,
+      "table": 8,
+      "plotly": 1
+     }
+    }
+   }
+  },
+  {
+   "case": 39,
+   "title": {
+    "zh": "案例三十九：東方紅五號與 DFH-X——航展上的 GEO 新平台，以及公開 TLE 看得到的電推進",
+    "ja": "事例三十九：東方紅5号と DFH-X——航空ショーの新しい GEO プラットフォームと、公開 TLE で見える電気推進",
+    "en": "Case 39: DFH-5 and DFH-X — New GEO Platforms at the Airshow, and the Electric Propulsion Public TLEs Can See"
+   },
+   "subtitle": {
+    "zh": "第十六屆中國航展展出東方紅五號「全球移動通信衛星」1:2 模型與 DFH-X 小型 GEO 平台，但沒有公布衛星名稱與時程。公開 TLE 能檢驗的是東五首飛星實踐二十號：2020 年以來在 27°E–125°E 間換了 13 個定點，首個定點也與官方說的東經 105.5° 不符；2021 年夏天還留下傾角連續五週下降的電推進痕跡，正是只看相鄰 TLE 跳變的偵測容易漏掉的類型。",
+    "ja": "第16回中国航空ショーでは、東方紅5号の「グローバル移動通信衛星」1:2 模型と DFH-X 小型 GEO プラットフォームが展示されたが、衛星名と日程は公表されていない。公開 TLE で検証できるのは東方紅5号の初号機・実践20号で、2020年以降27°E〜125°E の間で13か所の定点を移り、最初の定点も公式の東経105.5° と合わない。2021年夏には傾斜角が5週間連続で下がる電気推進の痕跡も残っており、隣り合う TLE の跳びだけを見る検出では見逃しやすい種類である。",
+    "en": "The 16th China Airshow showed a 1:2 model of a DFH-5 \"global mobile communications satellite\" and the DFH-X small-GEO platform, with no satellite names or schedules. What public TLEs can test is Shijian-20, the first DFH-5 satellite: since 2020 it has used 13 stations between 27°E and 125°E, its first station does not match the official 105.5°E, and in summer 2021 it left a five-week steady inclination decline typical of electric propulsion — exactly what detectors comparing consecutive TLEs tend to miss."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 613496,
+     "zst": 423988,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 7,
+      "markdown": 9,
+      "subheader": 2,
+      "alert": 4,
+      "header": 9,
+      "table": 7,
+      "columns": 1,
+      "image": 2,
+      "plotly": 4
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 617866,
+     "zst": 426130,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 7,
+      "markdown": 9,
+      "subheader": 2,
+      "alert": 4,
+      "header": 9,
+      "table": 7,
+      "columns": 1,
+      "image": 2,
+      "plotly": 4
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 615307,
+     "zst": 423715,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 7,
+      "markdown": 9,
+      "subheader": 2,
+      "alert": 4,
+      "header": 9,
+      "table": 7,
+      "columns": 1,
+      "image": 2,
+      "plotly": 4
+     }
+    }
+   }
+  },
+  {
+   "case": 40,
+   "title": {
+    "zh": "案例四十：實驗三十二號——星鏈軌道殼層裡的中國衛星編隊",
+    "ja": "事例四十：実験32号——スターリンクの軌道殻の中の中国衛星編隊",
+    "en": "Case 40: Shiyan-32 — A Chinese Satellite Formation Inside a Starlink Shell"
+   },
+   "subtitle": {
+    "zh": "SpaceNews 報導兩顆中國實驗衛星在約 150 顆星鏈共用的走廊編隊數週。公開 TLE 還原了實驗三十二號 02、03 星近一年的過程：2 月起 100–300 km 鬆散編隊、11 月先調相位再同步小點火，11/26–12/2 收到約 1.4–5 km，12/3 起分開到約 70 km，12/7 起又轉回、12/16 約 15 km；01 星一年沒機動。與星鏈最近約 7 km，「11 km」可重現，「559 m」與「數十公尺」無法以公開 TLE 確認。",
+    "ja": "SpaceNews は、2機の中国実験衛星が約150機のスターリンクと共有する回廊で数週間編隊を組んだと報じた。公開 TLE から実験32号02星・03星の約1年の経過を再現：2月から100〜300 km のゆるい編隊、11月に位相調整と同期した小さな噴射、11/26〜12/2 に約1.4〜5 km、12/3 から約70 km まで離れ、12/7 から再び近づき12/16 に約15 km。01星は1年間機動なし。スターリンクとの最接近は約7 km で、「11 km」は再現でき、「559 m」と「数十メートル」は公開 TLE では確認できない。",
+    "en": "SpaceNews reported two Chinese experimental satellites flying in formation for weeks in a corridor shared with about 150 Starlinks. Public TLEs reconstruct Shiyan-32 02 and 03's year: a loose 100–300 km formation from February, phasing and synchronized small burns in November, about 1.4–5 km from 26 Nov to 2 Dec, separating to about 70 km from 3 Dec, then closing again to about 15 km by 16 Dec; 01 never maneuvered. Closest Starlink pass about 7 km; the \"11 km\" pass reproduces, while \"559 m\" and \"tens of metres\" cannot be confirmed from public TLEs."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 65610,
+     "zst": 12366,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 5,
+      "markdown": 11,
+      "subheader": 1,
+      "alert": 2,
+      "header": 9,
+      "table": 6,
+      "plotly": 3
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 69461,
+     "zst": 12825,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 5,
+      "markdown": 11,
+      "subheader": 1,
+      "alert": 2,
+      "header": 9,
+      "table": 6,
+      "plotly": 3
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 67160,
+     "zst": 12227,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 5,
+      "markdown": 11,
+      "subheader": 1,
+      "alert": 2,
+      "header": 9,
+      "table": 6,
+      "plotly": 3
+     }
+    }
+   }
+  },
+  {
+   "case": 41,
+   "title": {
+    "zh": "案例四十一：遙感五十號與遙感四十九號——逆行偵察星座補到第四顆，新的三星組入軌",
+    "ja": "事例四十一：遥感50号と遥感49号——逆行偵察コンステレーションが4機目に、新しい3機組が軌道へ",
+    "en": "Case 41: Yaogan-50 and Yaogan-49 — A Fourth Retrograde Reconnaissance Satellite and a New Triplet"
+   },
+   "subtitle": {
+    "zh": "11 月 26–29 日中國四天三次發射，報導把其中兩次寫成一件：第四顆逆行偵察星是長征六號改發射的遙感五十號 04 星（142°），長征六號丙新工位的四星則在太陽同步軌道。142° 與 35° 的軌道把衛星集中在台灣所在的緯度帶，每顆遙感五十號每天約 7 次經過台灣上空；遙感五十號 02 星 7 月中旬碎裂，已編目 77 塊碎片；遙感四十九號 01 組三星正在散開。",
+    "ja": "11月26〜29日、中国は4日間で3回打ち上げ、報道はそのうち2回を1つにまとめた。4機目の逆行偵察衛星は長征6号改で打ち上げた遥感50号04星（142°）で、長征6号丙の新発射台からの4機は太陽同期軌道にある。142° と35° の軌道は衛星を台湾のある緯度帯に集め、遥感50号は1機あたり1日約7回台湾上空を通る。遥感50号02星は7月中旬に破砕し、破片77個が登録済みで、遥感49号01組の3機は広がり始めている。",
+    "en": "China launched three times in four days (26–29 Nov), and reports merged two of them: the fourth retrograde reconnaissance satellite is Yaogan-50 04 (142°) on a modified Long March 6, while the Long March 6C's four from a new pad are sun-synchronous. Orbits at 142° and 35° concentrate satellites over Taiwan's latitudes — each Yaogan-50 passes over Taiwan about seven times a day; Yaogan-50 02 broke up in mid-July, with 77 debris pieces catalogued; and Yaogan-49 group 01's three satellites are spreading out."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 1104461,
+     "zst": 51791,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 5,
+      "markdown": 11,
+      "subheader": 2,
+      "alert": 2,
+      "header": 9,
+      "table": 3,
+      "plotly": 7
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 1094634,
+     "zst": 52070,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 5,
+      "markdown": 11,
+      "subheader": 2,
+      "alert": 2,
+      "header": 9,
+      "table": 3,
+      "plotly": 7
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 1087928,
+     "zst": 51390,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "video": 1,
+      "caption": 5,
+      "markdown": 11,
+      "subheader": 2,
+      "alert": 2,
+      "header": 9,
+      "table": 3,
+      "plotly": 7
+     }
+    }
+   }
+  }
+ ]
+}

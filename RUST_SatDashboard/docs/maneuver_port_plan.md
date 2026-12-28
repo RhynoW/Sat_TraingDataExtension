@@ -116,9 +116,20 @@
         全部與 Python 逐位／逐字相同；`tools_api.rs` 接上 `/api/maneuver/{quality,constellation,kpi,fleet_stats,synth}`
   - Python 修正：艦隊 KPI 與 ④ 的 pandas µs（48 小時合併門檻放大 1000 倍）、⑩ Enum（幾乎必失敗）、
         data_quality_audit／constellation_anomaly 穩定排序與 SQL 次序鍵
-  - [ ] ⑤ MEME vs TLE（星曆檔只在本機 data/raw）、⑧ SSA-RAG（外部 HTTP 服務）
-- [ ] P4 PDF
-- [ ] P5 StoryMap
+  - [x] ⑧ SSA-RAG：`/api/maneuver/rag/{health,ask}` 代理（只允許 localhost 或 SSA_RAG_URL；公開模式封鎖、整節隱藏）
+  - [ ] ⑤ MEME vs TLE（星曆檔只在本機 data/raw，併入 P6）
+- [x] P4 PDF
+  - [x] `src/maneuver/pdf/`：krilla 0.8 排版、Noto Sans TC 以 zstd 內嵌（OFL）、自繪半長軸圖／時間軸、QR code；
+        F1 摘要版、F2 技術完整版與 Python 版逐頁對照一致（8 份）
+  - [x] `/api/maneuver/export?norad&d0&d1&fmt=F1|F2|CSV|MD`（`/pdf` 同義；預設門檻、同時最多 2 份）；
+        工具頁「產出 PDF 報告」區塊與 `?report=F1|F2` 深連結自動產製
+- [x] P5 StoryMap（快照重播）
+  - [x] `scripts/storymap_export/`：假 streamlit 模組錄下 41 案＋總覽三語（126 份）→ `config/maneuver/storymap/*.json.zst`（4.9 MB）
+  - [x] `src/maneuver/story.rs`＋`web/ext/maneuver_story.{html,js}`：`/maneuver/story?case=N&lang=`；
+        瀏覽器支援 zstd 時直接傳壓縮檔；`/maneuver?mode=storymap&case=` 舊連結自動轉址
+  - 限制：數字凍結在匯出日（2026-12-28），資料更新須重跑匯出器並重新 build；互動控制項固定在預設值（12 處）
+  - 已知：案例 14 在目前全庫資料下訊號全 NaN，Python 版 `render_case14_success_def_figure` 的 set_ylim 會拋錯；
+        匯出器改用 App 內建 2026-09-13 凍結快照，Python 端待修
 - [ ] P6 研究支線
 - [ ] P7 SupGP 機動標籤
   - [x] `supgp.rs`：SupGP 連續擬合（product=fit）→ 參考事件（跳變／24 小時持續變化、扣基準變化率、抵銷型突波排除、

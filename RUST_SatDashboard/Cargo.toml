@@ -51,6 +51,10 @@ yawc = "0.5"
 futures = { version = "0.3", default-features = false, features = ["std"] }
 # AGI DataUpdate.zip 內的星曆（src/stkdata.rs）
 zip = { version = "9.6", default-features = false, features = ["deflate"] }
+# 機動偵測 PDF 報表（src/maneuver/pdf/）：krilla 排版輸出、ttf-parser 量字寬（與 krilla 內部 rustybuzz 同版）、QR code
+krilla = { version = "0.8", default-features = false, features = ["simple-text"] }
+ttf-parser = "0.25"
+qrcode = { version = "0.15", default-features = false }
 
 [build-dependencies]
 cc = "1"

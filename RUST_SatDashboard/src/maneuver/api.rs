@@ -37,6 +37,8 @@ pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
         .route("/api/maneuver/l1", get(l1))
         .route("/api/maneuver/supgp", get(supgp))
         .route("/api/maneuver/unified", get(unified))
+        .route("/api/maneuver/export", get(pdf))
+        .route("/api/maneuver/pdf", get(pdf))
         .merge(super::tools_api::routes())
 }
 
@@ -438,6 +440,60 @@ async fn report(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<String,
             if c.len() >= 16 { c.remove(0); }
             c.push((key, Instant::now(), v.clone()));
             Json(v.as_ref().clone()).into_response()
+        }
+        Ok(Ok(Err(msg))) => bad(StatusCode::NOT_FOUND, msg),
+        Ok(Err(e)) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+        Err(e) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+    }
+}
+
+/// 報表匯出：`/api/maneuver/export?norad&d0&d1&fmt=F1|F2|CSV|MD`（`/api/maneuver/pdf` 同義）。
+/// 預設門檻，與結果摘要一致；CSV／Markdown 與 PDF 同一份計算。
+async fn pdf(State(st): State<Arc<AppState>>, headers: axum::http::HeaderMap,
+             Query(q): Query<HashMap<String, String>>) -> Response {
+    let Some(norad) = parse_norad(&q) else { return bad(StatusCode::BAD_REQUEST, "norad 參數必填且需為整數") };
+    let pd = |k: &str| q.get(k).filter(|s| !s.is_empty()).map(|s| NaiveDate::parse_from_str(s, "%Y-%m-%d"));
+    let d0 = match pd("d0") { Some(Ok(d)) => Some(d), Some(Err(_)) => return bad(StatusCode::BAD_REQUEST, "d0 需為 YYYY-MM-DD"), None => None };
+    let d1 = match pd("d1") { Some(Ok(d)) => Some(d), Some(Err(_)) => return bad(StatusCode::BAD_REQUEST, "d1 需為 YYYY-MM-DD"), None => None };
+    if let (Some(a), Some(b)) = (d0, d1) {
+        if (b - a).num_days() > 3660 { return bad(StatusCode::BAD_REQUEST, "區間最長 10 年"); }
+    }
+    let fmt = match q.get("fmt").map(|s| s.to_ascii_uppercase()).as_deref() {
+        None | Some("F2") => "F2", Some("F1") => "F1", Some("CSV") => "CSV", Some("MD") => "MD",
+        _ => return bad(StatusCode::BAD_REQUEST, "fmt 需為 F1、F2、CSV 或 MD"),
+    };
+    // 重新產生本報表的連結（QR）：依請求的 Host／X-Forwarded-Proto 組出頁面深連結
+    let h = |k: &str| headers.get(k).and_then(|v| v.to_str().ok()).map(str::to_string);
+    let host = h("x-forwarded-host").or_else(|| h("host"));
+    let proto = h("x-forwarded-proto").unwrap_or_else(|| "http".into());
+    static SEM: OnceLock<tokio::sync::Semaphore> = OnceLock::new();
+    let _permit = match SEM.get_or_init(|| tokio::sync::Semaphore::new(2)).acquire().await {
+        Ok(p) => p,
+        Err(_) => return bad(StatusCode::SERVICE_UNAVAILABLE, "忙碌中"),
+    };
+    let r = tokio::task::spawn_blocking(move || -> anyhow::Result<Result<(Vec<u8>, String, &'static str), String>> {
+        let (rep, _) = match compute(&st, norad, d0, d1, Params::default())? { Ok(x) => x, Err(m) => return Ok(Err(m)) };
+        let ver = env!("CARGO_PKG_VERSION");
+        let now = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%SZ").to_string();
+        let base = format!("maneuver_report_{norad}_{}_{}", rep.d0.format("%Y%m%d"), rep.d1.format("%Y%m%d"));
+        Ok(Ok(match fmt {
+            "CSV" => (super::tables::report_csv(&rep, ver).into_bytes(), format!("{base}.csv"), "text/csv; charset=utf-8"),
+            "MD" => (super::tables::report_markdown(&rep, ver, &now).into_bytes(), format!("{base}.md"), "text/markdown; charset=utf-8"),
+            _ => {
+                let url = host.map(|hst| format!("{proto}://{hst}/maneuver?norad={norad}&d0={}&d1={}&report={fmt}", rep.d0, rep.d1));
+                (super::pdf::render_pdf(&rep, fmt, url.as_deref(), &now, ver)?, format!("{base}_{fmt}.pdf"), "application/pdf")
+            }
+        }))
+    }).await;
+    match r {
+        Ok(Ok(Ok((bytes, fname, ctype)))) => {
+            let mut resp = bytes.into_response();
+            let hd = resp.headers_mut();
+            hd.insert(axum::http::header::CONTENT_TYPE, axum::http::HeaderValue::from_static(ctype));
+            if let Ok(v) = axum::http::HeaderValue::from_str(&format!("attachment; filename=\"{fname}\"")) {
+                hd.insert(axum::http::header::CONTENT_DISPOSITION, v);
+            }
+            resp
         }
         Ok(Ok(Err(msg))) => bad(StatusCode::NOT_FOUND, msg),
         Ok(Err(e)) => bad(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),

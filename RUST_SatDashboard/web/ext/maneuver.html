@@ -56,6 +56,7 @@ th{color:var(--tx2);font-weight:600;background:#11161d;position:sticky;top:0}
   <span class="muted" data-i="subtitle"></span>
   <span class="sp"></span>
   <select id="lang"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select>
+  <a class="btn" href="/maneuver/story" data-i="nav_story">📖 StoryMap 案例</a>
   <a class="btn" href="/orbit" data-i="nav_orbit">📈 軌道歷史</a>
   <a class="btn" href="/" data-i="nav_globe">← 3D 地球儀</a>
 </div>
@@ -89,6 +90,17 @@ th{color:var(--tx2);font-weight:600;background:#11161d;position:sticky;top:0}
       <div id="alt_wrap"><h3 data-i="alt_h">遠地點／近地點高度歷史</h3><div id="alt_sum" class="muted"></div><div id="p_alt" class="plot"></div><div id="alt_note" class="muted"></div></div>
       <div id="focus"></div>
       <div class="note muted" data-i="limits"></div>
+      <details id="pdf_box" class="note"><summary data-i="pdf_h">📄 產出 PDF 報告</summary>
+        <div class="muted" id="pdf_cap"></div>
+        <div style="margin:8px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <label><input type="radio" name="pdf_fmt" value="F1"> <span data-i="pdf_f1">F1 摘要版</span></label>
+          <label><input type="radio" name="pdf_fmt" value="F2" checked> <span data-i="pdf_f2">F2 技術完整版</span></label>
+          <button id="pdf_go" type="button" data-i="pdf_go">產生 PDF</button>
+          <a id="pdf_csv" href="#" data-i="pdf_csv">⬇️ 下載 CSV（事件與評估明細）</a>
+          <a id="pdf_md" href="#" data-i="pdf_md">⬇️ 下載 Markdown（.md 報告文字版）</a>
+        </div>
+        <div id="pdf_msg" class="muted"></div>
+      </details>
     </div>
     <div class="card" id="sec_s" style="display:none"><h2 data-i="s_h">SupGP 參考事件（營運者星曆）</h2><div class="muted" data-i="s_cap"></div>
       <div id="p_sup" class="plot"></div><div id="s_body"></div></div>
@@ -111,6 +123,7 @@ th{color:var(--tx2);font-weight:600;background:#11161d;position:sticky;top:0}
     <div class="card" id="sec_q"><h2 data-i="sec6_title"></h2><div id="q_kpi" class="kpis"></div><div id="p_q" class="plot" style="min-height:300px"></div><div id="q_body"></div><div class="muted md" id="q_rules"></div></div>
     <div class="card" id="sec_c7"><h2 data-i="sec7_title"></h2><div id="c7_body"></div></div>
     <div class="card" id="sec_syn"><h2 data-i="sec10_title"></h2><details><summary data-i="exp_synth"></summary><div id="syn_form"></div><div id="syn_msg" class="muted"></div></details></div>
+    <div class="card" id="sec_rag"><h2 data-i="sec8_title"></h2><details id="rag_det"><summary data-i="exp_rag_qa"></summary><div id="rag_body"></div></details></div>
   </div>
 </main>
 </div>

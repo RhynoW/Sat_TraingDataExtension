@@ -38,6 +38,7 @@ const API_PREFIXES: &[&str] = &[
     "/api/ephemeris/spacetrack",
     "/api/ais/key",
     "/api/auth/",
+    "/api/maneuver/rag/",
 ];
 /// 公開模式仍開放的例外
 const API_ALLOW: &[&str] = &["/api/auth/me"];
