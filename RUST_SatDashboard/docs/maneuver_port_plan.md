@@ -177,5 +177,5 @@
   - [x] 部署檔 `deploy/maneuver_space_rust/`：Rust `Dockerfile`（RUST_REF 指定 commit）、`Dockerfile.python`（現行 Streamlit 版回退）、
         `README.md`（Space 卡片）、`push_space.py`（上傳三檔→等 RUNNING＋sha→驗證頁面；`--rollback` 換回 Streamlit）
   - [ ] 部署 maneuver-detection-i18n Space（待使用者確認）
-  - [ ] ATRDC 兩 Space：scenario-advanced01/Dockerfile RUST_REF 改 ca428df → push_hf_spaces.py（待使用者確認）
+  - [ ] ATRDC 兩 Space：scenario-advanced01/Dockerfile RUST_REF 改 f43cb0a → push_hf_spaces.py（待使用者確認）
   - [x] 操作手冊：scenario-advanced01 原稿新增「衛星軌道機動偵測（/maneuver）」一節（五、其他分析頁），重產 manual.html＋PDF 同步到 Rust
