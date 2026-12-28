@@ -23,6 +23,7 @@ mod games_war;
 mod index;
 mod lab;
 mod lunar;
+mod maneuver;
 mod mission;
 mod orbit_history;
 mod phase2;
