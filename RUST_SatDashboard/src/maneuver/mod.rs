@@ -2,9 +2,17 @@
 //!
 //! 目前完成：
 //! - `trees`：LightGBM／sklearn HistGB／IsolationForest 推論（模型由 scripts/maneuver_golden/export_models.py 匯出）
+//! - `tle`（P1）：TLE 序列、期間篩選與去重、F10.7 查表
+//! - `rules`（P2）：R7 規則 P1–P6、R7.1 高軌段（compute_l1）
+//! - `stats`（P2）：CUSUM／BOCPD／SSA／3σ-MAD（run_all）
+//! - `num`：numpy／scipy 同語意的中位數、百分位、lgamma、SVD
 //! - `golden`（測試）：讀取 Python 比對基準 testdata/maneuver/（scripts/maneuver_golden/export_golden.py）
 #![allow(dead_code)]
 
+pub mod num;
+pub mod rules;
+pub mod stats;
+pub mod tle;
 pub mod trees;
 
 #[cfg(test)]

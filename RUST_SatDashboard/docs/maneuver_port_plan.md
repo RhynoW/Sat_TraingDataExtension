@@ -67,8 +67,20 @@
   - [x] Rust `src/maneuver/golden.rs`（測試）：讀取比對基準；13 顆樣本的真實 ML／融合輸入特徵
         LightGBM 2,618 筆、HistGB 4,230 筆與 Python 差 ≤1e-12
   - 樣本觀察：58651 在 06-01～10-31 只有 21 筆 TLE；ISS 09-01～10-31 無事件。必要時加寬區間重匯出。
-- [ ] P1 資料層
-- [ ] P2 偵測核心
+- [ ] P1 資料層（進行中）
+  - [x] `src/maneuver/tle.rs`：`load_tle`（DuckDB raw_tle_archive，排序同 Python）；13 顆樣本與全庫逐列相同（`--ignored` 測試）
+  - [x] 期間篩選、去重（相鄰 epoch <1 秒取後者）：13 顆 n_tle／n_dup 全對；F10.7 表（同日取最後一筆）
+  - [ ] HF 遠端 parquet 模式（公開站）
+- [ ] P2 偵測核心（進行中）
+  - [x] `src/maneuver/rules.rs`：L1 七策略（P1～P6、R7）、軌道分類、傾角族群、閾值、說明文字；13 顆全部旗標完全一致
+  - [x] `src/maneuver/stats.rs`：L2 CUSUM／BOCPD／SSA／MAD 3σ 與阻力去趨勢；分數差 ≤1e-7（SSA ≤1e-5）
+  - [x] `src/maneuver/num.rs`：中位數、百分位、lgamma、Jacobi SVD 等數值工具
+  - 已知差異：BOCPD 在序列第 1 點常剛好落在判斷門檻上（浮點平手），13 顆中 9 顆該點 Python／Rust 判定相反；
+        根源是 numpy polyfit（LAPACK）與 Rust 最小平方的末位差。待決定：兩邊都加暖機（略過前幾點）或接受差異。
+  - [ ] 事件合併與評估（build_candidate_events、assess_events、segments、station_keeping、catalog_checks…）
+  - [ ] NRLMSIS 2.1 移植＋阻力殘差
+  - [ ] ML 特徵（compute_features）與 ML／融合管線
+  - [ ] 報表資料整體比對
 - [ ] P3 工具頁
 - [ ] P4 PDF
 - [ ] P5 StoryMap
