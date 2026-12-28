@@ -117,7 +117,9 @@
   - Python 修正：艦隊 KPI 與 ④ 的 pandas µs（48 小時合併門檻放大 1000 倍）、⑩ Enum（幾乎必失敗）、
         data_quality_audit／constellation_anomaly 穩定排序與 SQL 次序鍵
   - [x] ⑧ SSA-RAG：`/api/maneuver/rag/{health,ask}` 代理（只允許 localhost 或 SSA_RAG_URL；公開模式封鎖、整節隱藏）
-  - [ ] ⑤ MEME vs TLE（星曆檔只在本機 data/raw，併入 P6）
+  - [x] ⑤ MEME vs TLE（`meme.rs`、`/api/maneuver/meme`）：每檔第一筆狀態、限 72 小時、逐時刻選 epoch≤t 的 TLE，
+        SGP4→phase2 TEME→GCRF；STARLINK-11204 八點與 Python（skyfield）差 ≤6 m，中位 1.023 km、P95 8.50 km 相同；
+        星曆檔只在本機 data/raw，公開網站回 no_meme
 - [x] P4 PDF
   - [x] `src/maneuver/pdf/`：krilla 0.8 排版、Noto Sans TC 以 zstd 內嵌（OFL）、自繪半長軸圖／時間軸、QR code；
         F1 摘要版、F2 技術完整版與 Python 版逐頁對照一致（8 份）

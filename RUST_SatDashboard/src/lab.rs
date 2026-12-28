@@ -61,7 +61,7 @@ pub fn extend(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
 }
 
 /// 執行期 EOP（與 Python default_eop 相同：程序內只載入一次）
-fn default_eop(st: &AppState) -> Arc<Eop> {
+pub(crate) fn default_eop(st: &AppState) -> Arc<Eop> {
     EOP.get_or_init(|| {
         let mut cands: Vec<PathBuf> = vec![st.cfg.home.join("DB").join("EOP-All.csv")];
         if let Some(dir) = st.cfg.resolve_db().and_then(|p| p.parent().map(Path::to_path_buf)) {

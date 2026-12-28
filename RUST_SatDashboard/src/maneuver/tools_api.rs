@@ -26,6 +26,7 @@ use crate::state::AppState;
 pub fn routes() -> Router<Arc<AppState>> {
     Router::new()
         .route("/api/maneuver/quality", get(quality))
+        .route("/api/maneuver/meme", get(meme))
         .route("/api/maneuver/constellation", get(constellation))
         .route("/api/maneuver/kpi", get(kpi))
         .route("/api/maneuver/fleet_stats", get(fleet_stats))
@@ -44,6 +45,26 @@ fn reply(r: Result<anyhow::Result<Value>, tokio::task::JoinError>) -> Response {
 
 fn iso_min(ns: i64) -> String {
     chrono::DateTime::<chrono::Utc>::from_timestamp_nanos(ns).format("%Y-%m-%d %H:%M").to_string()
+}
+
+/// ⑤ MEME vs TLE（72 小時）：`/api/maneuver/meme?norad&d0&d1`；星曆檔只在本機 data/raw/<衛星名>/
+async fn meme(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<String, String>>) -> Response {
+    let Some(norad) = parse_norad(&q) else { return bad(StatusCode::BAD_REQUEST, "norad 參數必填且需為整數") };
+    let pd = |k: &str| q.get(k).and_then(|s| NaiveDate::parse_from_str(s, "%Y-%m-%d").ok());
+    let (Some(d0), Some(d1)) = (pd("d0"), pd("d1")) else { return bad(StatusCode::BAD_REQUEST, "d0、d1 必填（YYYY-MM-DD）") };
+    reply(tokio::task::spawn_blocking(move || -> anyhow::Result<Value> {
+        let (con, _) = open_db(&st)?;
+        let name = satellite_name(&con, norad).unwrap_or_else(|| norad.to_string());
+        let Some(dir) = super::meme::find_sat_dir(&name) else { return Ok(json!({"status": "no_meme", "sat": name})) };
+        let states = super::meme::load_states(&dir);
+        let rows = window(&load_tle(&con, norad)?, d0, d1);
+        let eop = crate::lab::default_eop(&st);
+        Ok(match super::meme::compare(&states, &rows, eop.as_ref())? {
+            Some(c) => json!({"status": "ok", "sat": name, "n_files": c.n_files, "age_h": fv(&c.age_h), "err_km": fv(&c.err_km),
+                              "median": c.median, "p95": c.p95}),
+            None => json!({"status": "no_meme", "sat": name}),
+        })
+    }).await)
 }
 
 async fn quality(State(st): State<Arc<AppState>>, Query(q): Query<HashMap<String, String>>) -> Response {
