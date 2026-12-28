@@ -178,4 +178,4 @@
         `README.md`（Space 卡片）、`push_space.py`（上傳三檔→等 RUNNING＋sha→驗證頁面；`--rollback` 換回 Streamlit）
   - [ ] 部署 maneuver-detection-i18n Space（待使用者確認）
   - [ ] ATRDC 兩 Space：scenario-advanced01/Dockerfile RUST_REF 改 ca428df → push_hf_spaces.py（待使用者確認）
-  - [ ] 操作手冊／App 操作手冊更新機動偵測三頁
+  - [x] 操作手冊：scenario-advanced01 原稿新增「衛星軌道機動偵測（/maneuver）」一節（五、其他分析頁），重產 manual.html＋PDF 同步到 Rust
