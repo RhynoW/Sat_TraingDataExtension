@@ -5,6 +5,7 @@ const $ = id => document.getElementById(id);
 const P = new URLSearchParams(location.search);
 let LANG = P.get('lang') || localStorage.getItem('man_lang') || 'zh';
 if (!['zh', 'ja', 'en'].includes(LANG)) LANG = 'zh';
+const MAX_CASE = 42;   // 1–41：Streamlit 快照；42 起：Rust 原生案例（index.json 標 native）
 let CASE = parseCase(P.get('case'));
 let INDEX = null;
 
@@ -13,7 +14,7 @@ function parseCase(s) {
   const m = String(s).match(/(\d+)/);
   if (!m) return null;
   const n = +m[1];
-  return n >= 1 && n <= 41 ? n : null;
+  return n >= 1 && n <= MAX_CASE ? n : null;
 }
 
 const UI = {
@@ -23,6 +24,7 @@ const UI = {
   globe: { zh: '← 3D 地球儀', ja: '← 3D 地球儀', en: '← 3D globe' },
   caseno: { zh: '案例 {n}', ja: '事例 {n}', en: 'Case {n}' },
   enter: { zh: '進入案例 →', ja: '事例へ →', en: 'Open case →' },
+  native: { zh: '本案例為 Rust 版原生頁面（資料日 {d}），數字由評估報告產生；即時查詢請用機動偵測工具頁。', ja: '本事例は Rust 版のネイティブページ（データ日 {d}）で、数値は評価報告から生成している。リアルタイム照会は機動検知ツールを使用。', en: 'This case is a native Rust-edition page (data as of {d}); its numbers are generated from the evaluation report. Use the maneuver tool page for live queries.' },
   partial: { zh: '部分內容未能匯出', ja: '一部未エクスポート', en: 'partially exported' },
   snap: {
     zh: '本頁為 Streamlit 版 StoryMap 的靜態快照（匯出日 {d}）：圖表、表格與數字凍結在匯出當日的資料；互動控制項（滑桿、輸入框、按鈕）只顯示預設值，不能操作。需要即時計算請用機動偵測工具頁。',
@@ -623,14 +625,14 @@ async function render() {
       const d = await getJSON({ case: CASE, lang: LANG });
       const ent = INDEX.cases.find(c => c.case === CASE);
       document.title = (ent ? ent.title[LANG] : 'Case ' + CASE) + ' — StoryMap';
-      doc.appendChild(el('div', 'snap', u('snap', { d: d.exported || INDEX.exported })));
+      doc.appendChild(el('div', 'snap', u(ent && ent.native ? 'native' : 'snap', { d: d.exported || INDEX.exported })));
       renderNodes(d.nodes, doc);
       const nav = el('div', 'nav2');
       const mk = (n, k) => { const a = el('a', 'btn', u(k)); a.href = `/maneuver/story?case=${n}&lang=${LANG}`; a.onclick = e => { e.preventDefault(); go(n); }; return a; };
       nav.appendChild(CASE > 1 ? mk(CASE - 1, 'prev') : el('span'));
       const back = el('a', 'btn', u('back')); back.href = '/maneuver/story?lang=' + LANG; back.onclick = e => { e.preventDefault(); go(null); };
       nav.appendChild(back);
-      nav.appendChild(CASE < 41 ? mk(CASE + 1, 'next') : el('span'));
+      nav.appendChild(CASE < MAX_CASE ? mk(CASE + 1, 'next') : el('span'));
       doc.appendChild(nav);
     }
     $('loading').style.display = 'none';

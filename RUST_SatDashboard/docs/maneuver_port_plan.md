@@ -161,5 +161,7 @@
   - [x] `supgp.rs`：SupGP 連續擬合（product=fit）→ 參考事件（跳變／24 小時持續變化、扣基準變化率、抵銷型突波排除、
         低軌衰減守門）→ 與 TLE L1 比對；`SatDashboard supgp-eval` 全艦隊召回報告（docs/eval/）；工具頁 SupGP 節與 SMA 圖疊加
   - 2026-12-28 首次評估（38 天、11,976 顆）：small 0.496、medium 0.850、large 0.965（Starlink 為主；最終規則重跑）
-  - [ ] StoryMap 新案例；事件表發布到 HF dataset（對外，須先確認）
+  - [x] StoryMap 案例 42（Rust 原生頁）：SupGP 參考標籤與分級召回；`scripts/storymap_export/make_case42_supgp.py` 讀最新
+        docs/eval/supgp_recall_*.md 產生三語 42_{zh,ja,en}.json.zst 並更新 index.json（`native: true`，頁首改顯示原生案例說明）
+  - [ ] 事件表發布到 HF dataset（對外，須先確認）
 - [ ] P8 上線

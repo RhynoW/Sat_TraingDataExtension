@@ -32,6 +32,15 @@ body{font-family:Tahoma,sans-serif;background:#0a0e17;color:#c9d1d9;display:flex
 #lab-link:hover{background:#FF7AB622}
 #manual-link{color:#7CC4FF;border:1px solid #7CC4FF44}
 #manual-link:hover{background:#7CC4FF22}
+/* 實心亮色底（比照任務規劃、太空小遊戲）：機動偵測、訂單管理、衛星管理、過頂預報 */
+#maneuver-link{color:#04121a;background:#22d3ee;border:1px solid #a5f3fc;font-weight:700}
+#maneuver-link:hover{background:#67e8f9}
+#orders-link{color:#1a0f00;background:#ffa94d;border:1px solid #ffd8a8;font-weight:700}
+#orders-link:hover{background:#ffc078}
+#satadmin-link{color:#04170b;background:#51cf66;border:1px solid #b2f2bb;font-weight:700}
+#satadmin-link:hover{background:#8ce99a}
+#forecast-link{color:#1a0010;background:#f783ac;border:1px solid #fcc2d7;font-weight:700}
+#forecast-link:hover{background:#faa2c1}
 #orbit6-btn{font-size:11px;color:#64DD17;background:none;cursor:pointer;font-family:inherit;
   border:1px solid #64DD1744;padding:3px 8px;border-radius:3px;white-space:nowrap;flex-shrink:0}
 #orbit6-btn:hover{background:#64DD1722}

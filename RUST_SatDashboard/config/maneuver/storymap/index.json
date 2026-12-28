@@ -2860,6 +2860,73 @@
      }
     }
    }
+  },
+  {
+   "case": 42,
+   "native": true,
+   "title": {
+    "zh": "案例四十二：用 SupGP 連續擬合當參考標籤——公開 TLE 抓得到多小的機動？",
+    "ja": "事例四十二：SupGP 連続フィットを参照ラベルに——公開 TLE はどこまで小さな機動を捉えられるか",
+    "en": "Case 42: SupGP Continuous Fits as Reference Labels — How Small a Maneuver Can Public TLEs Catch?"
+   },
+   "subtitle": {
+    "zh": "業者發布的 SupGP 擬合幾乎每幾小時一筆，可以把半長軸跳變整理成參考事件，再回頭檢查公開 TLE 偵測（R7.1 規則）抓到多少。11,976 顆衛星、約 38 天：1–5 km 的小幅機動召回 0.496，5–10 km 0.850，10 km 以上 0.965。",
+    "ja": "事業者が公開する SupGP フィットは数時間ごとに更新され、長半径の跳躍を参照イベントとして整理し、公開 TLE 検知（R7.1 規則）がどれだけ捉えたかを検証できる。11,976 機・約 38 日：1–5 km の小規模機動の再現率 0.496、5–10 km は 0.850、10 km 以上は 0.965。",
+    "en": "Operator-published SupGP fits arrive every few hours, so semi-major-axis jumps can be turned into reference events and used to check how many the public-TLE detector (R7.1 rules) catches. 11,976 satellites over ~38 days: recall 0.496 for 1–5 km maneuvers, 0.850 for 5–10 km, 0.965 for ≥10 km."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 6737,
+     "zst": 3263,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "alert": 2,
+      "header": 4,
+      "markdown": 4,
+      "plotly": 2,
+      "caption": 2,
+      "table": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 7959,
+     "zst": 3562,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "alert": 2,
+      "header": 4,
+      "markdown": 4,
+      "plotly": 2,
+      "caption": 2,
+      "table": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 7190,
+     "zst": 3119,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "alert": 2,
+      "header": 4,
+      "markdown": 4,
+      "plotly": 2,
+      "caption": 2,
+      "table": 1
+     }
+    }
+   }
   }
  ]
 }
