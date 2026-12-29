@@ -7,6 +7,7 @@
   exe/SatDashboard-x64.exe、exe/SatDashboard-arm64.exe
   README.md                dataset 說明
   MANUAL.md                操作手冊（scenario-advanced01/docs/SatDashboard_操作手冊_v*.md 最新一版）
+  rag/rag_index.bin        內建 RAG 知識庫索引（--rag-index 指定時才上傳；不列入 manifest，程式不自動下載）
 
 內容沒變的檔案（sha256 與線上 manifest 相同）不重傳，沿用線上那份。預設上傳後壓縮 dataset 歷史（只留最新版）。
 
@@ -197,12 +198,18 @@ D:\SatDashboard\
 - 台北覆蓋分析、RPO 相對接近 3D、全球海纜態勢、Himawari 氣象衛星最新全圓盤影像
 - Starlink 分析、StoryMap 故事頁（v0.1.6 起）
 - 會合與機動實驗室 /lab（v0.1.6 起；v0.1.7 起主選單「🧪 機動實驗室」直接進入）：批次會合分析與碰撞機率、場景 JSON、沿跡向避碰決策、RPO 接近控制模擬（HCW 設計、非線性重播、安全監控、撤離脈衝驗證）
+- 衛星軌道機動偵測（v0.6.0 起，主選單「📡 機動偵測」）：P1–P6 規則、CUSUM／BOCPD／SSA 統計、NRLMSIS 阻力殘差、ML 與融合評分器、SupGP 參考事件、PDF 報告、42 個 StoryMap 案例與線上書
+
+## 本機 LLM 與 RAG 問答（選用，v0.6.0 起）
+
+機動偵測工具頁的「SSA-RAG 知識問答」與自動解說可完全離線執行：另行下載 llama.cpp `llama-server`、生成模型 Llama-Breeze2-3B-Instruct-Text Q8_0（3.84 GB）與向量模型 bge-m3 Q8_0（635 MB），再下載本頁的知識庫索引 [rag/rag_index.bin](https://huggingface.co/datasets/RhynoWu/Rust_SatDashboard/resolve/main/rag/rag_index.bin) 放到 exe 旁的 `DB\rag_index.bin`。步驟見操作手冊「本機 LLM 與 RAG 問答設定」。建議 NVIDIA 6 GB 以上顯示卡（沒有也可用 CPU，較慢）。Breeze2 為 Llama 3.2 Community License（Built with Llama）。
 
 ## 檔案
 
 - `manifest.json`：版本、大小、sha256、下載來源；`manifest.json.sig` 是 ed25519 簽章，程式驗證通過才會更新。
 - `db/space_db_slim.duckdb.zst`：衛星資料庫（zstd 壓縮）。程式會自動下載；手動安裝時解壓到 exe 所在資料夾的 `data\DB\space_db_slim.duckdb`。
 - `exe/`：單機版執行檔。
+- `rag/rag_index.bin`：內建 RAG 知識庫索引（專書段落＋bge-m3 向量；選用，需手動下載）。
 
 聯絡：[Rhyno Wu（LinkedIn）](https://www.linkedin.com/in/rhyno-wu-6b766771/)
 """
@@ -232,6 +239,7 @@ def main() -> int:
     ap.add_argument("--notes", default="", help="新版說明（顯示在程式的更新提示）")
     ap.add_argument("--local", help="只輸出到此資料夾（manifest 的下載網址改用相對路徑），不上傳")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--rag-index", help="一併上傳內建 RAG 索引（SatDashboard rag-index 產出）到 rag/rag_index.bin")
     ap.add_argument("--no-squash", action="store_true", help="不壓縮 dataset 歷史")
     ap.add_argument("--expires-days", type=int, default=30,
                     help="manifest 有效天數（1–90，預設 30）。客戶端拒絕過期的 manifest（防凍結攻擊）；每日 DB 排程會重簽延長")
@@ -330,6 +338,14 @@ def main() -> int:
             shutil.copy2(manual, stage / "MANUAL.md")
             uploads.append("MANUAL.md")
             print(f"操作手冊：{manual.name}")
+        if a.rag_index:
+            ri = Path(a.rag_index)
+            if not ri.is_file():
+                raise SystemExit(f"找不到 RAG 索引：{ri}")
+            (stage / "rag").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ri, stage / "rag" / "rag_index.bin")
+            uploads.append("rag/rag_index.bin")
+            print(f"RAG 索引：{ri}（{ri.stat().st_size / 1e6:.1f} MB）")
         uploads += ["manifest.json", "manifest.json.sig", "README.md"]
         print("檔案：", ", ".join(uploads))
 

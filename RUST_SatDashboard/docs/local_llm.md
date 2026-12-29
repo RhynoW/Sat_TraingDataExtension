@@ -39,6 +39,7 @@
 | llama.cpp（Windows x64 CUDA 12.4） | GitHub ggml-org/llama.cpp Releases：`llama-bXXXX-bin-win-cuda-12.4-x64.zip`＋`cudart-llama-bin-win-cuda-12.4-x64.zip`（解壓到同一資料夾） | — |
 | Llama-Breeze2-3B-Instruct-Text.Q8_0.gguf（3.84 GB） | Hugging Face `mradermacher/Llama-Breeze2-3B-Instruct-Text-GGUF` | d0ca62383b851a1bf18ad2bb76ea3ecf74e2d0ee31e85f8dc1f525a2d8e0d7cb |
 | bge-m3-q8_0.gguf（635 MB） | Hugging Face `ggml-org/bge-m3-Q8_0-GGUF` | aa473d51f451a22f0fcf39ba3330c14bed38a385712b1113440f69df4047a173 |
+| 知識庫索引 rag_index.bin（約 14 MB，專書段落） | Hugging Face dataset `RhynoWu/Rust_SatDashboard` 的 `rag/rag_index.bin`（v0.6.1 起；發布：`publish_hf.py --rag-index DB\rag_index.bin`）；放到 `DB\rag_index.bin` 即可略過下方建索引步驟 | — |
 
 - **Breeze2 版本**：官方最新版仍是 2025-03-02 的 `MediaTek-Research/Llama-Breeze2-3B-Instruct`（v0_1）。官方權重是含視覺模組的多模態格式，llama.cpp 不能直接使用，所以採用第三方抽出的純文字 GGUF。
 - **授權**：Breeze2 為 Llama 3.2 Community License，對外發布須標示「Built with Llama」；bge-m3 為 MIT。
