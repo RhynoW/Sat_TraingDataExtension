@@ -2927,6 +2927,73 @@
      }
     }
    }
+  },
+  {
+   "case": 43,
+   "native": true,
+   "title": {
+    "zh": "案例四十三：實踐二十一號與實踐二十五號——公開 TLE 看見的中國首次地球同步軌道在軌加注",
+    "ja": "事例四十三：実践二十一号と実践二十五号——公開 TLE で見る中国初の静止軌道上燃料補給",
+    "en": "Case 43: Shijian-21 and Shijian-25 — China's First GEO Refueling as Seen in Public TLEs"
+   },
+   "subtitle": {
+    "zh": "美國國防部《2026 年中國軍力報告》（2026-12-29）證實，中國在 2025 年於地球同步軌道完成首次衛星對衛星燃料加注。只用公開 TLE，就能看出兩星 6 月會合、7 月起位置重疊、8 月一起改變軌道面約 6.1°（約 329 m/s），2025 年底開始分開。",
+    "ja": "米国防総省の『2026 年中国軍事力報告』（2026-12-29）は、中国が 2025 年に静止軌道で初の衛星間燃料補給を行ったことを確認した。公開 TLE だけでも、2 機が 6 月に会合し、7 月から位置が重なり、8 月に一緒に軌道面を約 6.1°（約 329 m/s）変え、2025 年末に離れ始めた様子が読み取れる。",
+    "en": "The U.S. DoD's 2026 China Military Power Report (2026-12-29) confirms that China completed its first satellite-to-satellite refueling in geosynchronous orbit in 2025. Public TLEs alone show the two satellites meeting in June, overlapping from July, changing their orbital plane together by about 6.1° (about 329 m/s) in August, and starting to separate at the end of 2025."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 99863,
+     "zst": 13735,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "alert": 2,
+      "header": 6,
+      "markdown": 5,
+      "table": 1,
+      "plotly": 3,
+      "caption": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 101590,
+     "zst": 14071,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "alert": 2,
+      "header": 6,
+      "markdown": 5,
+      "table": 1,
+      "plotly": 3,
+      "caption": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 100684,
+     "zst": 13421,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "alert": 2,
+      "header": 6,
+      "markdown": 5,
+      "table": 1,
+      "plotly": 3,
+      "caption": 1
+     }
+    }
+   }
   }
  ]
 }

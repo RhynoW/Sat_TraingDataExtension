@@ -89,7 +89,7 @@ async fn api(headers: HeaderMap, Query(q): Query<Q>) -> Response {
         };
     }
     let Ok(n) = case.parse::<u32>() else {
-        return bad(StatusCode::BAD_REQUEST, "case 須為 0–42 或 index");
+        return bad(StatusCode::BAD_REQUEST, "case 須為 0–43 或 index");
     };
     let lang = q.lang.unwrap_or_else(|| "zh".into());
     if accepts_zstd(&headers) {
