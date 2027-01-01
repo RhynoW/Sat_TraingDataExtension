@@ -2994,6 +2994,73 @@
      }
     }
    }
+  },
+  {
+   "case": 44,
+   "native": true,
+   "title": {
+    "zh": "案例四十四：從地面入侵 Starlink——只靠區域網路，就拿下使用者終端",
+    "ja": "事例四十四：地上から Starlink に侵入——ローカルネットワークだけでユーザー端末を掌握",
+    "en": "Case 44: Breaking into Starlink from the Ground — Taking Over a User Terminal from the Local Network"
+   },
+   "subtitle": {
+    "zh": "維也納工業大學（TU Wien）兩位學生於 2026-12-27 在漢堡 40C3 展示：只要能連上終端所在的區域網路，不必拆機，就能取得 Starlink 使用者終端的完整控制權。漏洞在 2026 年 3 月通報，SpaceX 當天修補。",
+    "ja": "ウィーン工科大学（TU Wien）の学生 2 人が 2026-12-27、ハンブルクの 40C3 で、端末のローカルネットワークに接続できれば、分解せずに Starlink ユーザー端末を完全に制御できることを示した。脆弱性は 2026 年 3 月に報告され、SpaceX は当日に修正した。",
+    "en": "At 40C3 in Hamburg on 2026-12-27, two TU Wien students showed that access to a Starlink user terminal's local network is enough to take full control of it, without opening the device. They reported the flaw in March 2026 and SpaceX fixed it the same day."
+   },
+   "langs": {
+    "zh": {
+     "status": "ok",
+     "error": null,
+     "raw": 8209,
+     "zst": 4136,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "alert": 2,
+      "header": 6,
+      "table": 2,
+      "markdown": 5,
+      "plotly": 1,
+      "caption": 1
+     }
+    },
+    "ja": {
+     "status": "ok",
+     "error": null,
+     "raw": 10175,
+     "zst": 4414,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "alert": 2,
+      "header": 6,
+      "table": 2,
+      "markdown": 5,
+      "plotly": 1,
+      "caption": 1
+     }
+    },
+    "en": {
+     "status": "ok",
+     "error": null,
+     "raw": 8652,
+     "zst": 3732,
+     "downsampled_traces": 0,
+     "nodes": {
+      "title": 1,
+      "subheader": 1,
+      "alert": 2,
+      "header": 6,
+      "table": 2,
+      "markdown": 5,
+      "plotly": 1,
+      "caption": 1
+     }
+    }
+   }
   }
  ]
 }
