@@ -3012,8 +3012,8 @@
     "zh": {
      "status": "ok",
      "error": null,
-     "raw": 8209,
-     "zst": 4136,
+     "raw": 8173,
+     "zst": 4114,
      "downsampled_traces": 0,
      "nodes": {
       "title": 1,
@@ -3029,8 +3029,8 @@
     "ja": {
      "status": "ok",
      "error": null,
-     "raw": 10175,
-     "zst": 4414,
+     "raw": 10122,
+     "zst": 4377,
      "downsampled_traces": 0,
      "nodes": {
       "title": 1,
@@ -3046,8 +3046,8 @@
     "en": {
      "status": "ok",
      "error": null,
-     "raw": 8652,
-     "zst": 3732,
+     "raw": 8608,
+     "zst": 3695,
      "downsampled_traces": 0,
      "nodes": {
       "title": 1,
